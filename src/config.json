@@ -11,9 +11,8 @@
   "//": "56,500 buffers (554k um2, run 51216238778: GPL-0301 at 138%); Chronium routes with AREA 0.",
   "SYNTH_STRATEGY": "AREA 0",
 
-  "//": "ABC recipe used instead of SYNTH_STRATEGY's: AREA 0 folds the balanced claim-prefix trees",
-  "//": "back into ~14-gate chains (notes/TIMING.md section 6). No buffering, like AREA 0.",
-  "SYNTH_ABC_STRATEGY_SCRIPT": "dir::abc_speed.abc",
+  "//": "The delay-aware ABC recipe (abc_speed.abc) is not used: run 51314152391 needed 71% more",
+  "//": "wire than AREA 0 on fit-safe and 80% more on fit-default, and could not be routed in 6 h.",
 
   "//": "Chronium's routing settings for this PDK (less pessimistic layer derating).",
   "GRT_ADJUSTMENT": 0.10,
