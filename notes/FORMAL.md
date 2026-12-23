@@ -10,12 +10,12 @@ Lane R (23 Dec) brought the checks back to green on the current core: lane Q's a
 |---|---|---|---|---|
 | `generate.exe -small` (Config.Small) | 16 8 4 2 1 4 | full rules, flop config | BMC 12 + k-induction 4 | PASS, PROVED (local, 23 Dec, lane R) |
 | `-config small-lean-latch` | 16 8 4 2 1 4 | lean, latch config | BMC 8 + k-induction 4; 3 latch mutants | PASS, PROVED, 3/3 killed (local) |
-| `-config small-feat-lean` | 16 8 4 4 2 4 | lean, every SPEC 1.5 feature | BMC 6 + k-induction 4; 7 feature mutants | PASS, PROVED, 6/6 killed + 1 new (local; CI runs BMC 8) |
+| `-config small-feat-lean` | 16 8 4 4 2 4 | lean, every SPEC 1.5 feature | BMC 6 + k-induction 4; 6 feature mutants | PASS, PROVED, 6/6 killed (local; CI runs BMC 8) |
 | `ci/configs/fit-default` (candidate) | 32 44 28 4 2 8 | lean, latch config | BMC 5 | PASS (local, steps 0-4 in 11 min) |
-| `ci/configs/feat-lean` (candidate) | 32 44 28 8 4 4 | lean, latch, every SPEC 1.5 feature | BMC 5 | FEATLEAN_RESULT |
+| `ci/configs/feat-lean` (candidate) | 32 44 28 8 4 4 | lean, latch, every SPEC 1.5 feature | BMC 5 | PASS (local, steps 0-4 in 13 min) |
 | `src/petrichip_core.v` (spec/default) | 32 48 32 4 2 8 | full rules, flop config | BMC 5 | CI only |
 | `ci/configs/mid`, `big` | 48 64 32 8 4 8 / 64 64 48 8 4 8 | full rules, flop config | BMC 5 | CI only |
-| self-test core (tiny) | 8 8 4 2 2 4 | its own sync-reset core | BMC 12 + k-induction 4; 19 mutants | PASS, PROVED (local); mutants in CI |
+| self-test core (tiny) | 8 8 4 2 2 4 | its own sync-reset core | BMC 12 + k-induction 4; 19 mutants | PASS, PROVED, 19/19 killed (local, after the property changes) |
 
 "Free state" means BMC starts from any register values: any configuration, marking, ages, counters, FIFO counts and SPI state. Every next-state property is a one-clock relation, so a bounded pass of depth 2 or more already checks each relation from every state (reachable or not); the extra depth covers the multi-clock checks (DELAY timing observer, the pin synchroniser, the two-clock latch write). The unbounded results (k-induction) are for the small builds only. The candidates and spec, mid and big are bounded.
 
@@ -36,7 +36,7 @@ The same RTL generator builds every size and the properties are written for any 
    - FAULT_INFO: `p_finfo` checks the first-fault word (kind bits and the lowest overflowing place, else clashing pin, else dropping channel), held until CLR_FAULT.
 6. **Probe names.** With fault capture the step and pin modules are `petrichip_step_fc` and `petrichip_pins_fc`; `probes.map` now allows alternatives (`A|B`, first that exists) and zeros for a feature the core lacks.
 
-New mutant controls: `formal/mutants_feat.tsv` (breakpoint flag and mask, FAULT_INFO valid and where, the bridge bit, a lean pin output, the breakpoint-to-RUN path) on small-feat-lean, and `formal/mutants_latch.tsv` (pulse lost, captured data bit, word index) on small-lean-latch. Each must be killed by the property it names.
+New mutant controls: `formal/mutants_feat.tsv` (breakpoint flag and mask, FAULT_INFO valid and where, the bridge bit, a lean pin output) on small-feat-lean, and `formal/mutants_latch.tsv` (pulse lost, captured data bit, word index) on small-lean-latch. Each must be killed by the property it names. These sit on probe registers, so they show the new properties are not vacuous; a mutant inside the breakpoint-to-RUN path was not possible (yosys `mutate` sees only a generated name, `petrichip_debug._55`, there).
 
 ## Mutants on the real core
 
