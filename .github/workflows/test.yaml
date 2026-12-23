@@ -1,0 +1,57 @@
+# Tiny Tapeout template RTL test workflow, plus the Hardcaml generation step.
+name: test
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'test/**', 'sw/**', '.github/workflows/test.yaml']
+  workflow_dispatch:
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Install iverilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        run: pip install -r test/requirements.txt
+
+      # The checked-in src/petrichip_core.v (or the stub) is what the tests and the
+      # GDS flow use. Once the core exists, add a job that installs OCaml 5.2 +
+      # Hardcaml (opam), runs `make verilog hwtest`, and fails if the generated
+      # Verilog differs from the committed file (git diff --exit-code src/).
+
+      - name: Run tests
+        run: |
+          cd test
+          make clean
+          make
+          # make succeeds even if a test fails, so check results.xml
+          test -f results.xml && ! grep failure results.xml
+
+      - name: Test Summary
+        uses: test-summary/action@v2.6
+        with:
+          paths: "test/results.xml"
+        if: always()
+
+      - name: upload vcd
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-vcd
+          path: |
+            test/tb.fst
+            test/results.xml

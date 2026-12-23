@@ -1,0 +1,14 @@
+# UART TX (SPEC.md section 2), 8N1, B clocks per bit. B is small so the
+# animation is readable; on the chip B = 434 for 115200 baud at 50 MHz.
+const B = 6
+place IDLE = 1
+place DATA STOP
+pin TX 8
+chan D0
+counter C0 reload 8
+start: IDLE -> DATA do load D0, TX low, reload C0
+bit:   DATA -> DATA when C0 != 0 after B-1 do TX data D0, shift D0, dec C0
+stop:  DATA -> STOP when C0 == 0 after B-1 do TX high
+idle:  STOP -> IDLE after B-1
+@0 push D0 0x4B 0x21
+run 140

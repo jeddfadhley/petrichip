@@ -1,0 +1,20 @@
+# Tiny Tapeout template datasheet workflow.
+name: docs
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'info.yaml', '.github/workflows/docs.yaml']
+  workflow_dispatch:
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Build docs
+        uses: TinyTapeout/tt-gds-action/docs@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l

@@ -1,0 +1,3 @@
+(library
+ (name petrichip_tb)
+ (libraries base stdio hardcaml petrichip))

@@ -1,0 +1,27 @@
+# Two senders, one wire (SPEC.md section 2): two UART TX nets share pin TX.
+# BUS_FREE is the bus token; whoever takes it owns the wire until its stop.
+const B = 5
+place BUS_FREE = 1
+place A.IDLE = 1
+place A.DATA A.STOP
+place B.IDLE = 1
+place B.DATA B.STOP
+pin TX 8
+chan D0
+chan D1
+counter C0 reload 4
+counter C1 reload 4
+mutex {A.DATA A.STOP} {B.DATA B.STOP}
+a.start: A.IDLE + BUS_FREE -> A.DATA do load D0, TX low, reload C0
+b.start: B.IDLE + BUS_FREE -> B.DATA do load D1, TX low, reload C1
+a.bit:   A.DATA -> A.DATA when C0 != 0 after B-1 do TX data D0, shift D0, dec C0
+a.stop:  A.DATA -> A.STOP when C0 == 0 after B-1 do TX high
+a.free:  A.STOP -> A.IDLE + BUS_FREE after B-1
+b.bit:   B.DATA -> B.DATA when C1 != 0 after B-1 do TX data D1, shift D1, dec C1
+b.stop:  B.DATA -> B.STOP when C1 == 0 after B-1 do TX high
+b.free:  B.STOP -> B.IDLE + BUS_FREE after B-1
+# 4-bit frames so both turns fit on screen
+@0 push D0 0x5
+@0 push D1 0xA
+@40 push D0 0x3
+run 120

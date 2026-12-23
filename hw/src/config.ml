@@ -1,0 +1,70 @@
+(* PetriChip sizes. Every block is built from these numbers, so a different
+   chip (the 4x2 version, a bigger 8x4) is one edit to [Default] plus
+   `make verilog`. Limits: places <= 256, rows <= 255, 1 <= timed <= rows,
+   counters <= 16, channels <= 4, fifo_depth a power of two >= 2. *)
+
+module type S = sig
+  val places : int (* P: 1-bit places *)
+  val rows : int (* R: transitions *)
+  val timed : int (* T: rows 0..T-1 have a 16-bit DELAY *)
+  val counters : int (* C: 8-bit counters, each with a reload register *)
+  val channels : int (* K: 8-bit shift register + TX FIFO + RX FIFO *)
+  val fifo_depth : int (* D: entries per FIFO *)
+  val row_readback : bool (* ROW_DATA readable over SPI (costs a big mux) *)
+end
+
+(* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
+   settles notes/AREA.md. *)
+module Default : S = struct
+  let places = 32
+  let rows = 48
+  let timed = 32
+  let counters = 4
+  let channels = 2
+  let fifo_depth = 8
+  let row_readback = false
+end
+
+(* Small build used by the fast Cyclesim tests. *)
+module Small : S = struct
+  let places = 16
+  let rows = 8
+  let timed = 4
+  let counters = 2
+  let channels = 1
+  let fifo_depth = 4
+  let row_readback = true
+end
+
+(* Named size presets for `generate.exe -config NAME` (CI builds one GDS per
+   preset under ci/configs/NAME). [Spec] equals [Default]. *)
+module Spec : S = Default
+
+module Mid : S = struct
+  let places = 48
+  let rows = 64
+  let timed = 32
+  let counters = 8
+  let channels = 4
+  let fifo_depth = 8
+  let row_readback = false
+end
+
+module Big : S = struct
+  let places = 64
+  let rows = 64
+  let timed = 48
+  let counters = 8
+  let channels = 4
+  let fifo_depth = 8
+  let row_readback = false
+end
+
+let presets : (string * (module S)) list =
+  [ "default", (module Default)
+  ; "spec", (module Spec)
+  ; "mid", (module Mid)
+  ; "big", (module Big)
+  ; "small", (module Small)
+  ]
+;;

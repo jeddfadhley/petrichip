@@ -1,0 +1,10 @@
+(test
+ (name test_core)
+ (modules test_core)
+ (libraries base stdio hardcaml petrichip petrichip_tb))
+
+(executable
+ (name cosim_rtl)
+ (modules cosim_rtl)
+ (libraries base stdio hardcaml petrichip petrichip_tb))
+

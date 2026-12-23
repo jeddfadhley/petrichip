@@ -1,0 +1,25 @@
+# WS2812 / NeoPixel driver, MSB first (host pushes G, R, B per LED into D0).
+# At 50 MHz: 0 = 20 high + 43 low, 1 = 40 high + 23 low (63 clocks = 1.26 us);
+# one extra clock per byte for the reload. FIFO empty ends the frame with a
+# 280 us low reset. The host must refill the FIFO (one byte per ~10 us).
+const HIGH0 = 20
+const LOW0 = 43
+const HIGH1 = 40
+const LOW1 = 23
+const TRST = 14000
+net ws2812
+place IDLE* NEXT H0 H1 L0 L1 RST
+pin DOUT = 8 low
+chan D0 = 0 in DOUT msb
+counter n = 0 reload 8
+
+IDLE -> NEXT do load D0, reload n
+NEXT -> H0   when n != 0, D0 bit0 do DOUT high, shift D0, dec n
+NEXT -> H1   when n != 0, D0 bit1 do DOUT high, shift D0, dec n
+H0   -> L0   after HIGH0-1 do DOUT low
+H1   -> L1   after HIGH1-1 do DOUT low
+L0   -> NEXT after LOW0-2
+L1   -> NEXT after LOW1-2
+NEXT -> NEXT when n == 0 do load D0, reload n
+NEXT -> RST  when n == 0, D0 empty
+RST  -> IDLE after TRST-1

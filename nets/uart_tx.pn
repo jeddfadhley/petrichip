@@ -1,0 +1,15 @@
+# UART TX, 8N1, LSB first. B = clocks per bit (434 = 115200 baud at 50 MHz).
+# Host pushes bytes into D0's TX FIFO; each one is sent as start, 8 data, stop.
+# Back-to-back frames are exactly 10*B clocks (STOP waits B-2: the start row
+# adds the remaining two clocks).
+const B = 434
+net uart_tx
+place IDLE* DATA STOP
+pin UTX = 8 high
+chan D0 = 0 in UTX lsb
+counter n = 0 reload 8
+
+IDLE -> DATA  do load D0, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data D0, shift D0, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE  after B-2

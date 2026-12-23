@@ -1,0 +1,3 @@
+# PetriChip (private)
+
+PetriChip is a Tiny Tapeout protocol chip (IHP SG13CMOS5L, 8x4 tiles, 50 MHz) whose behaviour is a timed Petri net loaded over SPI. The RTL is written in Hardcaml under `hw/` and generated to `src/petrichip_core.v` with `make verilog`; until then `src/petrichip_core_stub.v` ties the core's outputs off so the flow runs. `src/tt_um_petrichip.v` is the hand-written pin wrapper, `test/` is the cocotb harness (`cd test && make`), `sw/petri_host.py` is the SPI host driver, and `scripts/smoke.sh` is a quick iverilog + yosys check. The design is described in `SPEC.md`. This repo has no remote; the workflows in `.github/workflows` are ready for when it gets one.

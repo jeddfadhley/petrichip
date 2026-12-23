@@ -1,0 +1,31 @@
+# SymbiYosys version of `formal/run.sh full` (sby is not installed on the Mac
+# yet; run.sh drives yosys-smtbmc directly). Run `formal/run.sh dry` first:
+# it writes build/full/ (config header, expose list, wrapper).
+[tasks]
+bmc
+
+
+[options]
+bmc: mode bmc
+bmc: depth 8
+
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv -I . petrichip_core.v
+hierarchy -top petrichip_core
+proc
+flatten
+script expose.ys
+opt_clean
+read_verilog -sv -formal -DFORMAL -I . petri_props.sv petri_formal_top.sv
+prep -top petri_formal_top
+
+[files]
+petrichip_core.v = ../src/petrichip_core.v
+petri_props.sv
+build/full/petri_cfg.vh
+build/full/expose.ys
+build/full/petri_formal_top.sv

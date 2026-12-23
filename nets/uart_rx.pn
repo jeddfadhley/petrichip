@@ -1,0 +1,21 @@
+# UART RX, 8N1, LSB first, B clocks per bit.
+# A falling edge opens START; the line must then stay low for B/2 clocks
+# (else glitch: back to IDLE). Bits are sampled every B clocks from there,
+# i.e. mid-bit. The stop bit is checked mid-bit: high pushes the byte, low
+# drops it and marks FRAME_ERR (sticky until the host clears it; further
+# framing errors while it is set are absorbed by the second error row).
+const B = 434
+net uart_rx
+place IDLE* START BITS STOPW FRAME_ERR
+pin URX = 9
+chan D0 = 0 in URX lsb
+counter n = 0 reload 8
+
+IDLE  -> START  when URX fall
+START -> BITS   when URX low after B/2-1 do reload n
+START -> IDLE   when URX high
+BITS  -> BITS   when n != 0 after B-1 do shift D0, dec n
+BITS  -> STOPW  when n == 0 after B-1
+STOPW -> IDLE   when URX high do push D0
+STOPW -> IDLE FRAME_ERR when URX low, not FRAME_ERR
+STOPW -> IDLE   when URX low, FRAME_ERR

@@ -1,0 +1,36 @@
+# Probe map: how petri_props.sv sees inside petrichip_core.
+# probe       width (cfg params)   design wire(s) after `flatten`
+#   name        one wire of that width
+#   name%d*N    N wires name0..name(N-1) (each width/N), index 0 = LSB
+# Identity names below are what formal/selftest/petrichip_core_ref.v uses;
+# lane D: change the right-hand column to the Hardcaml names (QUESTIONS-E Q2).
+run_en        1             run_en
+ctrl_run      1             ctrl_run
+step_pending  1             step_pending
+hof           1             hof
+mark          P             mark
+cfg_row       R*RB          cfg_row
+age           T*DW          age
+enabled       R             enabled
+ready         R             ready
+fire          R             fire
+fired         R             fired
+pin_s         16            pin_s
+pin_p         16            pin_p
+pin_out       16            pin_out
+pin_oe        16            pin_oe
+cnt_val       NC*CW         cnt_val
+cnt_rld       NC*CW         cnt_rld
+ch_sr         K*W           ch_sr
+ch_tx_head    K*W           ch_tx_head
+ch_cfg        K*5           ch_cfg
+ch_tx_n       K*NB          ch_tx_n
+ch_rx_n       K*NB          ch_rx_n
+ch_ovr        K             ch_ovr
+faults        2             faults
+reg_we        1             reg_we
+reg_re        1             reg_re
+reg_addr      7             reg_addr
+reg_wdata     16            reg_wdata
+row_sel       16            row_sel
+row_ptr       RPB           row_ptr

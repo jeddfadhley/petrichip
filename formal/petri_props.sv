@@ -1,0 +1,404 @@
+// PetriChip formal properties (lane E). SPEC.md 1.3/1.4, with the choices
+// SPEC leaves open taken from lane A's executable model (sw/petri/model.py,
+// netfmt.md section 5 "Timing"); differences are questions in
+// notes/QUESTIONS-E.md.
+//
+// petri_props watches petrichip_core through probes: named internal signals
+// that formal/run.sh turns into ports with yosys `expose` (formal/probes.map
+// says which design wire each probe is). Sizes, the row layout and the
+// register map come from build/<cfg>/petri_cfg.vh, generated from
+// sw/petri/config.py by formal/gen_cfg.py.
+//
+// The configuration is FREE: there is no reset assumption, so every row word,
+// marking, age, counter and FIFO starts at any value (cfg rows are never
+// assumed), and the SPI decoder's state is free too, so any host write can
+// land at any clock. Each property is a one-clock relation over the design's
+// own registers, so BMC from that free state covers every reachable
+// configuration and k-induction can prove it.
+//
+// Every next-state property compares a register after edge n with the value
+// computed from the probes before edge n (exp_*), and uses the design's own
+// enabled/ready/fire, so a bug in one stage fails that stage's property.
+//
+// Probe semantics (contract for lane D; QUESTIONS-E.md Q2):
+//   run_en        the engine steps at this edge (RUN or a pending STEP)
+//   ctrl_run, step_pending, hof   CTRL state (RUN, STEP pending, HALT_ON_FAULT)
+//   mark[P]       marking; cfg_row[R*RB]  stored row words, netfmt.md 3 layout
+//   age[T*DW]     timed rows' age counters
+//   enabled/ready/fire[R]  this clock's decisions; fired[R]  FIRED sticky
+//   pin_s, pin_p  synchronised pin sample and the sample one clock earlier
+//   pin_out, pin_oe  engine pin registers
+//   cnt_val, cnt_rld  counters and reloads; ch_*  channel state
+//   faults[1:0]   sticky {PINCLASH, OVERFLOW}
+//   reg_we/reg_re/reg_addr/reg_wdata  decoded host access whose effect lands
+//                 at this edge (one clock pulse per 16-bit word)
+//   row_sel, row_ptr  ROW_SEL and the ROW_DATA word pointer
+`default_nettype none
+`define FLD(r, N) cfg_row[(r)*RB + O_``N +: W_``N]
+
+module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
+    run_en, ctrl_run, step_pending, hof, mark, cfg_row, age,
+    enabled, ready, fire, fired, pin_s, pin_p, pin_out, pin_oe,
+    cnt_val, cnt_rld, ch_sr, ch_tx_head, ch_cfg, ch_tx_n, ch_rx_n, ch_ovr, faults,
+    reg_we, reg_re, reg_addr, reg_wdata, row_sel, row_ptr);
+`include "petri_cfg.vh"
+  input wire clk, rst_n;
+  input wire [15:0] pins_in, pins_out, pins_oe;
+  input wire run_en, ctrl_run, step_pending, hof;
+  input wire [P-1:0] mark;
+  input wire [R*RB-1:0] cfg_row;
+  input wire [T*DW-1:0] age;
+  input wire [R-1:0] enabled, ready, fire, fired;
+  input wire [15:0] pin_s, pin_p, pin_out, pin_oe;
+  input wire [NC*CW-1:0] cnt_val, cnt_rld;
+  input wire [K*W-1:0] ch_sr, ch_tx_head;
+  input wire [K*5-1:0] ch_cfg;
+  input wire [K*NB-1:0] ch_tx_n, ch_rx_n;
+  input wire [K-1:0] ch_ovr;
+  input wire [1:0] faults;
+  input wire reg_we, reg_re;
+  input wire [6:0] reg_addr;
+  input wire [15:0] reg_wdata;
+  input wire [15:0] row_sel;
+  input wire [RPB-1:0] row_ptr;
+
+  localparam integer MB = 16 * MW;             // marking as whole words
+  localparam integer FB = 16 * FW;
+
+  // ---------------------------------------------------------------- decoding
+  wire wr_ctrl = reg_we && reg_addr == A_CTRL;
+  wire clr = wr_ctrl && reg_wdata[3];
+
+  function automatic in_span(input [6:0] a, input integer base, input integer n);
+    in_span = a >= base && a < base + n;
+  endfunction
+
+  // data bit of channel k (end bit: MSB if D_CFG bit 4, else LSB)
+  function automatic dbit(input [K*W-1:0] sr, input [K*5-1:0] cfg, input integer k);
+    dbit = cfg[k*5 + 4] ? sr[k*W + W - 1] : sr[k*W];
+  endfunction
+
+  // ------------------------------------------- the reference step (pre-edge)
+  reg [R-1:0] en_ref, rdy_ref, blk_ref, fire_ref;
+  reg [P-1:0] cons, prod, seen;
+  reg ovf_ev, pc_ev;
+  reg [15:0] claimed, po_n, poe_n;
+  reg [NC-1:0] cclaim;
+  reg [NC*CW-1:0] cnt_n, rld_n;
+  reg [K-1:0] kclaim, ovr_n;
+  reg [2*K-1:0] kmode;                 // winning DA mode per channel
+  reg [K*W-1:0] sr_n;
+  reg [K*5-1:0] cfgc_n;
+  reg [K*NB-1:0] tx_nn, rx_nn;
+  reg [MB-1:0] m_w;
+  reg [P-1:0] mark_n;
+  reg [FB-1:0] fclr;
+  reg [R-1:0] fired_n;
+  reg [1:0] faults_n;
+  reg run_n, hof_n, step_n;
+  reg [R*RB-1:0] cfg_n;
+  reg [15:0] sel_n;
+  reg [RPB-1:0] ptr_n;
+  reg [T*DW-1:0] age_n;
+  reg ok, b, bit_k, push_full;
+  reg [3:0] pin;
+  reg [2:0] mode;
+  reg [NB-1:0] cnt_tmp;
+  reg [P-1:0] mx;
+  reg [RB-1:0] roww;
+  integer r, u, s, c, k, idx, ch;
+
+  always @* begin
+    ok = 0; b = 0; pin = 0; mode = 0; push_full = 0; roww = 0; c = 0; ch = 0;
+    mx = mark;
+    // 1. enabled (SPEC 1.3.1; model._enabled)
+    for (r = 0; r < R; r = r + 1) begin
+      ok = `FLD(r, IN) != 0 && (`FLD(r, IN) & ~mark) == 0;
+      if (`FLD(r, T0_VALID)) ok = ok && `FLD(r, T0_IDX) < P &&
+          mx[`FLD(r, T0_IDX)] == !`FLD(r, T0_POL);
+      if (`FLD(r, T1_VALID)) ok = ok && `FLD(r, T1_IDX) < P &&
+          mx[`FLD(r, T1_IDX)] == !`FLD(r, T1_POL);
+      for (s = 0; s < 2; s = s + 1) begin
+        pin = s ? `FLD(r, PG1_PIN) : `FLD(r, PG0_PIN);
+        mode = s ? `FLD(r, PG1_MODE) : `FLD(r, PG0_MODE);
+        case (mode)
+          0: ;
+          1: ok = ok && pin_s[pin];
+          2: ok = ok && !pin_s[pin];
+          3: ok = ok && pin_s[pin] && !pin_p[pin];
+          4: ok = ok && !pin_s[pin] && pin_p[pin];
+          default: ok = 0;
+        endcase
+      end
+      c = `FLD(r, CG_CTR);
+      case (`FLD(r, CG_MODE))
+        1: ok = ok && (c >= NC || cnt_val[c*CW +: CW] == 0);
+        2: ok = ok && c < NC && cnt_val[c*CW +: CW] != 0;
+        3: ok = 0;
+        default: ;
+      endcase
+      ch = `FLD(r, DA_CHAN);
+      if (`FLD(r, DG_MODE) != 0 || `FLD(r, DA_MODE) == 1) begin
+        if (ch >= K) ok = 0;
+        else begin
+          b = dbit(ch_sr, ch_cfg, ch);
+          if (`FLD(r, DG_MODE) == 1 && !b) ok = 0;
+          if (`FLD(r, DG_MODE) == 2 && b) ok = 0;
+          if (`FLD(r, DG_MODE) == 3 && ch_tx_n[ch*NB +: NB] != 0) ok = 0;
+          if (`FLD(r, DA_MODE) == 1 && ch_tx_n[ch*NB +: NB] == 0) ok = 0;
+        end
+      end
+      en_ref[r] = ok;
+    end
+    // 2. ready, from the design's enabled and ages
+    for (r = 0; r < R; r = r + 1)
+      if (r < T) rdy_ref[r] = enabled[r] && age[r*DW +: DW] == `FLD(r, DELAY);
+      else rdy_ref[r] = enabled[r];
+    // 3. conflict from the design's ready: one prefix OR of IN over ready rows
+    seen = 0;
+    for (r = 0; r < R; r = r + 1) begin
+      blk_ref[r] = ready[r] && (`FLD(r, IN) & seen) != 0;
+      if (ready[r]) seen = seen | `FLD(r, IN);
+    end
+    fire_ref = run_en ? (ready & ~blk_ref) : {R{1'b0}};
+    // 4. step, from the design's fire
+    cons = 0; prod = 0; ovf_ev = 0; pc_ev = 0; claimed = 0; cclaim = 0; kclaim = 0;
+    kmode = 0;
+    po_n = (reg_we && reg_addr == A_PIN_OUT) ? reg_wdata : pin_out;
+    poe_n = (reg_we && reg_addr == A_PIN_OE) ? reg_wdata : pin_oe;
+    cnt_n = cnt_val;
+    for (r = 0; r < R; r = r + 1) if (fire[r]) begin
+      if ((prod & `FLD(r, OUT)) != 0) ovf_ev = 1;      // two rows, one place
+      cons = cons | `FLD(r, IN);
+      prod = prod | `FLD(r, OUT);
+      ch = `FLD(r, DA_CHAN);
+      b = ch < K ? dbit(ch_sr, ch_cfg, ch) : 1'b0;
+      for (s = 0; s < 2; s = s + 1) begin               // pins: first action wins
+        pin = s ? `FLD(r, PA1_PIN) : `FLD(r, PA0_PIN);
+        mode = s ? `FLD(r, PA1_MODE) : `FLD(r, PA0_MODE);
+        if (mode != 0) begin
+          if (claimed[pin]) pc_ev = 1;
+          else begin
+            claimed[pin] = 1;
+            case (mode)
+              1: begin po_n[pin] = 1; poe_n[pin] = 1; end
+              2: begin po_n[pin] = 0; poe_n[pin] = 1; end
+              3: begin po_n[pin] = !po_n[pin]; poe_n[pin] = 1; end
+              4: begin po_n[pin] = b; poe_n[pin] = 1; end
+              5: poe_n[pin] = 0;
+              6: begin po_n[pin] = 0; poe_n[pin] = !b; end
+              default: ;
+            endcase
+          end
+        end
+      end
+      c = `FLD(r, CA_CTR);                             // counters: lowest row wins
+      if (c < NC && (`FLD(r, CA_MODE) == 1 || `FLD(r, CA_MODE) == 2) && !cclaim[c]) begin
+        cclaim[c] = 1;
+        cnt_n[c*CW +: CW] = `FLD(r, CA_MODE) == 1 ? cnt_rld[c*CW +: CW]
+                                                  : cnt_val[c*CW +: CW] - 1'b1;
+      end
+      if (ch < K && `FLD(r, DA_MODE) != 0 && !kclaim[ch]) begin   // channels: lowest wins
+        kclaim[ch] = 1;
+        kmode[ch*2 +: 2] = `FLD(r, DA_MODE);
+      end
+    end
+    if ((prod & mark & ~cons) != 0) ovf_ev = 1;
+    // counters: host writes set reloads
+    rld_n = cnt_rld;
+    for (c = 0; c < NC; c = c + 1)
+      if (reg_we && reg_addr == A_COUNTER + c) rld_n[c*CW +: CW] = reg_wdata[CW-1:0];
+    // channels: engine first, then host FIFO ops (netfmt.md 5)
+    sr_n = ch_sr; cfgc_n = ch_cfg; ovr_n = ch_ovr; tx_nn = ch_tx_n; rx_nn = ch_rx_n;
+    for (k = 0; k < K; k = k + 1) begin
+      push_full = 0;
+      case (kmode[k*2 +: 2])
+        1: if (ch_tx_n[k*NB +: NB] != 0) begin
+             sr_n[k*W +: W] = ch_tx_head[k*W +: W];
+             tx_nn[k*NB +: NB] = ch_tx_n[k*NB +: NB] - 1'b1;
+           end
+        2: begin
+             b = pin_s[ch_cfg[k*5 +: 4]];
+             sr_n[k*W +: W] = ch_cfg[k*5 + 4] ? {ch_sr[k*W +: W-1], b}
+                                              : {b, ch_sr[k*W + 1 +: W-1]};
+           end
+        3: if (ch_rx_n[k*NB +: NB] < D) rx_nn[k*NB +: NB] = ch_rx_n[k*NB +: NB] + 1'b1;
+           else push_full = 1;
+        default: ;
+      endcase
+      if (reg_we && reg_addr == A_CHAN + 2*k) cfgc_n[k*5 +: 5] = reg_wdata[4:0];
+      if (reg_we && reg_addr == A_CHAN + 2*k + 1 && tx_nn[k*NB +: NB] < D)
+        tx_nn[k*NB +: NB] = tx_nn[k*NB +: NB] + 1'b1;
+      if (reg_re && reg_addr == A_CHAN + 2*k + 1 && rx_nn[k*NB +: NB] != 0)
+        rx_nn[k*NB +: NB] = rx_nn[k*NB +: NB] - 1'b1;
+      ovr_n[k] = clr ? 1'b0 : (ch_ovr[k] | push_full);
+    end
+    // faults and CTRL (halt uses the pre-write HALT_ON_FAULT)
+    faults_n = clr ? 2'b00 : (faults | {pc_ev, ovf_ev});
+    run_n = ctrl_run && !(hof && (faults | {pc_ev, ovf_ev}) != 0);
+    hof_n = hof; step_n = 0;
+    if (wr_ctrl) begin
+      run_n = reg_wdata[0]; hof_n = reg_wdata[2]; step_n = reg_wdata[1] && !reg_wdata[0];
+    end
+    // marking: M' = (M & ~consumed) | produced, then host MARK / TOKEN_SET / TOKEN_CLR
+    m_w = (mark & ~cons) | prod;
+    for (k = 0; k < MW; k = k + 1) begin
+      if (reg_we && reg_addr == A_MARK + k && !run_en) m_w[k*16 +: 16] = reg_wdata;
+      if (reg_we && reg_addr == A_TOKEN_SET + k) m_w[k*16 +: 16] = m_w[k*16 +: 16] | reg_wdata;
+      if (reg_we && reg_addr == A_TOKEN_CLR + k) m_w[k*16 +: 16] = m_w[k*16 +: 16] & ~reg_wdata;
+    end
+    mark_n = m_w[P-1:0];
+    // FIRED: sticky; a read clears its word but keeps bits fired at that edge
+    fclr = 0;
+    for (k = 0; k < FW; k = k + 1)
+      if (reg_re && reg_addr == A_FIRED + k) fclr[k*16 +: 16] = 16'hFFFF;
+    fired_n = (fired & ~fclr[R-1:0]) | fire;
+    // row loading: ROW_SEL, ROW_DATA write (and read) advance (row, word)
+    cfg_n = cfg_row; sel_n = row_sel; ptr_n = row_ptr;
+    if (reg_we && reg_addr == A_ROW_SEL) begin sel_n = reg_wdata; ptr_n = 0; end
+    if ((reg_we || reg_re) && reg_addr == A_ROW_DATA) begin
+      if (reg_we && row_sel < R) begin
+        for (r = 0; r < R; r = r + 1) if (row_sel == r) begin
+          roww = cfg_row[r*RB +: RB];
+          for (k = 0; k < RW; k = k + 1) if (row_ptr == k) roww[k*16 +: 16] = reg_wdata;
+          if (r >= T) roww[O_DELAY +: W_DELAY] = 0;      // immediate rows store no DELAY
+          cfg_n[r*RB +: RB] = roww;
+        end
+      end
+      if (row_ptr + 1 >= RW) begin ptr_n = 0; sel_n = row_sel + 1'b1; end
+      else ptr_n = row_ptr + 1'b1;
+    end
+    // ages (SPEC 1.3.2): hold while the engine is idle
+    age_n = age;
+    if (run_en)
+      for (r = 0; r < T; r = r + 1)
+        if (!enabled[r] || age[r*DW +: DW] >= `FLD(r, DELAY)) age_n[r*DW +: DW] = 0;
+        else age_n[r*DW +: DW] = age[r*DW +: DW] + 1'b1;
+  end
+
+  // --------------------------------------------------------- the checks
+  reg f_past = 0;                    // one clock since the start
+  reg f_go = 0;                      // previous clock was out of reset
+  reg [1:0] f_sync = 0;              // clocks since reset, up to 3, for the synchroniser
+  reg [15:0] d1, d2, d3;
+  reg [P-1:0] e_mark; reg [R-1:0] e_fired; reg [1:0] e_faults;
+  reg e_run, e_hof, e_step;
+  reg [15:0] e_po, e_poe;
+  reg [NC*CW-1:0] e_cnt, e_rld;
+  reg [K*W-1:0] e_sr; reg [K*5-1:0] e_cfgc; reg [K*NB-1:0] e_tx, e_rx; reg [K-1:0] e_ovr;
+  reg [R*RB-1:0] e_cfg; reg [15:0] e_sel; reg [RPB-1:0] e_ptr;
+  reg [T*DW-1:0] e_age;
+  // (DELAY+1)th-enabled-clock observer, per timed row, independent of age
+  reg [T*(DW+1)-1:0] obs;
+  reg [T-1:0] obs_ok = 0;
+  reg [T*DW-1:0] dly_prev;
+  reg [T-1:0] obs_valid;
+  integer i1, i2, i3, i5;
+  always @* for (i1 = 0; i1 < T; i1 = i1 + 1)
+    obs_valid[i1] = obs_ok[i1] && `FLD(i1, DELAY) == dly_prev[i1*DW +: DW];
+
+  always @(posedge clk) begin
+    f_past <= 1;
+    f_go <= rst_n;
+    f_sync <= !rst_n ? 2'd0 : (f_sync == 2'd3 ? 2'd3 : f_sync + 1'b1);
+    d1 <= pins_in; d2 <= d1; d3 <= d2;
+    e_mark <= mark_n; e_fired <= fired_n; e_faults <= faults_n;
+    e_run <= run_n; e_hof <= hof_n; e_step <= step_n;
+    e_po <= po_n; e_poe <= poe_n; e_cnt <= cnt_n; e_rld <= rld_n;
+    e_sr <= sr_n; e_cfgc <= cfgc_n; e_tx <= tx_nn; e_rx <= rx_nn; e_ovr <= ovr_n;
+    e_cfg <= cfg_n; e_sel <= sel_n; e_ptr <= ptr_n; e_age <= age_n;
+    dly_prev <= 0;
+    for (i2 = 0; i2 < T; i2 = i2 + 1) begin
+      dly_prev[i2*DW +: DW] <= `FLD(i2, DELAY);
+      if (!rst_n) obs_ok[i2] <= 0;
+      else if (run_en && (!enabled[i2] || ready[i2])) begin
+        obs[i2*(DW+1) +: DW+1] <= 0; obs_ok[i2] <= 1;
+      end else begin
+        if (run_en) obs[i2*(DW+1) +: DW+1] <= obs[i2*(DW+1) +: DW+1] + 1'b1;
+        obs_ok[i2] <= obs_valid[i2];
+      end
+    end
+  end
+
+  // Initial-state hygiene for BMC from a free state (k-induction ignores it:
+  // these are also asserted below, every clock).
+  reg init_ok;
+  always @* begin
+    init_ok = 1;
+    for (i5 = 0; i5 < K; i5 = i5 + 1)
+      if (ch_tx_n[i5*NB +: NB] > D || ch_rx_n[i5*NB +: NB] > D) init_ok = 0;
+    for (i5 = T; i5 < R; i5 = i5 + 1)
+      if (cfg_row[i5*RB + O_DELAY +: W_DELAY] != 0) init_ok = 0;
+    if (reg_we && reg_re) init_ok = 0;
+    if (row_ptr >= RW) init_ok = 0;
+    if (!f_past) assume (init_ok);
+  end
+`ifdef PETRI_CFG_FROZEN
+  // Optional: the configuration is held after load (no ROW_DATA writes).
+  always @* assume (!(reg_we && reg_addr == A_ROW_DATA));
+`endif
+
+  // per-row / per-channel conditions folded into one bit each (one label each)
+  reg ok_fifo, ok_imm, ok_timing, ok_obs;
+  always @* begin
+    ok_fifo = 1; ok_imm = 1; ok_timing = 1; ok_obs = 1;
+    for (i3 = 0; i3 < K; i3 = i3 + 1)
+      if (ch_tx_n[i3*NB +: NB] > D || ch_rx_n[i3*NB +: NB] > D) ok_fifo = 0;
+    for (i3 = T; i3 < R; i3 = i3 + 1)
+      if (cfg_row[i3*RB + O_DELAY +: W_DELAY] != 0) ok_imm = 0;
+    for (i3 = 0; i3 < T; i3 = i3 + 1) if (obs_valid[i3]) begin
+      if (run_en && ready[i3] != (enabled[i3] && obs[i3*(DW+1) +: DW+1] == `FLD(i3, DELAY)))
+        ok_timing = 0;
+      if (obs[i3*(DW+1) +: DW+1] != age[i3*DW +: DW] ||
+          obs[i3*(DW+1) +: DW+1] > `FLD(i3, DELAY)) ok_obs = 0;
+    end
+  end
+
+  always @(posedge clk) begin
+    // ---- every clock (combinational relations)
+    p_bus_onehot: assert (!(reg_we && reg_re));
+    p_ptr_bound: assert (row_ptr < RW);
+    p_engine: assert (run_en == (ctrl_run || step_pending));
+    p_pin_port: assert (pins_out == pin_out && pins_oe == pin_oe);
+    p_fifo_bound: assert (ok_fifo);
+    p_imm_nodelay: assert (ok_imm);
+    if (rst_n) begin
+      if (run_en) begin
+        p_enabled: assert (enabled == en_ref);
+        p_ready: assert (ready == rdy_ref);
+      end
+      // maximal step under lower-index-wins; no blocked or idle-clock firing
+      p_fire: assert (fire == fire_ref);
+      // a timed row fires exactly on its (DELAY+1)th consecutive enabled clock
+      p_timing: assert (ok_timing);
+      p_obs_age: assert (ok_obs);           // lemma: observer = age <= DELAY
+    end
+    // ---- next-state relations (previous clock out of reset)
+    if (f_past && f_go) begin
+      p_mark: assert (mark == e_mark);
+      p_age: assert (age == e_age);
+      p_flt: assert (faults == e_faults);
+      p_ctrl: assert (ctrl_run == e_run && hof == e_hof && step_pending == e_step);
+      p_pins: assert (pin_out == e_po && pin_oe == e_poe);
+      p_cnt: assert (cnt_val == e_cnt);
+      p_rld: assert (cnt_rld == e_rld);
+      p_ch_sr: assert (ch_sr == e_sr);
+      p_ch_cfg: assert (ch_cfg == e_cfgc);
+      p_ch_fifo: assert (ch_tx_n == e_tx && ch_rx_n == e_rx);
+      p_ch_ovr: assert (ch_ovr == e_ovr);
+      p_fired: assert (fired == e_fired);
+      p_row_land: assert (cfg_row == e_cfg);     // write lands; nothing else changes
+      p_row_ptr: assert (row_sel == e_sel && row_ptr == e_ptr);
+    end
+    // ---- reset (sync, active low): model.reset() state
+    if (f_past && !f_go) begin
+      p_reset: assert (!ctrl_run && !step_pending && !hof && mark == 0 && faults == 0
+                       && age == 0 && cnt_val == 0 && cnt_rld == 0 && fired == 0
+                       && pin_out == 0 && pin_oe == 0 && ch_tx_n == 0 && ch_rx_n == 0
+                       && ch_ovr == 0 && row_sel == 0 && row_ptr == 0);
+    end
+    // ---- two-flop synchroniser: pin_s is pins_in two clocks ago, pin_p three
+    if (f_sync == 2'd3) p_sync: assert (pin_s == d2 && pin_p == d3);
+  end
+endmodule
+`undef FLD

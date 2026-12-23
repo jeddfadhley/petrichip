@@ -1,0 +1,24 @@
+# SPI mode 0 device, MSB first. Samples MOSI on SCK rise, changes MISO on SCK
+# fall; MISO is released while CS_N is high. Each received byte is pushed to
+# D0's RX FIFO; the reply byte comes from D0's TX FIFO (if it is empty the
+# device sends the shift register as it stands, i.e. echoes the last byte).
+# All rows are immediate; latency SCK edge to MISO is 3 clocks, so the
+# controller's half period must be well above that (tests use >= 8 clocks).
+net spi_dev
+place IDLE* SETUP WR WF
+pin DSCK = 10
+pin DMOSI = 11
+pin DCS_N = 15
+pin DMISO = 2
+chan D0 = 0 in DMOSI msb
+counter n = 0 reload 8
+
+IDLE  -> SETUP when DCS_N low do load D0, reload n
+IDLE  -> SETUP when DCS_N low, D0 empty do reload n
+SETUP -> WR    do DMISO data D0
+WR    -> WF    when DSCK rise do shift D0, dec n
+WF    -> WR    when DSCK fall, n != 0 do DMISO data D0
+WF    -> IDLE  when DSCK fall, n == 0 do push D0
+WR    -> IDLE  when DCS_N high do DMISO release
+WF    -> IDLE  when DCS_N high do DMISO release
+IDLE  -> IDLE  when DCS_N rise do DMISO release

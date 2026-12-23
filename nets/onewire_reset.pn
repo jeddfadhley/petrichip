@@ -1,0 +1,17 @@
+# 1-Wire reset and presence detect (standard speed), single shot.
+# DQ low 480 us, release, sample 70 us later, then wait out the 410 us
+# recovery. Result: token in PRESENT or ABSENT; ends in DONE. Run again by
+# moving the tokens back (TOKEN_CLR DONE/PRESENT/ABSENT, TOKEN_SET REQ).
+const TRSTL = 24000
+const TPDS = 3500
+const TREC = 20500
+net onewire
+place REQ* RLO WAIT SAMP REC DONE PRESENT ABSENT
+pin DQ = 3 z
+
+REQ  -> RLO          do DQ low
+RLO  -> WAIT         after TRSTL-1 do DQ release
+WAIT -> SAMP         after TPDS-1
+SAMP -> REC PRESENT  when DQ low
+SAMP -> REC ABSENT   when DQ high
+REC  -> DONE         after TREC-1

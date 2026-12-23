@@ -1,0 +1,53 @@
+# PetriChip formal checks (formal/run.sh) with oss-cad-suite: flow self-test, BMC of the
+# full core, and mutant controls (each injected bug must be caught by its property).
+# The small-preset k-induction needs a core generated at formal/gen_cfg.py's small preset.
+name: formal
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'formal/**', 'sw/petri/config.py', '.github/workflows/formal.yaml']
+  workflow_dispatch:
+    inputs:
+      full_depth:
+        description: 'full-config BMC depth'
+        type: string
+        default: '8'
+defaults:
+  run:
+    shell: bash
+jobs:
+  formal:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {check: selftest, minutes: 60}
+          - {check: full, minutes: 350}
+          - {check: mutants-full, minutes: 350}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: formal/ present
+        run: test -x formal/run.sh || { echo "formal/ not committed yet"; exit 1; }
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: tools
+        run: yosys -V; command -v bitwuzla yosys-smtbmc
+      - name: formal/run.sh ${{ matrix.check }}
+        env:
+          FULL_DEPTH: ${{ inputs.full_depth || '8' }}
+        run: |
+          set -o pipefail
+          case "${{ matrix.check }}" in
+            mutants-full)  formal/run.sh mutants full ;;
+            *)             formal/run.sh ${{ matrix.check }} ;;
+          esac 2>&1 | tee formal-${{ matrix.check }}.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: formal-${{ matrix.check }}
+          path: |
+            formal-${{ matrix.check }}.log
+            formal/build/**/*.log
+            formal/build/**/*.fail
+          if-no-files-found: warn

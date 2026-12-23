@@ -1,0 +1,25 @@
+# Two UART TX nets share one wire; BUS_FREE is the bus token. Each start row
+# consumes it and each stop row returns it, so frames never overlap. On a tie
+# the lower row (A) wins: B can starve while A's FIFO never empties.
+const B = 434
+place BUS_FREE*
+pin UTX = 8 high
+chan DA = 0 in UTX lsb
+chan DB = 1 in UTX lsb
+mutex {A.DATA A.STOP} {B.DATA B.STOP}
+
+net A
+place IDLE* DATA STOP
+counter n = 0 reload 8
+IDLE BUS_FREE -> DATA do load DA, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DA, shift DA, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2
+
+net B
+place IDLE* DATA STOP
+counter n = 1 reload 8
+IDLE BUS_FREE -> DATA do load DB, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DB, shift DB, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2

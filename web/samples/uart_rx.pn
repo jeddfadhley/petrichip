@@ -1,0 +1,30 @@
+# UART RX (SPEC.md section 2): start-edge, half-bit glitch filter, 8 samples,
+# stop check. The wire shows a 1-clock glitch first, then the byte 0x4B.
+const B = 6
+place IDLE = 1
+place START BITS STOP FRAME_ERR
+pin RX 9
+chan D0 in RX
+counter C0 reload 8
+edge:    IDLE -> START when RX fall
+glitch:  START -> IDLE when RX high
+half:    START -> BITS when RX low after B/2 - 1 do reload C0
+sample:  BITS -> BITS when C0 != 0 after B-1 do shift D0, dec C0
+stopchk: BITS -> STOP when C0 == 0 and RX high after B-1 do push D0
+ferr:    BITS -> FRAME_ERR when C0 == 0 and RX low after B-1
+rest:    STOP -> IDLE
+# glitch: low for 1 clock
+@4 RX 0
+@5 RX 1
+# 0x4B = 0100 1011, LSB first: start 1 1 0 1 0 0 1 0 stop
+@20 RX 0
+@26 RX 1
+@32 RX 1
+@38 RX 0
+@44 RX 1
+@50 RX 0
+@56 RX 0
+@62 RX 1
+@68 RX 0
+@74 RX 1
+run 100

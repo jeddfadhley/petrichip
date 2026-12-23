@@ -1,0 +1,27 @@
+# Mutation controls: each MUST give a counterexample from the property it
+# names. A control that passes is FAILED-CONTROL: the properties would not
+# catch that bug. Each is a yosys `mutate` fault at the driver of one design
+# wire bit (the signal behind a probe, via probes.map), so they carry over to
+# lane D's core unchanged. Each property recomputes its signal from OTHER
+# signals (config, marking, pins), so the named property is the one that
+# must notice. `run.sh sample N` adds random faults anywhere in the core.
+# name          | probe     | bit         | mode   | expected property (any of)
+enable_flip     | enabled   | 0           | inv    | p_enabled
+ready_lost      | ready     | 0           | const0 | p_ready p_timing
+fire_blocked    | fire      | 1           | const1 | p_fire
+fire_lost       | fire      | 0           | const0 | p_fire
+run_en_lost     | run_en    | 0           | const0 | p_engine
+age_stuck       | age       | 0           | const1 | p_age p_obs_age
+mark_stuck      | mark      | 0           | const1 | p_mark
+ovf_not_sticky  | faults    | 0           | const0 | p_flt
+run_forced      | ctrl_run  | 0           | const1 | p_ctrl
+sync_skip       | pin_s     | 0           | inv    | p_sync
+pin_stuck       | pin_out   | 0           | const0 | p_pins p_pin_port
+counter_stuck   | cnt_val   | 0           | const0 | p_cnt
+reload_lost     | cnt_rld   | 0           | const0 | p_rld
+tx_count        | ch_tx_n   | 0           | const0 | p_ch_fifo
+overrun_lost    | ch_ovr    | 0           | const0 | p_ch_ovr
+shift_stuck     | ch_sr     | 0           | const1 | p_ch_sr
+fired_lost      | fired     | 0           | const0 | p_fired
+row_ptr_off     | row_ptr   | 0           | inv    | p_row_ptr
+delay_bit       | cfg_row   | O_DELAY     | inv    | p_row_land

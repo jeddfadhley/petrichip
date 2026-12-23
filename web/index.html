@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetriChip net viewer</title>
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="pix">PetriChip <span>net viewer</span></h1>
+  <p class="say">Tokens move through the net while the wire talks. Every frame is one 50 MHz clock.</p>
+</header>
+
+<section class="bar" aria-label="Playback">
+  <select id="sample" aria-label="Sample net"></select>
+  <button id="play" class="btn pix" title="Play / pause (space)">Play</button>
+  <button id="prevEv" class="ghost pix" title="Previous event (shift+left)">|&lt;</button>
+  <button id="prev" class="ghost pix" title="Back one clock (left)">&lt;</button>
+  <button id="next" class="ghost pix" title="Forward one clock (right)">&gt;</button>
+  <button id="nextEv" class="ghost pix" title="Next event (shift+right)">&gt;|</button>
+  <input id="scrub" type="range" min="0" max="0" value="0" step="1" aria-label="Clock">
+  <span id="clock" class="pix stat">T 0</span>
+  <label class="pix lab">Speed
+    <select id="speed">
+      <option value="2">2 clk/s</option><option value="5">5</option><option value="10" selected>10</option>
+      <option value="30">30</option><option value="100">100</option><option value="1000">1000</option>
+    </select></label>
+  <label class="pix lab"><input id="skip" type="checkbox" checked> skip idle</label>
+  <span id="mode" class="pix tag"></span>
+</section>
+
+<main class="grid">
+  <figure class="tile net">
+    <svg id="net" role="img" aria-label="Petri net"></svg>
+    <div id="tip" class="tip" hidden></div>
+    <figcaption id="netcap" class="cap"></figcaption>
+  </figure>
+  <aside class="tile side">
+    <h2 class="pix lab">Rows</h2>
+    <ol id="rows" class="rows"></ol>
+    <h2 class="pix lab">Registers</h2>
+    <div id="regs" class="regs"></div>
+  </aside>
+  <figure class="tile wave">
+    <canvas id="wave" height="160"></canvas>
+    <figcaption class="cap" id="wavecap">Logic analyser: pin levels on the wire. Click or drag to scrub.</figcaption>
+  </figure>
+</main>
+
+<details class="tile src">
+  <summary class="pix lab">Net source, files and layout</summary>
+  <div class="srcgrid">
+    <textarea id="text" spellcheck="false" aria-label="Net source (.pn)"></textarea>
+    <div class="files">
+      <button id="runLive" class="btn pix">Run in browser</button>
+      <label class="pix lab">Clocks <input id="clocks" type="number" min="1" max="200000" value="200"></label>
+      <label class="file">Net (.pn) <input id="fNet" type="file" accept=".pn,.txt"></label>
+      <label class="file">Trace (.json) <input id="fTrace" type="file" accept=".json"></label>
+      <label class="file">Positions (.pos.json) <input id="fPos" type="file" accept=".json"></label>
+      <button id="savePos" class="ghost pix">Save layout</button>
+      <button id="resetPos" class="ghost pix">Auto layout</button>
+      <button id="saveTrace" class="ghost pix">Save trace</button>
+      <p class="say small">Live mode: click a pin name in the analyser to flip its outside level from the current clock on; click a place to add or remove a token. Drag nodes to rearrange, then save the layout.</p>
+      <pre id="msg" class="msg"></pre>
+    </div>
+  </div>
+</details>
+
+<script src="js/pn.js"></script>
+<script src="js/model.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Tiny Tapeout project information
+project:
+  title:        "PetriChip"
+  author:       "Jedd Fadhley"
+  discord:      ""
+  description:  "A protocol chip whose behaviour is a timed Petri net loaded over SPI."
+  language:     "Hardcaml"   # RTL written in Hardcaml (OCaml), generated to Verilog in src/
+  clock_hz:     50000000
+
+  # A single tile is about 202x155 uM. 8x4 initially (configurable).
+  tiles: "8x4"
+
+  top_module:  "tt_um_petrichip"
+
+  # Source files must be in ./src, one per line. Also update PROJECT_SOURCES in test/Makefile.
+  source_files:
+    - "tt_um_petrichip.v"
+    - "petrichip_core.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# Host SPI pins are the same as Chronium's loader (CS_N ui[4], SCK ui[5], MOSI ui[6], MISO uo[7]).
+pinout:
+  # Inputs
+  ui[0]: "IN8 (protocol input)"
+  ui[1]: "IN9 (protocol input)"
+  ui[2]: "IN10 (protocol input)"
+  ui[3]: "IN11 (protocol input)"
+  ui[4]: "HOST_CS_N"
+  ui[5]: "HOST_SCK"
+  ui[6]: "HOST_MOSI"
+  ui[7]: "IN15 (protocol input)"
+
+  # Outputs
+  uo[0]: "OUT8 (protocol output)"
+  uo[1]: "OUT9 (protocol output)"
+  uo[2]: "OUT10 (protocol output)"
+  uo[3]: "OUT11 (protocol output)"
+  uo[4]: "OUT12 (protocol output)"
+  uo[5]: "OUT13 (protocol output)"
+  uo[6]: "OUT14 (protocol output)"
+  uo[7]: "HOST_MISO"
+
+  # Bidirectional pins
+  uio[0]: "GPIO0 (protocol pin)"
+  uio[1]: "GPIO1 (protocol pin)"
+  uio[2]: "GPIO2 (protocol pin)"
+  uio[3]: "GPIO3 (protocol pin)"
+  uio[4]: "GPIO4 (protocol pin)"
+  uio[5]: "GPIO5 (protocol pin)"
+  uio[6]: "GPIO6 (protocol pin)"
+  uio[7]: "GPIO7 (protocol pin)"
+
+# Do not change!
+yaml_version: 6

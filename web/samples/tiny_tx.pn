@@ -1,0 +1,13 @@
+# Two-bit UART TX, small enough to trace by hand (tiny_tx.trace.json).
+const B = 2
+place IDLE = 1
+place DATA STOP
+pin TX 8
+chan D0
+counter C0 reload 2
+start: IDLE -> DATA do load D0, TX low, reload C0
+bit:   DATA -> DATA when C0 != 0 after B-1 do TX data D0, shift D0, dec C0
+stop:  DATA -> STOP when C0 == 0 after B-1 do TX high
+idle:  STOP -> IDLE after B-1
+@0 push D0 0b01
+run 10
