@@ -3,7 +3,9 @@
    PA0, ...; PINCLASH when a second slot acts on the same pin (also PA1 of
    the same row). Any mode but 0 claims the pin; mode 7 then changes
    nothing. A host PIN_OUT / PIN_OE write applies first and a row action on
-   the same pin overrides it (lane A model, Q8). *)
+   the same pin overrides it (lane A model, Q8). With [C.lean] the pin
+   instead takes the OR of the acting slots' codes (SPEC 1.3b); PINCLASH
+   is detected the same way in both. *)
 
 open! Base
 open! Hardcaml
@@ -68,7 +70,49 @@ module Make (C : Config.S) = struct
       let ne = mux mode [ ce; vdd; vdd; vdd; vdd; gnd; ~:d; ce ] in
       no, ne, clash
     in
-    let pp = List.init 16 ~f:per_pin in
+    (* SPEC 1.3b lean: each slot becomes a 3-bit code (DATA / OD_DATA
+       resolved by the data bit, mode 7 = 0); a pin takes the OR of the codes
+       of every slot acting on it. One acting slot gives the full result. *)
+    let lean_slots =
+      List.concat_map slots ~f:(fun ((pin0, m0, a0), (pin1, m1, a1), d) ->
+        let code mode a =
+          let c =
+            mux
+              mode
+              [ zero 3
+              ; of_int ~width:3 1
+              ; of_int ~width:3 2
+              ; of_int ~width:3 3
+              ; mux2 d (of_int ~width:3 1) (of_int ~width:3 2)
+              ; of_int ~width:3 5
+              ; mux2 d (of_int ~width:3 6) (of_int ~width:3 2)
+              ; zero 3
+              ]
+          in
+          c &: Util.rep a 3
+        in
+        [ pin0, a0, code m0 a0; pin1, a1, code m1 a1 ])
+    in
+    let per_pin_lean p =
+      let hits = List.map lean_slots ~f:(fun (pin, a, c) -> a &: (pin ==:. p), pin, c) in
+      let clash, _ =
+        List.fold hits ~init:(gnd, gnd) ~f:(fun (cl, found) (h, _, _) ->
+          cl |: (h &: found), found |: h)
+      in
+      let e =
+        tree
+          ~arity:2
+          ~f:(reduce ~f:( |: ))
+          (List.map hits ~f:(fun (_, pin, c) -> c &: Util.rep (pin ==:. p) 3))
+      in
+      let co = mux2 i.host_we_out i.host_data.:(p) out_r.:(p)
+      and ce = mux2 i.host_we_oe i.host_data.:(p) oe_r.:(p) in
+      (* keep HIGH LOW TOGGLE keep RELEASE float0 float0 *)
+      let no = mux e [ co; vdd; gnd; ~:co; co; co; gnd; gnd ] in
+      let ne = mux e [ ce; vdd; vdd; vdd; ce; gnd; gnd; gnd ] in
+      no, ne, clash
+    in
+    let pp = List.init 16 ~f:(if C.lean then per_pin_lean else per_pin) in
     let eng_out = concat_lsb (List.map pp ~f:(fun (o, _, _) -> o)) in
     let eng_oe = concat_lsb (List.map pp ~f:(fun (_, e, _) -> e)) in
     let clash = reduce ~f:( |: ) (List.map pp ~f:(fun (_, _, c) -> c)) in

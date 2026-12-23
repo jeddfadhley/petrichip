@@ -3,20 +3,30 @@
      n_cycles, R*W row words, mark words, C reloads, K channel cfgs,
      pin_out, pin_oe, per channel (count, bytes...), then n_cycles+1 pin
      input values (the first is held during the SPI load).
-   Loads it over SPI into the small build, writes RUN, and prints one line
+   Loads it over SPI into the build named by the optional second argument
+   (a Config.presets name, default "small"), writes RUN, and prints one line
    per engine clock from the first one on:
-     pins_in pins_out pins_oe marking fired faults counter0 .. counterC-1 *)
+     pins_in pins_out pins_oe marking fired faults counter0 .. counterC-1
+   (marking and fired as binary strings, so any width fits). *)
 
 open! Base
 open Hardcaml
 open Petrichip
-module Cfg = Config.Small
+module Run (Cfg : Config.S) = struct
 module T = Petrichip_tb.Tb.Make (Cfg)
 open T
 
-let () =
+let peek_bin t name =
+  match Cyclesim.lookup_reg_by_name t.sim name with
+  | Some r -> Bits.to_string (Cyclesim.Reg.to_bits r)
+  | None ->
+    (match Cyclesim.lookup_node_by_name t.sim name with
+     | Some n -> Bits.to_string (Cyclesim.Node.to_bits n)
+     | None -> failwith ("peek_bin: no signal " ^ name))
+
+let main path =
   let ints =
-    Stdio.In_channel.read_all (Sys.get_argv ()).(1)
+    Stdio.In_channel.read_all path
     |> String.split_on_chars ~on:[ ' '; '\n'; '\t' ]
     |> List.filter ~f:(fun s -> not (String.is_empty s))
     |> List.map ~f:Int.of_string
@@ -68,16 +78,15 @@ let () =
            out
            (String.concat
               ~sep:" "
-              (List.map
-                 ([ !cur_pins
-                  ; pins_out t
-                  ; pins_oe t
-                  ; peek t "marking"
-                  ; peek t "fired"
-                  ; peek t "fault_overflow" lor (peek t "fault_pinclash" lsl 1)
-                  ]
-                  @ List.init Cfg.counters ~f:(fun c -> peek t (Printf.sprintf "count%d" c)))
-                 ~f:Int.to_string)
+              ([ Int.to_string !cur_pins
+               ; Int.to_string (pins_out t)
+               ; Int.to_string (pins_oe t)
+               ; "0b" ^ peek_bin t "marking"
+               ; "0b" ^ peek_bin t "fired"
+               ; Int.to_string (peek t "fault_overflow" lor (peek t "fault_pinclash" lsl 1))
+               ]
+               @ List.init Cfg.counters ~f:(fun c ->
+                 Int.to_string (peek t (Printf.sprintf "count%d" c))))
             ^ "\n")
        else if peek t "run" = 1
        then started := true);
@@ -87,4 +96,15 @@ let () =
     set_pins t p;
     cycle t);
   Stdio.print_string (Buffer.contents out)
+;;
+end
+
+let () =
+  let argv = Sys.get_argv () in
+  let name = if Array.length argv > 2 then argv.(2) else "small" in
+  match List.Assoc.find Config.presets ~equal:String.equal name with
+  | None -> failwith ("cosim_rtl: unknown config " ^ name)
+  | Some (module P : Config.S) ->
+    let module R = Run (P) in
+    R.main argv.(1)
 ;;

@@ -46,7 +46,12 @@ module Make (C : Config.S) = struct
     in
     let fire = concat_lsb (List.rev fires) -- "fire" in
     let held = i.marking &: ~:cons in
-    let overflow = ((prod &: held) <>:. 0) |: reduce ~f:( |: ) dups in
+    (* lean (SPEC 1.3b): the two-producer check is not built *)
+    let overflow =
+      if C.lean
+      then (prod &: held) <>:. 0
+      else ((prod &: held) <>:. 0) |: reduce ~f:( |: ) dups
+    in
     { O.fire; consumed = cons; produced = prod; overflow }
   ;;
 

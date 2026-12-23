@@ -11,6 +11,11 @@ module type S = sig
   val channels : int (* K: 8-bit shift register + TX FIFO + RX FIFO *)
   val fifo_depth : int (* D: entries per FIFO *)
   val row_readback : bool (* ROW_DATA readable over SPI (costs a big mux) *)
+
+  val lean : bool
+  (* SPEC 1.3b: pins take the OR of every acting slot's code instead of the
+     lowest slot's action, and two producers into one place are not flagged.
+     Identical to the full chip on every net pncheck accepts. *)
 end
 
 (* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
@@ -23,6 +28,7 @@ module Default : S = struct
   let channels = 2
   let fifo_depth = 8
   let row_readback = false
+  let lean = false
 end
 
 (* Small build used by the fast Cyclesim tests. *)
@@ -34,6 +40,7 @@ module Small : S = struct
   let channels = 1
   let fifo_depth = 4
   let row_readback = true
+  let lean = false
 end
 
 (* Named size presets for `generate.exe -config NAME` (CI builds one GDS per
@@ -48,6 +55,7 @@ module Mid : S = struct
   let channels = 4
   let fifo_depth = 8
   let row_readback = false
+  let lean = false
 end
 
 module Big : S = struct
@@ -58,7 +66,20 @@ module Big : S = struct
   let channels = 4
   let fifo_depth = 8
   let row_readback = false
+  let lean = false
 end
+
+(* The lean variant of a preset: same sizes, SPEC 1.3b rules. *)
+module Lean (X : S) : S = struct
+  include X
+
+  let lean = true
+end
+
+module Spec_lean = Lean (Spec)
+module Mid_lean = Lean (Mid)
+module Big_lean = Lean (Big)
+module Small_lean = Lean (Small)
 
 let presets : (string * (module S)) list =
   [ "default", (module Default)
@@ -66,5 +87,9 @@ let presets : (string * (module S)) list =
   ; "mid", (module Mid)
   ; "big", (module Big)
   ; "small", (module Small)
+  ; "spec-lean", (module Spec_lean)
+  ; "mid-lean", (module Mid_lean)
+  ; "big-lean", (module Big_lean)
+  ; "small-lean", (module Small_lean)
   ]
 ;;

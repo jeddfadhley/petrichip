@@ -9,7 +9,7 @@
 enable_flip     | enabled   | 0           | inv    | p_enabled
 ready_lost      | ready     | 0           | const0 | p_ready p_timing
 fire_blocked    | fire      | 1           | const1 | p_fire
-fire_lost       | fire      | 0           | const0 | p_fire
+fire_lost       | fire      | 2           | const0 | p_fire
 run_en_lost     | run_en    | 0           | const0 | p_engine
 age_stuck       | age       | 0           | const1 | p_age p_obs_age
 mark_stuck      | mark      | 0           | const1 | p_mark

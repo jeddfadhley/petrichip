@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Co-simulation: Hardcaml RTL (Cyclesim, small build) vs lane A's model
+"""Co-simulation: Hardcaml RTL (Cyclesim) vs lane A's model
 (sw/petri/model.py), compared on every clock.
 
 Each case is a random program (rows with random fields, including
@@ -8,7 +8,16 @@ configs, pin registers, TX bytes and a random pin input waveform. The RTL
 driver (cosim_rtl.exe) loads it over SPI and writes RUN; the model gets the
 same state directly, then both see the same pins_in on every clock.
 
-    python3 hw/test/cosim.py [cases] [seed]      (from the repo root)
+    python3 hw/test/cosim.py [cases] [seed] [config]   (from the repo root)
+
+config is small (default) or small-lean (SPEC 1.3b); random programs include
+pin clashes and two-producer collisions, so lean is checked where it differs.
+
+    python3 hw/test/cosim.py --nets [clocks]
+
+runs every net in nets/ (spec, or mid when it needs 4 channels) on the full
+and lean RTL and the full and lean model with random pin inputs, and checks
+all four agree on every clock (pncheck: no PINCLASH / OVERFLOW on these).
 """
 import os
 import random
@@ -18,11 +27,13 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "sw"))
-from petri.config import Config, row_fields, image_layout  # noqa: E402
+from petri.config import Config, row_fields, image_layout, lean_of, PRESETS  # noqa: E402
 from petri.model import Model  # noqa: E402
 
 # must equal hw/src/config.ml Small
-CFG = Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=4, name="small")
+SMALL = Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=4, name="small")
+CONFIGS = dict(PRESETS, small=SMALL, **{"small-lean": lean_of(SMALL)})
+CFG = SMALL
 EXE = os.path.join(ROOT, "hw", "_build", "default", "test", "cosim_rtl.exe")
 
 
@@ -113,8 +124,8 @@ def case_text(c):
     return " ".join(map(str, ints)) + "\n"
 
 
-def run_model(c, pins_seq):
-    cfg = CFG
+def run_model(c, pins_seq, cfg=None):
+    cfg = cfg or CFG
     lay = image_layout(cfg)
     img = [0] * lay["_end"]
     for i, r in enumerate(c["rows"]):
@@ -141,12 +152,79 @@ def run_model(c, pins_seq):
 
 
 COLS = ["pins_in", "pins_out", "pins_oe", "marking", "fired", "faults"] + \
-    [f"counter{k}" for k in range(CFG.counters)]
+    [f"counter{k}" for k in range(8)]
+
+
+def run_rtl(path, name):
+    res = subprocess.run([EXE, path, name], capture_output=True, text=True, check=True)
+    return [[int(x, 0) for x in ln.split()] for ln in res.stdout.splitlines()]
+
+
+def nets_main(clocks):
+    """Every net: RTL full == RTL lean == model full == model lean."""
+    import re
+    subprocess.run(["dune", "build", "./test/cosim_rtl.exe"], cwd=os.path.join(ROOT, "hw"), check=True)
+    from petri import asm
+    bad = 0
+    netdir = os.path.join(ROOT, "nets")
+    with tempfile.TemporaryDirectory() as td:
+        path = os.path.join(td, "case.txt")
+        for fn in sorted(os.listdir(netdir)):
+            if not fn.endswith(".pn"):
+                continue
+            text = open(os.path.join(netdir, fn)).read()
+            text = re.sub(r"^(const \w+ = )(\d+)\s*$",
+                          lambda m: m.group(1) + str(min(int(m.group(2)), 12)), text, flags=re.M)
+            chans = [int(x) for x in re.findall(r"^chan \w+ = (\d+)", text, flags=re.M)]
+            base = "mid" if chans and max(chans) >= 2 else "spec"
+            cfg = CONFIGS[base]
+            words = asm.assemble_full(text, cfg).words
+            lay = image_layout(cfg)
+            W = cfg.row_words
+            rng = random.Random(fn)
+            pins = [rng.getrandbits(16)]
+            for _ in range(clocks):
+                p = pins[-1]
+                for b in range(16):
+                    if rng.random() < 0.03:
+                        p ^= 1 << b
+                pins.append(p)
+            c = dict(rows=[words[lay["ROWS"] + i * W: lay["ROWS"] + (i + 1) * W] for i in range(cfg.rows)],
+                     mark_words=words[lay["MARK"]: lay["MARK"] + cfg.mark_words],
+                     reloads=words[lay["RELOAD"]: lay["RELOAD"] + cfg.counters],
+                     cfgs=words[lay["CHAN_CFG"]: lay["CHAN_CFG"] + cfg.channels],
+                     pin_out=words[lay["PIN_OUT"]], pin_oe=words[lay["PIN_OE"]],
+                     tx=[[rng.randrange(256) for _ in range(cfg.fifo_depth)] for _ in range(cfg.channels)],
+                     pins=pins, n=clocks)
+            with open(path, "w") as fh:
+                fh.write(case_text(c))
+            traces = {}
+            for v in (base, base + "-lean"):
+                traces["rtl " + v] = run_rtl(path, v)
+            seq = [r[0] for r in traces["rtl " + base]]
+            for v in (base, base + "-lean"):
+                traces["model " + v] = run_model(c, seq, CONFIGS[v])
+            ref = traces["rtl " + base]
+            same = all(t == ref for t in traces.values())
+            fired = bin(ref[-1][4]).count("1")
+            faults = ref[-1][5]
+            ok = same and faults == 0 and fired > 0
+            bad += not ok
+            print(f"{fn:20s} {base:5s} {len(ref)} clocks, rows fired {fired}, faults {faults}: "
+                  + ("4 traces identical" if same else "MISMATCH " +
+                     ", ".join(k for k, t in traces.items() if t != ref)))
+    print(f"cosim --nets: {bad} failing nets")
+    sys.exit(1 if bad else 0)
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--nets":
+        return nets_main(int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
     cases = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    name = sys.argv[3] if len(sys.argv) > 3 else "small"
+    global CFG
+    CFG = CONFIGS[name]
     subprocess.run(["dune", "build", "./test/cosim_rtl.exe"], cwd=os.path.join(ROOT, "hw"), check=True)
     rng = random.Random(seed)
     bad = 0
@@ -159,8 +237,7 @@ def main():
             c = make_case(rng, rng.choice([100, 300]))
             with open(path, "w") as fh:
                 fh.write(case_text(c))
-            res = subprocess.run([EXE, path], capture_output=True, text=True, check=True)
-            rtl = [list(map(int, ln.split())) for ln in res.stdout.splitlines()]
+            rtl = run_rtl(path, name)
             mod = run_model(c, [r[0] for r in rtl])
             clocks += len(rtl)
             fires += bin(rtl[-1][4]).count("1")
@@ -178,7 +255,7 @@ def main():
                     with open(os.path.join(ROOT, "hw", "_build", f"cosim_fail_{seed}_{ci}.txt"), "w") as fh:
                         fh.write(case_text(c))
                     break
-    print(f"cosim: {cases} cases, {clocks} clocks compared, {bad} mismatching cases")
+    print(f"cosim {name}: {cases} cases, {clocks} clocks compared, {bad} mismatching cases")
     print(f"coverage: rows fired (sticky, summed) {fires}; " + ", ".join(f"{k} {v}" for k, v in cov.items()))
     sys.exit(1 if bad else 0)
 
