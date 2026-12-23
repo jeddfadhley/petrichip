@@ -1,0 +1,15 @@
+chan_d8                     490 cells      12978 um2
+chan_d4                     278 cells       7131 um2
+counter                      73 cells       1446 um2
+counter_inc                  79 cells       1502 um2
+crc16                       119 cells       2566 um2
+recorder_32                1991 cells      44919 um2
+recorder_64                3720 cells      85915 um2
+break                       182 cells       4870 um2
+referee_4                   628 cells      12073 um2
+referee_2                   306 cells       5974 um2
+faultcap                    140 cells       1533 um2
+conflict_lowest            4263 cells      40288 um2
+conflict_rr                7649 cells      74660 um2
+rowen                       144 cells       3658 um2
+bridge                       54 cells        943 um2

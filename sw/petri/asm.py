@@ -26,7 +26,9 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
 
 
 def eval_expr(text, lookup):
-    src = re.sub(r"(\d)([A-Za-z_])", r"\1*\2", text.strip())   # 2Q -> 2*Q
+    # 2Q -> 2*Q, only for a number that starts a token: not inside a name
+    # (T0H) and not a 0x/0b/0o literal
+    src = re.sub(r"(?<![\w.])(?!0[xXbBoO])(\d+)([A-Za-z_])", r"\1*\2", text.strip())
     try:
         tree = ast.parse(src, mode="eval")
     except SyntaxError:
@@ -75,6 +77,12 @@ class Assembly:
     channels: dict
     mutexes: list         # list of lists of place-index bitmasks
     marking: int = 0
+    home: int = None      # `home {..}` marking bitmask (None: initial marking)
+    terminals: list = field(default_factory=list)   # `terminal {..}` bitmasks
+
+    def place_names(self, mask):
+        """Place names in a marking bitmask, in index order."""
+        return [n for i, n in enumerate(self.places) if n is not None and mask >> i & 1]
 
     @property
     def symbols(self):
@@ -116,6 +124,7 @@ class _Asm:
         self.reloads = [0] * cfg.counters
         self.chan_cfg = [0] * cfg.channels
         self.mutex_src = []
+        self.home_src, self.terminal_src = [], []
         self.rows = []
         self.net = ""
 
@@ -195,6 +204,10 @@ class _Asm:
                 self.reloads[k] = r
         elif kw == "mutex":
             self.mutex_src.append((ln, self.net, line))
+        elif kw == "home":
+            self.home_src.append((ln, self.net, line))
+        elif kw == "terminal":
+            self.terminal_src.append((ln, self.net, line))
         else:
             self.err(ln, f"unknown statement {kw!r}")
 
@@ -369,6 +382,24 @@ def assemble_full(text, cfg: Config = C.DEFAULT) -> Assembly:
         groups = re.findall(r"\{([^}]*)\}", line)
         if len(groups) < 2: a.err(ln, "mutex needs two or more {..} groups")
         mutexes.append([sum(1 << a.place(n, ln) for n in g.split()) for g in groups])
+    def markings(ln, line):
+        if re.sub(r"\{[^}]*\}", "", line.split(None, 1)[1] if " " in line else "").strip():
+            a.err(ln, "markings are written {P Q ...}")
+        return [sum(1 << a.place(n, ln) for n in g.split())
+                for g in re.findall(r"\{([^}]*)\}", line)]
+    home = None
+    for ln, net, line in a.home_src:
+        a.net = net
+        ms = markings(ln, line)
+        if len(ms) != 1: a.err(ln, "home takes one {..} marking")
+        if home is not None: a.err(ln, "home given twice")
+        home = ms[0]
+    terminals = []
+    for ln, net, line in a.terminal_src:
+        a.net = net
+        ms = markings(ln, line)
+        if not ms: a.err(ln, "terminal needs one or more {..} markings")
+        terminals += [m for m in ms if m not in terminals]
     slots = a.place_rows()
     lay = image_layout(cfg)
     words = [0] * lay["_end"]
@@ -388,7 +419,8 @@ def assemble_full(text, cfg: Config = C.DEFAULT) -> Assembly:
     for n, i in a.places.items():
         names[i] = n
     return Assembly(cfg, words, slots, names, dict(a.pins),
-                    dict(a.counters), dict(a.chans), mutexes, a.marking)
+                    dict(a.counters), dict(a.chans), mutexes, a.marking,
+                    home, terminals)
 
 
 def assemble(text, cfg: Config = C.DEFAULT):

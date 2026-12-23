@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big"]') }}
+        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -95,7 +95,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big"]') }}
+        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -150,7 +150,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big"]') }}
+        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

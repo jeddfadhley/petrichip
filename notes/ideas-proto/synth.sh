@@ -4,14 +4,16 @@
 # Usage: notes/ideas-proto/synth.sh
 set -euo pipefail
 cd "$(dirname "$0")"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
 LIB=../../sizing/pdk/sg13cmos5l_stdcell_typ_1p20V_25C.lib
 run() { # name top [chparam...]
   local name=$1 top=$2; shift 2
   local cp=""; [ $# -gt 0 ] && cp="chparam $* $top"
-  yosys -q -p "read_verilog -sv proto.v; $cp; synth -top $top -flatten; dfflibmap -liberty $LIB; abc -liberty $LIB; opt_clean -purge; tee -o /tmp/lanel_$name.stat stat -liberty $LIB" >/dev/null 2>&1
+  yosys -q -p "read_verilog -sv proto.v; $cp; synth -top $top -flatten; dfflibmap -liberty $LIB; abc -liberty $LIB; opt_clean -purge; tee -o $TMP/$name.stat stat -liberty $LIB" >/dev/null 2>$TMP/$name.err || { cat $TMP/$name.err; exit 1; }
   local area cells ffs
-  area=$(grep "Chip area" /tmp/lanel_$name.stat | awk '{print $NF}')
-  cells=$(grep -iE "^ *[0-9]+ +[0-9.]+ +cells$|Number of cells" /tmp/lanel_$name.stat | head -1 | awk '{print $1=="Number"?$NF:$1}')
+  area=$(grep "Chip area" $TMP/$name.stat | awk '{print $NF}')
+  cells=$(grep -E "^ +[0-9]+ .* cells$|Number of cells" $TMP/$name.stat | head -1 | grep -oE "[0-9]+" | head -1)
   printf "%-22s %8s cells %10.0f um2\n" "$name" "$cells" "$area"
 }
 {

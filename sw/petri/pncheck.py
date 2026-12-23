@@ -258,7 +258,10 @@ def check_text(text, cfg=None, name="net", **kw):
     from petri.config import DEFAULT
     cfg = cfg or DEFAULT
     a = asm.assemble_full(text, cfg)
-    net = from_image(a.words, cfg, symbols=a.symbols, mutex=a.mutexes, name=name)
+    home = kw.pop("home", None if a.home is None else a.place_names(a.home))
+    terminal = kw.pop("terminal", [a.place_names(t) for t in a.terminals])
+    net = from_image(a.words, cfg, symbols=a.symbols, mutex=a.mutexes, home=home,
+                     terminal=terminal, name=name)
     return check(net, sizes=cfg, **kw)
 
 

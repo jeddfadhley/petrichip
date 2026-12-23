@@ -104,11 +104,11 @@ module p_referee #(parameter P=32, M=4) (
   input clk, input [P-1:0] mark, input [2*M-1:0] host_wr, input [15:0] host_d,
   output reg [M-1:0] viol);
   reg [P-1:0] mask[0:M-1];
-  integer m, i; reg one, two;
+  integer m, i, w; reg one, two;
   always @(posedge clk)
-    for (m = 0; m < M; m = m+1) begin
-      if (host_wr[2*m]) mask[m][15:0] <= host_d;
-      if (host_wr[2*m+1]) mask[m][31:16] <= host_d;
+    for (w = 0; w < M; w = w+1) begin
+      if (host_wr[2*w]) mask[w][15:0] <= host_d;
+      if (host_wr[2*w+1]) mask[w][31:16] <= host_d;
     end
   always @* for (m = 0; m < M; m = m+1) begin
     one = 0; two = 0;
