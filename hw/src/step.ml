@@ -1,5 +1,6 @@
 (* SPEC 1.3 steps 3-5: conflict (lower index wins; a blocked row still
-   blocks, via one prefix-OR of ready rows per place), the maximal step, and
+   blocks, via one prefix-OR of ready rows per place, built as a log-depth
+   parallel prefix), the maximal step, and
    the OVERFLOW test. The marking register itself lives in the top. *)
 
 open! Base
@@ -34,35 +35,36 @@ module Make (C : Config.S) = struct
      [overflow] is set. *)
   let build ~with_hit (i : _ I.t) =
     let p = C.places in
-    let rows = List.zip_exn (List.zip_exn (Util.bits_lsb i.ready) i.inm) i.outm in
-    let _, fires, dups, cons, prod, dupv =
-      List.fold
-        rows
-        ~init:(zero p, [], [], zero p, zero p, [])
-        ~f:(fun (racc, fires, dups, cons, prod, dupv) ((rdy, inm), outm) ->
-          let blocked = (inm &: racc) <>:. 0 in
-          let fire = i.adv &: (rdy &: ~:blocked) in
-          let racc = racc |: (inm &: Util.rep rdy p) in
-          let o = outm &: Util.rep fire p in
-          (* a second firing row producing into the same place *)
-          let both = o &: prod in
-          let dup = both <>:. 0 in
-          let dupv = if with_hit && not C.lean then both :: dupv else dupv in
-          racc, fire :: fires, dup :: dups, cons |: (inm &: Util.rep fire p), prod |: o, dupv)
+    let readys = Util.bits_lsb i.ready in
+    (* claims: the IN places of every ready row; a row is blocked when a
+       lower-numbered ready row claims one of its IN places. The OR over
+       lower rows is an exclusive parallel prefix (log depth), the same
+       value as the linear accumulation it replaces (notes/TIMING.md). *)
+    let claims = List.map2_exn readys i.inm ~f:(fun rdy inm -> inm &: Util.rep rdy p) in
+    let lower = Util.prefix_or_excl claims in
+    let fires =
+      List.map3_exn readys i.inm lower ~f:(fun rdy inm lw ->
+        let blocked = (inm &: lw) <>:. 0 in
+        i.adv &: (rdy &: ~:blocked))
     in
-    let fire = concat_lsb (List.rev fires) -- "fire" in
+    let fire = concat_lsb fires -- "fire" in
+    let cons = Util.or_tree (List.map2_exn i.inm fires ~f:(fun inm f -> inm &: Util.rep f p)) in
+    let os = List.map2_exn i.outm fires ~f:(fun outm f -> outm &: Util.rep f p) in
+    (* prod: places produced into; multi: produced into by two or more
+       firing rows (the two-producer check, full rules only) *)
+    let prod, multi = Util.any_multi os in
     let held = i.marking &: ~:cons in
     (* lean (SPEC 1.3b): the two-producer check is not built *)
     let overflow =
       if C.lean
       then (prod &: held) <>:. 0
-      else ((prod &: held) <>:. 0) |: reduce ~f:( |: ) dups
+      else ((prod &: held) <>:. 0) |: (multi <>:. 0)
     in
     let hit =
       if with_hit
       then (
         let kept = prod &: held in
-        if C.lean || List.is_empty dupv then kept else kept |: reduce ~f:( |: ) dupv)
+        if C.lean then kept else kept |: multi)
       else gnd
     in
     { O.fire; consumed = cons; produced = prod; overflow }, hit

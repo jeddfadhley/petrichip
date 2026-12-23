@@ -58,7 +58,7 @@ module Make (C : Config.S) = struct
       then vdd
       else ((dgm ==:. 0) &: ~:is_load) |: (chan <:. C.channels)
     in
-    reduce
+    Util.tree_reduce
       ~f:( &: )
       [ marked
       ; nonempty

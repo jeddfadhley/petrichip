@@ -56,10 +56,7 @@ module Make (C : Config.S) = struct
           ; a1 &: (pin1 ==:. p), concat_msb [ m1; d ]
           ])
       in
-      let clash, _ =
-        List.fold hits ~init:(gnd, gnd) ~f:(fun (cl, found) (h, _) ->
-          cl |: (h &: found), found |: h)
-      in
+      let _, clash = Util.any_multi (List.map hits ~f:fst) in
       let _, pl = Util.first_hit ~default:(zero 4) hits in
       let mode = pl.:[3, 1]
       and d = pl.:(0) in
@@ -95,10 +92,7 @@ module Make (C : Config.S) = struct
     in
     let per_pin_lean p =
       let hits = List.map lean_slots ~f:(fun (pin, a, c) -> a &: (pin ==:. p), pin, c) in
-      let clash, _ =
-        List.fold hits ~init:(gnd, gnd) ~f:(fun (cl, found) (h, _, _) ->
-          cl |: (h &: found), found |: h)
-      in
+      let _, clash = Util.any_multi (List.map hits ~f:(fun (h, _, _) -> h)) in
       let e =
         tree
           ~arity:2
@@ -115,7 +109,7 @@ module Make (C : Config.S) = struct
     let pp = List.init 16 ~f:(if C.lean then per_pin_lean else per_pin) in
     let eng_out = concat_lsb (List.map pp ~f:(fun (o, _, _) -> o)) in
     let eng_oe = concat_lsb (List.map pp ~f:(fun (_, e, _) -> e)) in
-    let clash = reduce ~f:( |: ) (List.map pp ~f:(fun (_, _, c) -> c)) in
+    let clash = Util.or_tree (List.map pp ~f:(fun (_, _, c) -> c)) in
     out_r <== (reg spec ~enable:vdd eng_out -- "pin_out_q");
     oe_r <== (reg spec ~enable:vdd eng_oe -- "pin_oe_q");
     (* SPEC 1.5 first-fault capture ([Fc] only): the pins that clash *)

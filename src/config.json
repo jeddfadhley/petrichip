@@ -18,8 +18,37 @@
   "//": "CLOCK_PERIOD in ns: 20 ns == 50 MHz (info.yaml clock_hz).",
   "CLOCK_PERIOD": 20,
 
-  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
-  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "//": "Lane T (notes/TIMING.md): the first routed fit-safe (run 51225904033) met timing on the",
+  "//": "resizer's wire estimates (-0.3 ns) but was -9.8 ns at nom_slow after routing, with 205 slew",
+  "//": "and 39 cap violations: the default estimates are optimistic and repair ran at the typical",
+  "//": "corner. Chronium's v5-speed recipe (score src/config.json, signed off at 66 MHz on this PDK):",
+  "//": "repair at the slow corner (one PnR corner: LibreLane's STA-0103 with more), realistic wire RC,",
+  "//": "a hard slew and fan-out limit, repeaters on long wires, setup repair with margin also after",
+  "//": "global routing, timing-driven placement; hold margin raised to cover the fast corner.",
+  "PNR_CORNERS": ["nom_slow_1p08V_125C"],
+  "LAYERS_RC": {
+    "*": {
+      "Metal1": {"res": 8.4e-4, "cap": 1.2e-4},
+      "Metal2": {"res": 5.2e-4, "cap": 1.57e-4},
+      "Metal3": {"res": 5.2e-4, "cap": 2.09e-4},
+      "Metal4": {"res": 5.2e-4, "cap": 1.65e-4}
+    }
+  },
+  "MAX_TRANSITION_CONSTRAINT": 0.75,
+  "MAX_FANOUT_CONSTRAINT": 8,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "RUN_POST_GRT_DESIGN_REPAIR": 1,
+  "PL_TIMING_DRIVEN": true,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 1.0,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.5,
+  "TIMING_VIOLATION_CORNERS": ["*"],
+
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.20,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.10,
 
   "RUN_LINTER": 1,
   "LINTER_INCLUDE_PDK_MODELS": 1,
