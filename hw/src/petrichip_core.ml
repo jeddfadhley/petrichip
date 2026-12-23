@@ -41,7 +41,9 @@ module Make (C : Config.S) = struct
   module Step = Step.Make (C)
   module Pins = Pins.Make (C)
   module Channel = Channel.Make (C)
+  module Channel_br = Channel_br.Make (C)
   module Regs = Regs.Make (C)
+  module Debug = Debug.Make (C)
 
   let create scope (i : _ I.t) : _ O.t =
     let clk = i.clk in
@@ -101,7 +103,7 @@ module Make (C : Config.S) = struct
     let cnt_zero = concat_lsb (List.map cnt ~f:(fun v -> v ==:. 0)) in
     (* channels *)
     let ops = List.init C.channels ~f:(fun _ -> wire 1, wire 2) in
-    let chans =
+    let chans_plain () =
       List.mapi ops ~f:(fun k (op_valid, op_mode) ->
         Channel.hierarchical
           ~instance:(Printf.sprintf "chan%d" k)
@@ -117,6 +119,66 @@ module Make (C : Config.S) = struct
           ; tx_push = wr_at (A.chan_fifo k)
           ; rx_pop = rd_done_at (A.chan_fifo k) &: captured_valid
           })
+    in
+    (* SPEC 1.5 bridge: channel k^1's bridged PUSH feeds k's TX FIFO *)
+    let chans_bridge () =
+      let k_ = C.channels in
+      let bv = List.init k_ ~f:(fun _ -> wire 1)
+      and bd = List.init k_ ~f:(fun _ -> wire 8)
+      and pacc = List.init k_ ~f:(fun _ -> wire 1) in
+      let outs =
+        List.mapi ops ~f:(fun k (op_valid, op_mode) ->
+          Channel_br.hierarchical
+            ~instance:(Printf.sprintf "chan%d" k)
+            scope
+            { Channel_br.I.clk
+            ; clear
+            ; clr_fault
+            ; lvl
+            ; op_valid
+            ; op_mode
+            ; cfg_we = wr_at (A.chan_cfg k)
+            ; host_data = data
+            ; tx_push = wr_at (A.chan_fifo k)
+            ; rx_pop = rd_done_at (A.chan_fifo k) &: captured_valid
+            ; peer_ok = (if k lxor 1 < k_ then vdd else gnd)
+            ; peer_accept = List.nth_exn pacc k
+            ; br_in_valid = List.nth_exn bv k
+            ; br_in_data = List.nth_exn bd k
+            })
+      in
+      List.iteri outs ~f:(fun k _ ->
+        let j = k lxor 1 in
+        if j < k_
+        then (
+          let o = List.nth_exn outs j in
+          List.nth_exn bv k <== o.Channel_br.O.br_out_valid;
+          List.nth_exn bd k <== o.br_out_data;
+          List.nth_exn pacc k <== o.tx_accept)
+        else (
+          List.nth_exn bv k <== gnd;
+          List.nth_exn bd k <== zero 8;
+          List.nth_exn pacc k <== vdd));
+      (* named for the cosim (hw/test/cosim_rtl.ml) *)
+      List.iteri outs ~f:(fun k o ->
+        ignore (o.Channel_br.O.overrun -- Printf.sprintf "chan%d_overrun" k : Signal.t);
+        ignore (o.tx_n -- Printf.sprintf "chan%d_tx_n" k : Signal.t);
+        ignore (o.rx_n -- Printf.sprintf "chan%d_rx_n" k : Signal.t));
+      List.map outs ~f:(fun (o : _ Channel_br.O.t) ->
+        { Channel.O.endbit = o.endbit
+        ; tx_empty = o.tx_empty
+        ; tx_full = o.tx_full
+        ; rx_empty = o.rx_empty
+        ; rx_full = o.rx_full
+        ; rx_head = o.rx_head
+        ; overrun = o.overrun
+        ; cfg = o.cfg
+        }),
+      List.map outs ~f:(fun o -> o.drop)
+    in
+    (* [drops]: channel overrun events this clock, for FAULT_INFO *)
+    let chans, drops =
+      if C.bridge || C.fault_capture then chans_bridge () else chans_plain (), []
     in
     let endbit = concat_lsb (List.map chans ~f:(fun c -> c.Channel.O.endbit)) in
     let tx_empty = concat_lsb (List.map chans ~f:(fun c -> c.Channel.O.tx_empty)) in
@@ -150,15 +212,20 @@ module Make (C : Config.S) = struct
         o.Row.Timed.O.ready)
     in
     let fld f = List.map regs.cfg ~f:(fun c -> Util.field c f) in
-    let step =
-      Step.hierarchical
-        scope
-        { Step.I.adv
-        ; ready = concat_lsb readys
-        ; marking
-        ; inm = fld L.f_in
-        ; outm = fld L.f_out
-        }
+    let step_i =
+      { Step.I.adv; ready = concat_lsb readys; marking; inm = fld L.f_in; outm = fld L.f_out }
+    in
+    let step, ovf_places =
+      if C.fault_capture
+      then (
+        let o = Step.Fc.hierarchical scope step_i in
+        ( { Step.O.fire = o.Step.Fc.O.fire
+          ; consumed = o.consumed
+          ; produced = o.produced
+          ; overflow = o.overflow
+          }
+        , o.ovf_places ))
+      else Step.hierarchical scope step_i, gnd
     in
     let fires = Util.bits_lsb step.fire in
     (* data bit for pin DATA / OD_DATA: end bit of the row's DA channel *)
@@ -168,21 +235,43 @@ module Make (C : Config.S) = struct
         (List.map da ~f:(fun d ->
            Util.mux_pad d.:[L.kb - 1, 0] (Util.bits_lsb endbit) ~default:gnd))
     in
-    let pins =
-      Pins.hierarchical
-        scope
-        { Pins.I.clk
-        ; clear
-        ; fire = step.fire
-        ; pa = List.map2_exn (fld L.f_pa0) (fld L.f_pa1) ~f:(fun a b -> concat_msb [ b; a ])
-        ; dbit
-        ; host_we_out = wr_at A.pin_out
-        ; host_we_oe = wr_at A.pin_oe
-        ; host_data = data
-        }
+    let pins_i =
+      { Pins.I.clk
+      ; clear
+      ; fire = step.fire
+      ; pa = List.map2_exn (fld L.f_pa0) (fld L.f_pa1) ~f:(fun a b -> concat_msb [ b; a ])
+      ; dbit
+      ; host_we_out = wr_at A.pin_out
+      ; host_we_oe = wr_at A.pin_oe
+      ; host_data = data
+      }
+    in
+    let pins, clash_pins =
+      if C.fault_capture
+      then (
+        let o = Pins.Fc.hierarchical scope pins_i in
+        ( { Pins.O.pins_out = o.Pins.Fc.O.pins_out; pins_oe = o.pins_oe; clash = o.clash }
+        , o.clash_pins ))
+      else Pins.hierarchical scope pins_i, gnd
     in
     (* counter actions: lowest firing row naming the counter wins *)
     let ca = fld L.f_ca in
+    if C.ctr_inc
+    then
+      (* SPEC 1.5: mode 3 = INC *)
+      List.iteri (List.zip_exn cnt reload) ~f:(fun c (v, rl) ->
+        let hits =
+          List.map2_exn fires ca ~f:(fun f a ->
+            let m = a.:[L.cb + 1, L.cb] in
+            f &: ((a.:[L.cb - 1, 0] ==:. c) &: (m <>:. 0)), m)
+        in
+        let any, m = Util.first_hit ~default:(zero 2) hits in
+        v
+        <== r
+              (Printf.sprintf "count%d" c)
+              ~enable:any
+              (mux m [ v; rl; v -:. 1; v +:. 1 ]))
+    else
     List.iteri (List.zip_exn cnt reload) ~f:(fun c (v, rl) ->
       let hits =
         List.map2_exn fires ca ~f:(fun f a ->
@@ -220,6 +309,29 @@ module Make (C : Config.S) = struct
         Util.rep (wr_at (A.token_clr + w)) (Signal.width s) &: data.:[Signal.width s - 1, 0])
     in
     marking <== r "marking" ((after_host |: tset) &: ~:tclr);
+    (* SPEC 1.5 debug: FAULT_INFO, breakpoint *)
+    let dbg =
+      if C.fault_capture || C.breakpoint
+      then (
+        Some
+          (Debug.hierarchical
+             scope
+             { Debug.I.clk
+             ; clear
+             ; wr = spi.wr
+             ; addr
+             ; data
+             ; clr_fault
+             ; fire = step.fire
+             ; produced = step.produced
+             ; ovf = step.overflow
+             ; clash = pins.clash
+             ; drops = (if List.is_empty drops then zero C.channels else concat_lsb drops)
+             ; ovf_places = (if C.fault_capture then ovf_places else zero C.places)
+             ; clash_pins = (if C.fault_capture then clash_pins else zero 16)
+             }))
+      else None
+    in
     (* faults *)
     let ovf = wire 1
     and clash = wire 1 in
@@ -231,6 +343,11 @@ module Make (C : Config.S) = struct
     ovf <== r "fault_overflow" (ovf_eng &: ~:clr_fault);
     clash <== r "fault_pinclash" (clash_eng &: ~:clr_fault);
     let run_eng = run &: ~:(halt &: (ovf_eng |: clash_eng)) in
+    let run_eng =
+      match dbg with
+      | Some d when C.breakpoint -> run_eng &: ~:(d.Debug.O.bp_hit)
+      | _ -> run_eng
+    in
     run <== r "run" (mux2 ctrl_we data.:(0) run_eng);
     (* FIRED: sticky per row, bits that were read are cleared *)
     let fired = wire C.rows in
@@ -253,7 +370,9 @@ module Make (C : Config.S) = struct
          [ ovf
          ; clash
          ; run
-         ; gnd
+         ; (match dbg with
+            | Some d when C.breakpoint -> d.Debug.O.bp_flag
+            | _ -> gnd)
          ; Util.uext (per (fun c -> c.Channel.O.overrun)) 4
          ; Util.uext (per (fun c -> ~:(c.Channel.O.rx_empty))) 4
          ; Util.uext (per (fun c -> c.Channel.O.tx_full)) 4
@@ -265,7 +384,7 @@ module Make (C : Config.S) = struct
       set
         (A.chan_cfg k)
         (concat_lsb
-           [ c.Channel.O.cfg; zero 3; c.tx_empty; c.tx_full; c.rx_empty; c.rx_full; c.overrun ]);
+           [ c.Channel.O.cfg; zero (8 - Signal.width c.Channel.O.cfg); c.tx_empty; c.tx_full; c.rx_empty; c.rx_full; c.overrun ]);
       set (A.chan_fifo k) c.rx_head);
     set A.row_sel regs.rowsel;
     set A.row_data regs.rdata;
@@ -278,6 +397,12 @@ module Make (C : Config.S) = struct
     List.iteri (Util.words16 marking) ~f:(fun w s -> set (A.mark + w) s);
     List.iteri (Util.words16 fired) ~f:(fun w s -> set (A.fired + w) s);
     List.iteri cnt ~f:(fun c v -> set (A.counter c) v);
+    Option.iter dbg ~f:(fun d ->
+      if C.fault_capture then set A.fault_info d.Debug.O.fault_info;
+      if C.breakpoint
+      then (
+        List.iteri (Util.words16 d.bp_place) ~f:(fun w s -> set (A.bp_place + w) s);
+        List.iteri (Util.words16 d.bp_row) ~f:(fun w s -> set (A.bp_row + w) s)));
     rd_data <== mux addr (Array.to_list arr);
     rx_valid
     <== reduce

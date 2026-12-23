@@ -21,6 +21,20 @@ module type S = sig
   (* Row config (rows and DELAYs) in latches instead of flops (cfg_latch.ml):
      about 36 um2 less per bit (notes/AREA.md, notes/FIT.md). Same
      behaviour; the host interface is unchanged. *)
+
+  (* SPEC 1.5 features. All false in the SPEC 1.3 presets, which are then
+     unchanged. *)
+  val bridge : bool (* D_CFG bit 5: channel k's PUSH writes channel k^1's TX FIFO *)
+  val fault_capture : bool (* FAULT_INFO: kind and place / pin / channel of the first fault *)
+  val breakpoint : bool (* BP_PLACE / BP_ROW: RUN clears on a hit, STATUS bit 3 *)
+  val ctr_inc : bool (* CA mode 3 = INC (else no action) *)
+end
+
+module No_features = struct
+  let bridge = false
+  let fault_capture = false
+  let breakpoint = false
+  let ctr_inc = false
 end
 
 (* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
@@ -35,6 +49,8 @@ module Default : S = struct
   let row_readback = false
   let lean = false
   let latch_cfg = false
+
+  include No_features
 end
 
 (* Small build used by the fast Cyclesim tests. *)
@@ -48,6 +64,8 @@ module Small : S = struct
   let row_readback = true
   let lean = false
   let latch_cfg = false
+
+  include No_features
 end
 
 (* Named size presets for `generate.exe -config NAME` (CI builds one GDS per
@@ -64,6 +82,8 @@ module Mid : S = struct
   let row_readback = false
   let lean = false
   let latch_cfg = false
+
+  include No_features
 end
 
 module Big : S = struct
@@ -76,6 +96,8 @@ module Big : S = struct
   let row_readback = false
   let lean = false
   let latch_cfg = false
+
+  include No_features
 end
 
 (* The lean variant of a preset: same sizes, SPEC 1.3b rules. *)
@@ -105,6 +127,8 @@ module Fit_default : S = struct
   let row_readback = false
   let lean = true
   let latch_cfg = true
+
+  include No_features
 end
 
 module Fit_stretch : S = Latch (Lean (Spec))
@@ -116,10 +140,41 @@ module Fit_safe : S = struct
   let timed = 24
 end
 
+(* SPEC 1.5: Fit_default's sizes (P32 R44 T28, latch config), 8 counters,
+   4 channels with 4-deep FIFOs, every feature on; full pin rules (feat-lean
+   is the one to harden). Must equal sw/petri/config.py FEAT. *)
+module Feat : S = struct
+  include Fit_default
+
+  let lean = false
+  let counters = 8
+  let channels = 4
+  let fifo_depth = 4
+  let bridge = true
+  let fault_capture = true
+  let breakpoint = true
+  let ctr_inc = true
+end
+
+(* Small build with every feature (sw/petri/config.py SMALL_FEAT), for the
+   random cosim. *)
+module Small_feat : S = struct
+  include Small
+
+  let counters = 4
+  let channels = 2
+  let bridge = true
+  let fault_capture = true
+  let breakpoint = true
+  let ctr_inc = true
+end
+
 module Spec_lean = Lean (Spec)
 module Mid_lean = Lean (Mid)
 module Big_lean = Lean (Big)
 module Small_lean = Lean (Small)
+module Feat_lean = Lean (Feat)
+module Small_feat_lean = Lean (Small_feat)
 
 let presets : (string * (module S)) list =
   [ "default", (module Default)
@@ -136,5 +191,9 @@ let presets : (string * (module S)) list =
   ; "fit-default", (module Fit_default)
   ; "fit-stretch", (module Fit_stretch)
   ; "fit-safe", (module Fit_safe)
+  ; "feat", (module Feat)
+  ; "feat-lean", (module Feat_lean)
+  ; "small-feat", (module Small_feat)
+  ; "small-feat-lean", (module Small_feat_lean)
   ]
 ;;

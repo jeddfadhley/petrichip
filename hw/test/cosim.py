@@ -15,9 +15,9 @@ pin clashes and two-producer collisions, so lean is checked where it differs.
 
     python3 hw/test/cosim.py --nets [clocks]
 
-runs every net in nets/ (spec, or mid when it needs 4 channels) on the full
-and lean RTL and the full and lean model with random pin inputs, and checks
-all four agree on every clock (pncheck: no PINCLASH / OVERFLOW on these).
+runs every net in nets/ (spec, or mid when it needs 4 channels, and feat,
+feat-lean) on the RTL and the model with random pin inputs, and checks all
+agree on every clock (pncheck: no PINCLASH / OVERFLOW on these).
 """
 import os
 import random
@@ -28,7 +28,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "sw"))
-from petri.config import Config, row_fields, image_layout, lean_of, PRESETS  # noqa: E402
+from petri.config import Config, row_fields, image_layout, lean_of, PRESETS, SMALL_FEAT  # noqa: E402
 from petri.model import Model  # noqa: E402
 
 # must equal hw/src/config.ml Small
@@ -37,6 +37,7 @@ CONFIGS = dict(PRESETS, small=SMALL, **{"small-lean": lean_of(SMALL)})
 # latch config (Config.latch_cfg) is a storage choice only: same model
 for _n in ("small", "small-lean"):
     CONFIGS[_n + "-latch"] = replace(CONFIGS[_n], name=_n + "-latch")
+CONFIGS.update({"small-feat": SMALL_FEAT, "small-feat-lean": lean_of(SMALL_FEAT)})
 CFG = SMALL
 EXE = os.path.join(ROOT, "hw", "_build", "default", "test", "cosim_rtl.exe")
 
@@ -103,7 +104,13 @@ def make_case(rng, n):
         mark &= rng.getrandbits(cfg.places)
     mark_words = [(mark >> (16 * k)) & 0xFFFF for k in range(cfg.mark_words)]
     reloads = [rng.randrange(6) for _ in range(cfg.counters)]
-    cfgs = [rng.randrange(32) for _ in range(cfg.channels)]
+    cfgs = [rng.randrange(cfg.chan_cfg_mask + 1) for _ in range(cfg.channels)]
+    bp_place = bp_row = 0
+    if cfg.breakpoint and rng.random() < 0.6:     # sparse masks, so some runs go on
+        if rng.random() < 0.5:
+            bp_place = 1 << rng.randrange(cfg.places)
+        else:
+            bp_row = 1 << rng.randrange(cfg.rows)
     pin_out, pin_oe = rng.getrandbits(16), rng.getrandbits(16)
     tx = [[rng.randrange(256) for _ in range(rng.randrange(cfg.fifo_depth + 1))]
           for _ in range(cfg.channels)]
@@ -116,12 +123,17 @@ def make_case(rng, n):
                 p ^= 1 << b
         pins.append(p)
     return dict(rows=rows, mark_words=mark_words, reloads=reloads, cfgs=cfgs,
-                pin_out=pin_out, pin_oe=pin_oe, tx=tx, pins=pins, n=n)
+                pin_out=pin_out, pin_oe=pin_oe, tx=tx, pins=pins, n=n,
+                bp_place=bp_place, bp_row=bp_row, cfg=cfg)
 
 
 def case_text(c):
     ints = [c["n"]] + [w for r in c["rows"] for w in r] + c["mark_words"] + c["reloads"] \
         + c["cfgs"] + [c["pin_out"], c["pin_oe"]]
+    cfg = c.get("cfg")
+    if cfg is not None and cfg.breakpoint:
+        ints += [(c["bp_place"] >> (16 * k)) & 0xFFFF for k in range(cfg.mark_words)]
+        ints += [(c["bp_row"] >> (16 * k)) & 0xFFFF for k in range(cfg.fired_words)]
     for b in c["tx"]:
         ints += [len(b)] + b
     ints += c["pins"]
@@ -143,6 +155,8 @@ def run_model(c, pins_seq, cfg=None):
     img[lay["PIN_OUT"]], img[lay["PIN_OE"]] = c["pin_out"], c["pin_oe"]
     m = Model(cfg)
     m.load(img, run=True)
+    if cfg.breakpoint:
+        m.bp_place, m.bp_row = c.get("bp_place", 0), c.get("bp_row", 0)
     for k, b in enumerate(c["tx"]):
         m.chans[k].tx = list(b)
     p0 = c["pins"][0]
@@ -151,12 +165,22 @@ def run_model(c, pins_seq, cfg=None):
     out = []
     for p in pins_seq:
         r = m.step(p)
-        out.append([p, r.pins_out, r.oe, r.marking, m.fired_sticky, r.faults & 3] + list(r.counters))
+        row = [p, r.pins_out, r.oe, r.marking, m.fired_sticky, r.faults & 3] + list(r.counters)
+        if cfg.features:
+            row += [m.fault_info, int(m.bp_hit), int(m.run)]
+            for ch in m.chans:
+                row += [int(ch.overrun), len(ch.tx), len(ch.rx)]
+        out.append(row)
     return out
 
 
-COLS = ["pins_in", "pins_out", "pins_oe", "marking", "fired", "faults"] + \
-    [f"counter{k}" for k in range(8)]
+def cols(cfg):
+    c = ["pins_in", "pins_out", "pins_oe", "marking", "fired", "faults"] + \
+        [f"counter{k}" for k in range(cfg.counters)]
+    if cfg.features:
+        c += ["fault_info", "bp_flag", "run"] + [f"ch{k}_{n}" for k in range(cfg.channels)
+                                                 for n in ("overrun", "tx", "rx")]
+    return c
 
 
 def run_rtl(path, name):
@@ -164,8 +188,24 @@ def run_rtl(path, name):
     return [[int(x, 0) for x in ln.split()] for ln in res.stdout.splitlines()]
 
 
+def net_case(words, cfg, pins, tx):
+    lay = image_layout(cfg)
+    W = cfg.row_words
+    return dict(rows=[words[lay["ROWS"] + i * W: lay["ROWS"] + (i + 1) * W] for i in range(cfg.rows)],
+                mark_words=words[lay["MARK"]: lay["MARK"] + cfg.mark_words],
+                reloads=words[lay["RELOAD"]: lay["RELOAD"] + cfg.counters],
+                cfgs=words[lay["CHAN_CFG"]: lay["CHAN_CFG"] + cfg.channels],
+                pin_out=words[lay["PIN_OUT"]], pin_oe=words[lay["PIN_OE"]],
+                tx=[list(tx[k]) if k < len(tx) else [] for k in range(cfg.channels)],
+                pins=pins, n=len(pins) - 1, cfg=cfg, bp_place=0, bp_row=0)
+
+
 def nets_main(clocks):
-    """Every net: RTL full == RTL lean == model full == model lean."""
+    """Every net: RTL and model, full and lean, on its base config (spec, or
+    mid for 4 channels) and on feat / feat-lean (SPEC 1.5 features unused),
+    all identical. Fired rows are compared by source line (feat has 44 rows,
+    28 timed, so slots differ) and counters on the base config's count.
+    Nets that use a feature (bridge, inc) run on feat / feat-lean only."""
     import re
     subprocess.run(["dune", "build", "./test/cosim_rtl.exe"], cwd=os.path.join(ROOT, "hw"), check=True)
     from petri import asm
@@ -180,11 +220,11 @@ def nets_main(clocks):
             text = re.sub(r"^(const \w+ = )(\d+)\s*$",
                           lambda m: m.group(1) + str(min(int(m.group(2)), 12)), text, flags=re.M)
             chans = [int(x) for x in re.findall(r"^chan \w+ = (\d+)", text, flags=re.M)]
+            uses_feat = bool(re.search(r"^chan .*\bbridge\b", text, flags=re.M)
+                             or re.search(r"\binc \w", text))
             base = "mid" if chans and max(chans) >= 2 else "spec"
-            cfg = CONFIGS[base]
-            words = asm.assemble_full(text, cfg).words
-            lay = image_layout(cfg)
-            W = cfg.row_words
+            names = ["feat", "feat-lean"] if uses_feat else [base, base + "-lean", "feat", "feat-lean"]
+            ref_cfg = CONFIGS[names[0]]
             rng = random.Random(fn)
             pins = [rng.getrandbits(16)]
             for _ in range(clocks):
@@ -193,29 +233,32 @@ def nets_main(clocks):
                     if rng.random() < 0.03:
                         p ^= 1 << b
                 pins.append(p)
-            c = dict(rows=[words[lay["ROWS"] + i * W: lay["ROWS"] + (i + 1) * W] for i in range(cfg.rows)],
-                     mark_words=words[lay["MARK"]: lay["MARK"] + cfg.mark_words],
-                     reloads=words[lay["RELOAD"]: lay["RELOAD"] + cfg.counters],
-                     cfgs=words[lay["CHAN_CFG"]: lay["CHAN_CFG"] + cfg.channels],
-                     pin_out=words[lay["PIN_OUT"]], pin_oe=words[lay["PIN_OE"]],
-                     tx=[[rng.randrange(256) for _ in range(cfg.fifo_depth)] for _ in range(cfg.channels)],
-                     pins=pins, n=clocks)
-            with open(path, "w") as fh:
-                fh.write(case_text(c))
+            tx = [[rng.randrange(256) for _ in range(4)] for _ in range(ref_cfg.channels)]
             traces = {}
-            for v in (base, base + "-lean"):
-                traces["rtl " + v] = run_rtl(path, v)
-            seq = [r[0] for r in traces["rtl " + base]]
-            for v in (base, base + "-lean"):
-                traces["model " + v] = run_model(c, seq, CONFIGS[v])
-            ref = traces["rtl " + base]
+            for v in names:
+                cfg = CONFIGS[v]
+                a = asm.assemble_full(text, cfg)
+                lines = [r.line if r else None for r in a.rows]
+                c = net_case(a.words, cfg, pins, tx)
+                with open(path, "w") as fh:
+                    fh.write(case_text(c))
+                rtl = run_rtl(path, v)
+                seq = [r[0] for r in rtl]
+                mod = run_model(c, seq, cfg)
+
+                def norm(tr):
+                    return [tuple(r[:4]) + (tuple(sorted(lines[i] for i in range(cfg.rows) if r[4] >> i & 1)),
+                                            r[5]) + tuple(r[6:6 + ref_cfg.counters]) for r in tr]
+                traces["rtl " + v] = norm(rtl)
+                traces["model " + v] = norm(mod)
+            ref = traces["rtl " + names[0]]
             same = all(t == ref for t in traces.values())
-            fired = bin(ref[-1][4]).count("1")
+            fired = len(ref[-1][4])
             faults = ref[-1][5]
             ok = same and faults == 0 and fired > 0
             bad += not ok
-            print(f"{fn:20s} {base:5s} {len(ref)} clocks, rows fired {fired}, faults {faults}: "
-                  + ("4 traces identical" if same else "MISMATCH " +
+            print(f"{fn:20s} {'/'.join(names):28s} {len(ref)} clocks, rows fired {fired}, faults {faults}: "
+                  + (f"{len(traces)} traces identical" if same else "MISMATCH " +
                      ", ".join(k for k, t in traces.items() if t != ref)))
     print(f"cosim --nets: {bad} failing nets")
     sys.exit(1 if bad else 0)
@@ -248,13 +291,22 @@ def main():
             for a, b in zip(rtl, rtl[1:]):
                 cov["mark_changes"] += a[3] != b[3]
                 cov["pin_changes"] += (a[1], a[2]) != (b[1], b[2])
-                cov["counter_moves"] += a[6:] != b[6:]
+                cov["counter_moves"] += a[6:6 + CFG.counters] != b[6:6 + CFG.counters]
             cov["overflow"] += bool(rtl[-1][5] & 1)
             cov["pinclash"] += bool(rtl[-1][5] & 2)
+            if CFG.features:
+                j = 6 + CFG.counters
+                cov["fault_info"] = cov.get("fault_info", 0) + bool(rtl[-1][j])
+                cov["bp_halt"] = cov.get("bp_halt", 0) + bool(rtl[-1][j + 1])
+                cov["overrun"] = cov.get("overrun", 0) + any(rtl[-1][j + 3::3])
+                kinds = {rtl[-1][j] & 0x7000}
+                for kd in kinds:
+                    if kd:
+                        cov[f"fi_kind_{kd >> 12}"] = cov.get(f"fi_kind_{kd >> 12}", 0) + 1
             for t, (a, b) in enumerate(zip(rtl, mod)):
                 if a != b:
                     bad += 1
-                    diff = {COLS[j]: (hex(a[j]), hex(b[j])) for j in range(len(a)) if a[j] != b[j]}
+                    diff = {cols(CFG)[j]: (hex(a[j]), hex(b[j])) for j in range(len(a)) if a[j] != b[j]}
                     print(f"case {ci} (seed {seed}) clock {t}: rtl != model {diff}")
                     with open(os.path.join(ROOT, "hw", "_build", f"cosim_fail_{seed}_{ci}.txt"), "w") as fh:
                         fh.write(case_text(c))

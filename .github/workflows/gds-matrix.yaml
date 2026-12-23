@@ -9,7 +9,7 @@ on:
       configs:
         description: 'JSON list of ci/configs names'
         type: string
-        default: '["spec","mid","big"]'
+        default: '["fit-default","fit-stretch","fit-safe"]'
 env:
   PDK: ihp-sg13cmos5l
   TT_ARGS: --pdk ihp-sg13cmos5l
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
+        config: ${{ fromJSON(inputs.configs || '["fit-default","fit-stretch","fit-safe"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -92,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
+        config: ${{ fromJSON(inputs.configs || '["fit-default","fit-stretch","fit-safe"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -147,7 +147,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(inputs.configs || '["spec","mid","big","spec-lean","mid-lean","big-lean"]') }}
+        config: ${{ fromJSON(inputs.configs || '["fit-default","fit-stretch","fit-safe"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

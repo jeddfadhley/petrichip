@@ -35,7 +35,7 @@ module Make (C : Config.S) = struct
     [@@deriving hardcaml]
   end
 
-  let create _scope (i : _ I.t) =
+  let build ~with_lose (i : _ I.t) =
     let spec = Reg_spec.create ~clock:i.clk ~reset:i.clear () in
     let out_r = wire 16
     and oe_r = wire 16 in
@@ -118,11 +118,40 @@ module Make (C : Config.S) = struct
     let clash = reduce ~f:( |: ) (List.map pp ~f:(fun (_, _, c) -> c)) in
     out_r <== (reg spec ~enable:vdd eng_out -- "pin_out_q");
     oe_r <== (reg spec ~enable:vdd eng_oe -- "pin_oe_q");
-    { O.pins_out = out_r; pins_oe = oe_r; clash }
+    (* SPEC 1.5 first-fault capture ([Fc] only): the pins that clash *)
+    let lose = if with_lose then concat_lsb (List.map pp ~f:(fun (_, _, c) -> c)) else gnd in
+    { O.pins_out = out_r; pins_oe = oe_r; clash }, lose
   ;;
+
+  let create _scope i = fst (build ~with_lose:false i)
 
   let hierarchical scope i =
     let module H = Hierarchy.In_scope (I) (O) in
     H.hierarchical ~scope ~name:"petrichip_pins" create i
   ;;
+
+  module O0 = O
+
+  (* Pins with the per-pin PINCLASH vector, for fault_capture builds. *)
+  module Fc = struct
+    module O = struct
+      type 'a t =
+        { pins_out : 'a [@bits 16]
+        ; pins_oe : 'a [@bits 16]
+        ; clash : 'a
+        ; clash_pins : 'a [@bits 16]
+        }
+      [@@deriving hardcaml]
+    end
+
+    let create _scope i =
+      let (o : _ O0.t), lose = build ~with_lose:true i in
+      { O.pins_out = o.pins_out; pins_oe = o.pins_oe; clash = o.clash; clash_pins = lose }
+    ;;
+
+    let hierarchical scope i =
+      let module H = Hierarchy.In_scope (I) (O) in
+      H.hierarchical ~scope ~name:"petrichip_pins_fc" create i
+    ;;
+  end
 end

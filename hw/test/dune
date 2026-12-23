@@ -8,3 +8,8 @@
  (modules cosim_rtl)
  (libraries base stdio hardcaml petrichip petrichip_tb))
 
+
+(test
+ (name test_features)
+ (modules test_features)
+ (libraries base stdio hardcaml petrichip petrichip_tb))

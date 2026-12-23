@@ -7,7 +7,10 @@
    (a Config.presets name, default "small"), writes RUN, and prints one line
    per engine clock from the first one on:
      pins_in pins_out pins_oe marking fired faults counter0 .. counterC-1
-   (marking and fired as binary strings, so any width fits). *)
+   (marking and fired as binary strings, so any width fits).
+   SPEC 1.5 feature builds: after pin_oe the case has BP_PLACE and BP_ROW
+   words (breakpoint builds), and each line adds
+     fault_info bp_flag run, per channel: overrun tx_count rx_count *)
 
 open! Base
 open Hardcaml
@@ -23,6 +26,24 @@ let peek_bin t name =
     (match Cyclesim.lookup_node_by_name t.sim name with
      | Some n -> Bits.to_string (Cyclesim.Node.to_bits n)
      | None -> failwith ("peek_bin: no signal " ^ name))
+
+let peek_any t names =
+  match
+    List.find_map names ~f:(fun n ->
+      match Cyclesim.lookup_reg_by_name t.sim n with
+      | Some r -> Some (Cyclesim.Reg.to_int r)
+      | None -> Option.map (Cyclesim.lookup_node_by_name t.sim n) ~f:(fun x -> Bits.to_int (Cyclesim.Node.to_bits x)))
+  with
+  | Some v -> v
+  | None ->
+    let have =
+      List.concat_map (Cyclesim.traced t.sim).internal_signals ~f:(fun s -> s.mangled_names)
+      |> List.filter ~f:(fun n ->
+        List.exists names ~f:(fun w ->
+          String.is_substring n ~substring:(List.last_exn (String.split w ~on:'$'))))
+    in
+    failwith
+      ("peek_any: none of " ^ String.concat ~sep:" " names ^ "; have " ^ String.concat ~sep:" " have)
 
 let main path =
   let ints =
@@ -54,6 +75,9 @@ let main path =
   let cfgs = take Cfg.channels in
   let pin_out = next () in
   let pin_oe = next () in
+  let feat = Cfg.bridge || Cfg.fault_capture || Cfg.breakpoint || Cfg.ctr_inc in
+  let bp_place = if Cfg.breakpoint then take L.place_words else [] in
+  let bp_row = if Cfg.breakpoint then take L.row_words else [] in
   let tx =
     let acc = ref [] in
     for _ = 1 to Cfg.channels do
@@ -73,6 +97,10 @@ let main path =
   List.iteri cfgs ~f:(fun k v -> write t (A.chan_cfg k) [ v ]);
   write t A.pin_out [ pin_out ];
   write t A.pin_oe [ pin_oe ];
+  if Cfg.breakpoint
+  then (
+    write t A.bp_place bp_place;
+    write t A.bp_row bp_row);
   List.iteri tx ~f:(fun k bytes -> if not (List.is_empty bytes) then write t (A.chan_fifo k) bytes);
   let cur_pins = ref (List.hd_exn pins) in
   let started = ref false in
@@ -93,7 +121,19 @@ let main path =
                ; Int.to_string (peek t "fault_overflow" lor (peek t "fault_pinclash" lsl 1))
                ]
                @ List.init Cfg.counters ~f:(fun c ->
-                 Int.to_string (peek t (Printf.sprintf "count%d" c))))
+                 Int.to_string (peek t (Printf.sprintf "count%d" c)))
+               @
+               if feat
+               then
+                 [ Int.to_string (if Cfg.fault_capture then peek_any t [ "fault_info"; "debug$fault_info" ] else 0)
+                 ; Int.to_string (if Cfg.breakpoint then peek_any t [ "bp_flag"; "debug$bp_flag" ] else 0)
+                 ; Int.to_string (peek t "run")
+                 ]
+                 @ List.concat
+                     (List.init Cfg.channels ~f:(fun k ->
+                        List.map [ "overrun"; "tx_n"; "rx_n" ] ~f:(fun n ->
+                          Int.to_string (peek_any t [ Printf.sprintf "chan%d_%s" k n ]))))
+               else [])
             ^ "\n")
        else if peek t "run" = 1
        then started := true);

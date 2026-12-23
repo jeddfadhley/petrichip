@@ -65,7 +65,7 @@ module Make (C : Config.S) = struct
            ~enable:(do_push ^: do_pop)
            (mux2 do_push (cnt +:. 1) (cnt -:. 1))
          -- (name ^ "_count"));
-    empty, full, head
+    empty, full, head, cnt
   ;;
 
   let create _scope (i : _ I.t) =
@@ -79,10 +79,10 @@ module Make (C : Config.S) = struct
     let load = op Layout.Enc.da_load
     and shift = op Layout.Enc.da_shift
     and push = op Layout.Enc.da_push in
-    let tx_empty, tx_full, tx_head =
+    let tx_empty, tx_full, tx_head, _ =
       fifo ~spec ~name:"tx" ~push_when_popping:true ~push:i.tx_push ~pop:load ~din:i.host_data.:[7, 0]
     in
-    let rx_empty, rx_full, rx_head =
+    let rx_empty, rx_full, rx_head, _ =
       fifo ~spec ~name:"rx" ~push_when_popping:false ~push ~pop:i.rx_pop ~din:sh
     in
     let shifted = mux2 msb (concat_msb [ sh.:[6, 0]; inb ]) (concat_msb [ inb; sh.:[7, 1] ]) in

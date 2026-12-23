@@ -36,7 +36,8 @@ module Enc = struct
   let pa_od_data = 6 (* 7 reserved: no action *)
   let ca_none = 0
   let ca_reload = 1
-  let ca_dec = 2 (* 3 reserved: no action *)
+  let ca_dec = 2 (* 3 reserved: no action, unless ctr_inc *)
+  let ca_inc = 3 (* SPEC 1.5, with ctr_inc only *)
   let da_none = 0
   let da_load = 1
   let da_shift = 2
@@ -147,8 +148,16 @@ module Make (C : Config.S) = struct
     let row_sel = (chan_base + (2 * C.channels) + 7) / 8 * 8
     let row_data = row_sel + 1 (* stream port; reads advance too *)
     let fired = row_data + 1 (* R: sticky per row; bits read are cleared *)
-    let map_end = fired + row_words
+    (* SPEC 1.5 feature registers, after FIRED, only when switched on *)
+    let feat_base = fired + row_words
+    let fault_info = feat_base (* R: [15] valid [14:12] kinds [7:0] row *)
+    let bp_place = feat_base + if C.fault_capture then 1 else 0 (* RW mask *)
+    let bp_row = bp_place + place_words (* RW mask *)
+    let map_end = if C.breakpoint then bp_row + row_words else bp_place
   end
+
+  (* D_CFG width: [3:0] input pin, [4] MSB first, [5] bridge (SPEC 1.5) *)
+  let chan_cfg_bits = if C.bridge then 6 else 5
 
   let () = if Addr.map_end > Id.size_ck then failwith "PetriChip config: register map too big"
 
