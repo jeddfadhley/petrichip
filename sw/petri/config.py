@@ -191,9 +191,11 @@ SPEC_LEAN, MID_LEAN, BIG_LEAN = lean_of(SPEC), lean_of(MID), lean_of(BIG)
 FEAT = Config(places=32, rows=44, timed=28, counters=8, channels=4, fifo_depth=4,
               bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True, name="feat")
 FEAT_LEAN = lean_of(FEAT)
+# feat-lean on lane Q's fit-safe sizes (P32 R40 T24), hw/src/config.ml Feat_safe
+FEAT_SAFE = replace(FEAT_LEAN, rows=40, timed=24, name="feat-safe")
 # small build with every feature (hw/src/config.ml Small_feat), for cosim
 SMALL_FEAT = Config(places=16, rows=8, timed=4, counters=4, channels=2, fifo_depth=4,
                     bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True,
                     name="small-feat")
 PRESETS = {c.name: c for c in (SPEC, TT4X2, MID, BIG, SPEC_LEAN, MID_LEAN, BIG_LEAN,
-                               FEAT, FEAT_LEAN)}
+                               FEAT, FEAT_LEAN, FEAT_SAFE)}

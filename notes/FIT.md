@@ -57,7 +57,12 @@ shows those nets in the timing or congestion reports.
 
 ## 4. Local LibreLane trial (fit-default, Docker, LibreLane 3.1.0rc1, to GPL)
 
-`sizing/runs/pnr/projq/run_trial.sh` (PDK_ROOT=~/.volare, ciel layout). RESULT-PENDING
+`sizing/runs/pnr/projq/run_trial.sh` (PDK_ROOT=~/.volare, ciel layout). Lint step passed: 0 errors,
+0 inferred-latch errors with the latch module. Then the synthesis ABC pass (AREA 0) ran for 33 minutes
+at 100% of one core in Docker and did not finish, so I stopped it to keep the Mac free. CI runners got
+spec-lean through synthesis in about 20 minutes, so CI is the quicker place to check placement.
+The section 3 numbers come from the same Liberty and latch map, so the CI synthesis area should be
+close to them unless repair adds a lot.
 
 ## 5. CI
 

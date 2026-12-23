@@ -174,6 +174,15 @@ module Mid_lean = Lean (Mid)
 module Big_lean = Lean (Big)
 module Small_lean = Lean (Small)
 module Feat_lean = Lean (Feat)
+
+(* feat-lean on Fit_safe's sizes (P32 R40 T24): the fallback if feat-lean
+   (about fit-stretch's area) does not route. sw/petri/config.py FEAT_SAFE. *)
+module Feat_safe : S = struct
+  include Feat_lean
+
+  let rows = 40
+  let timed = 24
+end
 module Small_feat_lean = Lean (Small_feat)
 
 let presets : (string * (module S)) list =
@@ -193,6 +202,7 @@ let presets : (string * (module S)) list =
   ; "fit-safe", (module Fit_safe)
   ; "feat", (module Feat)
   ; "feat-lean", (module Feat_lean)
+  ; "feat-safe", (module Feat_safe)
   ; "small-feat", (module Small_feat)
   ; "small-feat-lean", (module Small_feat_lean)
   ]
