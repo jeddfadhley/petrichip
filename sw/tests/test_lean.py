@@ -20,6 +20,7 @@ NET_NAMES = sorted(p.stem for p in NETS.glob("*.pn"))
 
 HDR = """
 pin O = 0 low
+pin Q = 1 low
 place A* B* X Y
 """
 
@@ -47,7 +48,7 @@ def test_presets():
     ("release", "release", "release"),
 ])
 def test_lean_pin_combine(a, b, want):
-    body = f"A -> X do {a} O\nB -> Y do {b} O\n"
+    body = f"A -> X do O {a}\nB -> Y do O {b}\n"
     full, lean = mk(body, SPEC), mk(body, lean_of(SPEC))
     full.pin_out, full.pin_oe = 0, 1
     lean.pin_out, lean.pin_oe = 0, 1
@@ -59,7 +60,7 @@ def test_lean_pin_combine(a, b, want):
 
 
 def test_lean_single_actor_same_as_full():
-    body = "A -> X do high O\nB -> Y do low O\nX -> A\n"
+    body = "A -> X do O high\nB -> Y do Q low\nX -> A do O toggle\nY -> B do Q high\n"
     full, lean = mk(body, SPEC), mk(body, lean_of(SPEC))
     for _ in range(8):
         assert full.step() == lean.step()
