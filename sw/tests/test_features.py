@@ -145,7 +145,7 @@ def test_bridge_partner_full_sets_overrun_on_source():
     m.chans[0].sr = 9
     m.step()
     assert m.chans[1].tx == [1, 2, 3, 4] and m.chans[0].overrun and not m.chans[1].overrun
-    assert m.fault_info == C.FI_VALID | C.FI_OVERRUN | a.rows.index(next(r for r in a.rows if r))
+    assert m.fault_info == C.FI_VALID | C.FI_OVERRUN | 0          # channel 0
 
 
 def test_bridge_partner_load_pops_first():
@@ -230,14 +230,14 @@ def test_bridge_uart_to_spi_no_host(cfg, seed):
     assert b.wave(12)[-1] == 1                       # CS_N back high, idle
 
 
-def test_bridge_slow_spi_overruns_and_names_the_row():
+def test_bridge_slow_spi_overruns_and_names_the_channel():
     """SPI too slow for back-to-back UART frames: the 4-deep FIFO fills, a
-    push is dropped, D0's overrun flag and FAULT_INFO name the push row."""
+    push is dropped, D0's overrun flag and FAULT_INFO name channel 0 (its
+    one PUSH row is then found from the symbol table)."""
     data = list(range(1, 13))
     b, dev = bridge_run(B=12, H=30, data=data, gap=0, seed=1)
     assert b.m.chans[0].overrun
-    push_row = b.row("STOPW -> IDLE", nth=0)
-    assert b.m.fault_info == C.FI_VALID | C.FI_OVERRUN | push_row
+    assert b.m.fault_info == C.FI_VALID | C.FI_OVERRUN | 0
     assert dev.got == data[:len(dev.got)] and len(dev.got) < len(data)
 
 
@@ -251,50 +251,49 @@ def test_pncheck_bridge_net():
 # ---------------------------------------------------- first-fault capture
 
 FC = """
-pin O = 0 low
+pin O = 5 low
 place A* B* K* X Y
 """
+K_, X_, PIN_O = 2, 3, 5                 # FAULT_INFO "where": place index / pin / channel
 
 
-def test_fault_kept_place_overflow_row():
+def test_fault_kept_place_overflow_place():
     m, a = mk(FC + "A -> K\nB -> X\n")
     m.step()
     assert m.faults & C.F_OVERFLOW
-    assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | a.rows.index(next(r for r in a.rows if r))
+    assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | K_
 
 
 @pytest.mark.parametrize("cfg", [FEAT, FEAT_LEAN], ids=["feat", "feat-lean"])
 def test_fault_two_producers(cfg):
-    """Full: two rows produce into empty X; the second (the one whose token
-    finds X taken) is recorded. Lean does not flag this case at all."""
+    """Full: two rows produce into empty X: X is recorded. Lean does not
+    flag this case at all."""
     m, a = mk(FC + "A -> X\nB -> X\n", cfg)
     slots = [i for i, r in enumerate(a.rows) if r]
     m.step()
     if cfg.lean:
         assert m.faults == 0 and m.fault_info == 0
     else:
-        assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | slots[1]
+        assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | X_
 
 
 @pytest.mark.parametrize("cfg", [FEAT, FEAT_LEAN], ids=["feat", "feat-lean"])
-def test_fault_pinclash_losing_row(cfg):
+def test_fault_pinclash_pin(cfg):
     m, a = mk(FC + "A -> X do O high\nB -> Y do O low\n", cfg)
-    slots = [i for i, r in enumerate(a.rows) if r]
     m.step()
-    assert m.fault_info == C.FI_VALID | C.FI_PINCLASH | slots[1]
+    assert m.fault_info == C.FI_VALID | C.FI_PINCLASH | PIN_O
 
 
 def test_fault_pinclash_within_one_row():
     m, a = mk(FC + "A -> X do O high, O low\n")
     m.step()
-    assert m.fault_info == C.FI_VALID | C.FI_PINCLASH | next(i for i, r in enumerate(a.rows) if r)
+    assert m.fault_info == C.FI_VALID | C.FI_PINCLASH | PIN_O
 
 
-def test_fault_both_kinds_same_clock_overflow_row_first():
+def test_fault_both_kinds_same_clock_overflow_place_first():
     m, a = mk(FC + "A -> K do O high\nB -> Y do O low\n")
-    slots = [i for i, r in enumerate(a.rows) if r]
     m.step()
-    assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | C.FI_PINCLASH | slots[0]
+    assert m.fault_info == C.FI_VALID | C.FI_OVERFLOW | C.FI_PINCLASH | K_
 
 
 def test_fault_sticky_then_cleared():
@@ -302,7 +301,7 @@ def test_fault_sticky_then_cleared():
     slots = [i for i, r in enumerate(a.rows) if r]
     m.step()
     first = m.fault_info
-    assert first == C.FI_VALID | C.FI_OVERFLOW | C.FI_PINCLASH | slots[0]
+    assert first == C.FI_VALID | C.FI_OVERFLOW | C.FI_PINCLASH | K_
     m.marking |= bit(a, "A") | bit(a, "B")
     m.step()                                         # new faults: info unchanged
     assert m.fault_info == first

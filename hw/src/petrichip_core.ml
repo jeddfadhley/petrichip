@@ -45,13 +45,16 @@ module Make (C : Config.S) = struct
 
   let create scope (i : _ I.t) : _ O.t =
     let clk = i.clk in
-    (* rst_n: two plain flops, then a synchronous clear everywhere *)
-    let spec_nc = Reg_spec.create ~clock:clk () in
+    (* rst_n: a two-flop synchroniser (asynchronous assert, synchronous
+       release), whose output is the asynchronous reset of every state flop.
+       The IHP cells have only reset flops (dfrbpq): a flop with no reset
+       net gets a tie-high cell on RESET_B, one per flop (notes/FIT.md). *)
+    let spec_rst = Reg_spec.create ~clock:clk ~reset:~:(i.rst_n) () in
     let rst_s =
-      reg spec_nc ~enable:vdd (reg spec_nc ~enable:vdd i.rst_n -- "rst_s1") -- "rst_s2"
+      reg spec_rst ~enable:vdd (reg spec_rst ~enable:vdd vdd -- "rst_s1") -- "rst_s2"
     in
     let clear = ~:rst_s in
-    let spec = Reg_spec.create ~clock:clk ~clear () in
+    let spec = Reg_spec.create ~clock:clk ~reset:clear () in
     let r ?(enable = vdd) n d = reg spec ~enable d -- n in
     (* host *)
     let rd_data = wire 16

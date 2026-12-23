@@ -39,7 +39,7 @@ module O = struct
 end
 
 let create _scope (i : _ I.t) =
-  let spec = Reg_spec.create ~clock:i.clk ~clear:i.clear () in
+  let spec = Reg_spec.create ~clock:i.clk ~reset:i.clear () in
   let r ?(enable = vdd) n d = reg spec ~enable d -- n in
   let sync n x = r (n ^ "_s2") (r (n ^ "_s1") x) in
   let sck = sync "sck" i.sck in

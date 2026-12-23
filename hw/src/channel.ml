@@ -40,7 +40,7 @@ module Make (C : Config.S) = struct
     [@@deriving hardcaml]
   end
 
-  let fifo ~spec ~spec_nc ~name ~push_when_popping ~push ~pop ~din =
+  let fifo ~spec ~name ~push_when_popping ~push ~pop ~din =
     let d = C.fifo_depth in
     let ab = Layout.clog2 d in
     let wp = wire ab
@@ -52,7 +52,7 @@ module Make (C : Config.S) = struct
     let do_push = push &: (if push_when_popping then ~:full |: do_pop else ~:full) in
     let mem =
       List.init d ~f:(fun j ->
-        reg spec_nc ~enable:(do_push &: (wp ==:. j)) din
+        reg spec ~enable:(do_push &: (wp ==:. j)) din
         -- Printf.sprintf "%s_mem%d" name j)
     in
     (* named for the formal probes (formal/probes.map ch_tx_head) *)
@@ -69,8 +69,7 @@ module Make (C : Config.S) = struct
   ;;
 
   let create _scope (i : _ I.t) =
-    let spec = Reg_spec.create ~clock:i.clk ~clear:i.clear () in
-    let spec_nc = Reg_spec.create ~clock:i.clk () in
+    let spec = Reg_spec.create ~clock:i.clk ~reset:i.clear () in
     let cfg = reg spec ~enable:i.cfg_we i.host_data.:[4, 0] -- "cfg" in
     let msb = cfg.:(4) in
     let inb = mux cfg.:[3, 0] (Util.bits_lsb i.lvl) in
@@ -81,10 +80,10 @@ module Make (C : Config.S) = struct
     and shift = op Layout.Enc.da_shift
     and push = op Layout.Enc.da_push in
     let tx_empty, tx_full, tx_head =
-      fifo ~spec ~spec_nc ~name:"tx" ~push_when_popping:true ~push:i.tx_push ~pop:load ~din:i.host_data.:[7, 0]
+      fifo ~spec ~name:"tx" ~push_when_popping:true ~push:i.tx_push ~pop:load ~din:i.host_data.:[7, 0]
     in
     let rx_empty, rx_full, rx_head =
-      fifo ~spec ~spec_nc ~name:"rx" ~push_when_popping:false ~push ~pop:i.rx_pop ~din:sh
+      fifo ~spec ~name:"rx" ~push_when_popping:false ~push ~pop:i.rx_pop ~din:sh
     in
     let shifted = mux2 msb (concat_msb [ sh.:[6, 0]; inb ]) (concat_msb [ inb; sh.:[7, 1] ]) in
     let sh_next =

@@ -28,7 +28,7 @@ CTRL_RUN, CTRL_STEP, CTRL_HALT, CTRL_CLR = 1, 2, 4, 8
 # SPEC 1.5 features
 STATUS_BREAK = 8                         # STATUS bit 3: breakpoint hit (sticky)
 CHAN_BRIDGE = 0x20                       # D_CFG bit 5: PUSH feeds partner k^1's TX FIFO
-FI_VALID = 0x8000                        # FAULT_INFO: bit 15 valid
+FI_VALID = 0x8000                        # FAULT_INFO: bit 15 valid, 7..0 place / pin / channel
 FI_OVERFLOW, FI_PINCLASH, FI_OVERRUN = 0x1000, 0x2000, 0x4000   # bits 14..12 kind
 
 

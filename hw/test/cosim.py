@@ -21,6 +21,7 @@ all four agree on every clock (pncheck: no PINCLASH / OVERFLOW on these).
 """
 import os
 import random
+from dataclasses import replace
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,9 @@ from petri.model import Model  # noqa: E402
 # must equal hw/src/config.ml Small
 SMALL = Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=4, name="small")
 CONFIGS = dict(PRESETS, small=SMALL, **{"small-lean": lean_of(SMALL)})
+# latch config (Config.latch_cfg) is a storage choice only: same model
+for _n in ("small", "small-lean"):
+    CONFIGS[_n + "-latch"] = replace(CONFIGS[_n], name=_n + "-latch")
 CFG = SMALL
 EXE = os.path.join(ROOT, "hw", "_build", "default", "test", "cosim_rtl.exe")
 

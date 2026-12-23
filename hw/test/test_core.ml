@@ -4,8 +4,6 @@
 
 open! Base
 open Petrichip
-module T = Petrichip_tb.Tb.Make (Config.Small)
-open T
 
 let failures = ref 0
 
@@ -25,11 +23,15 @@ let eq name got want =
   else Stdio.printf "ok   %s\n" name
 ;;
 
+module Tests (Cfg : Config.S) = struct
+module T = Petrichip_tb.Tb.Make (Cfg)
+open T
+
 let test_id () =
   let t = create () in
   eq "id" (read t A.id) A.id_value;
-  eq "size places" (read t A.size_places) Config.Small.places;
-  eq "size rows" (read t A.size_rows) Config.Small.rows;
+  eq "size places" (read t A.size_places) Cfg.places;
+  eq "size rows" (read t A.size_rows) Cfg.rows;
   eq "size words" (read t A.size_words) L.words;
   eq "mark after reset" (mark t) 0;
   eq "ctrl after reset" (read t A.ctrl) 0
@@ -286,7 +288,7 @@ let test_counter_guard_and_load_guard () =
   eq "counter: value" (read t (A.counter 1)) 0
 ;;
 
-let () =
+let all () =
   test_id ();
   test_readback ();
   test_immediate ();
@@ -300,7 +302,18 @@ let () =
   test_latency ();
   test_uart_tx ();
   test_fifo_roundtrip ();
-  test_counter_guard_and_load_guard ();
+  test_counter_guard_and_load_guard ()
+;;
+end
+
+module Flop = Tests (Config.Small)
+module Latch = Tests (Config.Latch (Config.Small))
+
+let () =
+  Stdio.printf "== small (flop config)\n";
+  Flop.all ();
+  Stdio.printf "== small-latch (latch config)\n";
+  Latch.all ();
   (* the default build elaborates *)
   (let scope = Hardcaml.Scope.create ~flatten_design:true () in
    let module C =

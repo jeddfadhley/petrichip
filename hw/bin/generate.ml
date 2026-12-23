@@ -9,11 +9,13 @@ open! Base
 open Hardcaml
 open Petrichip
 
-let verilog create =
+let verilog ?(latch_cfg = false) create =
   let scope = Scope.create ~flatten_design:false () in
   let module C = Circuit.With_interface (Petrichip_core.I) (Petrichip_core.O) in
   let circuit = C.create_exn ~name:"petrichip_core" (create scope) in
-  Rtl.print ~database:(Scope.circuit_database scope) Verilog circuit
+  Rtl.print ~database:(Scope.circuit_database scope) Verilog circuit;
+  (* the hand-written latch module the config instances refer to *)
+  if latch_cfg then Stdio.print_string Cfg_latch.verilog
 ;;
 
 let () =
@@ -36,12 +38,12 @@ let () =
        if String.equal mode "-config"
        then (
          let module M = Petrichip_core.Make (P) in
-         verilog M.create)
+         verilog ~latch_cfg:P.latch_cfg M.create)
        else (
          let module L = Layout.Make (P) in
          Stdio.print_string (L.json ())))
   | [| _; "-small" |] ->
     let module M = Petrichip_core.Make (Config.Small) in
-    verilog M.create
-  | _ -> verilog Petrichip_core.create
+    verilog ~latch_cfg:Config.Small.latch_cfg M.create
+  | _ -> verilog ~latch_cfg:Config.Default.latch_cfg Petrichip_core.create
 ;;

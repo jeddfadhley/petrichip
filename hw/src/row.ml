@@ -103,7 +103,7 @@ module Make (C : Config.S) = struct
        below DELAY, else clears (also when ready, and if the host lowered
        DELAY below it). Ages only move on an engine clock (adv). *)
     let create _scope (i : _ I.t) =
-      let spec = Reg_spec.create ~clock:i.clk ~clear:i.clear () in
+      let spec = Reg_spec.create ~clock:i.clk ~reset:i.clear () in
       let en =
         enabled
           ~cfg:i.cfg

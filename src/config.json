@@ -3,7 +3,17 @@
   "//": "PDN-pitch and routing-repair additions removed). Revisit once the core synthesises.",
 
   "//": "PL_TARGET_DENSITY_PCT - increase if Global Placement fails with GPL-0302.",
+  "//": "Lane Q (notes/FIT.md): the fit presets synthesise to 44-53% of the core; 60 spreads them",
+  "//": "a little (Chronium routed at 55 with its cells at ~53%, not at 60 or 65).",
   "PL_TARGET_DENSITY_PCT": 60,
+
+  "//": "Area-oriented synthesis. LibreLane's default DELAY 4 buffered the spec-lean core with",
+  "//": "56,500 buffers (554k um2, run 51216238778: GPL-0301 at 138%); Chronium routes with AREA 0.",
+  "SYNTH_STRATEGY": "AREA 0",
+
+  "//": "Chronium's routing settings for this PDK (less pessimistic layer derating).",
+  "GRT_ADJUSTMENT": 0.10,
+  "GRT_LAYER_ADJUSTMENTS": [0, 0.35, 0.10, 0.10, 0],
 
   "//": "CLOCK_PERIOD in ns: 20 ns == 50 MHz (info.yaml clock_hz).",
   "CLOCK_PERIOD": 20,

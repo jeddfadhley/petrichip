@@ -7,17 +7,22 @@ that file is missing, and then the readback test fails, as it should.
 Register addresses come from sw/petri/config.py (SPEC preset, SPEC.md 1.4).
 """
 
+import os
+
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
 
 from petri import SPEC
-from petri.config import regmap
+from petri.config import regmap, row_fields
 from petri_host import CS_BIT, CocotbSpi
 
 REGS = regmap(SPEC)
 SCRATCH = REGS["PIN_OUT"]   # 0x09: plain read/write register (0x01 is CTRL)
 CLK_NS = 20                 # 50 MHz
+# rows in the build under test (a fit preset can have fewer than SPEC; the
+# register map only depends on places, counters and channels)
+ROWS = int(os.environ.get("PETRI_ROWS", SPEC.rows))
 
 
 async def start(dut):
@@ -48,3 +53,26 @@ async def test_spi_write_readback(dut):
     for value in (0xA55A, 0x1234, 0x0000):
         await spi.write(SCRATCH, value)
         assert await spi.read(SCRATCH) == value
+
+
+@cocotb.test()
+async def test_row_program(dut):
+    """Every row loaded over ROW_DATA (row 0: p0 -> p1, row 1: p1 -> p2, the
+    rest empty), p0 marked, RUN: the token ends in p2 and FIRED shows rows 0
+    and 1. Exercises the row config store (flops, or latches with latch_cfg)."""
+    spi = await start(dut)
+    f = row_fields(SPEC)
+    n = SPEC.row_words
+
+    def row(src, dst):
+        v = ((1 << src) << f["IN"][0]) | ((1 << dst) << f["OUT"][0])
+        return [(v >> (16 * w)) & 0xFFFF for w in range(n)]
+
+    await spi.write(REGS["ROW_SEL"], 0)
+    await spi.write(REGS["ROW_DATA"], *(row(0, 1) + row(1, 2) + [0] * (n * (ROWS - 2))))
+    await spi.write(REGS["MARK"], 1)
+    await spi.write(REGS["CTRL"], 1)
+    await ClockCycles(dut.clk, 20)
+    await spi.write(REGS["CTRL"], 0)
+    assert await spi.read(REGS["MARK"]) == 4
+    assert await spi.read(REGS["FIRED"]) & 3 == 3

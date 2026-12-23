@@ -42,6 +42,8 @@ module Make (Cfg : Config.S) = struct
   let pins_oe t = Bits.to_int !(t.o.pins_oe)
 
   let create ?config () =
+    (* Cyclesim cannot run the config latch instances: use their model *)
+    Cfg_latch.model := true;
     let scope = Scope.create ~flatten_design:true () in
     let sim = Sim.create ?config (Core.create scope) in
     let t = { sim; i = Cyclesim.inputs sim; o = Cyclesim.outputs sim; cycles = 0; log = []; on_cycle = (fun () -> ()) } in

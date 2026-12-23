@@ -16,6 +16,11 @@ module type S = sig
   (* SPEC 1.3b: pins take the OR of every acting slot's code instead of the
      lowest slot's action, and two producers into one place are not flagged.
      Identical to the full chip on every net pncheck accepts. *)
+
+  val latch_cfg : bool
+  (* Row config (rows and DELAYs) in latches instead of flops (cfg_latch.ml):
+     about 36 um2 less per bit (notes/AREA.md, notes/FIT.md). Same
+     behaviour; the host interface is unchanged. *)
 end
 
 (* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
@@ -29,6 +34,7 @@ module Default : S = struct
   let fifo_depth = 8
   let row_readback = false
   let lean = false
+  let latch_cfg = false
 end
 
 (* Small build used by the fast Cyclesim tests. *)
@@ -41,6 +47,7 @@ module Small : S = struct
   let fifo_depth = 4
   let row_readback = true
   let lean = false
+  let latch_cfg = false
 end
 
 (* Named size presets for `generate.exe -config NAME` (CI builds one GDS per
@@ -56,6 +63,7 @@ module Mid : S = struct
   let fifo_depth = 8
   let row_readback = false
   let lean = false
+  let latch_cfg = false
 end
 
 module Big : S = struct
@@ -67,6 +75,7 @@ module Big : S = struct
   let fifo_depth = 8
   let row_readback = false
   let lean = false
+  let latch_cfg = false
 end
 
 (* The lean variant of a preset: same sizes, SPEC 1.3b rules. *)
@@ -74,6 +83,37 @@ module Lean (X : S) : S = struct
   include X
 
   let lean = true
+end
+
+(* The latch-config variant of a preset. *)
+module Latch (X : S) : S = struct
+  include X
+
+  let latch_cfg = true
+end
+
+(* Presets sized to fit the 8x4 core with latch config and the lean pin rule
+   (notes/AREA.md ladder, notes/FIT.md): default P32 R44 T28, stretch at the
+   SPEC sizes, safe P32 R40 T24. *)
+module Fit_default : S = struct
+  let places = 32
+  let rows = 44
+  let timed = 28
+  let counters = 4
+  let channels = 2
+  let fifo_depth = 8
+  let row_readback = false
+  let lean = true
+  let latch_cfg = true
+end
+
+module Fit_stretch : S = Latch (Lean (Spec))
+
+module Fit_safe : S = struct
+  include Fit_default
+
+  let rows = 40
+  let timed = 24
 end
 
 module Spec_lean = Lean (Spec)
@@ -91,5 +131,10 @@ let presets : (string * (module S)) list =
   ; "mid-lean", (module Mid_lean)
   ; "big-lean", (module Big_lean)
   ; "small-lean", (module Small_lean)
+  ; "small-latch", (module Latch (Small))
+  ; "small-lean-latch", (module Latch (Small_lean))
+  ; "fit-default", (module Fit_default)
+  ; "fit-stretch", (module Fit_stretch)
+  ; "fit-safe", (module Fit_safe)
   ]
 ;;

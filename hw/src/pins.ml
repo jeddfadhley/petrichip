@@ -36,7 +36,7 @@ module Make (C : Config.S) = struct
   end
 
   let create _scope (i : _ I.t) =
-    let spec = Reg_spec.create ~clock:i.clk ~clear:i.clear () in
+    let spec = Reg_spec.create ~clock:i.clk ~reset:i.clear () in
     let out_r = wire 16
     and oe_r = wire 16 in
     let slots =

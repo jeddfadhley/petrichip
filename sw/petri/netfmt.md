@@ -230,7 +230,7 @@ switch is on:
 
 | Name | Words | Read | Write |
 |---|---|---|---|
-| FAULT_INFO | 1 | bit 15 valid, 14..12 kinds (`FI_OVERRUN`, `FI_PINCLASH`, `FI_OVERFLOW`), 7..0 row | - (CLR_FAULT clears) |
+| FAULT_INFO | 1 | bit 15 valid, 14..12 kinds (`FI_OVERRUN`, `FI_PINCLASH`, `FI_OVERFLOW`), 7..0 where: lowest overflowing place, else clashing pin, else overrun channel | - (CLR_FAULT clears) |
 | BP_PLACE | ceil(P/16) | mask | mask |
 | BP_ROW | ceil(R/16) | mask | mask |
 
