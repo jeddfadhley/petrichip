@@ -1,0 +1,71 @@
+# Timing closure (lane T, 23 Dec)
+
+## 1. What the first routed layout showed
+
+Run 51225904033, config fit-safe (P32 R40 T24, lean, latch config), CLOCK_PERIOD 20 (50 MHz). Route DRC, Magic DRC, LVS and antenna all clean, hold OK. Setup failed at the slow corner only.
+
+| Corner (post-route STA) | Setup WNS | Path | Max frequency |
+|---|---|---|---|
+| nom_slow_1p08V_125C | -9.81 ns (TNS -3350, 407 endpoints) | 29.8 ns | 33.5 MHz |
+| nom_typ_1p20V_25C | +1.20 ns | 18.8 ns | 53.2 MHz |
+| nom_fast_1p32V_m40C | +7.59 ns | 12.4 ns | 80.6 MHz |
+
+Also 205 max-slew violations (slow) and 39 max-cap violations (every corner). Pre-PnR STA on the synthesised netlist was -11.8 ns slow, with 9,052 slew violations.
+
+**Worst path** (-9.81 ns): `chan0.tx_count` → `tx_empty` (NOR4, driving all 40 rows) → row enable (LOAD guard / data guard) → ready → **conflict chain** (prefix OR of lower ready rows, a linear NAND4/NOR4 chain of about 10 levels) → fire → **channel-op priority chain** (lowest firing row wins: about 20 alternating A21OI/O21AI levels) → `do_pop` / `do_push` → FIFO count and memory. That is about 32 logic cells plus 23 repair buffers.
+
+The other violating endpoint groups follow the same pattern: counters (`count*`, through `cnt_zero` → counter guard and the counter-action priority chain), pins (`pin_out_q`, -6.2 ns, the 80-slot clash fold) and row ages (-5.4 ns). Start points: `chan*.tx_count` (220 endpoints) and `row*.age` (187).
+
+**Diagnosis.** It is the step logic: enable → ready → lowest-wins resolution → actions. The SPI loader is not on any violating path. Neither are the pins' synchronisers or the config latches.
+
+Two causes stack:
+
+1. **Linear chains in the RTL.** Hardcaml's `reduce` and `List.fold` build left-fold chains, and SYNTH_STRATEGY "AREA 0" keeps them. These are the conflict prefix OR (40 deep), consumed/produced (40-deep OR), `Util.first_hit` (a 40- or 80-deep mux chain, used for counters, channels, pins and FAULT_INFO) and the PINCLASH fold.
+2. **Repair too weak for routed wires at the slow corner.** The post-CTS resizer reached -0.31 ns on its own wire estimates. After routing the same netlist was -9.8 ns: weak cells (nand4_1, nor4_2) drove long wires with 1.9-4.5 ns slews. The resolved config had PNR_CORNERS unset, no LAYERS_RC, no MAX_TRANSITION, MAX_FANOUT 10, no post-GRT timing repair and no timing-driven placement. This is the same failure Chronium hit (score src/config.json "v5-speed": -1.99 ns on estimates, -6.78 ns routed).
+
+## 2. Fix (semantics unchanged)
+
+RTL (hw/src). Every change computes the same function with log depth instead of linear depth:
+
+- `Util.first_hit`: a balanced tree. `(h1,p1)` before `(h2,p2)` gives `(h1|h2, h1 ? p1 : p2)`, so lowest index still wins. Used by counters, channels, full-rules pins and FAULT_INFO.
+- `Step`: the lower-row claim OR is an exclusive Brent-Kung parallel prefix (`Util.prefix_or_excl`) over the per-row claim vectors `IN & ready`. That is the same value the linear accumulation gave, so a blocked row still blocks. Consumed and produced are OR trees. The full-rules two-producer check is one "at least two" tree (`Util.any_multi`). It flags exactly the places where two or more firing rows produce, which is what the OR of the old per-row `both` vectors gave.
+- `Pins`: PINCLASH per pin is the "at least two acting slots" tree. The OR over pins is a tree.
+- `Row.enabled`: the AND of the ten terms is a tree.
+
+The probe names that formal and cosim use (`petrichip_step.ready`, `fire`, `row*.age`, `pin_out_q`) are unchanged.
+
+LibreLane (src/config.json, shared by every ci config): Chronium's v5-speed repair recipe. That means PNR_CORNERS [nom_slow], LAYERS_RC (1.7-2.3x the tech LEF caps), MAX_TRANSITION 0.75, MAX_FANOUT 8, wire-length repeaters at 500 um, slew margin 30%, post-GRT design repair and timing repair, timing-driven placement, setup margin 1.0 / 0.5 ns, hold margin 0.20 / 0.10 ns (covers the fast corner) and TIMING_VIOLATION_CORNERS "*". CLOCK_PERIOD stays 20.
+
+## 3. Pre-layout measurement (local)
+
+There is no OpenSTA on the Mac, so the measurement is Yosys plus ABC `stime` with the IHP **slow** liberty (sg13cmos5l_stdcell_slow_1p08V_125C). The flow is the same as sizing/synth_rtl.sh (latch_map, dfflibmap). The "raw" column is after area mapping (map -B 0.9). The "sized" column is after `buffer -p; upsize; dnsize`, which stands in for the PnR repair. There is no wire load, so these figures measure logic depth only. The routed baseline came out at 2.3x the sized figure. Script: ~/xj-trees/lane-t-work/scripts/sta_abc.sh.
+
+| Config | Raw path, before → after | Sized path, before → after | Cell area (um2), before → after |
+|---|---|---|---|
+| fit-safe | 20.2 → 14.0 ns | 13.0 → 8.0 ns | 549,261 → 564,471 (+2.8%) |
+| fit-default | 20.6 → 15.0 ns | 12.8 → 8.1 ns | 605,881 → 623,878 (+3.0%) |
+
+The critical path is now `count*` → `cnt_zero` → counter guard → ready → prefix → fire → counter-action tree → count. Before the change it began at `step_pending` / `adv` (fan-out 140, unbuffered) and ran through the same chains. The same 2.3x ratio would put the routed fit-safe path at about 18.5 ns, before the better repair settings are counted. So 50 MHz at the slow corner is plausible but not certain. Typical (53 MHz before) and fast already pass.
+
+## 4. If 50 MHz still fails at the slow corner
+
+- **(a) Lower the clock.** This changes only clock_hz and CLOCK_PERIOD; the RTL stays as it is. 33 MHz (30.3 ns) already passed on the old layout (path 29.8 ns, too little margin to sign off). 40 MHz (25 ns) should pass with this fix. 25 MHz is safe. Every engine time scales by 50/f, because one engine clock is one row-delay tick:
+  - Pin-to-pin latency of 3 clocks becomes 75 ns at 40 MHz and 120 ns at 25 MHz.
+  - Input pulses shorter than about one clock can be missed (20 → 25 → 40 ns).
+  - Bit-time resolution coarsens. WS2812 (0.4/0.8 us ±150 ns) still fits at 25 MHz, with 40 ns steps.
+  - The fastest controller SPI SCK (about clk/4) drops from 12.5 MHz to 10 or 6.25 MHz.
+  - The host SPI limit of clk/8 drops from 6.25 MHz to 5 or 3.1 MHz, so a full load takes 2.8 or 4.4 ms.
+  - UART up to 1 Mbaud and I2C at 400 kHz / 1 MHz are unaffected. Row DELAY values in nets/ must be recomputed for the new clock_hz; that is the assembler's job.
+- **(b) Pipelined step.** Register the ready vector, so the engine evaluates enable/ready on one clock and resolves and fires on the next, with adv every second clock. This changes observable timing: a row fires on its (DELAY+1)th consecutive enabled *engine step*, and an engine step is 2 clocks. Pin sampling stays at the full clock, but pin-to-pin latency becomes 4-5 clocks. A one-clock pipeline that kept adv every clock would fire rows on a stale marking (double consumption), which breaks maximal-step semantics. So (b) amounts to a half-rate engine with a faster pin sampler: more RTL and a spec change for little gain over (a).
+
+**Recommendation.** Run the layout with this commit at 50 MHz. If the slow corner still fails, prefer (a) at 40 MHz over (b). It is one config line, and SPEC 1.3 semantics stay exact in clocks.
+
+## 5. Checks on this change
+
+All pass:
+
+- `dune test` (test_core, test_features).
+- cosim, 0 mismatching cases in every run: small (300 cases), small-lean-latch (300), small-feat-lean (300), small-feat (300, full rules: the two-producer tree).
+- cocotb (3/3, including test_row_program).
+- `formal/run.sh small`.
+- ci/regen.sh regenerated every ci/configs core. The Verilog is no longer byte-identical to before.
