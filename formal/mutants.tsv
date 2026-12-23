@@ -16,7 +16,7 @@ mark_stuck      | mark      | 0           | const1 | p_mark
 ovf_not_sticky  | faults    | 0           | const0 | p_flt
 run_forced      | ctrl_run  | 0           | const1 | p_ctrl
 sync_skip       | pin_s     | 0           | inv    | p_sync
-pin_stuck       | pin_out   | 0           | const0 | p_pins p_pin_port
+pin_stuck       | =pins_out | 0           | const0 | p_pins p_pin_port
 counter_stuck   | cnt_val   | 0           | const0 | p_cnt
 reload_lost     | cnt_rld   | 0           | const0 | p_rld
 tx_count        | ch_tx_n   | 0           | const0 | p_ch_fifo

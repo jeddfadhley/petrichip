@@ -1,0 +1,41 @@
+# UART RX -> SPI controller through the channel bridge (SPEC 1.5, feat preset).
+# D0 is bridged: the receiver's `push D0` writes the byte into D1's TX FIFO,
+# not D0's RX FIFO. The SPI controller pops D1 with `load D1` as soon as a
+# byte is there, so bytes go from the UART pin to the SPI pins with no host
+# traffic at all. The TX FIFO between the two nets is a counting place.
+# Byte order on the wire: UART LSB first in, SPI MSB first out (the byte's
+# value is kept). The SPI side must drain faster than the UART fills (a byte
+# takes 16H + 2 clocks on SPI, 10B on UART); if it does not, the push into a
+# full FIFO is dropped and D0's overrun flag (and FAULT_INFO) records it.
+const B = 434
+const H = 8
+pin URX = 9
+pin SCK = 10 low
+pin MOSI = 11 low
+pin CS_N = 12 high
+pin MISO = 15
+chan D0 = 0 in URX lsb bridge
+chan D1 = 1 in MISO msb
+
+net rx
+place IDLE* START BITS STOPW FRAME_ERR
+counter n = 0 reload 8
+IDLE  -> START  when URX fall
+START -> BITS   when URX low after B/2-1 do reload n
+START -> IDLE   when URX high
+BITS  -> BITS   when n != 0 after B-1 do shift D0, dec n
+BITS  -> STOPW  when n == 0 after B-1
+STOPW -> IDLE   when URX high do push D0
+STOPW -> IDLE FRAME_ERR when URX low, not FRAME_ERR
+STOPW -> IDLE   when URX low, FRAME_ERR
+
+net spi
+place IDLE* SETUP LO HI DONE
+counter m = 1 reload 8
+IDLE  -> SETUP  do load D1, CS_N low, reload m
+SETUP -> LO     do MOSI data D1
+LO    -> HI     after H-1 do SCK high, shift D1, dec m
+HI    -> LO     when m != 0 after H-1 do SCK low, MOSI data D1
+HI    -> DONE   when m == 0 after H-1 do SCK low
+DONE  -> SETUP  do load D1, reload m
+DONE  -> IDLE   when D1 empty do CS_N high

@@ -2,8 +2,10 @@
  * left to right from the initially marked places. Back arcs (loops) are
  * left out of the layering and drawn as curves under the nodes. Long chains
  * wrap into bands so a 30-layer net stays readable.
- * Positions are keyed "p:NAME" and "t:KEY" (KEY = row name, else #index),
- * which is also the saved-positions sidecar format.
+ * Positions are keyed "p:NAME" and "t:KEY" (KEY = row key from pn.js: the
+ * row name, "#2" added to repeats), which is also the saved-positions sidecar
+ * format. layoutGroups() lays out each `net` section on its own band, so a
+ * linked net (four.pn) reads as one protocol per band.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -13,7 +15,7 @@
 
   const GX = 104, GY = 92, MAX_LAYERS = 14, PAD = 56;
 
-  const rowKey = (r) => (r.name ? r.name : '#' + r.index);
+  const rowKey = (r) => r.key || r.name || '#' + r.slot;
 
   function layout(net) {
     const nP = net.places.length, nR = net.rows.length;
@@ -111,5 +113,40 @@
     return out;
   }
 
-  return { layout, merge, rowKey };
+  /* One band per net section; returns {pos, bands: [{group, y0, y1, x0, x1}]}.
+   * A global place joins the band of the first section whose rows use it. */
+  function layoutGroups(net) {
+    const home = net.places.map((_, i) => net.placeGroup[i] || '');
+    for (let i = 0; i < home.length; i++) {
+      if (home[i]) continue;
+      const r = net.rows.find((row) => row.group && (row.in.includes(i) || row.out.includes(i)));
+      if (r) home[i] = r.group;
+    }
+    const groups = net.groups.filter((g) => home.includes(g) || net.rows.some((r) => r.group === g));
+    if (groups.length <= 1) return { pos: layout(net), bands: [] };
+    const pos = {}, bands = [];
+    let y = 0;
+    for (const g of groups) {
+      const pIx = [], map = new Map();
+      home.forEach((h, i) => { if (h === g) { map.set(i, pIx.length); pIx.push(i); } });
+      const rows = net.rows.filter((r) => r.group === g);
+      const sub = {
+        places: pIx.map((i) => net.places[i]), init: pIx.map((i) => net.init[i]),
+        rows: rows.map((r) => Object.assign({}, r, {
+          in: r.in.filter((p) => map.has(p)).map((p) => map.get(p)),
+          out: r.out.filter((p) => map.has(p)).map((p) => map.get(p)) })),
+      };
+      const xy = layout(sub);
+      const ys = Object.values(xy).map((v) => v[1]), xs = Object.values(xy).map((v) => v[0]);
+      if (!ys.length) continue;
+      const lo = Math.min(...ys), hi = Math.max(...ys);
+      const dy = y + PAD - lo + 24;
+      for (const k in xy) pos[k] = [xy[k][0], xy[k][1] + dy];
+      bands.push({ group: g, y0: y + 8, y1: hi + dy + 40, x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40 });
+      y = hi + dy + 56;
+    }
+    return { pos, bands };
+  }
+
+  return { layout, layoutGroups, merge, rowKey };
 });

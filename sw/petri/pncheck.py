@@ -90,7 +90,7 @@ PIN_ACTIONS = ("high", "low", "toggle", "data", "release", "od_data")
 DATA_GUARDS = ("one", "zero", "tx_empty")
 DATA_ACTIONS = ("load", "shift", "push")
 COUNTER_GUARDS = ("zero", "nonzero")
-COUNTER_ACTIONS = ("reload", "dec")
+COUNTER_ACTIONS = ("reload", "dec", "inc")   # inc: SPEC 1.5 ctr_inc
 
 
 @dataclass
@@ -173,7 +173,7 @@ _PG = {1: "high", 2: "low", 3: "rise", 4: "fall"}
 _PA = {1: "high", 2: "low", 3: "toggle", 4: "data", 5: "release", 6: "od_data"}
 _CG = {1: "zero", 2: "nonzero"}
 _DG = {1: "one", 2: "zero", 3: "tx_empty"}
-_CA = {1: "reload", 2: "dec"}
+_CA = {1: "reload", 2: "dec", 3: "inc"}
 _DA = {1: "load", 2: "shift", 3: "push"}
 
 
@@ -231,6 +231,8 @@ def from_image(words, cfg, symbols=None, mutex=(), home=None, terminal=(), name=
                    for i in (0, 1) if val(bits, f"PA{i}_MODE"))
         cg = val(bits, "CG_MODE")
         ca = val(bits, "CA_MODE")
+        if ca == 3 and not cfg.ctr_inc:
+            ca = 0                         # mode 3 is no action without INC
         dg = val(bits, "DG_MODE")
         da = val(bits, "DA_MODE")
         rows.append(Row(
@@ -512,6 +514,8 @@ class Checker:
     def _ctr(self, v, ci, act):
         if v is None:
             return None
+        if act == "inc":
+            return (v + 1) & self.cn.cmax
         if act == "reload":
             return int(self.cn.reload[ci]) & self.cn.cmax
         if v == 0:

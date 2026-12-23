@@ -54,7 +54,14 @@ let main path =
   let cfgs = take Cfg.channels in
   let pin_out = next () in
   let pin_oe = next () in
-  let tx = List.init Cfg.channels ~f:(fun _ -> take (next ())) in
+  let tx =
+    let acc = ref [] in
+    for _ = 1 to Cfg.channels do
+      let n = next () in
+      acc := take n :: !acc
+    done;
+    List.rev !acc
+  in
   let pins = take (n + 1) in
   let t = create ~config:Cyclesim.Config.trace_all () in
   set_pins t (List.hd_exn pins);

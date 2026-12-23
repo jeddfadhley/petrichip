@@ -1,36 +1,48 @@
-# Probe map: how petri_props.sv sees inside petrichip_core.
-# probe       width (cfg params)   design wire(s) after `flatten`
-#   name        one wire of that width
-#   name%d*N    N wires name0..name(N-1) (each width/N), index 0 = LSB
-# Identity names below are what formal/selftest/petrichip_core_ref.v uses;
-# lane D: change the right-hand column to the Hardcaml names (QUESTIONS-E Q2).
-run_en        1             run_en
-ctrl_run      1             ctrl_run
+# Probe map for the REAL core: hw/ Hardcaml -> src/petrichip_core.v,
+# ci/configs/*/petrichip_core.v, `generate.exe -small`. Probe semantics are
+# at the top of petri_props.sv; the self-test core uses probes_ref.map.
+#
+# Right-hand column (gen_wrap.py load_map): design wire names after yosys
+# `flatten`, so a wire inside a kept submodule is INSTANCE.NAME (row3.age,
+# chan0.tx_count, petrichip_regs.cfg5). PARTS is a comma list, LSB first,
+# of WIRE[:WIDTH][@COND]; WIRE 0 or a false COND gives zeros; PARTS*N
+# repeats it for i = 0..N-1 with %d = i. Every name here is either a
+# Hardcaml `--` name or a hierarchy port name; none needs an extra port.
+#
+# rst_n: the properties see the core's synchronised reset (rst_s2: the
+# chip clears on ~rst_s2), so the two-flop reset synchroniser itself is
+# not checked.
+# probe       width         design wire(s)
+rst_n         1             rst_s2
+run_en        1             adv
+ctrl_run      1             run
 step_pending  1             step_pending
-hof           1             hof
-mark          P             mark
-cfg_row       R*RB          cfg_row
-age           T*DW          age
-enabled       R             enabled
-ready         R             ready
-fire          R             fire
+hof           1             halt_on_fault
+mark          P             marking
+cfg_row       R*RB          petrichip_regs.cfg%d:CFGB,0:O_DELAY-CFGB,petrichip_regs.delay%d:W_DELAY@i<T*R
+age           T*DW          row%d.age*T
+enabled       R             row%d.enabled*R
+ready         R             petrichip_step.ready
+fire          R             petrichip_step.fire
 fired         R             fired
-pin_s         16            pin_s
-pin_p         16            pin_p
-pin_out       16            pin_out
-pin_oe        16            pin_oe
-cnt_val       NC*CW         cnt_val
-cnt_rld       NC*CW         cnt_rld
-ch_sr         K*W           ch_sr
-ch_tx_head    K*W           ch_tx_head
-ch_cfg        K*5           ch_cfg
-ch_tx_n       K*NB          ch_tx_n
-ch_rx_n       K*NB          ch_rx_n
-ch_ovr        K             ch_ovr
-faults        2             faults
-reg_we        1             reg_we
-reg_re        1             reg_re
-reg_addr      7             reg_addr
-reg_wdata     16            reg_wdata
-row_sel       16            row_sel
-row_ptr       RPB           row_ptr
+pin_s         16            pin_lvl
+pin_p         16            pin_prev
+pin_out       16            petrichip_pins.pin_out_q
+pin_oe        16            petrichip_pins.pin_oe_q
+cnt_val       NC*CW         count%d*NC
+cnt_rld       NC*CW         reload%d*NC
+ch_sr         K*W           chan%d.shreg*K
+ch_tx_head    K*W           chan%d.tx_head*K
+ch_cfg        K*5           chan%d.cfg*K
+ch_tx_n       K*NB          chan%d.tx_count*K
+ch_rx_n       K*NB          chan%d.rx_count*K
+ch_ovr        K             chan%d.overrun_q*K
+faults        2             fault_overflow:1,fault_pinclash:1
+reg_we        1             petrichip_spi.wr
+reg_re        1             petrichip_spi.rd_done
+reg_addr      7             petrichip_spi.addr
+reg_wdata     16            petrichip_spi.wr_data
+rd_word       16            rd_word
+rd_valid      1             rd_rx_valid
+row_sel       SELB          petrichip_regs.rowsel
+row_ptr       RPB           petrichip_regs.wsel

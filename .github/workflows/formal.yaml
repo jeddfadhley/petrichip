@@ -1,47 +1,61 @@
-# PetriChip formal checks (formal/run.sh) with oss-cad-suite: flow self-test, BMC of the
-# full core, and mutant controls (each injected bug must be caught by its property).
-# The small-preset k-induction needs a core generated at formal/gen_cfg.py's small preset.
+# PetriChip formal checks (formal/run.sh, lane E) with oss-cad-suite. Every job <= 60 min.
+#   check/selftest  the flow on formal/selftest's core (tiny preset): BMC + k-induction
+#   check/full      BMC of src/petrichip_core.v (default preset)
+#   check/mid, big  BMC of ci/configs/{mid,big} (the -lean cores follow SPEC 1.3b: not checked)
+#   small           k-induction of hw `generate.exe -small` (Config.Small)
+#   mutant          one job per control in formal/mutants.tsv x {tiny self-test core, full = the real
+#                   Hardcaml core src/petrichip_core.v}
+# A real-core job whose core lacks a probe wire FAILS ("FAIL: probes not mapped",
+# exit 4): no silent skips.
 name: formal
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'formal/**', 'sw/petri/config.py', '.github/workflows/formal.yaml']
+    paths: ['src/**', 'hw/**', 'formal/**', 'sw/petri/config.py', '.github/workflows/formal.yaml']
   workflow_dispatch:
     inputs:
       full_depth:
         description: 'full-config BMC depth'
         type: string
         default: '8'
+      mut_depth:
+        description: 'mutant BMC depth'
+        type: string
+        default: '6'
 defaults:
   run:
     shell: bash
+env:
+  FULL_DEPTH: ${{ inputs.full_depth || '8' }}
+  MUT_DEPTH: ${{ inputs.mut_depth || '6' }}
 jobs:
-  formal:
+  ids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: l
+        run: echo "ids=$(formal/run.sh list-mutants --json)" >> "$GITHUB_OUTPUT"
+
+  check:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {check: selftest, minutes: 60}
-          - {check: full, minutes: 350}
-          - {check: mutants-full, minutes: 350}
+        check: [selftest, full, mid, big]
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.minutes }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
-      - name: formal/ present
-        run: test -x formal/run.sh || { echo "formal/ not committed yet"; exit 1; }
       - uses: YosysHQ/setup-oss-cad-suite@v3
-      - name: tools
-        run: yosys -V; command -v bitwuzla yosys-smtbmc
+      - run: yosys -V; command -v bitwuzla yosys-smtbmc
       - name: formal/run.sh ${{ matrix.check }}
         env:
-          FULL_DEPTH: ${{ inputs.full_depth || '8' }}
+          NOMUT: '1'
         run: |
           set -o pipefail
-          case "${{ matrix.check }}" in
-            mutants-full)  formal/run.sh mutants full ;;
-            *)             formal/run.sh ${{ matrix.check }} ;;
-          esac 2>&1 | tee formal-${{ matrix.check }}.log
+          formal/run.sh ${{ matrix.check }} 2>&1 | tee formal-${{ matrix.check }}.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -50,4 +64,62 @@ jobs:
             formal-${{ matrix.check }}.log
             formal/build/**/*.log
             formal/build/**/*.fail
+          if-no-files-found: warn
+
+  small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: OCaml 5.3.0 (opam cache)
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: '5.3.0'
+          dune-cache: true
+      - name: Hardcaml (versions as hw/VERSIONS)
+        timeout-minutes: 25
+        run: opam install -y dune.3.25.0 base.v0.17.3 stdio.v0.17.0 hardcaml.v0.17.1 ppx_hardcaml.v0.17.1 ppx_jane.v0.17.0
+      - name: generate.exe -small
+        run: |
+          mkdir -p formal/build
+          cd hw && opam exec -- dune build ./bin/generate.exe && opam exec -- ./_build/default/bin/generate.exe -small > ../formal/build/petrichip_core_small.v
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: formal/run.sh small
+        run: |
+          set -o pipefail
+          formal/run.sh small 2>&1 | tee formal-small.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: formal-small
+          path: |
+            formal-small.log
+            formal/build/**/*.log
+            formal/build/**/*.fail
+          if-no-files-found: warn
+
+  mutant:
+    needs: ids
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.ids.outputs.ids) }}
+        core: [tiny, full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: formal/run.sh mutant ${{ matrix.id }} ${{ matrix.core }}
+        run: |
+          set -o pipefail
+          formal/run.sh mutant ${{ matrix.id }} ${{ matrix.core }} 2>&1 | tee mutant.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mutant-${{ matrix.core }}-${{ matrix.id }}
+          path: |
+            mutant.log
+            formal/build/**/m_${{ matrix.id }}.*.log
+            formal/build/**/m_${{ matrix.id }}.fail
           if-no-files-found: warn

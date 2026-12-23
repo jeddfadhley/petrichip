@@ -55,7 +55,8 @@ module Make (C : Config.S) = struct
         reg spec_nc ~enable:(do_push &: (wp ==:. j)) din
         -- Printf.sprintf "%s_mem%d" name j)
     in
-    let head = mux2 empty (zero 8) (mux rp mem) in
+    (* named for the formal probes (formal/probes.map ch_tx_head) *)
+    let head = mux2 empty (zero 8) (mux rp mem) -- (name ^ "_head") in
     wp <== (reg spec ~enable:do_push (wp +:. 1) -- (name ^ "_wp"));
     rp <== (reg spec ~enable:do_pop (rp +:. 1) -- (name ^ "_rp"));
     cnt

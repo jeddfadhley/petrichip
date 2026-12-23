@@ -1,0 +1,78 @@
+# I2C protocol referee: listens to SCL and SDA (inputs only) and tracks the
+# legal sequence of a bus with 7-bit addressing, reads, writes and repeated
+# START. An illegal event drops a token on ERR and raises ALARM:
+#   start_mid   SDA falls while SCL is high inside a byte (a START mid-byte)
+#   sda_change  SDA rises while SCL is high inside a byte (data changed
+#               during SCL high; a STOP mid-byte looks the same)
+#   nack        NACK where ACK is required: the address byte, and every byte
+#               of a write. A NACK on a read data byte is legal (end of read)
+#   timeout     SCL held low for more than TO clocks, in any state
+# Inside a byte = from its first SCL fall to the SCL fall after its ACK. At
+# a byte boundary SCL high + SDA fall is a (repeated) START and SCL high +
+# SDA rise a STOP: both legal. After a byte error the referee hunts for the
+# next STOP. ERR is sticky: the host clears it (TOKEN_CLR), then ALARM drops.
+# Byte kind (exactly one marked inside a transaction): ADDRB address byte
+# before its R/W bit, RDA/WRA address byte of a read/write, RD/WR data.
+# n counts bits: reload 7 at bit 1's SCL rise, dec at bits 2-8, so in H
+# n == 0 means bit 8 (the R/W bit of an address byte).
+const TO = 1000
+net ref
+place IDLE* S BL BH L H AKL AKH HUNT ADDRB RDA WRA RD WR
+place E1 E2 ERR ALM ALQ* WD* WDF
+pin SCL = 12
+pin SDA = 13
+pin ALARM = 8 low
+counter n = 0 reload 7
+mutex {IDLE} {ADDRB RDA WRA RD WR}
+mutex {ADDRB} {RDA} {WRA} {RD} {WR}
+mutex {ERR} {ALQ}
+
+# START, boundaries, repeated START, STOP
+IDLE -> S ADDRB    when SDA fall, SCL high
+S    -> BL         when SCL fall
+S ADDRB -> IDLE    when SDA rise, SCL high
+BL   -> BH         when SCL rise do reload n
+BH   -> L          when SCL fall
+BH ADDRB -> S ADDRB when SDA fall, SCL high
+BH RD -> S ADDRB   when SDA fall, SCL high
+BH WR -> S ADDRB   when SDA fall, SCL high
+BH ADDRB -> IDLE   when SDA rise, SCL high
+BH RD -> IDLE      when SDA rise, SCL high
+BH WR -> IDLE      when SDA rise, SCL high
+
+# bits 2-8
+L    -> H          when SCL rise do dec n
+H    -> L          when SCL fall, n != 0
+H ADDRB -> H RDA   when n == 0, SDA high
+H ADDRB -> H WRA   when n == 0, SDA low
+H    -> AKL        when SCL fall, n == 0, not ADDRB
+H    -> HUNT E1    when SDA fall, SCL high, not E1
+H    -> HUNT E1    when SDA rise, SCL high, not E1
+
+# ACK bit
+AKL RDA -> AKH RD  when SCL rise, SDA low
+AKL WRA -> AKH WR  when SCL rise, SDA low
+AKL  -> AKH        when SCL rise, SDA low, not RDA, not WRA
+AKL  -> AKH        when SCL rise, SDA high, RD
+AKL  -> HUNT E1    when SCL rise, SDA high, not RD, not E1
+AKH  -> BL         when SCL fall
+AKH  -> HUNT E1    when SDA fall, SCL high, not E1
+AKH  -> HUNT E1    when SDA rise, SCL high, not E1
+
+# after an error: wait for a STOP, dropping the byte kind
+HUNT ADDRB -> IDLE when SDA rise, SCL high
+HUNT RDA -> IDLE   when SDA rise, SCL high
+HUNT WRA -> IDLE   when SDA rise, SCL high
+HUNT RD  -> IDLE   when SDA rise, SCL high
+HUNT WR  -> IDLE   when SDA rise, SCL high
+
+# SCL watchdog, independent of the byte tracker
+WD   -> WDF E2     when SCL low, not E2 after TO-1
+WDF  -> WD         when SCL high
+
+# error tokens -> sticky ERR and ALARM pin (ALQ/ALM: alarm quiet/raised)
+E1 ALQ -> ERR ALM  do ALARM high
+E1   -> -          when ERR
+E2 ALQ -> ERR ALM  do ALARM high
+E2   -> -          when ERR
+ALM  -> ALQ        when not ERR do ALARM low

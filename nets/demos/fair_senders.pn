@@ -1,0 +1,35 @@
+# Fair version of nets/two_senders.pn: two UART TX nets on one wire, with
+# round-robin arbitration. BUS_FREE is the bus token as before; TURN_A /
+# TURN_B (exactly one marked) says who has priority. Slot order matters
+# (lower row wins a conflict on BUS_FREE), so the start rows are pinned:
+#   @32 A starts on its turn    -> turn passes to B
+#   @33 B starts on its turn    -> turn passes to A
+#   @34 A starts out of turn    (only if @33 is not ready: B has no byte)
+#   @35 B starts out of turn    (only if @32 is not ready: A has no byte)
+# With both FIFOs non-empty the frames alternate A, B, A, B; a sender with
+# nothing to say never holds the wire up (work conserving).
+const B = 434
+place BUS_FREE* TURN_A* TURN_B
+pin UTX = 8 high
+chan DA = 0 in UTX lsb
+chan DB = 1 in UTX lsb
+mutex {A.DATA A.STOP} {B.DATA B.STOP}
+mutex {TURN_A} {TURN_B}
+
+net A
+place IDLE* DATA STOP
+counter n = 0 reload 8
+@32 IDLE BUS_FREE TURN_A -> DATA TURN_B do load DA, UTX low, reload n
+@34 IDLE BUS_FREE -> DATA when TURN_B do load DA, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DA, shift DA, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2
+
+net B
+place IDLE* DATA STOP
+counter n = 1 reload 8
+@33 IDLE BUS_FREE TURN_B -> DATA TURN_A do load DB, UTX low, reload n
+@35 IDLE BUS_FREE -> DATA when TURN_A do load DB, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DB, shift DB, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2

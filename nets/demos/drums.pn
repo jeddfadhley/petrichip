@@ -1,0 +1,42 @@
+# Polyrhythm drum machine: 3 against 4 against 5. Three loops (A: 3 beats,
+# B: 4, C: 5 per bar) each pulse their own pin W clocks high per beat, beats
+# evenly spaced at L/k. The BAR token forks to all three loops at the
+# downbeat; each loop counts its beats with its own counter and, after its
+# last beat's gap, waits; the join (all three DONE) makes the next BAR. So
+# the loops cannot drift apart: every bar starts together, exactly L clocks
+# after the last.
+# L must be a multiple of 60 and L/5 - W >= 4. At a 24 kHz chip clock
+# (Tiny Tapeout's clock is set by the board), L = 48000 is a 2 s bar, 120
+# BPM in 4/4, and one clock is one audio sample: see drum_wav.py.
+# Timing: a beat is HI (W clocks) then LO (L/k - W clocks); the last LO
+# is 3 clocks shorter to pay for the join, BAR and GO hops.
+const L = 48000
+const W = 240
+net drums
+place BAR* A.GO A.HI A.LO A.DONE B.GO B.HI B.LO B.DONE C.GO C.HI C.LO C.DONE
+pin PA = 8 low
+pin PB = 9 low
+pin PC = 10 low
+counter ca = 0 reload 3
+counter cb = 1 reload 4
+counter cc = 2 reload 5
+# a new bar never starts while any loop is still playing
+mutex {BAR} {A.GO A.HI A.LO B.GO B.HI B.LO C.GO C.HI C.LO}
+
+BAR -> A.GO B.GO C.GO
+A.DONE B.DONE C.DONE -> BAR
+
+A.GO -> A.HI   do PA high, reload ca
+A.HI -> A.LO   after W-1 do PA low, dec ca
+A.LO -> A.HI   when ca != 0 after L/3-W-1 do PA high
+A.LO -> A.DONE when ca == 0 after L/3-W-4
+
+B.GO -> B.HI   do PB high, reload cb
+B.HI -> B.LO   after W-1 do PB low, dec cb
+B.LO -> B.HI   when cb != 0 after L/4-W-1 do PB high
+B.LO -> B.DONE when cb == 0 after L/4-W-4
+
+C.GO -> C.HI   do PC high, reload cc
+C.HI -> C.LO   after W-1 do PC low, dec cc
+C.LO -> C.HI   when cc != 0 after L/5-W-1 do PC high
+C.LO -> C.DONE when cc == 0 after L/5-W-4

@@ -1,0 +1,61 @@
+# Railway interlock: 2 trains, 3 sections, one set of points.
+#
+#          X ===\                 sections M, X, Y (track circuits OCC_*)
+#                >==== M          points P between M and X/Y:
+#          Y ===/                   normal (PNT low) M<->X, reverse M<->Y
+#
+# Signals (high = proceed): SIG_XM (X into M), SIG_YM (Y into M), SIG_MX
+# (M into X), SIG_MY (M into Y). Drivers ask with REQ_* buttons.
+# A section's FREE token is the right to clear a train into it: a route
+# takes its destination's FREE token when it is set and gives back its
+# origin's when the train has left the origin. Start: trains in X and Y,
+# only M free. Facing routes (M into X or Y) also take the points lock
+# PLOCK, set the points, and clear the signal only after the detection
+# input PD has shown the right position for D clocks. Trailing routes (X
+# or Y into M) run through sprung points. A signal returns to danger as
+# soon as the train enters the destination.
+const D = 16
+place FREE_M* FREE_X FREE_Y PLOCK*
+place XM.IDLE* XM.CLR XM.OCC
+place YM.IDLE* YM.CLR YM.OCC
+place MX.IDLE* MX.MOV MX.CLR MX.OCC
+place MY.IDLE* MY.MOV MY.CLR MY.OCC
+pin OCC_M = 8
+pin OCC_X = 9
+pin OCC_Y = 10
+pin PD = 11
+pin REQ_XM = 12
+pin REQ_YM = 13
+pin REQ_MX = 14
+pin REQ_MY = 15
+pin PNT = 8 low
+pin SIG_XM = 9 low
+pin SIG_YM = 10 low
+pin SIG_MX = 11 low
+pin SIG_MY = 12 low
+# the safety invariants, proved by pncheck for every input sequence
+mutex {XM.CLR XM.OCC} {YM.CLR YM.OCC}
+mutex {XM.CLR} {YM.CLR} {MX.CLR} {MY.CLR}
+mutex {MX.MOV MX.CLR MX.OCC} {MY.MOV MY.CLR MY.OCC}
+mutex {FREE_M} {XM.CLR XM.OCC YM.CLR YM.OCC}
+mutex {FREE_X} {MX.MOV MX.CLR MX.OCC}
+mutex {FREE_Y} {MY.MOV MY.CLR MY.OCC}
+
+# X -> M (trailing)
+XM.IDLE FREE_M -> XM.CLR     when REQ_XM high do SIG_XM high
+XM.CLR -> XM.OCC             when OCC_M high do SIG_XM low
+XM.OCC -> XM.IDLE FREE_X     when OCC_X low
+# Y -> M (trailing)
+YM.IDLE FREE_M -> YM.CLR     when REQ_YM high do SIG_YM high
+YM.CLR -> YM.OCC             when OCC_M high do SIG_YM low
+YM.OCC -> YM.IDLE FREE_Y     when OCC_Y low
+# M -> X (facing: points normal)
+MX.IDLE FREE_X PLOCK -> MX.MOV when REQ_MX high do PNT low
+MX.MOV -> MX.CLR             when PD low after D-1 do SIG_MX high
+MX.CLR -> MX.OCC             when OCC_X high do SIG_MX low
+MX.OCC -> MX.IDLE FREE_M PLOCK when OCC_M low
+# M -> Y (facing: points reverse)
+MY.IDLE FREE_Y PLOCK -> MY.MOV when REQ_MY high do PNT high
+MY.MOV -> MY.CLR             when PD high after D-1 do SIG_MY high
+MY.CLR -> MY.OCC             when OCC_Y high do SIG_MY low
+MY.OCC -> MY.IDLE FREE_M PLOCK when OCC_M low

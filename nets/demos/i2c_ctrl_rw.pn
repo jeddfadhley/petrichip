@@ -1,0 +1,73 @@
+# I2C controller with reads and repeated START: nets/i2c_ctrl.pn extended.
+# The write engine (LO/SET/RISE, ACK check, NACK -> STOP + ERR, clock
+# stretching) is the original's; added are a command channel, a read
+# engine with controller ACK/NACK, and repeated START.
+# The host pushes command bytes into C (channel 1) and write data into D0.
+# A command is decoded LSB first by testing and shifting C's end bit:
+#   1 = S   START, or repeated START if the bus is already ours
+#   3 = P   STOP
+#   0 = W   write the next D0 byte (an address byte is a W too), check ACK
+#   2 = RA  read a byte into D0's RX FIFO, controller ACKs
+#   6 = RN  read a byte, controller NACKs (the last byte of a read)
+# Between commands the controller holds SCL low (HELD) until the next
+# command arrives. Example, read 2 bytes from register 0x10 of target 0x50:
+#   C: S W S W RA RN P     D0: 0xA0 0x10 0xA1
+# NACK on a W: STOP, and ERR (sticky) drains both FIFOs and blocks START
+# until the host removes the ERR token (TOKEN_CLR).
+const Q = 125
+net i2c
+place IDLE* DI S1 HELD DH DH1 DD DR WRL LO SET RISE ASET ARISE NSTOP
+place P1 P2 P3 ERR RS RS1 RS2 RLO RRISE RA RN MA2 MA3
+pin SCL = 0 z
+pin SDA = 1 z
+chan D0 = 0 in SDA msb
+chan C = 1 in SDA lsb
+counter n = 0 reload 8
+# after a NACK: only the STOP runs, nothing else until the host clears ERR
+mutex {ERR} {DI S1 HELD DH DH1 DD DR WRL LO SET RISE ASET ARISE RS RS1 RS2 RLO RRISE MA2 MA3}
+
+# command fetch and decode
+IDLE  -> DI     when not ERR do load C
+DI    -> S1     when C bit1, SCL high, SDA high do SDA low
+DI    -> IDLE   when C bit0
+S1    -> HELD   after 2Q-1 do SCL low
+HELD  -> DH     do load C
+DH    -> DH1    when C bit1 do shift C
+DH    -> DD     when C bit0 do shift C
+DH1   -> RS     when C bit0
+DH1   -> P1     when C bit1 after Q-1 do SDA low
+DD    -> WRL    when C bit0
+DD    -> DR     when C bit1 do shift C
+DR    -> RLO RA when C bit0 do reload n, SDA release
+DR    -> RLO RN when C bit1 do reload n, SDA release
+
+# write a byte (as nets/i2c_ctrl.pn)
+WRL   -> LO     do load D0, reload n
+LO    -> SET    when n != 0 after Q-1 do SDA od D0
+SET   -> RISE   after Q-1 do SCL release
+RISE  -> LO     when SCL high after 2Q-1 do SCL low, shift D0, dec n
+LO    -> ASET   when n == 0 after Q-1 do SDA release
+ASET  -> ARISE  after Q-1 do SCL release
+ARISE -> HELD   when SCL high, SDA low after 2Q-1 do SCL low
+ARISE -> NSTOP ERR when SCL high, SDA high after 2Q-1 do SCL low
+NSTOP -> P1     after Q-1 do SDA low
+ERR   -> ERR    do load D0
+ERR   -> ERR    do load C
+
+# read a byte: SDA released, sample at the end of each SCL high
+RLO   -> RRISE  when n != 0 after 2Q-1 do SCL release
+RRISE -> RLO    when SCL high after 2Q-1 do SCL low, shift D0, dec n
+RLO RA -> MA2   when n == 0 after Q-1 do SDA low, push D0
+RLO RN -> MA2   when n == 0 after Q-1 do SDA release, push D0
+MA2   -> MA3    after Q-1 do SCL release
+MA3   -> HELD   when SCL high after 2Q-1 do SCL low
+
+# repeated START: SDA high, SCL high, then START as from idle
+RS    -> RS1    after Q-1 do SDA release
+RS1   -> RS2    after Q-1 do SCL release
+RS2   -> S1     when SCL high after 2Q-1 do SDA low
+
+# STOP
+P1    -> P2     after Q-1 do SCL release
+P2    -> P3     when SCL high after 2Q-1 do SDA release
+P3    -> IDLE   after 2Q-1

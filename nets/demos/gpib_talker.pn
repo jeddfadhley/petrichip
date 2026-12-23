@@ -1,0 +1,41 @@
+# GPIB (IEEE-488) talker: the source side of the three-wire handshake.
+# Lines (wire level 1 = released/high, 0 = asserted, as on the real bus):
+#   DIO1-8  open drain (od), carry the byte's bits as wire levels
+#   DAV     driven by the one talker (low = data valid)
+#   NRFD    wired-OR of all listeners: high only when EVERY listener is
+#           ready for data (low = "not ready for data")
+#   NDAC    wired-OR of all listeners: high only when EVERY listener has
+#           accepted the byte (low = "not data accepted")
+# Host pushes bytes into D0. For each byte: put the 8 bits on DIO, then
+# assert DAV only after NRFD has been high and NDAC low for S clocks (the
+# settle time, and a check that listeners exist); release DAV when NDAC goes
+# high (all accepted). The only row that drives DAV low is guarded by
+# "NRFD high": the talker never asserts DAV while a listener holds NRFD
+# (up to the 2-clock input synchroniser; see README).
+const S = 8
+net gpib_talker
+place IDLE* P1 P2 P3 P4 P5 P6 P7 P8 SETTLE DAVL
+pin DIO1 = 0 z
+pin DIO2 = 1 z
+pin DIO3 = 2 z
+pin DIO4 = 3 z
+pin DIO5 = 4 z
+pin DIO6 = 5 z
+pin DIO7 = 6 z
+pin DIO8 = 7 z
+pin DAV = 8 high
+pin NRFD = 14
+pin NDAC = 15
+chan D0 = 0 in NRFD lsb
+
+IDLE   -> P1     do load D0
+P1     -> P2     do DIO1 od D0, shift D0
+P2     -> P3     do DIO2 od D0, shift D0
+P3     -> P4     do DIO3 od D0, shift D0
+P4     -> P5     do DIO4 od D0, shift D0
+P5     -> P6     do DIO5 od D0, shift D0
+P6     -> P7     do DIO6 od D0, shift D0
+P7     -> P8     do DIO7 od D0, shift D0
+P8     -> SETTLE do DIO8 od D0
+SETTLE -> DAVL   when NRFD high, NDAC low after S-1 do DAV low
+DAVL   -> IDLE   when NDAC high do DAV high

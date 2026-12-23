@@ -90,6 +90,8 @@ def small_consts(text):
 
 
 def net_cfg(text):
+    if re.search(r"^chan .*\bbridge\b", text, flags=re.M) or re.search(r"\binc \w", text):
+        return C.FEAT                    # SPEC 1.5 feature nets
     chans = {int(x) for x in re.findall(r"^chan \w+ = (\d+)", text, flags=re.M)}
     return SPEC if not chans or max(chans) < SPEC.channels else MID
 

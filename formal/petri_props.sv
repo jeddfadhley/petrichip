@@ -31,8 +31,13 @@
 //   cnt_val, cnt_rld  counters and reloads; ch_*  channel state
 //   faults[1:0]   sticky {PINCLASH, OVERFLOW}
 //   reg_we/reg_re/reg_addr/reg_wdata  decoded host access whose effect lands
-//                 at this edge (one clock pulse per 16-bit word)
-//   row_sel, row_ptr  ROW_SEL and the ROW_DATA word pointer
+//                 at this edge (one clock pulse per 16-bit word); a read's
+//                 side effects land when its word has been clocked out
+//   rd_word, rd_valid  the word that read returned (latched earlier) and, for
+//                 a FIFO read, whether the RX FIFO was non-empty then: FIRED
+//                 clears exactly the bits read, and an RX pop needs rd_valid
+//   row_sel[SELB], row_ptr  ROW_SEL (8 bits, wraps) and the ROW_DATA word pointer
+//   (rst_n here is the design's synchronised reset when probes.map maps it)
 `default_nettype none
 `define FLD(r, N) cfg_row[(r)*RB + O_``N +: W_``N]
 
@@ -40,7 +45,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     run_en, ctrl_run, step_pending, hof, mark, cfg_row, age,
     enabled, ready, fire, fired, pin_s, pin_p, pin_out, pin_oe,
     cnt_val, cnt_rld, ch_sr, ch_tx_head, ch_cfg, ch_tx_n, ch_rx_n, ch_ovr, faults,
-    reg_we, reg_re, reg_addr, reg_wdata, row_sel, row_ptr);
+    reg_we, reg_re, reg_addr, reg_wdata, rd_word, rd_valid, row_sel, row_ptr);
 `include "petri_cfg.vh"
   input wire clk, rst_n;
   input wire [15:0] pins_in, pins_out, pins_oe;
@@ -59,7 +64,9 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   input wire reg_we, reg_re;
   input wire [6:0] reg_addr;
   input wire [15:0] reg_wdata;
-  input wire [15:0] row_sel;
+  input wire [15:0] rd_word;
+  input wire rd_valid;
+  input wire [SELB-1:0] row_sel;
   input wire [RPB-1:0] row_ptr;
 
   localparam integer MB = 16 * MW;             // marking as whole words
@@ -97,7 +104,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   reg [1:0] faults_n;
   reg run_n, hof_n, step_n;
   reg [R*RB-1:0] cfg_n;
-  reg [15:0] sel_n;
+  reg [SELB-1:0] sel_n;
   reg [RPB-1:0] ptr_n;
   reg [T*DW-1:0] age_n;
   reg ok, b, bit_k, push_full;
@@ -229,7 +236,9 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
       if (reg_we && reg_addr == A_CHAN + 2*k) cfgc_n[k*5 +: 5] = reg_wdata[4:0];
       if (reg_we && reg_addr == A_CHAN + 2*k + 1 && tx_nn[k*NB +: NB] < D)
         tx_nn[k*NB +: NB] = tx_nn[k*NB +: NB] + 1'b1;
-      if (reg_re && reg_addr == A_CHAN + 2*k + 1 && rx_nn[k*NB +: NB] != 0)
+      // pop: the head was valid when read (rd_valid) and the FIFO held data
+      // before this edge (an entry pushed at this edge is not the one read)
+      if (reg_re && reg_addr == A_CHAN + 2*k + 1 && rd_valid && ch_rx_n[k*NB +: NB] != 0)
         rx_nn[k*NB +: NB] = rx_nn[k*NB +: NB] - 1'b1;
       ovr_n[k] = clr ? 1'b0 : (ch_ovr[k] | push_full);
     end
@@ -248,14 +257,14 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
       if (reg_we && reg_addr == A_TOKEN_CLR + k) m_w[k*16 +: 16] = m_w[k*16 +: 16] & ~reg_wdata;
     end
     mark_n = m_w[P-1:0];
-    // FIRED: sticky; a read clears its word but keeps bits fired at that edge
+    // FIRED: sticky; a read clears the bits it returned, keeps bits fired at that edge
     fclr = 0;
     for (k = 0; k < FW; k = k + 1)
-      if (reg_re && reg_addr == A_FIRED + k) fclr[k*16 +: 16] = 16'hFFFF;
+      if (reg_re && reg_addr == A_FIRED + k) fclr[k*16 +: 16] = rd_word;
     fired_n = (fired & ~fclr[R-1:0]) | fire;
     // row loading: ROW_SEL, ROW_DATA write (and read) advance (row, word)
     cfg_n = cfg_row; sel_n = row_sel; ptr_n = row_ptr;
-    if (reg_we && reg_addr == A_ROW_SEL) begin sel_n = reg_wdata; ptr_n = 0; end
+    if (reg_we && reg_addr == A_ROW_SEL) begin sel_n = reg_wdata[SELB-1:0]; ptr_n = 0; end
     if ((reg_we || reg_re) && reg_addr == A_ROW_DATA) begin
       if (reg_we && row_sel < R) begin
         for (r = 0; r < R; r = r + 1) if (row_sel == r) begin
@@ -286,7 +295,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   reg [15:0] e_po, e_poe;
   reg [NC*CW-1:0] e_cnt, e_rld;
   reg [K*W-1:0] e_sr; reg [K*5-1:0] e_cfgc; reg [K*NB-1:0] e_tx, e_rx; reg [K-1:0] e_ovr;
-  reg [R*RB-1:0] e_cfg; reg [15:0] e_sel; reg [RPB-1:0] e_ptr;
+  reg [R*RB-1:0] e_cfg; reg [SELB-1:0] e_sel; reg [RPB-1:0] e_ptr;
   reg [T*DW-1:0] e_age;
   // (DELAY+1)th-enabled-clock observer, per timed row, independent of age
   reg [T*(DW+1)-1:0] obs;
@@ -387,7 +396,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
       p_ch_fifo: assert (ch_tx_n == e_tx && ch_rx_n == e_rx);
       p_ch_ovr: assert (ch_ovr == e_ovr);
       p_fired: assert (fired == e_fired);
-      p_row_land: assert (cfg_row == e_cfg);     // write lands; nothing else changes
+      p_row_land: assert ((cfg_row & {R{FMASK}}) == (e_cfg & {R{FMASK}}));   // write lands; nothing else changes (field bits)
       p_row_ptr: assert (row_sel == e_sel && row_ptr == e_ptr);
     end
     // ---- reset (sync, active low): model.reset() state

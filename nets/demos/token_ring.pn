@@ -1,0 +1,26 @@
+# Token ring: several chips share one open-drain UART line (BUS, pin 0,
+# wired-AND with a pull-up). Only the chip holding the "may talk" token
+# sends, one byte per visit, then passes the token to the next chip in the
+# ring with a W-clock high pulse on TOUT (pin 8), wired to the next chip's
+# TIN (in 12). The receiver must see TIN low (re-arm) and then high for W/2
+# clocks (glitch filter) before it takes the token. Every chip runs this
+# same net; the host marks HAVE instead of IDLE on exactly one chip before
+# RUN. B = clocks per UART bit.
+const B = 16
+const W = 8
+net ring
+place IDLE* ARMED HAVE TX STOP PW
+pin BUS = 0 z
+pin TOUT = 8 low
+pin TIN = 12
+chan D0 = 0 in BUS lsb
+counter n = 0 reload 8
+
+IDLE  -> ARMED when TIN low
+ARMED -> HAVE  when TIN high after W/2-1
+HAVE  -> TX    do load D0, BUS low, reload n
+HAVE  -> PW    when D0 empty do TOUT high
+TX    -> TX    when n != 0 after B-1 do BUS od D0, shift D0, dec n
+TX    -> STOP  when n == 0 after B-1 do BUS release
+STOP  -> PW    after B-1 do TOUT high
+PW    -> IDLE  after W-1 do TOUT low

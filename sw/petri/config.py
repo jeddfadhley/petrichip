@@ -15,7 +15,7 @@ PG_NONE, PG_HIGH, PG_LOW, PG_RISE, PG_FALL = range(5)
 PA_NONE, PA_HIGH, PA_LOW, PA_TOGGLE, PA_DATA, PA_RELEASE, PA_OD_DATA = range(7)
 CG_NONE, CG_ZERO, CG_NONZERO = range(3)
 DG_NONE, DG_BIT1, DG_BIT0, DG_TXEMPTY = range(4)
-CA_NONE, CA_RELOAD, CA_DEC = range(3)
+CA_NONE, CA_RELOAD, CA_DEC, CA_INC = range(4)   # INC only with ctr_inc (SPEC 1.5)
 DA_NONE, DA_LOAD, DA_SHIFT, DA_PUSH = range(4)
 TEST_READ, TEST_INHIBIT = 0, 1
 
@@ -24,6 +24,12 @@ F_OVERFLOW, F_PINCLASH = 1, 2
 
 # CTRL bits
 CTRL_RUN, CTRL_STEP, CTRL_HALT, CTRL_CLR = 1, 2, 4, 8
+
+# SPEC 1.5 features
+STATUS_BREAK = 8                         # STATUS bit 3: breakpoint hit (sticky)
+CHAN_BRIDGE = 0x20                       # D_CFG bit 5: PUSH feeds partner k^1's TX FIFO
+FI_VALID = 0x8000                        # FAULT_INFO: bit 15 valid
+FI_OVERFLOW, FI_PINCLASH, FI_OVERRUN = 0x1000, 0x2000, 0x4000   # bits 14..12 kind
 
 
 def clog2(n):
@@ -47,6 +53,11 @@ class Config:
     counter_bits: int = 8
     chan_bits: int = 8      # shift register width
     lean: bool = False      # SPEC 1.3b: cheap pin-clash combine, no two-producer OVERFLOW
+    # SPEC 1.5 features, all off by default (off = the chip of SPEC 1.3)
+    bridge: bool = False         # D_CFG bit 5: channel k's PUSH writes channel k^1's TX FIFO
+    fault_capture: bool = False  # FAULT_INFO register: first fault's kind and row
+    breakpoint: bool = False     # BP_PLACE / BP_ROW masks: RUN clears on a hit
+    ctr_inc: bool = False        # CA mode 3 = INC (else no action)
     name: str = field(default="custom", compare=False)
 
     def __post_init__(self):
@@ -56,7 +67,7 @@ class Config:
         assert self.fifo_depth >= 1 and 1 <= self.delay_bits <= 32
         assert 1 <= self.counter_bits <= 16 and 1 <= self.chan_bits <= 16
         rm = regmap(self)
-        assert rm["_end"] <= 0x80, "register map exceeds 7-bit address"
+        assert rm["_end"] <= (0x79 if self.features else 0x80), "register map too big"
 
     # derived widths
     @property
@@ -71,6 +82,11 @@ class Config:
     def mark_words(self): return nwords(self.places)
     @property
     def fired_words(self): return nwords(self.rows)
+
+    @property
+    def chan_cfg_mask(self): return 0x3F if self.bridge else 0x1F
+    @property
+    def features(self): return self.bridge or self.fault_capture or self.breakpoint or self.ctr_inc
 
     @property
     def fields(self):
@@ -146,6 +162,11 @@ def regmap(cfg):
     m["ROW_SEL"] = a; a += 1
     m["ROW_DATA"] = a; a += 1
     m["FIRED"] = a; a += nwords(cfg.rows)
+    if cfg.fault_capture:
+        m["FAULT_INFO"] = a; a += 1
+    if cfg.breakpoint:
+        m["BP_PLACE"] = a; a += mw
+        m["BP_ROW"] = a; a += nwords(cfg.rows)
     m["_end"] = a
     return m
 
@@ -163,4 +184,16 @@ def lean_of(cfg):
 
 
 SPEC_LEAN, MID_LEAN, BIG_LEAN = lean_of(SPEC), lean_of(MID), lean_of(BIG)
-PRESETS = {c.name: c for c in (SPEC, TT4X2, MID, BIG, SPEC_LEAN, MID_LEAN, BIG_LEAN)}
+
+# SPEC 1.5: lane G's default sizes (notes/AREA.md: P32 R44 T28), 8 counters,
+# 4 channels with 4-deep FIFOs, every feature on. Must equal hw/src/config.ml
+# Feat. Predicted area: notes/FEATURES.md.
+FEAT = Config(places=32, rows=44, timed=28, counters=8, channels=4, fifo_depth=4,
+              bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True, name="feat")
+FEAT_LEAN = lean_of(FEAT)
+# small build with every feature (hw/src/config.ml Small_feat), for cosim
+SMALL_FEAT = Config(places=16, rows=8, timed=4, counters=4, channels=2, fifo_depth=4,
+                    bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True,
+                    name="small-feat")
+PRESETS = {c.name: c for c in (SPEC, TT4X2, MID, BIG, SPEC_LEAN, MID_LEAN, BIG_LEAN,
+                               FEAT, FEAT_LEAN)}

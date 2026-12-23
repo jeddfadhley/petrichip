@@ -52,7 +52,7 @@ def solve(rows, cols):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    rs = sorted((parse(p) for p in glob.glob(os.path.join(here, "runs", "*.stat"))),
+    rs = sorted((parse(p) for p in glob.glob(os.path.join(here, "runs", "p*.stat"))),
                 key=lambda r: (r["L"], r["A"], r["area"]))
     print("| P | R | T | C | K | cfg | store | PA_OR | cells | flops | latches | area um2 | % core |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -60,17 +60,28 @@ def main():
         print(f"| {r['P']} | {r['R']} | {r['T']} | {r['C']} | {r['K']} | {r['cfg']:,} | "
               f"{'latch' if r['L'] else 'flop'} | {r['A']} | {r['cells']:,} | {r['ff']:,} | {r['lat']:,} | "
               f"{r['area']:,.0f} | {100 * r['area'] / CORE_UM2:.1f} |")
-    fit = [r for r in rs if r["L"] == 1 and r["A"] == 0]
-    if len(fit) >= 3:
+    for f in sorted(glob.glob(os.path.join(here, "runs", "rtl_*.stat"))):
+        txt = open(f).read()
+        area = float(re.search(r"Chip area for module .*?: ([\d.]+)", txt).group(1))
+        ff = sum(int(n) for n in re.findall(r"^\s+(\d+)\s+\S+\s+sg13cmos5l_dfrbpq?_\d", txt, re.M))
+        print(f"real RTL {os.path.basename(f)[4:-5]}: {area:,.0f} um2 ({100 * area / CORE_UM2:.1f}% core), {ff:,} flops")
+    fit = [r for r in rs if r["L"] == 1 and r["A"] == 1]
+    if len(fit) >= 4:
         y = [r["area"] - A_LAT * r["cfg"] for r in fit]
-        cols = [[r["P"] * r["R"], r["R"], 1.0] for r in fit]
-        a, b, d = solve(y, cols)
-        print(f"\nfit (latch, priority pins): area = {A_LAT}*cfg + {a:.2f}*P*R + {b:.1f}*R + {d:,.0f}")
+        cols = [[r["P"] * r["R"], r["R"], r["T"], 1.0] for r in fit]
+        a, b, c, d = solve(y, cols)
+        print(f"\nfit (latch config, lean pins): area = {A_LAT}*cfg + {a:.1f}*P*R + {b:,.0f}*R + {c:,.0f}*T + {d:,.0f}")
         for r in fit:
-            pred = A_LAT * r["cfg"] + a * r["P"] * r["R"] + b * r["R"] + d
+            pred = A_LAT * r["cfg"] + a * r["P"] * r["R"] + b * r["R"] + c * r["T"] + d
             print(f"  P{r['P']} R{r['R']} T{r['T']}: measured {r['area']:,.0f} model {pred:,.0f} "
                   f"({100 * (pred / r['area'] - 1):+.1f}%)")
-
+        print("\npredictions (C4 K2; flop config = +36.3 um2 per cfg bit):")
+        for P, R, T in [(32, 48, 32), (32, 48, 24), (32, 40, 32), (32, 40, 24), (32, 36, 24), (32, 32, 24),
+                        (24, 40, 24), (48, 48, 32), (48, 64, 32), (64, 64, 48), (64, 96, 64)]:
+            cb = cfg_bits(P, R, T, 4, 2)
+            pred = A_LAT * cb + a * P * R + b * R + c * T + d
+            print(f"  P{P} R{R} T{T}: cfg {cb:,}  latch {pred:,.0f} ({100 * pred / CORE_UM2:.0f}%)  "
+                  f"flop {pred + 36.3 * cb:,.0f} ({100 * (pred + 36.3 * cb) / CORE_UM2:.0f}%)")
 
 if __name__ == "__main__":
     main()

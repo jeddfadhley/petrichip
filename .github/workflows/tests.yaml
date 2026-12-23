@@ -85,7 +85,7 @@ jobs:
         run: |
           set -o pipefail
           N=${{ inputs.cosim_cases || '1500' }}
-          B=${{ inputs.seed_base || '1' }}; for s in $(seq $B $((B+5))); do echo "== seed $s, $N cases"; python3 hw/test/cosim.py $N $s 2>&1 | tail -5 | tee -a cosim.log; done
+          B=${{ inputs.seed_base || '1' }}; for s in $(seq $B $((B+5))); do echo "== seed $s, $N cases"; opam exec -- python3 hw/test/cosim.py $N $s 2>&1 | tail -5 | tee -a cosim.log; done
       - uses: actions/upload-artifact@v7
         if: always()
         with:

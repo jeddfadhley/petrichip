@@ -1,68 +1,70 @@
 #!/usr/bin/env node
-/* Compare the viewer's JS model (web/js/model.js) with a per-clock trace.
+/* Compare the viewer's JS port (web/js/pn.js + web/js/model.js) with traces
+ * from the reference model sw/petri/model.py, clock for clock.
  *
- *   node web/check.js                     self-test: every web/samples/*.trace.json
- *                                         against its net, plus a lint run of every .pn
- *   node web/check.js NET.pn TRACE.json   compare the JS model with a trace (e.g. from
- *                                         sw/petri/model.py); exit 1 on the first mismatches
- *   node web/check.js NET.pn --emit [N]   print the JS model's trace as JSON
- *   node web/check.js --sync              rewrite web/js/samples.js from web/samples/
- *                                         (the page embeds samples so it works from file://)
+ *   node web/check.js                    every web/samples/NAME.trace.json against
+ *                                        NAME.pn, every nets/**.pn parsed, samples.js fresh
+ *   node web/check.js NET.pn TRACE.json  one net and one trace (made by
+ *                                        web/samples/make_traces.py or Model.trace_json)
+ *   node web/check.js --symbols NET.pn [CONFIG_JSON]   print what pn.js assembled (tests)
+ *   node web/check.js --sync             rewrite web/js/samples.js from web/samples/
+ *                                        (the page embeds samples so it works from file://)
  *
- * Fields compared every clock: marking and fired rows always; pins, ages and
- * counters when the trace has them. Outside-world stimulus comes from the
- * net's "@T ..." lines, or from the trace's "scenario" list
- * ([{"t":4,"pin":"RX","v":0}, {"t":0,"push":"D0","bytes":[65]}]) if given.
+ * The JS model is fed the trace's own stimulus (pins_in of every clock, the
+ * "host" ops) and must reproduce every field of every record exactly:
+ * pins_out, oe, marking, enabled, ready, fired, ages, counters, faults, and
+ * each channel's shift register and FIFOs. Make the traces with
+ * `python3 web/samples/make_traces.py`.
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const PN = require('./js/pn.js');
 const Model = require('./js/model.js');
-const Trace = require('./js/trace.js');
 
-function scenarioFromTrace(net, raw) {
-  if (!Array.isArray(raw.scenario)) return null;
-  const pin = new Map(net.pins.map((p, i) => [p.name, i]));
-  const ch = new Map(net.chans.map((c, i) => [c.name, i]));
-  const pl = new Map(net.places.map((p, i) => [p, i]));
-  return raw.scenario.map((s) => {
-    if (s.pin !== undefined) return { t: s.t, kind: 'pin', pin: pin.get(s.pin), v: s.v ? 1 : 0 };
-    if (s.push !== undefined) return { t: s.t, kind: 'push', chan: ch.get(s.push), bytes: s.bytes };
-    if (s.token !== undefined) return { t: s.t, kind: 'token', place: pl.get(s.token) };
-    if (s.clear !== undefined) return { t: s.t, kind: 'clear', place: pl.get(s.clear) };
-    throw new Error('trace scenario: cannot read ' + JSON.stringify(s));
-  });
+const ROOT = path.join(__dirname, '..');
+// SPEC, SPEC with 4 channels, BIG (sw/petri/config.py)
+const PRESETS = [{}, { channels: 4, name: 'spec-4ch' },
+  { places: 64, rows: 64, timed: 48, counters: 8, channels: 4, name: 'big' },
+  { rows: 44, timed: 28, counters: 8, channels: 4, fifo_depth: 4, bridge: true, fault_capture: true, breakpoint: true,
+    ctr_inc: true, name: 'feat' }].map((c) => Object.assign({}, PN.SPEC, c));
+const FIELDS = ['pins_out', 'oe', 'marking', 'enabled', 'ready', 'fired', 'ages', 'counters', 'faults', 'chan'];
+
+function stimulusOf(raw) {
+  const host = new Map((raw.host || []).map((h) => [h.t, h]));
+  return (t) => ({ pins_in: raw.clocks[t] ? raw.clocks[t].pins_in : undefined, host: host.get(t) });
 }
 
-function compare(net, raw, label) {
-  const sc = scenarioFromTrace(net, raw);
-  if (sc) net.scenario = sc;
-  const ref = Trace.normalise(net, raw).clocks;
-  const t0 = ref.length ? ref[0].t : 0;
-  const n = ref.length ? ref[ref.length - 1].t + 1 : 0;
-  const js = Model.run(net, n).clocks;
+function compare(text, raw, label) {
+  const net = PN.parse(text, raw.config);
+  const n = raw.clocks.length;
+  const js = Model.run(net, n, stimulusOf(raw)).clocks;
   const bad = [];
-  const names = (bits, list) => bits.flatMap((v, i) => (v ? [list[i]] : [])).join(' ') || '-';
-  for (const r of ref) {
-    const j = js[r.t];
-    if (!j) { bad.push(`t=${r.t}: JS model has no such clock`); continue; }
-    const diff = [];
-    if (r.mark.join() !== j.mark.join()) diff.push(`mark ref {${names(r.mark, net.places)}} js {${names(j.mark, net.places)}}`);
-    const rf = r.fired.slice().sort((a, b) => a - b).join(), jf = j.fired.slice().sort((a, b) => a - b).join();
-    if (rf !== jf) diff.push(`fired ref [${rf}] js [${jf}]`);
-    if (r.pins && r.pins.join() !== j.pins.join()) diff.push(`pins ref ${r.pins.join('')} js ${j.pins.join('')}`);
-    if (r.ages && r.ages.join() !== j.ages.join()) diff.push(`ages ref ${r.ages.join(',')} js ${j.ages.join(',')}`);
-    if (r.ctr && r.ctr.join() !== j.ctr.join()) diff.push(`ctr ref ${r.ctr.join(',')} js ${j.ctr.join(',')}`);
+  for (let k = 0; k < n && bad.length < 8; k++) {
+    const r = raw.clocks[k], j = js[k];
+    if (r.t !== j.t) { bad.push(`record ${k}: t ref ${r.t} js ${j.t}`); continue; }
+    const diff = FIELDS.filter((f) => JSON.stringify(r[f]) !== JSON.stringify(j[f]))
+      .map((f) => `${f} ref ${JSON.stringify(r[f])} js ${JSON.stringify(j[f])}`);
     if (diff.length) bad.push(`t=${r.t}: ` + diff.join('; '));
-    if (bad.length >= 8) break;
+  }
+  // the symbols must agree too: same place names, same row in every slot
+  const sym = raw.symbols || {};
+  if (sym.places) {
+    const want = sym.places.filter((x) => x !== null);
+    if (want.join() !== net.places.join()) bad.push(`places ref [${want}] js [${net.places}]`);
+  }
+  if (sym.rows) {
+    for (const r of net.rows) if (sym.rows[r.slot] !== r.name) bad.push(`slot ${r.slot}: ref '${sym.rows[r.slot]}' js '${r.name}'`);
+    const used = sym.rows.filter((x) => x).length;
+    if (used !== net.rows.length) bad.push(`rows: ref ${used} js ${net.rows.length}`);
   }
   if (bad.length) {
-    console.log(`FAIL ${label}: ${bad.length}${bad.length >= 8 ? '+' : ''} mismatching clocks`);
-    for (const b of bad) console.log('  ' + b);
+    console.log(`FAIL ${label}: ${bad.length}${bad.length >= 8 ? '+' : ''} mismatches`);
+    for (const b of bad.slice(0, 8)) console.log('  ' + b);
     return false;
   }
-  console.log(`ok   ${label}: ${ref.length} clocks from t=${t0} match`);
+  const fires = raw.clocks.reduce((s, c) => s + c.fired.length, 0);
+  console.log(`ok   ${label}: ${n} clocks, ${fires} firings, ${net.rows.length} rows, every field matches`);
   return true;
 }
 
@@ -79,57 +81,72 @@ function samplesJs(dir) {
     out[m[1]] = e;
   }
   return '/* Generated by `node web/check.js --sync` from web/samples/. Do not edit. */\n' +
-    'window.PETRI_SAMPLES = ' + JSON.stringify(out, null, 1) + ';\n';
+    'window.PETRI_SAMPLES = ' + JSON.stringify(out) + ';\n';
+}
+
+function netFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const f of fs.readdirSync(dir).sort()) {
+    const full = path.join(dir, f);
+    if (fs.statSync(full).isDirectory()) out.push(...netFiles(full));
+    else if (f.endsWith('.pn')) out.push(full);
+  }
+  return out;
 }
 
 function main(argv) {
   const sjs = path.join(__dirname, 'js', 'samples.js');
+  const dir = path.join(__dirname, 'samples');
   if (argv[0] === '--sync') {
-    fs.writeFileSync(sjs, samplesJs(path.join(__dirname, 'samples')));
+    fs.writeFileSync(sjs, samplesJs(dir));
     console.log('wrote ' + sjs);
     return 0;
   }
-  if (argv[0] && argv[1] === '--emit') {
-    const net = PN.parse(fs.readFileSync(argv[0], 'utf8'));
-    const n = +(argv[2] || net.run || 200);
-    process.stdout.write(JSON.stringify(Model.run(net, n)) + '\n');
+  if (argv[0] === '--symbols') {      // for sw/tests/test_web.py: what pn.js assembled
+    const cfg = argv[2] ? JSON.parse(argv[2]) : undefined;
+    try {
+      const net = PN.parse(fs.readFileSync(argv[1], 'utf8'), cfg);
+      const rows = new Array(net.cfg.rows).fill(null);
+      for (const r of net.rows) rows[r.slot] = { name: r.name, delay: r.delay, in: r.in, out: r.out };
+      process.stdout.write(JSON.stringify({ places: net.places, init: net.init, rows, pinOut: net.pinOut,
+        pinOe: net.pinOe, reloads: net.reloads, chanCfg: net.chanCfg, home: net.home, terminal: net.terminal }) + '\n');
+    } catch (e) { process.stdout.write(JSON.stringify({ error: e.message }) + '\n'); }
     return 0;
   }
   if (argv.length >= 2) {
-    const net = PN.parse(fs.readFileSync(argv[0], 'utf8'));
-    for (const w of net.warnings) console.log('warn ' + w);
-    const raw = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
-    return compare(net, raw, path.basename(argv[1])) ? 0 : 1;
+    return compare(fs.readFileSync(argv[0], 'utf8'), JSON.parse(fs.readFileSync(argv[1], 'utf8')),
+      path.basename(argv[1])) ? 0 : 1;
   }
-  // self-test
-  const dir = path.join(__dirname, 'samples');
-  let ok = true;
+  let ok = true, nTraces = 0;
   for (const f of fs.readdirSync(dir).sort()) {
-    const full = path.join(dir, f);
-    if (f.endsWith('.pn')) {
-      try {
-        const net = PN.parse(fs.readFileSync(full, 'utf8'));
-        const tr = Model.run(net, net.run || 200);
-        const fires = tr.clocks.reduce((s, c) => s + c.fired.length, 0);
-        const faults = tr.clocks.flatMap((c) => c.faults);
-        const rx = tr.rxBytes.flat().map((b) => '0x' + b.toString(16)).join(' ');
-        console.log(`ok   ${f}: ${net.places.length} places, ${net.rows.length} rows, ${fires} firings` +
-          (rx ? `, RX ${rx}` : '') + (faults.length ? `, FAULTS ${faults.join(' ')}` : '') +
-          (net.warnings.length ? `, ${net.warnings.length} warnings` : ''));
-        if (faults.length) ok = false;
-      } catch (e) { console.log(`FAIL ${f}: ${e.message}`); ok = false; }
-    }
-    if (f.endsWith('.trace.json')) {
-      const raw = JSON.parse(fs.readFileSync(full, 'utf8'));
-      const netFile = path.join(dir, raw.net || f.replace(/\.trace\.json$/, '.pn'));
-      const net = PN.parse(fs.readFileSync(netFile, 'utf8'));
-      ok = compare(net, raw, f) && ok;
-    }
+    if (!f.endsWith('.trace.json')) continue;
+    const raw = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const pn = path.join(dir, raw.net || f.replace(/\.trace\.json$/, '.pn'));
+    try { ok = compare(fs.readFileSync(pn, 'utf8'), raw, f) && ok; } catch (e) { console.log(`FAIL ${f}: ${e.message}`); ok = false; }
+    nTraces++;
   }
+  // every library net parses (on SPEC, else the sizes its sample trace used)
+  const cfgOf = {};
+  for (const f of fs.readdirSync(dir)) {
+    if (f.endsWith('.trace.json')) cfgOf[f.replace(/\.trace\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).config;
+  }
+  for (const full of netFiles(path.join(ROOT, 'nets'))) {
+    const name = path.basename(full, '.pn'), rel = path.relative(ROOT, full);
+    // like make_traces.py: the sample's sizes, else the smallest preset that fits
+    const presets = cfgOf[name] ? [cfgOf[name]] : PRESETS;
+    let net = null, err = null;
+    for (const cfg of presets) {
+      try { net = PN.parse(fs.readFileSync(full, 'utf8'), cfg); break; } catch (e) { err = err || e; }
+    }
+    if (net) console.log(`ok   ${rel}: ${net.places.length} places, ${net.rows.length} rows on ${net.cfg.name}` + (cfgOf[name] ? '' : ' (no sample trace)'));
+    else { console.log(`FAIL ${rel}: ${err.message}`); ok = false; }
+  }
+  if (!nTraces) { console.log('FAIL no traces: run python3 web/samples/make_traces.py'); ok = false; }
   const fresh = fs.existsSync(sjs) && fs.readFileSync(sjs, 'utf8') === samplesJs(dir);
   console.log(fresh ? 'ok   js/samples.js matches web/samples/' : 'FAIL js/samples.js is stale: run node web/check.js --sync');
   return ok && fresh ? 0 : 1;
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { compare };
+module.exports = { compare, stimulusOf };

@@ -25,20 +25,41 @@ def ev(expr, env):
 
 
 def load_map(path, env):
+    """Map lines: NAME WIDTH SPEC. SPEC is PARTS or PARTS*N (repeat for
+    i = 0..N-1, %d = i); PARTS is a comma list, LSB first, of WIRE[:WIDTH][@COND]
+    (WIRE 0 = constant zero; COND false, e.g. @i<T, also gives zeros). A
+    single part without :WIDTH takes the whole (or WIDTH/N) width."""
     probes = []
     for ln in open(path):
         ln = ln.split("#", 1)[0].strip()
         if not ln:
             continue
-        name, width, wire = ln.split()
+        name, width, spec = ln.split()
         w = ev(width, env)
-        m = re.fullmatch(r"(.*%d.*)\*(\w+)", wire)
-        if m:
-            n = ev(m.group(2), env)
-            assert w % n == 0, f"{name}: width {w} not a multiple of {n}"
-            parts = [(m.group(1).replace("%d", str(i)), w // n) for i in range(n)]
-        else:
-            parts = [(wire, w)]
+        n, body = 1, spec
+        m = re.fullmatch(r"(.*)\*(\w+)", spec)
+        if m and "%d" in m.group(1):
+            n, body = ev(m.group(2), env), m.group(1)
+        assert w % n == 0, f"{name}: width {w} not a multiple of {n}"
+        parts = []
+        for i in range(n):
+            env_i = dict(env, i=i)
+            items = body.split(",")
+            for it in items:
+                cond = True
+                if "@" in it:
+                    it, c = it.split("@", 1)
+                    cond = bool(ev(c, env_i))
+                if ":" in it:
+                    wire, pw = it.split(":", 1)
+                    pw = ev(pw, env_i)
+                else:
+                    assert len(items) == 1, f"{name}: give :WIDTH for each of several parts"
+                    wire, pw = it, w // n
+                wire = wire.replace("%d", str(i))
+                if pw > 0:
+                    parts.append((wire if cond and wire != "0" else None, pw))
+        assert sum(pw for _, pw in parts) == w, f"{name}: parts add up to {sum(pw for _, pw in parts)}, not {w}"
         probes.append((name, w, parts))
     return probes
 
@@ -58,9 +79,9 @@ def wrap(cfgp, mapp, wiresp, out, report):
         ln = ln.strip()
         if "/" in ln:
             have.add(ln.split("/", 1)[1].lstrip("\\"))
-    missing = [p for _, _, parts in probes for p, _ in parts if p not in have]
+    missing = [p for _, _, parts in probes for p, _ in parts if p is not None and p not in have]
     os.makedirs(out, exist_ok=True)
-    wires = sorted({p for _, _, parts in probes for p, _ in parts if p not in PORTS})
+    wires = sorted({p for _, _, parts in probes for p, _ in parts if p is not None and p not in PORTS})
     with open(os.path.join(out, "expose.ys"), "w") as fh:
         for p in wires:
             fh.write(f"expose petrichip_core/w:{p}\n")
@@ -74,14 +95,19 @@ def wrap(cfgp, mapp, wiresp, out, report):
     for name, w, parts in probes:
         lsb = 0
         for p, pw in parts:
-            if p in PORTS:
+            if p is None:
+                L.append(f"  assign pr_{name}[{lsb+pw-1}:{lsb}] = {pw}'b0;")
+            elif p in PORTS:
                 L.append(f"  assign pr_{name}[{lsb+pw-1}:{lsb}] = {p};")
             else:
                 conns.append(f".{esc(p)}(pr_{name}[{lsb+pw-1}:{lsb}])")
             lsb += pw
     L.append("  petrichip_core dut (" + ",\n      ".join(conns) + ");")
-    pc = [f".{p}({p})" for p in ["clk", "rst_n", "pins_in", "pins_out", "pins_oe"]]
-    pc += [f".{name}(pr_{name})" for name, _, _ in probes]
+    # a probe named rst_n replaces the reset the properties see (the core's
+    # synchronised reset, when the core synchronises rst_n first)
+    names = {name for name, _, _ in probes}
+    pc = [f".{p}({'pr_rst_n' if p in names else p})" for p in ["clk", "rst_n", "pins_in", "pins_out", "pins_oe"]]
+    pc += [f".{name}(pr_{name})" for name, _, _ in probes if name != "rst_n"]
     L.append("  petri_props props (" + ",\n      ".join(pc) + ");")
     L.append("endmodule")
     with open(os.path.join(out, "petri_formal_top.sv"), "w") as fh:
@@ -102,6 +128,9 @@ def mutant(cfgp, mapp, probe, bit):
             assert 0 <= b < w, f"{probe}[{b}] out of range {w}"
             for p, pw in parts:
                 if b < pw:
+                    if p is None:
+                        print(f"{probe}[{bit}] is a constant", file=sys.stderr)
+                        return 1
                     print(p, b)
                     return 0
                 b -= pw

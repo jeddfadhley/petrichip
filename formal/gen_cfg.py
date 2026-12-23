@@ -10,12 +10,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "sw"))
 from petri import config as C   # noqa: E402
 
-# Formal presets. "full" = the shipping default (config.DEFAULT); "small" is
-# for fast k-induction. Lane D must be able to generate the core at "small"
-# (QUESTIONS-E.md Q1).
-SMALL = C.Config(places=8, rows=8, timed=4, counters=2, channels=2, fifo_depth=4,
-                 delay_bits=4, counter_bits=4, chan_bits=8, name="small")
-PRESETS = dict(C.PRESETS, small=SMALL, full=C.DEFAULT)
+# Formal presets. "full" = the shipping default (config.DEFAULT). "small" =
+# hw Config.Small (`generate.exe -small`), for k-induction on lane D's core.
+# "tiny" is the self-test core's size (formal/selftest), the fastest to prove.
+SMALL = C.Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=4,
+                 name="small")
+TINY = C.Config(places=8, rows=8, timed=4, counters=2, channels=2, fifo_depth=4,
+                delay_bits=4, counter_bits=4, chan_bits=8, name="tiny")
+PRESETS = dict(C.PRESETS, small=SMALL, tiny=TINY, full=C.DEFAULT)
 
 
 def clog2(n):
@@ -36,12 +38,17 @@ def main():
     p("RB", cfg.row_words * 16)                      # bits per stored row
     p("PB", cfg.place_bits); p("CB", cfg.counter_idx_bits); p("KB", cfg.chan_idx_bits)
     p("NB", clog2(cfg.fifo_depth + 1))               # FIFO count width
-    p("RPB", clog2(cfg.row_words + 1))               # ROW_DATA word pointer width
+    p("RPB", clog2(cfg.row_words))                   # ROW_DATA word pointer width
+    p("SELB", 8)                                     # ROW_SEL register width (hw regs.ml)
+    p("CFGB", max(o + w for k, (o, w) in f.items() if k != "DELAY"))   # stored non-DELAY bits
     for k, (o, w) in f.items():
         p(f"O_{k}", o); p(f"W_{k}", w)
     for k, a in rm.items():
         if not k.startswith("_"):
             p(f"A_{k}", a)
+    # bits of a row word that hold a field (pad bits need not be stored)
+    m = sum(((1 << w) - 1) << o for o, w in f.values())
+    L.append(f"localparam [RB-1:0] FMASK = {cfg.row_words * 16}'h{m:x};")
     with open(out, "w") as fh:
         fh.write("\n".join(L) + "\n")
 

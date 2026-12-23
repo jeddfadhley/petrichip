@@ -146,6 +146,8 @@ class _Asm:
         try:
             return eval_expr(text, look)
         except AsmError as e:
+            if str(e).startswith("line "):    # from look(): already has the line
+                raise
             self.err(ln, str(e))
 
     # pass 1: declarations
@@ -188,6 +190,10 @@ class _Asm:
                     v |= self.pin(rest[j + 1], ln); j += 2
                 elif rest[j] in ("lsb", "msb"):
                     v |= 0x10 if rest[j] == "msb" else 0; j += 1
+                elif rest[j] == "bridge":     # SPEC 1.5: PUSH feeds channel k^1's TX FIFO
+                    if not cfg.bridge: self.err(ln, "bridge needs a config with the channel bridge")
+                    if (k ^ 1) >= cfg.channels: self.err(ln, f"channel {k} has no bridge partner")
+                    v |= C.CHAN_BRIDGE; j += 1
                 else:
                     self.err(ln, f"bad chan option {rest[j]}")
             self.chans[m[1]] = k
@@ -277,9 +283,12 @@ class _Asm:
                 self.err(ln, f"bad guard {g!r}")
         for a in filter(None, (s.strip() for s in clauses.get("do", "").split(","))):
             t = a.split()
-            if len(t) == 2 and t[0] in ("reload", "dec"):
+            if len(t) == 2 and t[0] in ("reload", "dec", "inc"):
                 if r.ca: self.err(ln, "more than one counter action")
-                r.ca = (self.counter(t[1], ln), C.CA_RELOAD if t[0] == "reload" else C.CA_DEC)
+                if t[0] == "inc" and not self.cfg.ctr_inc:
+                    self.err(ln, "inc needs a config with counter INC")
+                r.ca = (self.counter(t[1], ln),
+                        {"reload": C.CA_RELOAD, "dec": C.CA_DEC, "inc": C.CA_INC}[t[0]])
             elif len(t) == 2 and t[0] in DA_MODES:
                 if r.da: self.err(ln, "more than one data action")
                 setchan(self.chan(t[1], ln)); r.da = DA_MODES[t[0]]
@@ -442,6 +451,17 @@ def image_writes(words, cfg: Config = C.DEFAULT):
     return w
 
 
+def breakpoint_writes(cfg: Config, places=0, rows=0):
+    """Host writes [(addr, [words])] that arm a breakpoint (SPEC 1.5): RUN
+    clears on the edge where a firing row puts a token into a place in the
+    `places` mask, or a row in the `rows` mask fires. 0, 0 disarms."""
+    if not cfg.breakpoint:
+        raise AsmError("this config has no breakpoint registers")
+    rm = regmap(cfg)
+    return [(rm["BP_PLACE"], [(places >> (16 * k)) & 0xFFFF for k in range(cfg.mark_words)]),
+            (rm["BP_ROW"], [(rows >> (16 * k)) & 0xFFFF for k in range(cfg.fired_words)])]
+
+
 # ---------------------------------------------------------- disassembler
 def disassemble(words, cfg: Config = C.DEFAULT):
     from .model import decode_row
@@ -460,7 +480,8 @@ def disassemble(words, cfg: Config = C.DEFAULT):
         L.append(f"counter c{k} = {k} reload {words[lay['RELOAD'] + k]}")
     for k in range(cfg.channels):
         v = words[lay["CHAN_CFG"] + k]
-        L.append(f"chan D{k} = {k} in P{v & 0xF} {'msb' if v & 0x10 else 'lsb'}")
+        L.append(f"chan D{k} = {k} in P{v & 0xF} {'msb' if v & 0x10 else 'lsb'}"
+                 + (" bridge" if cfg.bridge and v & C.CHAN_BRIDGE else ""))
     rpg = {v: k for k, v in PG_MODES.items()}
     rpa = {v: k for k, v in PA_MODES.items()}
     rdg = {v: k for k, v in DG_MODES.items()}
@@ -485,7 +506,8 @@ def disassemble(words, cfg: Config = C.DEFAULT):
             if md == C.PA_DATA: a.append(f"P{pin} data D{r.chan}")
             elif md == C.PA_OD_DATA: a.append(f"P{pin} od D{r.chan}")
             else: a.append(f"P{pin} {rpa[md]}")
-        if r.ca: a.append(f"{'reload' if r.ca[1] == C.CA_RELOAD else 'dec'} c{r.ca[0]}")
+        if r.ca and (r.ca[1] != C.CA_INC or cfg.ctr_inc):
+            a.append(f"{ {C.CA_RELOAD: 'reload', C.CA_DEC: 'dec', C.CA_INC: 'inc'}[r.ca[1]]} c{r.ca[0]}")
         if r.da: a.append(f"{rda[r.da]} D{r.chan}")
         line = f"@{s} {ps(r.IN)} -> {ps(r.OUT)}"
         if g: line += " when " + ", ".join(g)

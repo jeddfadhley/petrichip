@@ -22,6 +22,10 @@ counters, 1 channel).
 | `onewire_reset.pn` | 8 | 6 | 3 | 0 | 0 | DQ 3 | yes |
 | `two_senders.pn` | 7 | 8 | 6 | 2 | 2 | UTX 8 | no (2 channels) |
 | `four.pn` (UART TX+RX, SPI, I2C) | 26 | 35 | 22 | 4 | 4 | all of the above | no |
+| `bridge_uart_spi.pn` (`feat` preset: channel bridge) | 10 | 15 | 6 | 2 | 2 | URX 9, SCK 10, MOSI 11, CS_N 12 | no (bridge) |
+
+`bridge_uart_spi.pn` needs the SPEC 1.5 channel bridge (`feat` preset); tests in
+`sw/tests/test_features.py` (UART sender in, reference SPI device out, no host access).
 
 `four.pn` on SPEC sizes: 26/32 places, 35/48 rows, 22/32 timed, 4/4
 counters, but **4 channels** (SPEC has 2). Tested on SPEC + 4 channels and

@@ -29,7 +29,7 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 | CG | 4 | counter guard: counter, none / ==0 / !=0 |
 | DG | 2 | data guard: none / bit==1 / bit==0 / TX FIFO empty |
 | PA0, PA1 | 2 x 7 | pin action: pin, none/HIGH/LOW/TOGGLE/DATA/RELEASE/OD_DATA |
-| CA | 4 | counter action: counter, none/RELOAD/DEC |
+| CA | 4 | counter action: counter, none/RELOAD/DEC (/INC, 1.5) |
 | DA | 3 | channel, none/LOAD/SHIFT/PUSH |
 | DELAY | 16 | timed rows only |
 
@@ -45,6 +45,15 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 
 Pin changes appear on the clock after firing. Pin-in to pin-out latency is fixed (target 3 clocks).
 
+### 1.3b Lean variant
+
+Same sizes, row format, registers and rules as 1.3, except two places that only matter when a net breaks the rules. Presets `spec-lean`, `mid-lean`, `big-lean` (`lean = true` in hw/src/config.ml and sw/petri/config.py).
+
+1. **Pins.** Each acting pin-action slot (PA0 or PA1 of a firing row, mode not 0) gives a 3-bit code: HIGH 1, LOW 2, TOGGLE 3, RELEASE 5, DATA 1 if the bit is 1 else 2, OD_DATA 6 if the bit is 1 else 2, mode 7 gives 0. A pin takes the bitwise OR of the codes of all slots acting on it this clock, then applies it: 0 and 4 keep; 1 out=1, oe=1; 2 out=0, oe=1; 3 out flips, oe=1; 5 oe=0, out kept; 6 and 7 out=0, oe=0. With one acting slot this is exactly the 1.3 result. With two or more, `PINCLASH` is set as in 1.3 (PA0 and PA1 of one row count; mode 7 counts). Example: HIGH and LOW together give 3, so the pin toggles.
+2. **Tokens.** Marking update unchanged, `M' = (M & ~consumed) | produced`. `OVERFLOW` is set only when a token is produced into a place that is marked and not consumed this clock. Lean does **not** flag two firing rows producing into the same place when that place is empty (or consumed) this clock: the place gets one token and nothing is raised. A cheap detector for that case costs as much as the full check, so it was dropped.
+
+pncheck proves no `PINCLASH` and no `OVERFLOW` (1-safety, which covers both producer cases) for every net it accepts. So on accepted nets, lean and full behave the same clock for clock (tested: sw/tests/test_lean.py, `hw/test/cosim.py --nets`). Area: notes/LEAN.md.
+
 ### 1.4 Pins and host
 
 Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8-15 read `ui_in`. Host SPI is Chronium's: `ui_in[4]` CS_N, `ui_in[5]` SCK, `ui_in[6]` MOSI, `uo_out[7]` MISO; mode 0, command byte `{R/W, addr[6:0]}`, then 16-bit words with auto-increment, SCK at most clk/8.
@@ -59,10 +68,21 @@ Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8
 | 0x10-13 | D0_CFG, D0_FIFO, D1_CFG, D1_FIFO (FIFO ports stream) |
 | 0x18-19 | ROW_SEL, ROW_DATA (streams nine words per row) |
 | 0x1A-1C | FIRED: sticky bit per row since last read |
+| after FIRED | FAULT_INFO, BP_PLACE, BP_ROW: only with the 1.5 features |
 
 A full load is 48 x 9 words: under 2 ms at 6 MHz SCK. Reset clears RUN and the marking.
 
-### 1.5 Area
+### 1.5 Features (presets `feat`, `feat-lean`)
+
+Four additions, each a Config switch that defaults off (`bridge`, `fault_capture`, `breakpoint`, `ctr_inc` in sw/petri/config.py and hw/src/config.ml). Off, the chip is exactly 1.3: every existing preset's image, registers and Verilog are unchanged. Preset `feat` is lane G's default sizes (notes/AREA.md: 32 places, 44 rows, 28 timed) with 8 counters, 4 channels, FIFO depth 4 and all four switches on; `feat-lean` adds 1.3b (the one to harden: lean is G's recommendation). With 8 counters and 4 channels the row is 122 bits, still nine words. Predicted area: notes/FEATURES.md. Decisions taken overnight on 23 Dec under the owner's rule (take the recommended option) are marked *decided for you*; area: notes/FEATURES.md.
+
+1. **Channel bridge** (`bridge`). D_CFG bit 5. When set on channel k, a row's `PUSH` on k writes k's shift register into the TX FIFO of the partner channel k^1 (pairs 0-1, 2-3) instead of k's own RX FIFO. The partner pops with `LOAD` as usual, so a receiving net feeds a sending net with no host traffic; the FIFO between them is a counting place. Rules, all *decided for you*: `PUSH` still never blocks; if the partner FIFO is full (after a `LOAD` pop on that clock, which goes first) the byte is dropped and k's overrun flag is set. A host D_FIFO write to the partner on the same clock as a bridged push is dropped. A channel with no partner (odd K) ignores the bit. Fixed pairs, not a free partner index (saves 2 config bits per channel). `chan D0 = 0 in RX lsb bridge` in the net text.
+2. **First-fault capture** (`fault_capture`). Read-only `FAULT_INFO`: bit 15 valid, bits 14..12 the kinds raised on that clock (12 OVERFLOW, 13 PINCLASH, 14 RX/bridge overrun), bits 7..0 a row. It is written on the first engine clock that raises any of these while valid is 0, and then holds until `CLR_FAULT` (a fault on the clearing clock is lost, as for STATUS). The row is, in this order: for OVERFLOW the lowest firing row whose OUT token lands on a place already taken (marked and not consumed, or, full rules only, produced by a lower firing row this clock); for PINCLASH the lowest row with a slot acting on a pin that a lower slot already claimed (PA1 against its own PA0 counts); for overrun the lowest row whose `PUSH` was dropped. *Decided for you*: overrun counts as a captured kind (it does not set STATUS bits 0-1 or halt).
+3. **Breakpoint** (`breakpoint`). `BP_PLACE` (one bit per place) and `BP_ROW` (one bit per row), read/write, reset 0. On an engine clock (RUN or STEP) where a firing row produces a token into a masked place, or a masked row fires, that step happens and RUN clears at the same edge, like HALT_ON_FAULT; STATUS bit 3 (BREAK) is set until `CLR_FAULT`. Host `TOKEN_SET` does not trigger it. A CTRL write at the same edge wins (RUN=1 resumes). *Decided for you*: "becomes marked" means "a token is produced into it", so a self-loop on a masked place breaks every time it fires.
+4. **Counter INC** (`ctr_inc`). `CA` mode 3, reserved (no action) in 1.3, becomes INC: value + 1, wrapping at 2^8. `inc C` in the net text. Lowest firing row wins among rows acting on one counter, as for RELOAD and DEC.
+5. **Sizes.** 8 counters, 4 channels, FIFO depth 4: no new rules, only the `feat` sizes. Registers move: with K = 4 and C = 8 (P 32, R 44), ROW_SEL is at 0x20, ROW_DATA 0x21, FIRED 0x22-0x24, then `FAULT_INFO` 0x25, `BP_PLACE` 0x26-0x27, `BP_ROW` 0x28-0x2A (`regmap(cfg)`; the new registers exist only when their switch is on, after FIRED).
+
+### 1.6 Area
 
 Estimates until first synthesis; cell areas from memory (flop about 49 um2, NAND2 about 7 um2).
 

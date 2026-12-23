@@ -1,0 +1,27 @@
+# Token ring of three chips A -> B -> C -> A, as one net for the checker
+# (no pins). Each chip is token_ring.pn with its states merged:
+#   HAVE = HAVE, TALK = TX + STOP, PASS = PW; IDLE = IDLE + ARMED.
+# The pulse on the wire from X to Y is the place W_XY: put there when X
+# starts its pulse, taken when Y accepts the token. A starts with it.
+place A.IDLE A.HAVE* A.TALK A.PASS
+place B.IDLE* B.HAVE B.TALK B.PASS
+place C.IDLE* C.HAVE C.TALK C.PASS
+place W_AB W_BC W_CA
+mutex {A.TALK} {B.TALK} {C.TALK}
+mutex {A.HAVE A.TALK A.PASS} {W_AB} {B.HAVE B.TALK B.PASS} {W_BC} {C.HAVE C.TALK C.PASS} {W_CA}
+
+A.HAVE -> A.TALK
+A.HAVE -> A.PASS
+A.TALK -> A.PASS
+A.PASS -> A.IDLE W_AB
+B.IDLE W_AB -> B.HAVE
+B.HAVE -> B.TALK
+B.HAVE -> B.PASS
+B.TALK -> B.PASS
+B.PASS -> B.IDLE W_BC
+C.IDLE W_BC -> C.HAVE
+C.HAVE -> C.TALK
+C.HAVE -> C.PASS
+C.TALK -> C.PASS
+C.PASS -> C.IDLE W_CA
+A.IDLE W_CA -> A.HAVE

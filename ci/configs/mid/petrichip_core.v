@@ -14512,7 +14512,7 @@ module petrichip_channel (
     reg [2:0] rx_rp;
     wire [2:0] _7;
     reg [7:0] _118;
-    wire [7:0] _120;
+    wire [7:0] rx_head_0;
     wire [3:0] _65;
     wire _67;
     wire _11;
@@ -14566,7 +14566,7 @@ module petrichip_channel (
     reg [2:0] tx_rp;
     wire [2:0] _17;
     reg [7:0] _240;
-    wire [7:0] _242;
+    wire [7:0] tx_head;
     wire [6:0] _187;
     wire [7:0] _188;
     wire [6:0] _185;
@@ -14737,7 +14737,7 @@ module petrichip_channel (
             _118 <= rx_mem7;
         endcase
     end
-    assign _120 = _66 ? _119 : _118;
+    assign rx_head_0 = _66 ? _119 : _118;
     assign _65 = 4'b0000;
     assign _67 = ~ _66;
     assign _11 = rx_pop;
@@ -14852,7 +14852,7 @@ module petrichip_channel (
             _240 <= tx_mem7;
         endcase
     end
-    assign _242 = _133 ? _119 : _240;
+    assign tx_head = _133 ? _119 : _240;
     assign _187 = _27[6:0];
     assign _188 = { _187,
                     _184 };
@@ -14945,7 +14945,7 @@ module petrichip_channel (
     assign _26 = op_valid;
     assign _141 = _26 & _140;
     assign _162 = _141 & _161;
-    assign _243 = _162 ? _242 : _190;
+    assign _243 = _162 ? tx_head : _190;
     always @(posedge _33) begin
         if (_31)
             shreg <= _119;
@@ -14974,7 +14974,7 @@ module petrichip_channel (
     assign tx_full = _131;
     assign rx_empty = _66;
     assign rx_full = _45;
-    assign rx_head = _120;
+    assign rx_head = rx_head_0;
     assign overrun = _4;
     assign cfg = cfg_0;
 

@@ -163,3 +163,85 @@ STEP while stopped steps exactly once at the following edge.
 Lists of places/rows are indices; `ages` lists non-zero ages only; every
 value is the state after edge `t`, except `enabled`/`ready`/`fired`, which
 are the decisions taken at edge `t`.
+
+## 7. Lean variant (SPEC 1.3b)
+
+`Config(lean=True)` (presets `spec-lean`, `mid-lean`, `big-lean` in
+`petri.config.PRESETS`; `petri.config.lean_of(cfg)`). Image, row layout and
+registers are identical to the full config of the same sizes. The model
+differs in two places only:
+
+* Pins: every acting slot gives `model.lean_code(mode, bit)` (HIGH 1, LOW 2,
+  TOGGLE 3, RELEASE 5, DATA bit?1:2, OD_DATA bit?6:2, mode 7 gives 0). The
+  pin applies the OR of these codes (`model.lean_apply`): 0/4 keep, 1 high,
+  2 low, 3 toggle, 5 release, 6/7 out=0 oe=0. PINCLASH as in the full config.
+* OVERFLOW (fault bit 0) only for a token produced into a place that is marked
+  and not consumed this clock. Two producers into one empty place are not
+  flagged.
+
+On any net that pncheck accepts, full and lean give equal `StepResult`s on
+every clock.
+
+
+## 8. `home` and `terminal` (lane I)
+
+Properties for pncheck, like `mutex`; no hardware, no image bits.
+
+```
+home {IDLE}                              # home marking (default: the initial marking)
+terminal {DONE PRESENT} {DONE ABSENT}    # dead markings that are intended
+terminal {}                              # the empty marking
+```
+
+A marking is a `{..}` set of places (net-local names as everywhere). One
+`home` per text; `terminal` lines add up. `Assembly.home` is a bitmask or
+None, `Assembly.terminals` a list of bitmasks, `Assembly.place_names(mask)`
+turns one into names. `pncheck.check_text` passes them to the checker
+(keyword `home=` / `terminal=` arguments override). Expressions: a number
+directly before a name means multiply (`2Q`) only when it starts a token, so
+`T0H`, `Q2` and `0x1F` are what they look like (fixed 23 Dec; `T0H` used
+to read as `T0*H`).
+
+The browser viewer (`web/js/pn.js`, `web/js/model.js`) is a port of
+`asm.py` and `model.py`: same grammar, slots, names and clocks.
+`web/samples/make_traces.py` makes a model trace per `nets/*.pn` and
+`node web/check.js` replays each in JS, every field of every clock.
+
+## 9. Features (SPEC 1.5)
+
+`Config` switches `bridge`, `fault_capture`, `breakpoint`, `ctr_inc`, all
+False by default (then everything above holds unchanged, including
+`regmap` and the image). Presets `feat`, `feat-lean` (P 32, R 44, T 28 as lane G's default, C = 8,
+K = 4, D = 4, all four on) and `config.SMALL_FEAT` (cosim size, P16 R8 T4 C4 K2
+D4). `cfg.chan_cfg_mask` is 0x3F with the bridge, else 0x1F.
+
+| Text | Field | Needs |
+|---|---|---|
+| `chan D0 = 0 in RX lsb bridge` | D_CFG bit 5 (`config.CHAN_BRIDGE`) | `bridge`, partner k^1 exists |
+| `inc CTR` | CA_MODE 3 (`config.CA_INC`) | `ctr_inc` |
+
+Without `ctr_inc` the assembler rejects `inc`, and CA_MODE 3 in an image is
+no action (model, pncheck and RTL). The disassembler prints `bridge` / `inc`.
+
+Model state: `m.fault_info` (FAULT_INFO word), `m.bp_place`, `m.bp_row`
+(masks), `m.bp_hit` (STATUS bit 3, `config.STATUS_BREAK`). `load()` clears
+fault_info and bp_hit, not the masks. Registers, after FIRED, only when the
+switch is on:
+
+| Name | Words | Read | Write |
+|---|---|---|---|
+| FAULT_INFO | 1 | bit 15 valid, 14..12 kinds (`FI_OVERRUN`, `FI_PINCLASH`, `FI_OVERFLOW`), 7..0 row | - (CLR_FAULT clears) |
+| BP_PLACE | ceil(P/16) | mask | mask |
+| BP_ROW | ceil(R/16) | mask | mask |
+
+`asm.breakpoint_writes(cfg, places, rows)` gives the host writes for two
+masks. Timing: the masks are host registers (land at the next edge); a hit
+clears RUN at the edge of the hitting step, before that edge's host CTRL
+write (so RUN=1 at the same edge resumes). Exact rules: SPEC.md 1.5. On
+the model's clock the order is: engine LOADs, then PUSHes (bridged pushes
+see the partner's pop first), then host ops (a host D_FIFO push into a TX
+FIFO that a bridge pushed into at this edge is dropped).
+
+`sw/tests/test_features.py` tests each switch, and runs every SPEC net on
+`spec`/`mid`, `feat` and `feat-lean` in lockstep (identical while the
+features are unused). `nets/bridge_uart_spi.pn` is the bridge demo.

@@ -1,0 +1,38 @@
+# GPIB handshake, whole bus as one net, for the checker only (no pins):
+# one talker T and three listeners L1-L3. A wire is "high" exactly when the
+# places below say so:
+#   NRFD high  <=> every listener is in RDY       (wired-OR of "not ready")
+#   NDAC high  <=> every listener is in ACC       (wired-OR of "not accepted")
+#   DAV low    <=> T.DAV or T.REL is marked
+# Wired-OR guards become joins: T's rows consume and give back all three
+# listener places, so they fire only when all three are there.
+# T.ASSERTING is the instant DAV is asserted; T.REL the instant it is
+# released. pncheck proves (mutex) that no listener holds NRFD at the first
+# and that every listener has accepted at the second.
+place T.IDLE* T.ASSERTING T.DAV T.REL
+place L1.RDY* L1.BUSY L1.ACC L1.WAIT
+place L2.RDY* L2.BUSY L2.ACC L2.WAIT
+place L3.RDY* L3.BUSY L3.ACC L3.WAIT
+mutex {T.ASSERTING} {L1.BUSY L1.ACC L1.WAIT L2.BUSY L2.ACC L2.WAIT L3.BUSY L3.ACC L3.WAIT}
+mutex {T.REL} {L1.RDY L1.BUSY L2.RDY L2.BUSY L3.RDY L3.BUSY}
+
+# talker: NRFD high -> assert DAV; NDAC high -> release DAV
+T.IDLE L1.RDY L2.RDY L3.RDY -> T.ASSERTING L1.RDY L2.RDY L3.RDY
+T.ASSERTING -> T.DAV
+T.DAV L1.ACC L2.ACC L3.ACC -> T.REL L1.ACC L2.ACC L3.ACC
+T.REL -> T.IDLE
+
+# listener k: sees DAV low -> asserts NRFD (BUSY); accepts -> releases NDAC
+# (ACC); sees DAV high -> asserts NDAC (WAIT); ready again -> releases NRFD
+L1.RDY  -> L1.BUSY when T.DAV
+L1.BUSY -> L1.ACC
+L1.ACC  -> L1.WAIT when not T.DAV, not T.REL
+L1.WAIT -> L1.RDY
+L2.RDY  -> L2.BUSY when T.DAV
+L2.BUSY -> L2.ACC
+L2.ACC  -> L2.WAIT when not T.DAV, not T.REL
+L2.WAIT -> L2.RDY
+L3.RDY  -> L3.BUSY when T.DAV
+L3.BUSY -> L3.ACC
+L3.ACC  -> L3.WAIT when not T.DAV, not T.REL
+L3.WAIT -> L3.RDY

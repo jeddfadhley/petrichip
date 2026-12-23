@@ -46,6 +46,10 @@ module petrichip_core (clk, rst_n, spi_sck, spi_cs_n, spi_mosi, spi_miso,
     end
   end
   wire wr_ctrl = reg_we && reg_addr == A_CTRL;
+  // read side effects act on the word that was read: this core reads FIRED
+  // and the RX head at the effect edge itself, so the whole word / always valid
+  wire [15:0] rd_word = 16'hFFFF;
+  wire rd_valid = 1'b1;
 
   // --------------------------------------------------------------- state
   reg [R*RB-1:0] cfg_row;          // no reset: the free configuration
@@ -61,7 +65,7 @@ module petrichip_core (clk, rst_n, spi_sck, spi_cs_n, spi_mosi, spi_miso,
   reg [K*5-1:0] ch_cfg;
   reg [K*NB-1:0] ch_tx_n, ch_rx_n;
   reg [K-1:0] ch_ovr;
-  reg [15:0] row_sel;
+  reg [SELB-1:0] row_sel;         // 8 bits like the Hardcaml core: wraps
   reg [RPB-1:0] row_ptr;
   reg [W-1:0] txm [0:K*D-1];
   reg [W-1:0] rxm [0:K*D-1];
@@ -231,12 +235,12 @@ module petrichip_core (clk, rst_n, spi_sck, spi_cs_n, spi_mosi, spi_miso,
           end
           ch_tx_n[k*NB +: NB] <= t;
           x = ch_rx_n[k*NB +: NB] + (kop[k] == 3 && ch_rx_n[k*NB +: NB] < D);
-          if (reg_re && reg_addr == A_CHAN + 2*k + 1 && x != 0) x = x - 1'b1;
+          if (reg_re && reg_addr == A_CHAN + 2*k + 1 && ch_rx_n[k*NB +: NB] != 0) x = x - 1'b1;
           ch_rx_n[k*NB +: NB] <= x;
         end
       end
       // row loading
-      if (reg_we && reg_addr == A_ROW_SEL) begin row_sel <= reg_wdata; row_ptr <= 0; end
+      if (reg_we && reg_addr == A_ROW_SEL) begin row_sel <= reg_wdata[SELB-1:0]; row_ptr <= 0; end
       if ((reg_we || reg_re) && reg_addr == A_ROW_DATA) begin
         if (row_ptr >= RW - 1) begin row_ptr <= 0; row_sel <= row_sel + 1'b1; end
         else row_ptr <= row_ptr + 1'b1;

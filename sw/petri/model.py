@@ -93,7 +93,7 @@ def lean_apply(e, pin, out, oe):
 @dataclass
 class Channel:
     sr: int = 0
-    cfg: int = 0           # bits 3..0 input pin, bit 4 msb-first
+    cfg: int = 0           # bits 3..0 input pin, bit 4 msb-first, bit 5 bridge (SPEC 1.5)
     tx: list = field(default_factory=list)
     rx: list = field(default_factory=list)
     overrun: bool = False
@@ -102,6 +102,8 @@ class Channel:
     def pin(self): return self.cfg & 0xF
     @property
     def msb(self): return bool(self.cfg & 0x10)
+    @property
+    def bridge(self): return bool(self.cfg & C.CHAN_BRIDGE)
 
 
 @dataclass
@@ -148,6 +150,11 @@ class Model:
         self.last_pins_in = 0
         self._pending = []                   # host ops landing at the next edge
         self.trace = []
+        # SPEC 1.5 feature state (stays 0 when the feature is off)
+        self.fault_info = 0                  # FAULT_INFO word
+        self.bp_place = 0                    # BP_PLACE mask
+        self.bp_row = 0                      # BP_ROW mask
+        self.bp_hit = False                  # STATUS bit 3
 
     def set_row(self, i, words):
         words = [w & 0xFFFF for w in words]
@@ -173,12 +180,15 @@ class Model:
         self.reloads = [words[lay["RELOAD"] + k] & ((1 << cfg.counter_bits) - 1)
                         for k in range(cfg.counters)]
         self.counters = [0] * cfg.counters
-        self.chans = [Channel(cfg=words[lay["CHAN_CFG"] + k] & 0x1F) for k in range(cfg.channels)]
+        self.chans = [Channel(cfg=words[lay["CHAN_CFG"] + k] & cfg.chan_cfg_mask)
+                      for k in range(cfg.channels)]
         self.pin_out = words[lay["PIN_OUT"]] & PIN_MASK
         self.pin_oe = words[lay["PIN_OE"]] & PIN_MASK
         self.ages = [0] * cfg.timed
         self.faults = 0
         self.fired_sticky = 0
+        self.fault_info = 0
+        self.bp_hit = False
         self.run = run
         return self
 
@@ -260,23 +270,32 @@ class Model:
         faults = 0
         pin_act = {}                       # pin -> (mode, chan) of lowest firing row
         ctr_act, chan_act = {}, {}
+        ovf_places, clash_pins = 0, 0      # SPEC 1.5 first-fault capture
+        for i in range(R):
+            if fired >> i & 1:
+                cons |= self.rows[i].IN
+        held = self.marking & ~cons
+        ctr_modes = (C.CA_RELOAD, C.CA_DEC, C.CA_INC) if cfg.ctr_inc else (C.CA_RELOAD, C.CA_DEC)
         for i in range(R):
             if not fired >> i & 1:
                 continue
             r = self.rows[i]
             if prod & r.OUT and not cfg.lean:
                 faults |= C.F_OVERFLOW     # two firing rows produce into one place
-            cons |= r.IN
+            # places where a token lands on a taken place (kept, or produced
+            # by a lower firing row; lean: kept only)
+            ovf_places |= r.OUT & (held if cfg.lean else held | prod)
             prod |= r.OUT
             for pin, mode in r.pacts:
                 if pin in pin_act:
                     faults |= C.F_PINCLASH
+                    clash_pins |= 1 << pin
                 if cfg.lean:               # SPEC 1.3b: OR of every acting slot's code
                     bit = self._data_bit(r.chan) if r.chan < cfg.channels else 0
                     pin_act[pin] = pin_act.get(pin, 0) | lean_code(mode, bit)
                 elif pin not in pin_act:
                     pin_act[pin] = (mode, r.chan)
-            if r.ca and r.ca[0] < cfg.counters and r.ca[1] in (C.CA_RELOAD, C.CA_DEC):
+            if r.ca and r.ca[0] < cfg.counters and r.ca[1] in ctr_modes:
                 ctr_act.setdefault(r.ca[0], r.ca[1])
             if r.da and r.chan < cfg.channels:
                 chan_act.setdefault(r.chan, r.da)
@@ -313,12 +332,21 @@ class Model:
         cmask = (1 << cfg.counter_bits) - 1
         new_ctr = list(self.counters)
         for k, mode in ctr_act.items():
-            new_ctr[k] = self.reloads[k] if mode == C.CA_RELOAD else (self.counters[k] - 1) & cmask
+            if mode == C.CA_RELOAD:
+                new_ctr[k] = self.reloads[k]
+            elif mode == C.CA_INC:
+                new_ctr[k] = (self.counters[k] + 1) & cmask
+            else:
+                new_ctr[k] = (self.counters[k] - 1) & cmask
 
         # channels (engine first; host FIFO ops after, below)
         W = cfg.chan_bits
         wmask = (1 << W) - 1
-        for k, mode in chan_act.items():
+        # PUSH last, so a bridged push sees the partner's LOAD pop first
+        acts = sorted(chan_act.items(), key=lambda kv: kv[1] == C.DA_PUSH)
+        self._bridged = set()              # TX FIFOs a bridge pushed into this edge
+        orun_chans = 0
+        for k, mode in acts:
             ch = self.chans[k]
             if mode == C.DA_LOAD:
                 if ch.tx:
@@ -327,10 +355,16 @@ class Model:
                 inb = (self.s2 >> ch.pin) & 1
                 ch.sr = ((ch.sr << 1) | inb) & wmask if ch.msb else (ch.sr >> 1) | (inb << (W - 1))
             elif mode == C.DA_PUSH:
-                if len(ch.rx) < cfg.fifo_depth:
-                    ch.rx.append(ch.sr)
+                if cfg.bridge and ch.bridge and (k ^ 1) < cfg.channels:
+                    dst = self.chans[k ^ 1].tx        # SPEC 1.5: into the partner's TX FIFO
+                    self._bridged.add(k ^ 1)
+                else:
+                    dst = ch.rx
+                if len(dst) < cfg.fifo_depth:
+                    dst.append(ch.sr)
                 else:
                     ch.overrun = True
+                    orun_chans |= 1 << k
 
         self.faults |= faults
         self.fired_sticky |= fired
@@ -341,6 +375,17 @@ class Model:
         self.step_pending = False
         self._fired_now = fired
         if self.halt_on_fault and self.faults:
+            self.run = False
+        if cfg.fault_capture and not self.fault_info:
+            kind = (C.FI_OVERFLOW if faults & C.F_OVERFLOW else 0) \
+                | (C.FI_PINCLASH if faults & C.F_PINCLASH else 0) \
+                | (C.FI_OVERRUN if orun_chans else 0)
+            if kind:
+                # where: lowest overflowing place, else clashing pin, else channel
+                where = next(v for v in (ovf_places, clash_pins, orun_chans) if v)
+                self.fault_info = C.FI_VALID | kind | ((where & -where).bit_length() - 1)
+        if cfg.breakpoint and (prod & self.bp_place or fired & self.bp_row):
+            self.bp_hit = True
             self.run = False
 
         # host ops land at this edge (after the engine's update)
@@ -370,7 +415,9 @@ class Model:
                  ("TOKEN_SET", cfg.mark_words), ("TOKEN_CLR", cfg.mark_words),
                  ("PIN_OUT", 1), ("PIN_OE", 1), ("PIN_IN", 1),
                  ("COUNTER", cfg.counters), ("CHAN", 2 * cfg.channels),
-                 ("ROW_SEL", 1), ("ROW_DATA", 1), ("FIRED", cfg.fired_words)]
+                 ("ROW_SEL", 1), ("ROW_DATA", 1), ("FIRED", cfg.fired_words),
+                 ("FAULT_INFO", 1), ("BP_PLACE", cfg.mark_words), ("BP_ROW", cfg.fired_words)]
+        spans = [(n, w) for n, w in spans if n in rm]
         for name, n in spans:
             if rm[name] <= addr < rm[name] + n:
                 return name, addr - rm[name]
@@ -394,7 +441,7 @@ class Model:
         if name == "CTRL":
             return int(self.run) | (C.CTRL_HALT if self.halt_on_fault else 0)
         if name == "STATUS":
-            v = self.faults & 3 | (4 if self.run else 0)
+            v = self.faults & 3 | (4 if self.run else 0) | (C.STATUS_BREAK if self.bp_hit else 0)
             for i, ch in enumerate(self.chans):
                 v |= (ch.overrun << (4 + i)) | (bool(ch.rx) << (8 + i)) \
                     | ((len(ch.tx) >= cfg.fifo_depth) << (12 + i))
@@ -425,6 +472,12 @@ class Model:
         if name == "FIRED":
             self._pending.append(("FIREDCLR", k, 0))
             return (self.fired_sticky >> (16 * k)) & 0xFFFF
+        if name == "FAULT_INFO":
+            return self.fault_info
+        if name == "BP_PLACE":
+            return (self.bp_place >> (16 * k)) & 0xFFFF
+        if name == "BP_ROW":
+            return (self.bp_row >> (16 * k)) & 0xFFFF
         return 0
 
     def _apply_host(self, op, engine_ran):
@@ -436,6 +489,8 @@ class Model:
         if name == "CTRL":
             if v & C.CTRL_CLR:
                 self.faults = 0
+                self.fault_info = 0
+                self.bp_hit = False
                 for ch in self.chans:
                     ch.overrun = False
             self.halt_on_fault = bool(v & C.CTRL_HALT)
@@ -455,7 +510,9 @@ class Model:
         elif name == "CHAN":
             ch = self.chans[k // 2]
             if k % 2 == 0:
-                ch.cfg = v & 0x1F
+                ch.cfg = v & cfg.chan_cfg_mask
+            elif k // 2 in getattr(self, "_bridged", ()):
+                pass                                    # SPEC 1.5: the bridge's push wins
             elif len(ch.tx) < cfg.fifo_depth:
                 ch.tx.append(v & ((1 << cfg.chan_bits) - 1))
         elif name == "RXPOP":
@@ -471,6 +528,11 @@ class Model:
             self._advance_row()
         elif name == "ROWADV":
             self._advance_row()
+        elif name in ("BP_PLACE", "BP_ROW"):
+            sh = 16 * k
+            n = cfg.places if name == "BP_PLACE" else cfg.rows
+            old = getattr(self, name.lower())
+            setattr(self, name.lower(), ((old & ~(0xFFFF << sh)) | (v << sh)) & ((1 << n) - 1))
         elif name == "FIREDCLR":
             # bits fired at this edge were OR-ed in before; keep them
             self.fired_sticky &= ~((0xFFFF << (16 * k)) & ~self._fired_now)

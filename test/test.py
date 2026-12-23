@@ -1,20 +1,23 @@
 # SPDX-License-Identifier: Apache-2.0
 """PetriChip smoke tests through the Tiny Tapeout pins.
 
-The SPI readback test is marked expect_fail while src/petrichip_core_stub.v
-(MISO tied low) stands in for the core; drop the mark once the Hardcaml core
-implements the register file. The scratch address is a placeholder until
-SPEC.md fixes the register map.
+Runs on the Hardcaml-generated src/petrichip_core.v (`make verilog`); the
+Makefile falls back to src/petrichip_core_stub.v (MISO tied low) only while
+that file is missing, and then the readback test fails, as it should.
+Register addresses come from sw/petri/config.py (SPEC preset, SPEC.md 1.4).
 """
 
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
 
+from petri import SPEC
+from petri.config import regmap
 from petri_host import CS_BIT, CocotbSpi
 
-SCRATCH = 0x01   # placeholder register address (SPEC.md to define)
-CLK_NS = 20      # 50 MHz
+REGS = regmap(SPEC)
+SCRATCH = REGS["PIN_OUT"]   # 0x09: plain read/write register (0x01 is CTRL)
+CLK_NS = 20                 # 50 MHz
 
 
 async def start(dut):
@@ -38,10 +41,10 @@ async def test_reset_state(dut):
     assert int(dut.uo_out.value) == 0
 
 
-@cocotb.test(expect_fail=True)
+@cocotb.test()
 async def test_spi_write_readback(dut):
-    """A register write over SPI reads back (fails on the tie-off stub)."""
+    """A PIN_OUT write over SPI reads back (engine stopped, PIN_OE 0)."""
     spi = await start(dut)
-    for value in (0xA55A, 0x1234):
+    for value in (0xA55A, 0x1234, 0x0000):
         await spi.write(SCRATCH, value)
         assert await spi.read(SCRATCH) == value

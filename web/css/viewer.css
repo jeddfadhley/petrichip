@@ -90,3 +90,7 @@ textarea {width:100%;min-height:320px;background:var(--bg);color:var(--text);bor
 .file input {display:block;font-size:12px;margin-top:2px}
 .msg {font:12px/1.4 var(--mono);color:var(--muted);white-space:pre-wrap;margin:0}
 .msg.err {color:var(--bad)}
+
+/* linked nets: one band per net section, labelled in its sunset colour */
+#net text.band-lab {font-size:18px;letter-spacing:1px}
+.rows li.grp {display:block;cursor:default;padding:8px 6px 2px;font-size:12px;letter-spacing:1px}

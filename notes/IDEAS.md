@@ -81,7 +81,7 @@ Rule needed: a host write to that TX FIFO on the same clock loses. Risk is in FI
 1. **Lean pins and overflow** (D's hotspot note; the `lean` switch already in `hw/src/config.ml`). Pins take the OR of acting slots instead of lowest-wins, and two producers into one place are not flagged. Lane G's runs: 680.4k to 639.5k, **-40.9k um2**. Identical on every net pncheck accepts. With item 3 the fault story stays readable.
 2. **FIFO depth 8 to 4.** Measured 13.0k to 7.1k per channel: **-5.8k each**. Item 1 already spends this; at 2 channels it returns 11.7k.
 
-If more is needed, SPEC 1.5's own order applies: 40 rows, then 24 timed rows.
+If more is needed, SPEC 1.6's own order applies: 40 rows, then 24 timed rows.
 
 ## Open points for the owner
 

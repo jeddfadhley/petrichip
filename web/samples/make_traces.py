@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate the viewer's sample traces from the reference model.
 
-    python3 web/samples/make_traces.py          # every net in nets/ (and nets/demos/)
+    python3 web/samples/make_traces.py          # every net in nets/*.pn
+    python3 web/samples/make_traces.py --demos  # also nets/demos/*.pn (idle inputs)
     python3 web/samples/make_traces.py uart_tx  # just some
+    python3 web/samples/make_traces.py --check  # exit 1 if a stored file is stale
 
 For each net it writes, next to this script,
   NAME.pn          the net text the trace was made with (nets/NAME.pn with the
@@ -36,6 +38,12 @@ from petri import BIG, SPEC, Config, Model, asm  # noqa: E402
 import test_nets as TN  # noqa: E402
 
 CFG4 = Config(channels=4, name="spec-4ch")
+FEATURES = ("bridge", "fault_capture", "breakpoint", "ctr_inc")   # SPEC 1.5
+
+
+def _cfg_dict(cfg):
+    """Config fields; SPEC 1.5 feature flags only when on (older traces stay as they were)."""
+    return {k: v for k, v in asdict(cfg).items() if not (k in FEATURES and not v)}
 
 
 class RecModel(Model):
@@ -194,7 +202,7 @@ def s_four():
     snd = TN.UartSender(9, B, script)
     b = TraceBench(t, CFG4, peers=[TN.Feeder(0, [0x54, 0x58, 0x21]), snd, TN.Feeder(2, [0x01, 0x02, 0x03, 0x04]), dev, tgt])
     b.push(3, [0x3A << 1, 0xC0, 0xDE])
-    while b.t < 640:
+    while b.t < 1600:
         b.clock()
         if b.t % 64 == 0:
             b.rx_take(1)
@@ -223,28 +231,23 @@ def s_generic(path):
     return t, b, "no stimulus: inputs idle (bus pins pulled up)"
 
 
-def write(name, text, b, about):
+def render(name, text, b, about):
     tr = json.loads(b.m.trace_json(b.a.symbols))
-    cfg = asdict(b.cfg)
     tr = {"format": "petrichip-trace/2", "net": name + ".pn", "about": about,
-          "source": "sw/petri/model.py", "config": cfg, "symbols": tr["symbols"],
+          "source": "sw/petri/model.py", "config": _cfg_dict(b.cfg), "symbols": tr["symbols"],
           "host": b.m.host, "clocks": tr["clocks"]}
-    with open(os.path.join(HERE, name + ".pn"), "w") as f:
-        f.write(text)
-    with open(os.path.join(HERE, name + ".trace.json"), "w") as f:
-        json.dump(tr, f, separators=(",", ":"))
-        f.write("\n")
-    fires = sum(len(c["fired"]) for c in tr["clocks"])
-    print(f"{name}: {len(tr['clocks'])} clocks, {fires} firings, faults {b.faults}")
+    return text, json.dumps(tr, separators=(",", ":")) + "\n", tr
 
 
-def main(names):
+def main(argv):
+    check = "--check" in argv          # regenerate in memory, fail if a file differs
+    names = [a for a in argv if not a.startswith("--")]
     todo = []
     for f in sorted(os.listdir(os.path.join(ROOT, "nets"))):
         if f.endswith(".pn"):
             todo.append((f[:-3], None))
     demos = os.path.join(ROOT, "nets", "demos")
-    if os.path.isdir(demos):
+    if "--demos" in argv and os.path.isdir(demos):   # idle-input runs; demos bring their own later
         for f in sorted(os.listdir(demos)):
             if f.endswith(".pn") and f[:-3] not in SCENARIOS:
                 todo.append((f[:-3], os.path.join(demos, f)))
@@ -257,10 +260,24 @@ def main(names):
                 text, b, about = SCENARIOS[name]()
             else:
                 text, b, about = s_generic(path or os.path.join(ROOT, "nets", name + ".pn"))
-            write(name, text, b, about)
         except Exception as e:      # a demo net in progress must not stop the rest
             print(f"SKIP {name}: {e}")
             ok = name not in SCENARIOS and ok
+            continue
+        pn, js, tr = render(name, text, b, about)
+        files = {name + ".pn": pn, name + ".trace.json": js}
+        if check:
+            for f, want in files.items():
+                p = os.path.join(HERE, f)
+                if not os.path.exists(p) or open(p).read() != want:
+                    print(f"STALE {f}: run python3 web/samples/make_traces.py")
+                    ok = False
+            continue
+        for f, data in files.items():
+            with open(os.path.join(HERE, f), "w") as fh:
+                fh.write(data)
+        fires = sum(len(c["fired"]) for c in tr["clocks"])
+        print(f"{name}: {len(tr['clocks'])} clocks, {fires} firings, faults {b.faults}")
     return 0 if ok else 1
 
 
