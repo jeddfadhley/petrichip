@@ -82,6 +82,10 @@
   "FP_IO_VLENGTH": 2,
 
   "RUN_CTS": 1,
+  "//": "Power stripes as in the Tiny Tapeout cmos5l template. Precheck's pin check needs 2.1 um;",
+  "//": "the PDK default of 1.0 um failed it (run 51278300487, fit-safe).",
+  "FP_PDN_VPITCH": 50.0,
+  "FP_PDN_VWIDTH": 2.1,
   "FP_PDN_MULTILAYER": 0,
   "MAGIC_DEF_LABELS": 0,
   "MAGIC_WRITE_LEF_PINONLY": 1

@@ -4,7 +4,7 @@
 Runs on the Hardcaml-generated src/petrichip_core.v (`make verilog`); the
 Makefile falls back to src/petrichip_core_stub.v (MISO tied low) only while
 that file is missing, and then the readback test fails, as it should.
-Register addresses come from sw/petri/config.py (SPEC preset, SPEC.md 1.4).
+Register addresses come from sw/petri/config.py (SPEC.md 1.4).
 """
 
 import os
@@ -13,16 +13,17 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
 
-from petri import SPEC
+from petri.config import PRESETS
 from petri.config import regmap, row_fields
 from petri_host import CS_BIT, CocotbSpi
 
+# The preset the netlist under test was generated from. The register map and the
+# row fields follow it (feature presets move MARK, ROW_DATA and others).
+SPEC = PRESETS[os.environ.get("PETRI_PRESET", "spec")]
 REGS = regmap(SPEC)
 SCRATCH = REGS["PIN_OUT"]   # 0x09: plain read/write register (0x01 is CTRL)
 CLK_NS = 20                 # 50 MHz
-# rows in the build under test (a fit preset can have fewer than SPEC; the
-# register map only depends on places, counters and channels)
-ROWS = int(os.environ.get("PETRI_ROWS", SPEC.rows))
+ROWS = SPEC.rows
 
 
 async def start(dut):
