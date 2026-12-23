@@ -69,3 +69,16 @@ All pass:
 - cocotb (3/3, including test_row_program).
 - `formal/run.sh small`.
 - ci/regen.sh regenerated every ci/configs core. The Verilog is no longer byte-identical to before.
+
+## 6. Synthesis undoes the prefix tree (23 Dec, later)
+
+The balanced claim prefix of section 2 does not survive synthesis: area optimisation in ABC folds it back into a chain of about 14 NAND4/NOR3 gates, roughly half of the remaining worst path. Fix: a delay-aware ABC recipe, `src/abc_speed.abc` (two rounds of `&syn2; &if -g -K 6; &synch2; &nf`, no buffering), set with `SYNTH_ABC_STRATEGY_SCRIPT`. The RTL does not change.
+
+Step block alone (fit-safe, slow liberty, no wire load), with the yosys 0.71 of LibreLane 3.1.0rc1:
+
+| Recipe | Logic levels | Delay, unsized | Cell area (um2) |
+|---|---|---|---|
+| AREA 0 | 25 | 10.06 ns | 66,794 |
+| abc_speed | 15 | 7.60 ns | 69,194 |
+
+With local yosys 0.69 and `buffer -p; upsize; dnsize` after mapping: 6.72 ns -> 3.87 ns. Whole fit-safe chip, same method: 7.17 ns with abc_speed; the AREA 0 whole-chip figure is not measured yet. Whether this closes 50 MHz after routing is for the layout to show.
