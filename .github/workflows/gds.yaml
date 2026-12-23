@@ -2,11 +2,7 @@
 name: gds
 
 on:
-  push:
-    branches: [main]
-    paths: ['src/**', 'info.yaml', 'test/**', '.github/workflows/gds.yaml']
   workflow_dispatch:
-
 jobs:
   gds:
     runs-on: ubuntu-latest

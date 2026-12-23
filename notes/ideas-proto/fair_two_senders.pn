@@ -1,0 +1,32 @@
+# Lane L sketch, not part of the net library (lane C owns nets/).
+# two_senders.pn with round-robin fairness built from places, no new hardware:
+# +1 place (LAST_A), +2 rows. A may not start twice in a row while B has data.
+# Checked 23 Dec on the Python model (B = 16, both FIFOs fed): frames go
+# A B A B ..., data intact, no faults; A alone does not stall; pncheck passes
+# 1-safety, PINCLASH, mutex, deadlock and home state in 32 states.
+const B = 16
+place BUS_FREE* LAST_A
+pin UTX = 8 high
+chan DA = 0 in UTX lsb
+chan DB = 1 in UTX lsb
+mutex {A.DATA A.STOP} {B.DATA B.STOP}
+
+net A
+place IDLE* DATA STOP
+counter n = 0 reload 8
+IDLE BUS_FREE -> DATA LAST_A when not LAST_A do load DA, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DA, shift DA, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2
+
+net B
+place IDLE* DATA STOP
+counter n = 1 reload 8
+IDLE BUS_FREE LAST_A -> DATA do load DB, UTX low, reload n
+IDLE BUS_FREE -> DATA when not LAST_A do load DB, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DB, shift DB, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE BUS_FREE after B-2
+
+net F
+LAST_A -> when DB empty

@@ -4,9 +4,6 @@
 # TT template flow for the committed src/.
 name: gds-matrix
 on:
-  push:
-    branches: [main]
-    paths: ['src/**', 'ci/configs/**', 'ci/*.sh', 'ci/*.py', 'info.yaml', 'test/**', '.github/workflows/gds-matrix.yaml']
   workflow_dispatch:
     inputs:
       configs:
