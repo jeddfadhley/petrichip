@@ -6,6 +6,7 @@ assembler, the model and the cocotb tests use (one source of truth).
   gen_cfg.py small|full|<preset> OUT.vh
 """
 import sys, os
+from dataclasses import replace
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "sw"))
 from petri import config as C   # noqa: E402
@@ -17,7 +18,19 @@ SMALL = C.Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=
                  name="small")
 TINY = C.Config(places=8, rows=8, timed=4, counters=2, channels=2, fifo_depth=4,
                 delay_bits=4, counter_bits=4, chan_bits=8, name="tiny")
-PRESETS = dict(C.PRESETS, small=SMALL, tiny=TINY, full=C.DEFAULT)
+# lane Q's fit presets (hw/src/config.ml Fit_default): latch config, which
+# does not change behaviour, and the lean pin rule (SPEC 1.3b)
+FIT_DEFAULT = C.Config(places=32, rows=44, timed=28, counters=4, channels=2, fifo_depth=8,
+                       lean=True, name="fit-default")
+LEAN = lambda c, n: replace(c, lean=True, name=n)
+# small builds (hw generate.exe -config NAME) of the lean, latch and SPEC 1.5
+# variants, small enough for k-induction; latch config does not change behaviour
+PRESETS = dict(C.PRESETS, small=SMALL, tiny=TINY, full=C.DEFAULT,
+               **{"fit-default": FIT_DEFAULT,
+                  "small-latch": SMALL, "small-lean": LEAN(SMALL, "small-lean"),
+                  "small-lean-latch": LEAN(SMALL, "small-lean-latch"),
+                  "small-feat": C.SMALL_FEAT,
+                  "small-feat-lean": LEAN(C.SMALL_FEAT, "small-feat-lean")})
 
 
 def clog2(n):
@@ -39,6 +52,10 @@ def main():
     p("PB", cfg.place_bits); p("CB", cfg.counter_idx_bits); p("KB", cfg.chan_idx_bits)
     p("NB", clog2(cfg.fifo_depth + 1))               # FIFO count width
     p("RPB", clog2(cfg.row_words))                   # ROW_DATA word pointer width
+    # SPEC 1.3b / 1.5 switches (0/1), and the channel config width
+    p("LEAN", int(cfg.lean)); p("BRIDGE", int(cfg.bridge)); p("FIC", int(cfg.fault_capture))
+    p("BRK", int(cfg.breakpoint)); p("CINC", int(cfg.ctr_inc))
+    p("CHW", 6 if cfg.bridge else 5)                 # D_CFG bits stored (bit 5: bridge)
     p("SELB", 8)                                     # ROW_SEL register width (hw regs.ml)
     p("CFGB", max(o + w for k, (o, w) in f.items() if k != "DELAY"))   # stored non-DELAY bits
     for k, (o, w) in f.items():
@@ -46,6 +63,9 @@ def main():
     for k, a in rm.items():
         if not k.startswith("_"):
             p(f"A_{k}", a)
+    for k in ("FAULT_INFO", "BP_PLACE", "BP_ROW"):   # SPEC 1.5 registers a core lacks:
+        if k not in rm:                                # an address no 7-bit access hits
+            p(f"A_{k}", 255)
     # bits of a row word that hold a field (pad bits need not be stored)
     m = sum(((1 << w) - 1) << o for o, w in f.values())
     L.append(f"localparam [RB-1:0] FMASK = {cfg.row_words * 16}'h{m:x};")

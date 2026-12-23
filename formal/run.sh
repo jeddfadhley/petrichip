@@ -13,12 +13,17 @@
 #   formal/run.sh small        lane D's core at the small preset: BMC + k-induction
 #   formal/run.sh full         lane D's core at the default preset: BMC
 #   formal/run.sh mid|big      ci/configs/{mid,big} cores: BMC (FULL_DEPTH)
+#   formal/run.sh preset NAME  any hw preset: ci/configs/NAME (fit-default, feat-lean,
+#                              ...) BMC at FULL_DEPTH; small-* (build/core_NAME.v from
+#                              generate.exe -config NAME) BMC DEPTH + k-induction
 #   formal/run.sh mutants [small|full]   mutants on lane D's core; each must FAIL
 #   formal/run.sh sample [N]   N random yosys mutations of lane D's small core
+#   formal/run.sh feat-mutants [PRESET]  mutants_feat.tsv on small-feat-lean
+#   formal/run.sh latch-mutants [PRESET] mutants_latch.tsv on small-lean-latch
 #   formal/run.sh selftest-mutants | selftest-sample [N]   the same on the self-test core
 #
 # Env: SOLVER (bitwuzla; yices is 30x slower here), DEPTH (small BMC, 12),
-#      IND_DEPTH (k-induction, 4), FULL_DEPTH (8), CORE (src/petrichip_core.v),
+#      IND_DEPTH (k-induction, 4), FULL_DEPTH (5), CORE (src/petrichip_core.v),
 #      CORE_SMALL (build/petrichip_core_small.v: hw generate.exe -small), DEFS
 #      (extra yosys defines, e.g. -DPETRI_CFG_FROZEN), MUT_DEPTH (mutant BMC, 6),
 #      NOMUT=1 (selftest without mutants).
@@ -30,7 +35,7 @@ F=$(pwd)
 SOLVER=${SOLVER:-bitwuzla}   # yices stalls at step 2 on this design
 DEPTH=${DEPTH:-12}
 IND_DEPTH=${IND_DEPTH:-4}
-FULL_DEPTH=${FULL_DEPTH:-8}
+FULL_DEPTH=${FULL_DEPTH:-5}
 CORE=${CORE:-$F/../src/petrichip_core.v}
 CORE_SMALL=${CORE_SMALL:-$F/build/petrichip_core_small.v}
 REF=$F/selftest/petrichip_core_ref.v
@@ -65,12 +70,18 @@ prep_core() {
   $PY gen_wrap.py wrap $B/petri_cfg.vh $(map_for $1) $B/wires.txt $B $3
 }
 
+# the self-test core (tiny) clears synchronously; the Hardcaml core resets
+# its state flops asynchronously from the synchronised reset
+sync_def() { [ "$1" = tiny ] && echo -DPETRI_SYNC_RESET
+  grep -q 'petrichip_regs\.cfg_pulse$' build/$1/wires.txt 2>/dev/null && echo -DPETRI_LATCH_CFG; true; }
+
+# (latch config, Config.latch_cfg, is detected from the core's wires)
 # smt NAME CORE OUT [mutate-script]: build OUT.smt2
 smt() {
   B=build/$1
   yosys -q -l $3.yosys.log -p "read_verilog -sv -I $B $2; hierarchy -top petrichip_core; proc; flatten;
     script $B/expose.ys; opt_clean; ${4:+script $4;}
-    read_verilog -sv -formal -DFORMAL $DEFS -I $B petri_props.sv $B/petri_formal_top.sv;
+    read_verilog -sv -formal -DFORMAL $DEFS $(sync_def $1) -I $B petri_props.sv $B/petri_formal_top.sv;
     hierarchy -top petri_formal_top; proc; flatten; memory -nomap; opt_clean; async2sync; dffunmap;
     write_smt2 -wires $3.smt2" >/dev/null
 }
@@ -89,7 +100,7 @@ bmc() {
 check() {   # check NAME CORE : BMC (+ k-induction when IND=1)
   cfgh $1; prep_core $1 $2
   smt $1 $2 build/$1/core
-  d=$DEPTH; case $1 in full|mid|big) d=$FULL_DEPTH ;; esac
+  d=$DEPTH; case $1 in tiny|small|small-*) ;; *) d=$FULL_DEPTH ;; esac
   echo "== $1: BMC depth $d ($SOLVER)"
   if bmc build/$1/core $d; then echo "  PASS"; else echo "  FAIL: $(tr '\n' ' ' < build/$1/core.fail)"; RC=1; fi
   if [ "$IND" = 1 ]; then
@@ -99,7 +110,7 @@ check() {   # check NAME CORE : BMC (+ k-induction when IND=1)
 }
 
 # mutants.tsv: one control per line, "id | probe | bit | mode | expected"
-mlist() { grep -v '^#' mutants.tsv | grep -v '^ *$'; }
+mlist() { grep -v '^#' ${MUTS:-mutants.tsv} | grep -v '^ *$'; }
 
 # one_mutant NAME CORE ID: the fault must give a counterexample from one of
 # its expected properties. Prints one result line; returns 0 if killed.
@@ -112,7 +123,7 @@ one_mutant() {
   expect=$(echo "$line" | cut -d'|' -f5)
   case $probe in
     =*) wire=${probe#=}; wbit=$bit ;;           # a raw design wire (e.g. a port)
-    *) wb=$($PY gen_wrap.py mutant $B/petri_cfg.vh $(map_for $M) $probe "$bit"); wire=${wb% *}; wbit=${wb#* } ;;
+    *) wb=$($PY gen_wrap.py mutant $B/petri_cfg.vh $(map_for $M) $probe "$bit" $B/wires.txt); wire=${wb% *}; wbit=${wb#* } ;;
   esac
   yosys -q -p "read_verilog -sv -I $B $CUR; hierarchy -top petrichip_core; proc; flatten;
     script $B/expose.ys; opt_clean; mutate -list 100000 -module petrichip_core -wire $wire -wirebit $wbit -mode $mode -o $B/m_$name.ys" >/dev/null 2>&1 || true
@@ -151,8 +162,9 @@ need_probes() {
 # core_for small|full|tiny -> path of the core to check
 core_for() {
   case $1 in tiny) echo $REF ;; small) echo $CORE_SMALL ;; full) echo $CORE ;;
-    mid|big) echo $F/../ci/configs/$1/petrichip_core.v ;;   # lean presets: SPEC 1.3b, not these properties
-    *) echo "bad preset $1" >&2; exit 2 ;; esac
+    *) if [ -f $F/../ci/configs/$1/petrichip_core.v ]; then echo $F/../ci/configs/$1/petrichip_core.v
+       else echo $F/build/core_$1.v; fi ;;   # small-*: generate.exe -config NAME > build/core_NAME.v
+  esac
 }
 
 # sample NAME CORE N: N random mutations anywhere in the core (mcy-style);
@@ -194,6 +206,14 @@ case $mode in
     CUR=$REF; IND=1 check tiny $REF
     [ -n "$NOMUT" ] || mutants tiny $REF ;;
   selftest-mutants) mutants tiny $REF ;;
+  feat-mutants)      # mutants_feat.tsv on small-feat-lean (SPEC 1.5 + lean controls)
+    c=${2:-small-feat-lean}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
+    cfgh $c; need_probes $c $core
+    MUTS=mutants_feat.tsv mutants $c $core ;;
+  latch-mutants)     # mutants_latch.tsv on small-lean-latch (latch config controls)
+    c=${2:-small-lean-latch}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
+    cfgh $c; need_probes $c $core
+    MUTS=mutants_latch.tsv mutants $c $core ;;
   selftest-sample) sample tiny $REF ${2:-8} ;;
   list-mutants)
     if [ "$2" = --json ]; then
@@ -204,10 +224,13 @@ case $mode in
     cfgh $c; need_probes $c $core
     one_mutant $c $core $2 || RC=1 ;;
   sample) core=$(core_for ${3:-small}); [ -f "$core" ] || { echo "no $core"; exit 2; }; cfgh ${3:-small}; need_probes ${3:-small} $core; sample ${3:-small} $core ${2:-8} ;;
-  small|full|mid|big)
-    core=$(core_for $mode); [ -f "$core" ] || { echo "no $core (small: generate.exe -small, QUESTIONS-E Q1)"; exit 2; }
-    cfgh $mode; need_probes $mode $core
-    CUR=$core; IND=0; [ $mode = small ] && IND=1; check $mode $core ;;
+  small|full|mid|big|preset)
+    # preset NAME: any hw preset (ci/configs/NAME, else build/core_NAME.v);
+    # small and small-* also get k-induction, the rest BMC at FULL_DEPTH
+    n=$mode; [ $mode = preset ] && n=$2
+    core=$(core_for $n); [ -f "$core" ] || { echo "no $core (generate.exe -small / -config $n)"; exit 2; }
+    cfgh $n; need_probes $n $core
+    CUR=$core; IND=0; case $n in small|small-*) IND=1 ;; esac; check $n $core ;;
   mutants) c=${2:-small}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
     cfgh $c; need_probes $c $core
     mutants $c $core ;;

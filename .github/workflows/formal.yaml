@@ -1,23 +1,29 @@
-# PetriChip formal checks (formal/run.sh, lane E) with oss-cad-suite. Every job <= 60 min.
-#   check/selftest  the flow on formal/selftest's core (tiny preset): BMC + k-induction
-#   check/full      BMC of src/petrichip_core.v (default preset)
-#   check/mid, big  BMC of ci/configs/{mid,big} (the -lean cores follow SPEC 1.3b: not checked)
-#   small           k-induction of hw `generate.exe -small` (Config.Small)
-#   mutant          one job per control in formal/mutants.tsv x {tiny self-test core, full = the real
-#                   Hardcaml core src/petrichip_core.v}
-# A real-core job whose core lacks a probe wire FAILS ("FAIL: probes not mapped",
-# exit 4): no silent skips.
+# PetriChip formal checks (formal/run.sh) with oss-cad-suite. Every job <= 60 min.
+#   check/selftest     the flow on formal/selftest's core (tiny preset): BMC + k-induction
+#   check/fit-default, feat-lean   BMC of the two tape-out candidates (ci/configs/NAME:
+#                      latch config, lean pins; feat-lean has every SPEC 1.5 feature)
+#   check/full         BMC of src/petrichip_core.v (default preset)
+#   check/mid, big     BMC of ci/configs/{mid,big}
+#   small/<preset>     hw generate.exe -config <preset>: BMC + k-induction (unbounded) of
+#                      small (Config.Small), small-lean-latch (lean + latch config) and
+#                      small-feat-lean (lean + every SPEC 1.5 feature), with the
+#                      latch / SPEC 1.5 mutant controls on the last two
+#   mutant             one job per control in formal/mutants.tsv x {tiny self-test core, full = the real
+#                      Hardcaml core src/petrichip_core.v}
+# Full-size BMC depth: FULL_DEPTH (default below); each step costs much more than the one
+# before, so the depth is what fits the 60 min job (notes/FORMAL.md). A real-core job whose
+# core lacks a probe wire FAILS ("FAIL: probes not mapped", exit 4): no silent skips.
 name: formal
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'hw/**', 'formal/**', 'sw/petri/config.py', '.github/workflows/formal.yaml']
+    paths: ['src/**', 'hw/**', 'ci/configs/**', 'formal/**', 'sw/petri/config.py', '.github/workflows/formal.yaml']
   workflow_dispatch:
     inputs:
       full_depth:
-        description: 'full-config BMC depth'
+        description: 'full-size BMC depth (5 fits 60 min; 8 timed out on 23 Dec)'
         type: string
-        default: '8'
+        default: '5'
       mut_depth:
         description: 'mutant BMC depth'
         type: string
@@ -26,7 +32,7 @@ defaults:
   run:
     shell: bash
 env:
-  FULL_DEPTH: ${{ inputs.full_depth || '8' }}
+  FULL_DEPTH: ${{ inputs.full_depth || '5' }}
   MUT_DEPTH: ${{ inputs.mut_depth || '6' }}
 jobs:
   ids:
@@ -43,19 +49,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [selftest, full, mid, big]
+        check: [selftest, fit-default, feat-lean, full, mid, big]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # unauthenticated API calls hit the rate limit
       - run: yosys -V; command -v bitwuzla yosys-smtbmc
       - name: formal/run.sh ${{ matrix.check }}
         env:
           NOMUT: '1'
         run: |
           set -o pipefail
-          formal/run.sh ${{ matrix.check }} 2>&1 | tee formal-${{ matrix.check }}.log
+          case ${{ matrix.check }} in selftest|full|mid|big) m=${{ matrix.check }} ;; *) m="preset ${{ matrix.check }}" ;; esac
+          formal/run.sh $m 2>&1 | tee formal-${{ matrix.check }}.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -67,6 +76,10 @@ jobs:
           if-no-files-found: warn
 
   small:
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [small, small-lean-latch, small-feat-lean]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -79,21 +92,29 @@ jobs:
       - name: Hardcaml (versions as hw/VERSIONS)
         timeout-minutes: 25
         run: opam install -y dune.3.25.0 base.v0.17.3 stdio.v0.17.0 hardcaml.v0.17.1 ppx_hardcaml.v0.17.1 ppx_jane.v0.17.0
-      - name: generate.exe -small
+      - name: generate.exe -config ${{ matrix.preset }}
         run: |
           mkdir -p formal/build
-          cd hw && opam exec -- dune build ./bin/generate.exe && opam exec -- ./_build/default/bin/generate.exe -small > ../formal/build/petrichip_core_small.v
+          p=${{ matrix.preset }}; out=../formal/build/core_$p.v; [ $p = small ] && out=../formal/build/petrichip_core_small.v
+          cd hw && opam exec -- dune build ./bin/generate.exe && opam exec -- ./_build/default/bin/generate.exe -config $p > $out
       - uses: YosysHQ/setup-oss-cad-suite@v3
-      - name: formal/run.sh small
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # unauthenticated API calls hit the rate limit
+      - name: formal/run.sh ${{ matrix.preset }} (+ its mutant controls)
         run: |
           set -o pipefail
-          formal/run.sh small 2>&1 | tee formal-small.log
+          p=${{ matrix.preset }}
+          case $p in
+            small) formal/run.sh small ;;
+            small-lean-latch) DEPTH=8 formal/run.sh preset $p && formal/run.sh latch-mutants $p ;;
+            small-feat-lean) DEPTH=8 formal/run.sh preset $p && formal/run.sh feat-mutants $p ;;
+          esac 2>&1 | tee formal-$p.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: formal-small
+          name: formal-${{ matrix.preset }}
           path: |
-            formal-small.log
+            formal-${{ matrix.preset }}.log
             formal/build/**/*.log
             formal/build/**/*.fail
           if-no-files-found: warn
@@ -110,6 +131,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # unauthenticated API calls hit the rate limit
       - name: formal/run.sh mutant ${{ matrix.id }} ${{ matrix.core }}
         run: |
           set -o pipefail

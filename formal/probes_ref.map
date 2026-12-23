@@ -36,3 +36,12 @@ rd_word       16            rd_word
 rd_valid      1             rd_valid
 row_sel       SELB          row_sel
 row_ptr       RPB           row_ptr
+cfg_wdata     16            0
+cfg_trow      8             0
+cfg_tword     RPB           0
+cfg_arm       1             0
+cfg_pulse     1             0
+bp_place      P             0
+bp_row        R             0
+bp_flag       1             0
+fault_info    16            0

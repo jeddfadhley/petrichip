@@ -12,6 +12,9 @@
 # rst_n: the properties see the core's synchronised reset (rst_s2: the
 # chip clears on ~rst_s2), so the two-flop reset synchroniser itself is
 # not checked.
+# A|B: the first name that exists (the _fc step/pins modules are built when
+# fault capture is on). SPEC 1.5 probes (@BRK, @FIC) are zeros on a core
+# without that feature.
 # probe       width         design wire(s)
 rst_n         1             rst_s2
 run_en        1             adv
@@ -22,18 +25,18 @@ mark          P             marking
 cfg_row       R*RB          petrichip_regs.cfg%d:CFGB,0:O_DELAY-CFGB,petrichip_regs.delay%d:W_DELAY@i<T*R
 age           T*DW          row%d.age*T
 enabled       R             row%d.enabled*R
-ready         R             petrichip_step.ready
-fire          R             petrichip_step.fire
+ready         R             petrichip_step.ready|petrichip_step_fc.ready
+fire          R             petrichip_step.fire|petrichip_step_fc.fire
 fired         R             fired
 pin_s         16            pin_lvl
 pin_p         16            pin_prev
-pin_out       16            petrichip_pins.pin_out_q
-pin_oe        16            petrichip_pins.pin_oe_q
+pin_out       16            petrichip_pins.pin_out_q|petrichip_pins_fc.pin_out_q
+pin_oe        16            petrichip_pins.pin_oe_q|petrichip_pins_fc.pin_oe_q
 cnt_val       NC*CW         count%d*NC
 cnt_rld       NC*CW         reload%d*NC
 ch_sr         K*W           chan%d.shreg*K
 ch_tx_head    K*W           chan%d.tx_head*K
-ch_cfg        K*5           chan%d.cfg*K
+ch_cfg        K*CHW          chan%d.cfg*K
 ch_tx_n       K*NB          chan%d.tx_count*K
 ch_rx_n       K*NB          chan%d.rx_count*K
 ch_ovr        K             chan%d.overrun_q*K
@@ -46,3 +49,14 @@ rd_word       16            rd_word
 rd_valid      1             rd_rx_valid
 row_sel       SELB          petrichip_regs.rowsel
 row_ptr       RPB           petrichip_regs.wsel
+# latch config (Config.latch_cfg): the ROW_DATA capture registers and the
+# two-clock enable pulse; zeros (no latch pipeline) on a flop-config core
+cfg_wdata     16            petrichip_regs.cfg_wdata|0
+cfg_trow      8             petrichip_regs.cfg_trow|0
+cfg_tword     RPB           petrichip_regs.cfg_tword|0
+cfg_arm       1             petrichip_regs.cfg_arm|0
+cfg_pulse     1             petrichip_regs.cfg_pulse|0
+bp_place      P             petrichip_debug.bp_place@BRK
+bp_row        R             petrichip_debug.bp_row@BRK
+bp_flag       1             petrichip_debug.bp_flag@BRK
+fault_info    16            petrichip_debug.fault_info@FIC

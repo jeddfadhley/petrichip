@@ -6,7 +6,7 @@
       Writes OUT_DIR/expose.ys (yosys `expose` of every probe wire) and
       OUT_DIR/petri_formal_top.sv (core + petri_props, probes connected).
       Exit 1, listing them, if probe wires are missing (exit 0 with --report).
-  gen_wrap.py mutant CFG.vh probes.map PROBE BIT
+  gen_wrap.py mutant CFG.vh probes.map PROBE BIT [WIRES.txt]
       Prints "WIRE WIREBIT": the design wire bit behind bit BIT of PROBE
       (BIT may use cfg names, e.g. O_DELAY+1).
 """
@@ -24,11 +24,13 @@ def ev(expr, env):
     return int(eval(expr, {"__builtins__": {}}, env))
 
 
-def load_map(path, env):
+def load_map(path, env, have=None):
     """Map lines: NAME WIDTH SPEC. SPEC is PARTS or PARTS*N (repeat for
     i = 0..N-1, %d = i); PARTS is a comma list, LSB first, of WIRE[:WIDTH][@COND]
     (WIRE 0 = constant zero; COND false, e.g. @i<T, also gives zeros). A
-    single part without :WIDTH takes the whole (or WIDTH/N) width."""
+    single part without :WIDTH takes the whole (or WIDTH/N) width. WIRE may
+    be A|B|...: the first that exists in HAVE (0 always does) (the core's wires; the first
+    when HAVE is None), for submodules whose name depends on the preset."""
     probes = []
     for ln in open(path):
         ln = ln.split("#", 1)[0].strip()
@@ -57,6 +59,8 @@ def load_map(path, env):
                     assert len(items) == 1, f"{name}: give :WIDTH for each of several parts"
                     wire, pw = it, w // n
                 wire = wire.replace("%d", str(i))
+                alts = wire.split("|")
+                wire = next((a for a in alts if have is None or a == "0" or a in have), alts[0])
                 if pw > 0:
                     parts.append((wire if cond and wire != "0" else None, pw))
         assert sum(pw for _, pw in parts) == w, f"{name}: parts add up to {sum(pw for _, pw in parts)}, not {w}"
@@ -68,17 +72,22 @@ def esc(n):
     return n if re.fullmatch(r"[A-Za-z_]\w*", n) else "\\" + n + " "
 
 
+def load_wires(path):
+    have = set()
+    for ln in open(path):
+        ln = ln.strip()
+        if "/" in ln:
+            have.add(ln.split("/", 1)[1].lstrip("\\"))
+    return have
+
+
 PORTS = "clk rst_n spi_sck spi_cs_n spi_mosi spi_miso pins_in pins_out pins_oe".split()
 
 
 def wrap(cfgp, mapp, wiresp, out, report):
     env = load_cfg(cfgp)
-    probes = load_map(mapp, env)
-    have = set()
-    for ln in open(wiresp):
-        ln = ln.strip()
-        if "/" in ln:
-            have.add(ln.split("/", 1)[1].lstrip("\\"))
+    have = load_wires(wiresp)
+    probes = load_map(mapp, env, have)
     missing = [p for _, _, parts in probes for p, _ in parts if p is not None and p not in have]
     os.makedirs(out, exist_ok=True)
     wires = sorted({p for _, _, parts in probes for p, _ in parts if p is not None and p not in PORTS})
@@ -120,10 +129,11 @@ def wrap(cfgp, mapp, wiresp, out, report):
     return 0
 
 
-def mutant(cfgp, mapp, probe, bit):
+def mutant(cfgp, mapp, probe, bit, wiresp=None):
     env = load_cfg(cfgp)
     b = ev(bit, env)
-    for name, w, parts in load_map(mapp, env):
+    have = load_wires(wiresp) if wiresp and os.path.exists(wiresp) else None
+    for name, w, parts in load_map(mapp, env, have):
         if name == probe:
             assert 0 <= b < w, f"{probe}[{b}] out of range {w}"
             for p, pw in parts:
@@ -142,4 +152,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "wrap":
         sys.exit(wrap(a[1], a[2], a[3], a[4], "--report" in a))
-    sys.exit(mutant(*a[1:5]))
+    sys.exit(mutant(*a[1:6]))

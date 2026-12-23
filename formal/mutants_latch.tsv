@@ -1,0 +1,6 @@
+# latch-config controls (formal/run.sh latch-mutants): run on small-lean-latch
+# (generate.exe -config small-lean-latch).
+# id | probe | bit | mode | expected property (any of)
+latch_pulse_lost | cfg_pulse | 0 | const0 | p_cfg_pipe p_row_land
+latch_data_bit   | cfg_wdata | 0 | inv    | p_cfg_pipe p_row_land
+latch_word_off   | cfg_tword | 0 | inv    | p_cfg_pipe p_row_land
