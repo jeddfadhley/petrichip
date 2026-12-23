@@ -64,6 +64,32 @@ def decode_row(words, cfg, timed):
         delay=g("DELAY") if timed else 0)
 
 
+# SPEC 1.3b (lean pins). Each acting slot becomes a 3-bit code; a pin takes
+# the OR of the codes of every slot acting on it this clock. With one slot the
+# result equals the full rule; with two or more PINCLASH is set anyway.
+L_KEEP, L_HIGH, L_LOW, L_TOGGLE, L_UNUSED, L_RELEASE, L_FLOAT0, L_FLOAT0B = range(8)
+
+
+def lean_code(mode, bit):
+    """Code of one pin-action slot: DATA and OD_DATA are resolved by the
+    channel's end bit; mode 7 claims the pin (counts for PINCLASH) but is 0."""
+    return {C.PA_HIGH: L_HIGH, C.PA_LOW: L_LOW, C.PA_TOGGLE: L_TOGGLE,
+            C.PA_DATA: L_HIGH if bit else L_LOW, C.PA_RELEASE: L_RELEASE,
+            C.PA_OD_DATA: L_FLOAT0 if bit else L_LOW}.get(mode, L_KEEP)
+
+
+def lean_apply(e, pin, out, oe):
+    """Apply an ORed code: 0, 4 keep; 1 high; 2 low; 3 toggle; 5 release
+    (oe=0, out kept); 6, 7 out=0 and oe=0. All but 0/4/5/6/7 set oe."""
+    b = 1 << pin
+    if e == L_HIGH: return out | b, oe | b
+    if e == L_LOW: return out & ~b, oe | b
+    if e == L_TOGGLE: return out ^ b, oe | b
+    if e == L_RELEASE: return out, oe & ~b
+    if e in (L_FLOAT0, L_FLOAT0B): return out & ~b, oe & ~b
+    return out, oe
+
+
 @dataclass
 class Channel:
     sr: int = 0
@@ -238,14 +264,17 @@ class Model:
             if not fired >> i & 1:
                 continue
             r = self.rows[i]
-            if prod & r.OUT:
+            if prod & r.OUT and not cfg.lean:
                 faults |= C.F_OVERFLOW     # two firing rows produce into one place
             cons |= r.IN
             prod |= r.OUT
             for pin, mode in r.pacts:
                 if pin in pin_act:
                     faults |= C.F_PINCLASH
-                else:
+                if cfg.lean:               # SPEC 1.3b: OR of every acting slot's code
+                    bit = self._data_bit(r.chan) if r.chan < cfg.channels else 0
+                    pin_act[pin] = pin_act.get(pin, 0) | lean_code(mode, bit)
+                elif pin not in pin_act:
                     pin_act[pin] = (mode, r.chan)
             if r.ca and r.ca[0] < cfg.counters and r.ca[1] in (C.CA_RELOAD, C.CA_DEC):
                 ctr_act.setdefault(r.ca[0], r.ca[1])
@@ -263,6 +292,10 @@ class Model:
         for name, v in host_pins:
             if name == "PIN_OUT": out = v & PIN_MASK
             else: oe = v & PIN_MASK
+        if cfg.lean:
+            for pin, e in pin_act.items():
+                out, oe = lean_apply(e, pin, out, oe)
+            pin_act = {}
         for pin, (mode, ch) in pin_act.items():
             b = 1 << pin
             bit = self._data_bit(ch) if ch < cfg.channels else 0

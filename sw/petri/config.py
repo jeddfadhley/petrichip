@@ -4,7 +4,7 @@ Every size is a parameter. SPEC is the SPEC.md v0.1 preset (8x4); lane G
 picks the shipping default (notes/AREA.md). All other modules take a Config.
 See sw/petri/netfmt.md for the bit layout these functions compute.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 WORD = 16
 NPINS = 16          # engine pins, fixed by the pinout (SPEC 1.4)
@@ -46,6 +46,7 @@ class Config:
     delay_bits: int = 16
     counter_bits: int = 8
     chan_bits: int = 8      # shift register width
+    lean: bool = False      # SPEC 1.3b: cheap pin-clash combine, no two-producer OVERFLOW
     name: str = field(default="custom", compare=False)
 
     def __post_init__(self):
@@ -151,6 +152,15 @@ def regmap(cfg):
 
 SPEC = Config(name="spec")                                       # SPEC.md v0.1, 8x4
 TT4X2 = Config(places=16, rows=16, timed=16, counters=2, channels=1, name="4x2")
+MID = Config(places=48, rows=64, timed=32, counters=8, channels=4, name="mid")
 BIG = Config(places=64, rows=64, timed=48, counters=8, channels=4, name="big")  # lane G candidate
 DEFAULT = SPEC   # until notes/AREA.md fixes the shipping sizes
-PRESETS = {c.name: c for c in (SPEC, TT4X2, BIG)}
+
+
+def lean_of(cfg):
+    """The SPEC 1.3b lean variant of a preset (same sizes, lean=True)."""
+    return replace(cfg, lean=True, name=cfg.name + "-lean")
+
+
+SPEC_LEAN, MID_LEAN, BIG_LEAN = lean_of(SPEC), lean_of(MID), lean_of(BIG)
+PRESETS = {c.name: c for c in (SPEC, TT4X2, MID, BIG, SPEC_LEAN, MID_LEAN, BIG_LEAN)}

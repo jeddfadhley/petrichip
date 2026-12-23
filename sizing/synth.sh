@@ -22,8 +22,4 @@ opt_clean -purge
 tee -o runs/$tag.stat stat -liberty $LIB
 write_verilog -noattr runs/$tag.nl.v
 " >/dev/null
-area=$(grep -i "Chip area" runs/$tag.stat | awk '{print $NF}')
-ff=$(grep -E "sg13cmos5l_(dfrbp|dfrbpq|sdf)" runs/$tag.stat | awk '{s+=$1} END{print s+0}')
-lat=$(grep -E "sg13cmos5l_dl" runs/$tag.stat | grep -v dlygate | awk '{s+=$1} END{print s+0}')
-cells=$(grep -E "^\s+[0-9]+ +cells" runs/$tag.stat | head -1 | awk '{print $1}')
-echo "$tag cells=$cells area_um2=$area flops=$ff latches=$lat"
+grep -i "Chip area" runs/$tag.stat | sed "s/^/$tag /"
