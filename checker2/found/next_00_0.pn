@@ -1,0 +1,3 @@
+# pn2 ACCEPT, pncheck REJECT: place .. is named twice in one {..}
+place  T0H
+terminal {}{T0H T0H}

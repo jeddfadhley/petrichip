@@ -1,0 +1,3 @@
+# pn2 REJECT, pncheck ACCEPT: .. is a word of the language, not a name
+place    IDLE
+IDLE->when

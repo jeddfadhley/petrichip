@@ -1,0 +1,4 @@
+# deadlock: pn2 P, pncheck F; mutex: pn2 F, pncheck P
+terminal {D1	D1}
+mutex {D1  D1}{D1}
+place	D1*

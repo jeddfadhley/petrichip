@@ -1,0 +1,4 @@
+# first repaired version of pncheck: the comment ends at the form feed, so a hidden row runs. pn2: every check PASS; pncheck: deadlock FAIL
+place A* B
+A -> B # was A -> -
+B -> A

@@ -1,0 +1,3 @@
+# deadlock: pn2 F, pncheck P
+place	D6	p0
+terminal {p0 p0}

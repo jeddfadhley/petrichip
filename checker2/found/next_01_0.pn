@@ -1,0 +1,3 @@
+# pn2 REJECT, pncheck ACCEPT: .. is declared twice
+	const	C7=0
+	const	C7=0

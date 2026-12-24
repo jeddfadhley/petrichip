@@ -1,0 +1,3 @@
+# pn2 ACCEPT, pncheck REJECT: pin # given two start levels, z1 and high
+pin Y8=15 z1
+pin A1=15 high

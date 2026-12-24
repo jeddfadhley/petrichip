@@ -1,0 +1,14 @@
+# only pn2 stopped early
+pin Q=(0)
+pin Q9=17/2
+chan _x=1 in Q
+place   D2*	X8   a OUT*   _x
+counter  C3=0 reload 1+1
+D2->X8 do reload C3,Q release	when not a,C3 != 0
+D2	->D2  do reload C3
+X8->a   do dec C3,Q od _x
+OUT->_x do Q high	when C3 != 0,not _x after 433
+_x->OUT when Q,C3 != 0,not OUT   do inc C3,Q9 od _x,load _x
+place   Y11	_ Q*	C3	N.X
+OUT->Q when not C3,not _
+a->-do reload C3,shift _x

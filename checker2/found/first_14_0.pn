@@ -1,0 +1,2 @@
+# pn2 ACCEPT, pncheck REJECT: pin NAME = INDEX [high|low|z|z1]
+pin   G8=(1 )#

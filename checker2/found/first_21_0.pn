@@ -1,0 +1,7 @@
+# home: pn2 F, pncheck P
+pin pin0=(9)
+counter C3 reload 5#
+net OUT
+place Y3* p5* T11 x.y*
+Y3->Y3 do reload C3
+p5->T11 when C3 != 0,x.y,not T11 after 0x3 do pin0 high

@@ -1,0 +1,2 @@
+# pn2 ACCEPT, pncheck REJECT: counter NAME [= INDEX] [reload EXPR]
+counter Y0=0  --0

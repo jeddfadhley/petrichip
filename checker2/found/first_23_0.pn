@@ -1,0 +1,5 @@
+# deadlock: pn2 F, pncheck P; mutex: pn2 P, pncheck F
+place G5
+mutex {G5 G5}{G5 G5}{G5}
+terminal {}{G5 G5}
+place X6*

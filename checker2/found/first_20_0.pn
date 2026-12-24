@@ -1,0 +1,12 @@
+# only pncheck stopped early
+const _x=3
+pin Q8=8+1
+pin A8=8
+chan p1=1
+chan C1=7/2 in Q8
+place C3* F2
+counter D0=6 reload 1_x
+counter C1=0 reload 1
+C3->F2 when C1 != 0,C3 do A8 od p1,Q8 high,dec D0,push p1
+C3->F2 when Q8 fall,C1 bit1 do load C1,reload C1
+F2->C3 when not C3,A8 high do dec C1,Q8 release

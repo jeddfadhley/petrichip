@@ -1,0 +1,9 @@
+# same verdicts, other counts
+pin D1=(1)
+chan B2=2  in D1
+chan D1=0 in D1
+place D1* E7
+counter C7=0 reload 5
+E7->D1 when not D1,C7 == 0 do shift B2,reload C7
+D1->-do shift D1
+D1->E7 when not E7,not E7

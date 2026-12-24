@@ -1,0 +1,3 @@
+# pn2 REJECT, pncheck ACCEPT: unknown place ..
+place X1  Y
+mutex {X1}{Y}{a

@@ -1,0 +1,10 @@
+# channel: pn2 F, pncheck P
+pin   A=0xf
+chan S3=5/2
+place   C7*
+counter C7=6 reload 5
+C7->C7	when C7 != 0  do push S3,reload C7
+net pin8
+place   T4* Y11*
+T4->T4	do shift S3
+Y11->Y11 when C7 == 0,A low   do reload C7,A high

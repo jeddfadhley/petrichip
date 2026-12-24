@@ -1,0 +1,6 @@
+# counter: pn2 F, pncheck P
+pin8->pin8 do reload C2
+C2->M.A when C2 != 0 do reload C2
+place pin8* C2* M.A
+counter C2=0 reload 0x2
+home {}

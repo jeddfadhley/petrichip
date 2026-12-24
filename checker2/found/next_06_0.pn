@@ -1,0 +1,5 @@
+# pn2 REJECT, pncheck ACCEPT: a counter is compared with # only
+place    Y
+counter  C1=3 reload 2+1
+place C0
+C0->Y	when C1 == -0

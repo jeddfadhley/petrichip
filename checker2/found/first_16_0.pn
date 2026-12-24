@@ -1,0 +1,8 @@
+# deadlock: pn2 F, pncheck P; home: pn2 F, pncheck P
+pin p0=7/2
+pin P10=8
+chan N=2 in P10
+place r0* T2
+counter C3 reload (1)
+r0->T2 when not T2 do shift N,P10 data N,p0 toggle
+T2->r0 when not r0,C3 == 0 do reload C3

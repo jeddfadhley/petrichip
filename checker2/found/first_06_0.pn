@@ -1,0 +1,6 @@
+# deadlock: pn2 P, pncheck F
+pin r0=3
+chan whenever=0
+C2->C7 when not C7 do r0 data whenever,shift whenever#
+terminal {C7 C7}
+place C2* C7

@@ -1,0 +1,3 @@
+# pn2 REJECT, pncheck ACCEPT: unexpected ..
+place    D9
+mutex {D9}and{}

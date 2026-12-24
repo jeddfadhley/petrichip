@@ -1,0 +1,12 @@
+# safety: pn2 F, pncheck P; mutex: pn2 P, pncheck F
+pin N.X=8
+pin _x=(0)
+chan B=--1 in N.X#
+place Y5* H9 H5
+counter C6=5 reload 5
+counter p2 reload 0
+Y5->Y5 when not H9 do reload C6
+H9->H5 when H9,Y5 and _x low after 8+1 do inc p2,shift B#AB
+place T6 C2*
+Y5->Y5 C2 when C6 != 0 do reload p2
+mutex {T6 T6}{Y5}

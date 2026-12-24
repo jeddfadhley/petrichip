@@ -1,0 +1,6 @@
+# pn2 REJECT, pncheck ACCEPT: expected .., found ..
+const   Z5=0x4
+pin   D0=Z5+1-Z5
+chan X=0 in D0
+place T4
+T4   -->when,X bit1

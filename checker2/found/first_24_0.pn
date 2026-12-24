@@ -1,0 +1,10 @@
+# counter: pn2 F, pncheck P; deadlock: pn2 F, pncheck P
+pin r1=15
+pin Q11=(3)
+pin D0=--1#
+chan a=0x1  in D0
+r1->P1 when a,C7 != 0 do shift a,reload C7
+place a* Q6 r1* BUS* P1
+counter C7=5/2 reload 1
+r1->BUS when not Q6,a,r1 fall do Q11 od a,load a
+BUS->r1 do reload C7,push a

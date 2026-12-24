@@ -1,0 +1,3 @@
+# first repaired version of pncheck: the comment ends at the U+2028, so a hidden row runs. pn2: deadlock FAIL; pncheck: every check PASS
+place A* B
+B -> A # was  A -> B

@@ -1,0 +1,3 @@
+# mutex: pn2 P, pncheck F
+place  X T1*
+mutex {X X}{T1}

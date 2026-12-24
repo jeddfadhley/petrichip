@@ -1,0 +1,6 @@
+# mutex: pn2 F, pncheck P/pn2 P, pncheck F
+place x1F*
+mutex {x1F}{x1F x1F}
+net D2
+place Q X2 P5 A2*
+mutex {D2.Q}{D2.P5 D2.X2 D2.X2}{D2.A2}
