@@ -12,7 +12,7 @@ from petri import SPEC
 from test_demos_util import demo_text, pncheck
 from test_nets import Bench
 
-SCL, SDA, ALARM = 12, 13, 8
+SCL, SDA, ALARM = 8, 9, 8
 TO = 400
 
 ERROR_ROWS = {

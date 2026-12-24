@@ -19,8 +19,8 @@ const TO = 1000
 net ref
 place IDLE* S BL BH L H AKL AKH HUNT ADDRB RDA WRA RD WR
 place E1 E2 ERR ALM ALQ* WD* WDF
-pin SCL = 12
-pin SDA = 13
+pin SCL = 8
+pin SDA = 9
 pin ALARM = 8 low
 counter n = 0 reload 7
 mutex {IDLE} {ADDRB RDA WRA RD WR}

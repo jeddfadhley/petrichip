@@ -11,7 +11,7 @@ from petri import SPEC, TT4X2, asm
 from test_demos_util import demo_text, pncheck
 from test_nets import Bench, Feeder
 
-DAV, NRFD, NDAC = 8, 14, 15
+DAV, NRFD, NDAC = 8, 9, 10
 
 
 class Listener:

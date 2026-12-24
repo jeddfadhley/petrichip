@@ -18,7 +18,7 @@ from test_nets import Bench
 
 OCC = {"M": 8, "X": 9, "Y": 10}
 PD = 11
-REQ = {"XM": 12, "YM": 13, "MX": 14, "MY": 15}
+REQ = {"XM": 0, "YM": 1, "MX": 2, "MY": 15}
 PNT = 8
 SIG = {"XM": 9, "YM": 10, "MX": 11, "MY": 12}
 

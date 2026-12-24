@@ -38,10 +38,32 @@ the net fits (4x2 = 16/16/16/2/1, SPEC = 32/48/32/4/2, BIG = 64/64/48/8/4).
 | `railway.pn` | 18 | 14 | 2 | 0 | 0 | SPEC |
 | `drums.pn` | 13 | 14 | 9 | 3 | 0 | SPEC |
 
+## Pins and the host
+
+Engine inputs 12, 13 and 14 are the pads of the host SPI (CS_N, SCK, MOSI), so
+a net that reads them sees host traffic. The GPIB, I2C referee and railway nets
+read only free inputs: 0-7, 8-11 and 15. Outputs 8-14 have their own pads.
+`token_ring.pn` (TIN) and both `uart_spi_bridge` nets (URX) read pin 12. On the
+chip they work only while the host leaves SPI alone.
+
+## Through the chip's pins
+
+`test/test_nets.py` loads eight nets over SPI and runs each for 40,000 clocks
+on the chip's Verilog: `four`, `spi_ctrl`, `spi_dev`, `i2c_ctrl`, `ws2812`,
+`gpib_talker`, `i2c_referee` and `railway`. Simple partners react to the pins.
+It records every output pin on every clock.
+
+    cd test && mkdir -p sim_build
+    make COCOTB_TEST_MODULES=test_nets TRACE_OUT=$PWD/sim_build/nets
+
+`test/nets_gl.py` runs the same nets on a layout's gates and compares the two
+records. It needs the PDK and that layout's netlist. The comparison shows that
+two builds agree. `sw/tests` checks that the protocols are right.
+
 ## 1. GPIB (IEEE-488) three-wire handshake
 
 `gpib_talker.pn`: one talker; DIO1-8 open drain on pins 0-7, DAV on 8,
-NRFD in 14, NDAC in 15. Per byte: unroll the 8 bits onto DIO (8 immediate
+NRFD in 9, NDAC in 10. Per byte: unroll the 8 bits onto DIO (8 immediate
 rows, one shift each), then **one** row asserts DAV, guarded `NRFD high,
 NDAC low after S-1` (S-clock settle time, and no DAV when no listener is
 present). DAV is released when NDAC goes high.
@@ -71,7 +93,7 @@ listener only asserts NRFD in answer to DAV.
 
 ## 2. I2C protocol referee
 
-`i2c_referee.pn`: SCL (in 12) and SDA (in 13) are inputs only; ALARM is
+`i2c_referee.pn`: SCL (in 8) and SDA (in 9) are inputs only; ALARM is
 pin 8. The net tracks START, address byte with its R/W bit, ACK, data bytes,
 repeated START and STOP, and flags four fault types. Each drops a token on
 the sticky `ERR` place and raises ALARM (the host clears `ERR`, ALARM
@@ -226,7 +248,7 @@ design (ERR waits for the host), as for the original.
 ```
 
 `railway.pn`: inputs track circuits OCC_M/X/Y (8-10), points detection
-PD (11), driver buttons REQ_XM/YM/MX/MY (12-15); outputs points motor PNT
+PD (11), driver buttons REQ_XM/YM/MX (uio 0-2) and REQ_MY (15); outputs points motor PNT
 (8, low = normal = M-X) and four signals SIG_XM/YM/MX/MY (9-12, high =
 proceed). Each section has a FREE token: a route takes its destination's
 token when it is set, and gives back its origin's when the train has left

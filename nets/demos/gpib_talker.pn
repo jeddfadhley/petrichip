@@ -24,8 +24,8 @@ pin DIO6 = 5 z
 pin DIO7 = 6 z
 pin DIO8 = 7 z
 pin DAV = 8 high
-pin NRFD = 14
-pin NDAC = 15
+pin NRFD = 9
+pin NDAC = 10
 chan D0 = 0 in NRFD lsb
 
 IDLE   -> P1     do load D0
