@@ -1,0 +1,222 @@
+# Finishes a gds-matrix layout that GitHub's 6 h limit cut off after routing.
+# Takes the run directory saved by that run (artifact GDS_logs-<config>) and
+# lets LibreLane carry on from the given step, then does the same submission,
+# precheck and gate-level test as gds-matrix.yaml. Nothing is routed again.
+name: gds-resume
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'the gds-matrix run that was cut off'
+        type: string
+        required: true
+      sha:
+        description: 'the commit that run was started from'
+        type: string
+        required: true
+      config:
+        description: 'ci/configs name'
+        type: string
+        required: true
+      from:
+        description: 'LibreLane step to start at'
+        type: string
+        default: 'Magic.DRC'
+permissions:
+  contents: read
+  actions: read
+env:
+  PDK: ihp-sg13cmos5l
+  TT_ARGS: --pdk ihp-sg13cmos5l
+  LIBRELANE_VERSION: 3.1.0rc1
+defaults:
+  run:
+    shell: bash
+jobs:
+  gds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.sha }}
+      - name: Select config
+        run: ci/select.sh "${{ inputs.config }}"
+      - uses: actions/checkout@v6
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: main
+          path: tt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: sudo apt-get update -y && sudo apt-get install -y librsvg2-bin pngquant
+      - run: pip install -r tt/requirements.txt librelane==$LIBRELANE_VERSION
+      - name: Fetch verilog and build config
+        run: ./tt/tt_tool.py --create-user-config $TT_ARGS
+      - run: cp src/petrichip_core.v src/tt_um_petrichip.v /tmp/
+      - uses: actions/download-artifact@v8
+        with:
+          name: GDS_logs-${{ inputs.config }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: The saved run is this commit's design
+        run: cmp src/petrichip_core.v /tmp/petrichip_core.v && cmp src/tt_um_petrichip.v /tmp/tt_um_petrichip.v
+      - name: Carry on
+        env:
+          FROM: ${{ inputs.from }}
+        run: |
+          # the last finished step's state, by step number: unzipping loses the file times
+          S=$(ls -d runs/wokwi/[0-9]*/ | sort -t/ -k3 -V | while read -r d; do [ -f "$d/state_out.json" ] && echo "$d"; done | tail -1)
+          echo "last finished step: $S"
+          python -m librelane --docker-no-tty --dockerized --pdk $PDK --run-tag wokwi --force-run-dir runs/wokwi \
+            --hide-progress-bar --from "$FROM" --with-initial-state "${S}state_out.json" src/config_merged.json
+      - name: Commit and PDK records (as tt_tool --harden writes them)
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "tt")
+          from project import Project
+          from librelane_utils import write_pdk_json
+          p = Project(0, "unknown", ".", "ihp-sg13cmos5l", is_user_project=True)
+          json.dump({"app": f"Tiny Tapeout {p.get_tt_tools_version()}", "repo": p.get_git_remote(),
+                     "commit": p.get_git_commit_hash(), "workflow_url": p.get_workflow_url()},
+                    open("runs/wokwi/final/commit_id.json", "w"), indent=2)
+          write_pdk_json(p.tech, json.load(open("runs/wokwi/resolved.json")), "runs/wokwi/pdk.json")
+          PY
+      - name: Summary
+        if: always()
+        run: |
+          python3 ci/gds_summary.py runs/wokwi "${{ inputs.config }}" gds-summary || true
+          cat gds-summary/*.md >> $GITHUB_STEP_SUMMARY || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gds-summary-${{ inputs.config }}
+          path: gds-summary/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: GDS_logs-${{ inputs.config }}
+          path: |
+            src/*
+            runs/wokwi/*
+      - name: Prepare tt_submission
+        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission-${{ inputs.config }}
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+      - name: Render PNG
+        run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING - PNG render failed"'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gds_render-${{ inputs.config }}
+          path: gds_render.png
+          if-no-files-found: warn
+
+  precheck:
+    needs: gds
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PDK_ROOT: /home/runner/pdk
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: main
+          path: tt
+      - uses: actions/download-artifact@v8
+        with:
+          name: tt_submission-${{ inputs.config }}
+      - name: PDK version
+        working-directory: tt_submission
+        run: |
+          PDK=$(jq -r '.PDK' pdk.json)
+          [ "$PDK" = ihp-sg13cmos5l ] && echo "PDK_VERSION=e73adb4045731ddec21634146d536380057f6a26" >> $GITHUB_ENV
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - working-directory: tt/precheck
+        run: pip install -r requirements.txt
+      - uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ${{ env.PDK }}
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: ${{ env.PDK_ROOT }}
+      - uses: rikhuijzer/cache-install@c46c673b14b0780c6749d7a45f26ebc07c8c7388
+        with:
+          key: nix-${{ hashFiles('tt/precheck/default.nix') }}
+          nix_file: 'tt/precheck/default.nix'
+      - working-directory: tt/precheck
+        run: nix-build
+      - name: Run precheck
+        working-directory: tt/precheck
+        run: nix-shell --run "python precheck.py --gds ${{ github.workspace }}/tt_submission/*.gds* --tech $PDK"
+      - name: Results
+        if: always()
+        working-directory: tt/precheck
+        run: cat reports/results.md >> $GITHUB_STEP_SUMMARY || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: precheck_reports-${{ inputs.config }}
+          path: tt/precheck/reports
+
+  gl_test:
+    needs: gds
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PDK_ROOT: /home/runner/pdk
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.sha }}
+      - name: Select config
+        run: ci/select.sh "${{ inputs.config }}"
+      - uses: actions/download-artifact@v8
+        with:
+          name: tt_submission-${{ inputs.config }}
+          path: sub
+      - name: PDK version
+        run: echo "PDK_VERSION=$(jq -r '.PDK_VERSION' sub/tt_submission/pdk.json)" >> $GITHUB_ENV
+      - uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ${{ env.PDK }}
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: ${{ env.PDK_ROOT }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r test/requirements.txt
+      - name: Install iverilog 13
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -y && sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Run GL tests
+        run: |
+          cp sub/tt_submission/*.v test/gate_level_netlist.v
+          p=ci/configs/${{ inputs.config }}/preset
+          if [ -f $p ]; then export PETRI_PRESET=$(cat $p); fi
+          cd test && rm -f tb.fst results.xml && make clean && GATES=yes make
+          test -f results.xml && ! grep -E '<(failure|error)' results.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gatelevel_test_results-${{ inputs.config }}
+          path: |
+            test/tb.fst
+            test/results.xml
