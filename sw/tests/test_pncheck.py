@@ -170,6 +170,19 @@ def test_bug_counter_clash():
     _fails(check(net), "counter-action")
 
 
+def test_bug_two_rows_act_on_one_channel():
+    # Two receivers push into one channel's FIFO on the same clock: one byte is
+    # lost and the chip raises no fault. A shared token, or a second channel, cures it.
+    def net(lock=(), chan="D0"):
+        return Net(["A", "B", "L"], [
+            Row("a", inp=("A",) + lock, out=("A",) + lock, data_action=("D0", "push")),
+            Row("b", inp=("B",) + lock, out=("B",) + lock, data_action=(chan, "push"))],
+            initial=["A", "B", "L"])
+    _fails(check(net()), "channel-action")
+    assert check(net(lock=("L",))).verdict("channel-action") == "PASS"
+    assert check(net(chan="D1")).verdict("channel-action") == "PASS"
+
+
 def test_bug_wrong_inhibitor_polarity_breaks_mutex():
     # ERR should inhibit START; written as a read arc on the wrong place, the
     # controller restarts while the error handler is still active.

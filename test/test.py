@@ -14,13 +14,13 @@ from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, Timer
 
 from petri import asm
-from petri.config import PRESETS
+from petri.config import DEFAULT, PRESETS
 from petri.config import regmap, row_fields
 from petri_host import CS_BIT, CocotbSpi
 
 # The preset the netlist under test was generated from. The register map and the
 # row fields follow it (feature presets move MARK, ROW_DATA and others).
-SPEC = PRESETS[os.environ.get("PETRI_PRESET", "spec")]
+SPEC = PRESETS[os.environ.get("PETRI_PRESET", DEFAULT.name)]
 REGS = regmap(SPEC)
 SCRATCH = REGS["PIN_OUT"]   # 0x09: plain read/write register (0x01 is CTRL)
 CLK_NS = 20                 # 50 MHz

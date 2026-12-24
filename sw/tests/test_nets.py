@@ -768,7 +768,7 @@ CHECKS = {
 def test_pncheck(name):
     rep = check_text(net_text(name), SPEC, name=name)
     assert rep.info["complete"]
-    for prop in ("1-safety", "pin-driver exclusion", "counter-action exclusion"):
+    for prop in ("1-safety", "pin-driver exclusion", "counter-action exclusion", "channel-action exclusion"):
         assert rep.verdict(prop) == "PASS", rep.text()
     exp = CHECKS[name]
     assert rep.verdict("deadlock") == exp["deadlock"], rep.text()

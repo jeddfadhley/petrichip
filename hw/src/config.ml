@@ -189,8 +189,12 @@ module Feat_safe : S = struct
 end
 module Small_feat_lean = Lean (Small_feat)
 
+(* THE SHIPPED CHIP: src/petrichip_core.v. One edit here (and DEFAULT in
+   sw/petri/config.py), then `make verilog`. *)
+module Ship : S = Feat_safe
+
 let presets : (string * (module S)) list =
-  [ "default", (module Default)
+  [ "default", (module Ship)
   ; "spec", (module Spec)
   ; "mid", (module Mid)
   ; "big", (module Big)

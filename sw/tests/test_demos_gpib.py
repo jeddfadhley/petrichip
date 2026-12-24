@@ -139,5 +139,4 @@ def test_pncheck_gpib_bus_catches_a_broken_talker():
         "T.IDLE L1.RDY L2.RDY -> T.ASSERTING L1.RDY L2.RDY")
     from petri.pncheck import check_text
     rep = check_text(t, SPEC, name="broken")
-    assert rep.results[3].prop.startswith("mutex {T.ASSERTING}")
-    assert rep.results[3].verdict == "FAIL"
+    assert rep.verdict("mutex {T.ASSERTING}") == "FAIL"

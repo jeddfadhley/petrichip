@@ -1,4 +1,4 @@
-(* `generate.exe`         Verilog for petrichip_core (Config.Default) to stdout
+(* `generate.exe`         Verilog for petrichip_core (Config.Ship) to stdout
                           (`make verilog` writes it to src/petrichip_core.v).
    `generate.exe -layout` row layout and register map as JSON, for sw/.
    `generate.exe -small`  Verilog of the small test build (Config.Small).
@@ -21,7 +21,7 @@ let verilog ?(latch_cfg = false) create =
 let () =
   match Sys.get_argv () with
   | [| _; "-layout" |] ->
-    let module L = Layout.Make (Config.Default) in
+    let module L = Layout.Make (Config.Ship) in
     Stdio.print_string (L.json ())
   | [| _; "-layout-small" |] ->
     let module L = Layout.Make (Config.Small) in
@@ -45,5 +45,7 @@ let () =
   | [| _; "-small" |] ->
     let module M = Petrichip_core.Make (Config.Small) in
     verilog ~latch_cfg:Config.Small.latch_cfg M.create
-  | _ -> verilog ~latch_cfg:Config.Default.latch_cfg Petrichip_core.create
+  | _ ->
+    let module M = Petrichip_core.Make (Config.Ship) in
+    verilog ~latch_cfg:Config.Ship.latch_cfg M.create
 ;;

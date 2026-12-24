@@ -20,7 +20,7 @@ Abstraction (SPEC 1.3 with timing, pins, data and FIFOs made free):
 
 Soundness: every chip behaviour (from reset, without host TOKEN_SET/CLR or
 MARK writes while running) is a behaviour of the abstraction. So a PASS on a
-safety property (1-safety, no PINCLASH, mutex, no counter clash) holds for the
+safety property (1-safety, no PINCLASH, mutex, no counter or channel clash) holds for the
 chip. A FAIL is a real abstract path but may be a false alarm: the path may
 need pin, data or timing behaviour the chip or the world never produces.
 Deadlock and home-state results are about the abstraction only: a dead
@@ -508,6 +508,13 @@ class Checker:
                     x[ci] = o
                     new.append(x)
             cvals = new
+        chans = {}
+        for k in step:
+            if self.rows[k].da:
+                chans.setdefault(self.rows[k].da[0], []).append(k)
+        for ch, ks in chans.items():
+            if len(ks) > 1:
+                events.append(("chanclash", (ch, tuple(ks))))
         succ = list(dict.fromkeys((m2, tuple(cv)) for cv in cvals))
         return succ, events
 
@@ -619,6 +626,7 @@ class Checker:
         res.append(safety("overflow", "1-safety (no OVERFLOW)"))
         res.append(safety("pinclash", "pin-driver exclusion (no PINCLASH)"))
         res.append(safety("ctrclash", "counter-action exclusion"))
+        res.append(safety("chanclash", "channel-action exclusion"))
         for mi, (_, groups) in enumerate(cn.mutex):
             res.append(safety(("mutex", mi), "mutex " + " ".join(
                 "{" + " ".join(g) + "}" for g in groups)))
@@ -685,6 +693,10 @@ class Checker:
             c, ks = detail
             return (f"rows {', '.join(self.rows[k].name for k in ks)} act on counter "
                     f"{c} together (undefined in spec v0.1)")
+        if key == "chanclash":
+            ch, ks = detail
+            return (f"rows {', '.join(self.rows[k].name for k in ks)} act on channel "
+                    f"{ch} together: only the lowest slot's action happens, with no fault")
         if isinstance(key, tuple) and key[0] == "mutex":
             return "marked together: " + " / ".join("{" + " ".join(g) + "}" for g in detail)
         return str(detail)
@@ -694,7 +706,7 @@ SOUNDNESS_NOTE = (
     "Soundness: explicit BFS over (marking, counters) with pins, data bits, FIFO "
     "contents and DELAY free and priority ignored; every chip run from reset "
     "(no host token writes while running) is a run here. Safety PASS (1-safety, "
-    "PINCLASH, counter clash, mutex) therefore holds on the chip. A FAIL may be a "
+    "PINCLASH, counter clash, channel clash, mutex) therefore holds on the chip. A FAIL may be a "
     "false alarm needing pin/data/timing behaviour that never occurs. Deadlock "
     "means no row can fire for any input; pin waits are counted, not failed. "
     "Home-state PASS is about the abstraction and assumes a cooperative outside "

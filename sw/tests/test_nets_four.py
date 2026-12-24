@@ -66,6 +66,6 @@ def test_four_at_once(cfg, seed):
 def test_four_pncheck():
     rep = check_text(net_text("four"), CFG4, name="four")
     assert rep.info["complete"]
-    for prop in ("1-safety", "pin-driver exclusion", "counter-action exclusion", "deadlock"):
+    for prop in ("1-safety", "pin-driver exclusion", "counter-action exclusion", "channel-action exclusion", "deadlock"):
         assert rep.verdict(prop) == "PASS", rep.text()
     assert rep.verdict("home-state") == "FAIL"   # sticky FRAME_ERR / ERR, as alone

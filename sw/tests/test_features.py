@@ -244,7 +244,7 @@ def test_bridge_slow_spi_overruns_and_names_the_channel():
 def test_pncheck_bridge_net():
     rep = check_text(net_text("bridge_uart_spi"), FEAT, name="bridge_uart_spi")
     assert rep.info["complete"]
-    for p in ("1-safety", "pin-driver exclusion", "counter-action exclusion"):
+    for p in ("1-safety", "pin-driver exclusion", "counter-action exclusion", "channel-action exclusion"):
         assert rep.verdict(p) == "PASS", rep.text()
 
 

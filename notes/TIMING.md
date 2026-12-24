@@ -92,7 +92,8 @@ The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more
 | fit-safe (40 rows) | 51422928787 | +0.655 ns | 53.9% | 1 | pass |
 | fit-default (44 rows) | 51422946391 | +0.736 ns | 58.7% | 0 | pass |
 | feat-safe (40 rows), without start-high | 51422966735, finished by 51486234932 | +0.534 ns | 58.0% | 0 | pass |
+| **feat-safe (40 rows), shipped: with start-high** | 51513358370 | +0.194 ns | 58.7% | 0 | pass |
 
-The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1.5 features. feat-safe has 8 counters, 4 channels, FIFO depth 4 and the SPEC 1.5 features. GitHub's 6 h limit stopped its first run after routing, in Magic DRC; `gds-resume.yaml` carried on from the saved files without routing again. Four pins on two nets are over the 0.75 ns slew limit at the slow corner, by 0.13 ns at most.
+The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1.5 features. feat-safe has 8 counters, 4 channels, FIFO depth 4 and the SPEC 1.5 features. GitHub's 6 h limit stopped its first run after routing, in Magic DRC; `gds-resume.yaml` carried on from the saved files without routing again. On that layout four pins on two nets are over the 0.75 ns slew limit at the slow corner, by 0.13 ns at most.
 
-The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing").
+The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing"). On the shipped layout all 5,264 pass at the three corners. At the slow corner the smallest margins are 13.9 ns (row address before the write pulse), 18.3 ns (pulse width) and 33.1 ns (data before the latch closes). Four pins there are over the 0.75 ns slew limit, by 0.06 ns at most.

@@ -66,6 +66,9 @@ def test_model_runs_inside_abstraction(seed):
         r = m.step(rng.randrange(8))
         st = (r.marking, tuple(r.counters))
         assert st in reach, (seed, st)
+        acts = [k for k in rows if r.fired >> k & 1 and rows[k].get("DA_MODE")]
+        if len(acts) > 1:                  # two actions on the one channel
+            assert rep.verdict("channel-action") == "FAIL", (seed, acts)
     if m.faults & C.F_OVERFLOW:
         assert rep.verdict("1-safety") == "FAIL"
     if m.faults & C.F_PINCLASH:

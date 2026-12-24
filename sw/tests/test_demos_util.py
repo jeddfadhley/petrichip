@@ -24,7 +24,7 @@ def demo_text(name, **consts):
     return t
 
 
-SAFETY = ("1-safety", "pin-driver exclusion", "counter-action exclusion")
+SAFETY = ("1-safety", "pin-driver exclusion", "counter-action exclusion", "channel-action exclusion")
 
 
 def pncheck(text, cfg, name, deadlock="PASS", home="PASS", mutex="PASS"):

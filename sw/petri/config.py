@@ -176,7 +176,6 @@ SPEC = Config(name="spec")                                       # SPEC.md v0.1,
 TT4X2 = Config(places=16, rows=16, timed=16, counters=2, channels=1, name="4x2")
 MID = Config(places=48, rows=64, timed=32, counters=8, channels=4, name="mid")
 BIG = Config(places=64, rows=64, timed=48, counters=8, channels=4, name="big")  # lane G candidate
-DEFAULT = SPEC   # until notes/AREA.md fixes the shipping sizes
 
 
 def lean_of(cfg):
@@ -199,6 +198,7 @@ FIT_SAFE = replace(FIT_DEFAULT, rows=40, timed=24, name="fit-safe")
 FIT_STRETCH = replace(SPEC_LEAN, name="fit-stretch")
 # feat-lean on lane Q's fit-safe sizes (P32 R40 T24), hw/src/config.ml Feat_safe
 FEAT_SAFE = replace(FEAT_LEAN, rows=40, timed=24, name="feat-safe")
+DEFAULT = FEAT_SAFE     # the shipped chip: must equal hw/src/config.ml Ship
 # small build with every feature (hw/src/config.ml Small_feat), for cosim
 SMALL_FEAT = Config(places=16, rows=8, timed=4, counters=4, channels=2, fifo_depth=4,
                     bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True,
