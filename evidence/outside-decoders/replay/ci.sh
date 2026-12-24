@@ -1,6 +1,6 @@
 #!/bin/bash
 # ci.sh STEP DUMPS SIGROK_TEST, on the runner only.
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")/../../.."
 H=evidence/outside-decoders/replay STEP=$1 DUMPS=$2 STEST=$3
 mkdir -p out/log
@@ -27,7 +27,10 @@ if [ "$STEP" = replay ] || [ "$STEP" = explain ]; then
   fi
   # ONLY: a list of cases, to finish a run that met the time limit
   if [ -n "${ONLY:-}" ]; then grep -E "^(case|$(echo "$ONLY" | tr ' ' '|'))	" $H/chosen.tsv; else cat $H/chosen.tsv; fi > out/list.tsv
-  timeout "$SECONDS_ALLOWED" python3 $H/replay.py "$DUMPS" "$PWD/out/ver/replay" out/work < out/list.tsv 2>&1 | tee out/log/replay.txt | cut -c1-200 || echo "TIME LIMIT: cases without a line were not run"
+  code=0
+  timeout "$SECONDS_ALLOWED" python3 $H/replay.py "$DUMPS" "$PWD/out/ver/replay" out/work < out/list.tsv 2>&1 | tee out/log/replay.txt | cut -c1-200 || code=$?
+  [ $code != 124 ] || echo "TIME LIMIT: cases without a line were not run"
   cp out/work/replay.json out/log/ 2>/dev/null || true
   date -u +%T
+  [ $code = 0 ] || { echo "replay.py did not finish cleanly: exit code $code"; exit 1; }
 fi

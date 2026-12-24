@@ -1,20 +1,24 @@
-# PetriChip formal checks (formal/run.sh) with oss-cad-suite. Every job <= 60 min.
+# PetriChip formal checks with oss-cad-suite: formal/run.sh, full.py and unit.sh. See notes/FORMAL.md.
 #   check/selftest     the flow on formal/selftest's core (tiny preset): BMC + k-induction
-#   check/fit-default, feat-lean   BMC of the two tape-out candidates (ci/configs/NAME:
-#                      latch config, lean pins; feat-lean has every SPEC 1.5 feature)
-#   check/full         BMC of src/petrichip_core.v (default preset)
+#   check/full         BMC of src/petrichip_core.v, the shipped core (preset feat-safe)
+#   check/fit-default, feat-safe, feat-lean   BMC of ci/configs/NAME (latch config, lean pins;
+#                      the feat presets have every SPEC 1.5 feature). feat-safe is the shipped preset.
 #   check/mid, big     BMC of ci/configs/{mid,big}
+#   shipped/<mode>     formal/full.py on the shipped core, without a depth limit: the proof (prove),
+#                      which properties need an invariant (classify), and its controls (selfcheck,
+#                      mutants, faults, survey)
+#   unit               formal/unit.sh all: the SPI decoder and the channel (FIFO order)
+#                      alone, unbounded, with their controls
 #   small/<preset>     hw generate.exe -config <preset>: BMC + k-induction (unbounded) of
 #                      small (Config.Small), small-lean-latch (lean + latch config) and
 #                      small-feat-lean (lean + every SPEC 1.5 feature), with the
 #                      latch / SPEC 1.5 mutant controls on the last two
-#   unit               formal/unit.sh all: the SPI decoder and the channel (FIFO order)
-#                      alone, unbounded, with their controls
-#   mutant             one job per control in formal/mutants.tsv x {tiny self-test core, full = the real
-#                      Hardcaml core src/petrichip_core.v}
-# Full-size BMC depth: FULL_DEPTH (default below); each step costs much more than the one
-# before, so the depth is what fits the 60 min job (notes/FORMAL.md). A real-core job whose
-# core lacks a probe wire FAILS ("FAIL: probes not mapped", exit 4): no silent skips.
+#   mutant             one job per control in formal/mutants.tsv x {tiny self-test core, full = the
+#                      shipped core src/petrichip_core.v}
+# Time limits: check 340 min, shipped and mutant 180, unit and small 60.
+# Full-size BMC depth: FULL_DEPTH (default below). Each step costs much more than the one
+# before (notes/FORMAL.md). A real-core job whose core lacks a probe wire FAILS
+# ("FAIL: probes not mapped", exit 4): no silent skips.
 name: formal
 on:
   push:

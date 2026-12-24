@@ -2,14 +2,16 @@
 
     PYTHONPATH=sw python3 host/tests/record.py OUTDIR
 
-OUTDIR gets trace.txt and the images. Lines: S scenario, T sent received,
-R reset, K ticks, = result."""
+OUTDIR gets trace.txt, the images, and the files that replay.py needs beside
+them: itself, petrichip.py, scenarios.py and the two examples.
+Lines: S scenario, T sent received, R reset, K ticks, = result."""
 import os
 import shutil
 import sys
 
 import common
 import make_image
+import petrichip
 import scenarios
 import selftest
 from common import ModelTransport, image, wires
@@ -87,6 +89,10 @@ def main(folder):
     os.makedirs(folder, exist_ok=True)
     for name in ("uart", "four"):
         shutil.copy(os.path.join(common.HERE, "..", "images", name + ".bin"), folder)
+        shutil.copy(os.path.join(common.HERE, "..", "example_%s.py" % name), folder)
+    shutil.copy(petrichip.__file__, folder)
+    for name in ("scenarios.py", "replay.py"):
+        shutil.copy(os.path.join(common.HERE, name), folder)
     for name, net in NETS.items():
         with open(os.path.join(folder, name + ".bin"), "wb") as f:
             f.write(image(net))

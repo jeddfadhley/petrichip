@@ -39,7 +39,7 @@ def filtered(path, **consts):
     return t.replace(ROW, "DAVL   -> IDLE   when NDAC high after S-1 do DAV high")
 
 
-for name, f in (("as shipped", text), ("NDAC high after S-1", filtered)):
+for name, f in (("first version", text), ("NDAC high after S-1", filtered)):
     sim.net_text = f
     r = [f"g={g}: {errors(Gpib(), 200, 'glitch', g)}" for g in (0, 1, 4, 7, 8, 20)]
     print(f"gpib_talker, {name}: errors in 200 messages, one glitch each:", ", ".join(r))

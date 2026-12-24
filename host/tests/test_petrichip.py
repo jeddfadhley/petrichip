@@ -87,6 +87,23 @@ def test_reset_clears_old_bytes_and_load_without_it_keeps_them():
     assert c.read(0) == b"" and c.spi.m.chans[0].tx == []
 
 
+def test_load_stops_a_running_net_before_it_writes_rows():
+    """notes/TIMING.md, section 7: never write rows while the engine runs.
+    Without a reset, only load itself can stop the net."""
+    c = chip(ECHO, start=True)
+    good, writes = c.spi.transfer, []
+
+    def watch(tx):
+        if tx[0] == petrichip.ROW_DATA:                # a write: reads have bit 7 set
+            assert not c.spi.m.run, "rows written while the net runs"
+            writes.append(len(tx))
+        return good(tx)
+    c.spi.transfer = watch
+    assert c.running()
+    c.load(image(SINK), reset=False)
+    assert writes == [1 + 2 * 360]                     # all the rows, in one frame
+
+
 def test_no_reset_line():
     class Bare:
         def __init__(self):

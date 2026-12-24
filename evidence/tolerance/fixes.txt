@@ -6,5 +6,5 @@ modbus_rx, 1750 us between frames, 750 us inside, both 2% off either way, 200 me
   GAP = 62500: errors -2%: 0, +0%: 0, +2%: 0
 gpib_talker S = 8: 0 errors in 50 messages, T1 = 8 clocks
 gpib_talker S = 100: 0 errors in 50 messages, T1 = 100 clocks
-gpib_talker, as shipped: errors in 200 messages, one glitch each: g=0: 0, g=1: 43, g=4: 43, g=7: 43, g=8: 54, g=20: 58
+gpib_talker, first version: errors in 200 messages, one glitch each: g=0: 0, g=1: 43, g=4: 43, g=7: 43, g=8: 54, g=20: 58
 gpib_talker, NDAC high after S-1: errors in 200 messages, one glitch each: g=0: 0, g=1: 0, g=4: 0, g=7: 0, g=8: 56, g=20: 57

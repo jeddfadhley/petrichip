@@ -404,6 +404,10 @@ def main():
     for net in sorted({r["net"] for r in res}):
         n = [r for r in res if r["net"] == net]
         print(f"{net}: {sum(r['ok'] for r in n)} of {len(n)} recordings the same as sigrok")
+    # a difference is a result; a case that could not be run is a failure
+    broke = [r["case"] for r in res if "broke" in r]
+    if broke:
+        sys.exit("could not be run: " + " ".join(broke))
 
 
 if __name__ == "__main__":

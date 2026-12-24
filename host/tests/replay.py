@@ -4,7 +4,9 @@ recorded order, and give the recorded results.
     cd OUTDIR && micropython replay.py          (also runs under CPython)
     micropython replay.py board                 (only the examples on a fake board)
 
-The folder holds only what goes on a board, plus the test files."""
+OUTDIR is the folder record.py filled. It holds only what goes on a board
+(petrichip.py, example_uart.py, example_four.py, the images), plus the test
+files (trace.txt, scenarios.py, this file). `board` needs MicroPython."""
 import gc
 import sys
 from binascii import hexlify, unhexlify
@@ -145,6 +147,8 @@ def real_clock():
     assert 30 <= took < 2000, took
 
 
+if "board" in sys.argv and sys.implementation.name != "micropython":
+    sys.exit("replay.py board runs under MicroPython only: nothing was tested")
 if "board" not in sys.argv:
     replay()
     real_clock()

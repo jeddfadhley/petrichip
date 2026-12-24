@@ -13,6 +13,7 @@ MUTANTS = [
     ("reads an empty FIFO as data", "0 if v & RX_EMPTY else 1", "1"),
     ("clearing faults stops the net", "& (RUN | HALT) | CLEAR", "& HALT | CLEAR"),
     ("believes a dead MISO line", "if max(words) == 0 or min(words) == 0xFFFF:", "if False:"),
+    ("writes rows while the net runs", "        self.write_reg(CTRL, CLEAR)                     # stop, forget old faults\n", ""),
     ("skips the load check", "if list(got) != list(want):", "if False:"),
     ("takes a damaged image", "if len(image) < 45 or sha256(image[:-32]).digest() != image[-32:]:", "if False:"),
     ("takes a net without a PASS", "if not passed and unchecked != name:", "if False:"),

@@ -4,7 +4,7 @@ name: tests
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'hw/**', 'sw/**', 'host/**', 'checker2/**', 'test/**', 'nets/**', 'ci/**', '.github/workflows/tests.yaml']
+    paths: ['src/**', 'hw/**', 'sw/**', 'host/**', 'checker2/**', 'test/**', 'nets/**', 'notes/head-to-head/**', 'ci/**', '.github/workflows/tests.yaml']
   workflow_dispatch:
     inputs:
       cosim_cases:
@@ -36,6 +36,10 @@ jobs:
           PYTHONPATH=sw python -m pytest -q host 2>&1 | tee pytest-host.log
           sh checker2/rerun.sh HEAD 2>&1 | tee checker2.log      # its own tests, then both checkers on the same nets
           python checker2/gate.py checker2.log
+      - name: the claims of notes/HEAD-TO-HEAD.md
+        run: |
+          clang --version      # without it four tests would be skipped
+          PYTHONPATH=sw python -m pytest -q notes/head-to-head 2>&1 | tee pytest-head-to-head.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -43,6 +47,7 @@ jobs:
           path: |
             pytest.log
             pytest-host.log
+            pytest-head-to-head.log
             checker2.log
 
   cocotb:
