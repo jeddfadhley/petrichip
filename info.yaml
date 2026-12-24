@@ -7,7 +7,7 @@ project:
   language:     "Hardcaml"   # RTL written in Hardcaml (OCaml), generated to Verilog in src/
   clock_hz:     50000000
 
-  # A single tile is about 202x155 uM. 8x4 initially (configurable).
+  # A single tile is about 202x155 uM.
   tiles: "8x4"
 
   top_module:  "tt_um_petrichip"
@@ -18,37 +18,37 @@ project:
     - "petrichip_core.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# Host SPI pins are the same as Chronium's loader (CS_N ui[4], SCK ui[5], MOSI ui[6], MISO uo[7]).
+# Checked against src/tt_um_petrichip.v. "pin N" is the pin number a net uses.
 pinout:
   # Inputs
-  ui[0]: "IN8 (protocol input)"
-  ui[1]: "IN9 (protocol input)"
-  ui[2]: "IN10 (protocol input)"
-  ui[3]: "IN11 (protocol input)"
-  ui[4]: "HOST_CS_N"
-  ui[5]: "HOST_SCK"
-  ui[6]: "HOST_MOSI"
-  ui[7]: "IN15 (input; start level in reset)"
+  ui[0]: "IN8 (pin 8 in)"
+  ui[1]: "IN9 (pin 9 in)"
+  ui[2]: "IN10 (pin 10 in)"
+  ui[3]: "IN11 (pin 11 in)"
+  ui[4]: "HOST_CS_N (also pin 12 in)"
+  ui[5]: "HOST_SCK (also pin 13 in)"
+  ui[6]: "HOST_MOSI (also pin 14 in)"
+  ui[7]: "IN15 (pin 15 in; level at reset sets how OUT8-OUT14 start)"
 
   # Outputs
-  uo[0]: "OUT8 (protocol output)"
-  uo[1]: "OUT9 (protocol output)"
-  uo[2]: "OUT10 (protocol output)"
-  uo[3]: "OUT11 (protocol output)"
-  uo[4]: "OUT12 (protocol output)"
-  uo[5]: "OUT13 (protocol output)"
-  uo[6]: "OUT14 (protocol output)"
+  uo[0]: "OUT8 (pin 8 out)"
+  uo[1]: "OUT9 (pin 9 out)"
+  uo[2]: "OUT10 (pin 10 out)"
+  uo[3]: "OUT11 (pin 11 out)"
+  uo[4]: "OUT12 (pin 12 out)"
+  uo[5]: "OUT13 (pin 13 out)"
+  uo[6]: "OUT14 (pin 14 out)"
   uo[7]: "HOST_MISO"
 
   # Bidirectional pins
-  uio[0]: "GPIO0 (protocol pin)"
-  uio[1]: "GPIO1 (protocol pin)"
-  uio[2]: "GPIO2 (protocol pin)"
-  uio[3]: "GPIO3 (protocol pin)"
-  uio[4]: "GPIO4 (protocol pin)"
-  uio[5]: "GPIO5 (protocol pin)"
-  uio[6]: "GPIO6 (protocol pin)"
-  uio[7]: "GPIO7 (protocol pin)"
+  uio[0]: "GPIO0 (pin 0 in/out)"
+  uio[1]: "GPIO1 (pin 1 in/out)"
+  uio[2]: "GPIO2 (pin 2 in/out)"
+  uio[3]: "GPIO3 (pin 3 in/out)"
+  uio[4]: "GPIO4 (pin 4 in/out)"
+  uio[5]: "GPIO5 (pin 5 in/out)"
+  uio[6]: "GPIO6 (pin 6 in/out)"
+  uio[7]: "GPIO7 (pin 7 in/out)"
 
 # Do not change!
 yaml_version: 6

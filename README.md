@@ -1,6 +1,6 @@
 # PetriChip
 
-PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles at 50 MHz. [SPEC.md](SPEC.md) explains how it works.
+PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles at 50 MHz. [docs/info.md](docs/info.md) explains how it works and how to test it. [SPEC.md](SPEC.md) has the full rules and registers.
 
 All results so far come from simulation, formal proof and layout. No chip has been made.
 
