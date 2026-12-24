@@ -44,7 +44,7 @@ module Enc = struct
   let da_push = 3
 end
 
-(* Fixed extra read-only registers (not in lane A's map, which ends well
+(* Fixed extra read-only registers (not in the map of sw/petri/config.py, which ends well
    below 0x79): ID and the build sizes, so a host can check what it talks to. *)
 module Id = struct
   let id = 0x7F (* R: 0x5043 *)

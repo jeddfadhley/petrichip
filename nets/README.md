@@ -16,14 +16,14 @@ counters, 1 channel).
 | `uart_tx.pn` | 3 | 4 | 3 | 1 | 1 | UTX 8 | yes |
 | `uart_rx.pn` | 5 | 8 | 3 | 1 | 1 | URX 9 | yes |
 | `spi_ctrl.pn` (mode 0) | 5 | 7 | 3 | 1 | 1 | SCK 10, MOSI 11, CS_N 12, MISO 15 | yes |
-| `spi_dev.pn` (mode 0) | 4 | 9 | 0 | 1 | 1 | DMISO 2, DSCK 10, DMOSI 11, DCS_N 15 | yes |
+| `spi_dev.pn` (mode 0) | 4 | 10 | 0 | 1 | 1 | DMISO 2, DSCK 10, DMOSI 11, DCS_N 15 | yes |
 | `i2c_ctrl.pn` (write, stretch, ACK) | 13 | 16 | 13 | 1 | 1 | SCL 0, SDA 1 | yes |
 | `ws2812.pn` | 7 | 10 | 5 | 1 | 1 | DOUT 8 | yes |
 | `onewire_reset.pn` | 8 | 6 | 3 | 0 | 0 | DQ 3 | yes |
 | `two_senders.pn` | 7 | 8 | 6 | 2 | 2 | UTX 8 | no (2 channels) |
 | `four.pn` (UART TX+RX, SPI, I2C) | 26 | 35 | 22 | 4 | 4 | all of the above | no |
 | `i2c_timeout.pn` (I2C + stuck-bus timeout) | 14 | 21 | 17 | 1 (n = 1) | 1 (D1) | SCL 0, SDA 1 | no (21 rows, channel 1) |
-| `modbus_rx.pn` (Modbus RTU receive, 3.5-character gap) | 8 | 14 | 6 | 1 | 1 | URX 9, EOF 8 | yes |
+| `modbus_rx.pn` (Modbus RTU receive) | 8 | 14 | 6 | 1 | 1 | URX 9, EOF 8 | yes |
 | `bridge_uart_spi.pn` (`feat` preset: channel bridge) | 10 | 15 | 6 | 2 | 2 | URX 9, SCK 10, MOSI 11, CS_N 12 | no (bridge) |
 
 `bridge_uart_spi.pn` needs the SPEC 1.5 channel bridge (`feat` preset); tests in
@@ -79,7 +79,8 @@ guards read the input of two edges earlier (synchroniser). Constants at
   the whole high time. H >= 4 (MISO passes the synchroniser).
 - **SPI device**: MISO changes 3 clocks after the SCK fall it follows; the
   controller's half period must be >= 6 clocks (tested 6, 8, 12). MISO is
-  released while CS_N is high. Empty TX FIFO: the device echoes its last
+  released while CS_N is high. A byte is stored on the last SCK fall, or when
+  CS_N rises first (tested in `sw/tests/test_spi_dev_ends.py`). Empty TX FIFO: the device echoes its last
   received byte.
 - **I2C**: SCL low 2Q (2Q + 1 before each byte's first bit: the reload
   hop), high 2Q + 2 measured from the moment the line really goes high, so
@@ -113,15 +114,21 @@ Tests: `sw/tests/test_timeouts.py`, on the Python model.
   timeout. SDA held low on an idle bus: TOUT TO + 1 clocks after it falls.
   Both lines are released and the queue is drained until the host clears TOUT.
   pncheck shows that TOUT is never marked while the controller drives the bus.
-  Limits: SMBus's 25 ms needs a slower clock or a counter; the net reports a
+  Limits: TO is a choice. The I2C specification sets no limit, so a legal target
+  that stretches for longer is reported as stuck. SMBus's 25 ms needs a slower clock or a counter; the net reports a
   stuck bus but does not send the nine recovery clocks, so if a target still
   holds SDA after TOUT is cleared, TOUT comes back.
-- **Modbus RTU gap** (`modbus_rx.pn`, 8N2, 11-bit characters): EOF toggles 3.5
-  characters + 4 clocks after the last character ends. A silence up to
-  GAP + 1 clocks joins two characters into one frame, GAP + 2 splits them. A
-  glitch inside the gap restarts the count. Two places share the wait, so
-  19200 baud fits at 50 MHz (2 x 52,080 clocks); 9600 needs a third.
-  Limits: no parity bit (8E1), no 1.5-character check, no CRC (the host does it).
+- **Modbus RTU gap** (`modbus_rx.pn`, 8N2, 11-bit characters): the standard allows
+  pauses of 1.5 characters inside a frame and asks for 3.5 between frames. Above
+  19,200 baud it recommends 750 us and 1750 us. GAP lies in the middle: 2.5
+  characters (`55*B/2`) up to 19,200 baud, and 1250 us (62,500) above it. The file
+  is set for 115,200 baud. EOF toggles GAP + 4 clocks after the last character ends.
+  A silence up to GAP + 1 clocks joins two characters into one frame, GAP + 2
+  splits them. A glitch inside the gap restarts the count. Two places share the
+  wait and hold 131,072 clocks, enough from 11,065 baud up at 50 MHz. 9600 needs a third.
+  Limits: no parity bit (8E1), no CRC (the host does it). A pause of 1.5 to 2.5
+  characters should void the frame, and the net accepts it.
+  Tests at the legal limits, 2% either way: `sw/tests/test_legal_limits.py`.
 
 ## A net that is wrong on purpose
 
@@ -139,6 +146,11 @@ Test: `sw/tests/test_broken_net.py`.
 
 - The I2C nets here only write. `demos/i2c_ctrl_rw.pn` adds reads and repeated
   START. No net shares the bus with a second controller.
+- The I2C nets have no 50 ns spike filter, which Fast-mode asks for. Results with
+  imperfect partners are in `notes/TOLERANCE.md`.
+- The host must also empty the 4-byte receive FIFO in time. In a replay of 89
+  recorded SPI signals, 36 were too fast for `spi_dev` or for the host. Bytes were
+  lost, and the overrun flag was set in all 36 (`notes/OUTSIDE-DECODERS.md`).
 - The host must keep FIFOs fed: WS2812 needs one byte per ~10 us; SPI
   holds CS_N low only while bytes are queued; I2C sends one transaction
   per run of queued bytes, so the host queues the next only after STOP.

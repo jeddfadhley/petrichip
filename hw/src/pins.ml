@@ -3,7 +3,7 @@
    PA0, ...; PINCLASH when a second slot acts on the same pin (also PA1 of
    the same row). Any mode but 0 claims the pin; mode 7 then changes
    nothing. A host PIN_OUT / PIN_OE write applies first and a row action on
-   the same pin overrides it (lane A model, Q8). With [C.lean] the pin
+   the same pin overrides it (notes/QUESTIONS-A.md Q8). With [C.lean] the pin
    instead takes the OR of the acting slots' codes (SPEC 1.3b); PINCLASH
    is detected the same way in both. *)
 

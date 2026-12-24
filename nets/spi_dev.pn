@@ -3,7 +3,12 @@
 # D0's RX FIFO; the reply byte comes from D0's TX FIFO (if it is empty the
 # device sends the shift register as it stands, i.e. echoes the last byte).
 # All rows are immediate; latency SCK edge to MISO is 3 clocks, so the
-# controller's half period must be well above that (tests use >= 8 clocks).
+# controller's half period must be at least 6 clocks (tests use 6, 8 and 12).
+# A transfer may end with the clock high: if chip select rises after the eighth
+# rising edge, the byte is stored then. These two rows come first, so they also
+# win when chip select rises on the clock that DSCK falls. A part byte is dropped.
+# The host must empty the 4-byte RX FIFO in time. If not, bytes are lost and the
+# channel's overrun flag is set.
 net spi_dev
 place IDLE* SETUP WR WF
 pin DSCK = 10
@@ -17,8 +22,9 @@ IDLE  -> SETUP when DCS_N low do load D0, reload n
 IDLE  -> SETUP when DCS_N low, D0 empty do reload n
 SETUP -> WR    do DMISO data D0
 WR    -> WF    when DSCK rise do shift D0, dec n
+WF    -> IDLE  when DCS_N high, n == 0 do push D0, DMISO release
+WF    -> IDLE  when DCS_N high do DMISO release
 WF    -> WR    when DSCK fall, n != 0 do DMISO data D0
 WF    -> IDLE  when DSCK fall, n == 0 do push D0
 WR    -> IDLE  when DCS_N high do DMISO release
-WF    -> IDLE  when DCS_N high do DMISO release
 IDLE  -> IDLE  when DCS_N rise do DMISO release

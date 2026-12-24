@@ -17,10 +17,7 @@ Two kinds of net appear:
 
 pncheck searches every state of its abstraction, for any pin inputs, timing and
 priority (SPEC section 3). A safety property is 1-safety, PINCLASH or mutex.
-Deadlock and home-state are about the abstraction only. This version has known
-false PASSes: a place named twice in a set on a `mutex` line, a counter named
-`C0` to `C7`, and text hidden after an unusual line break. The nets in this
-folder have none of the three.
+Deadlock and home-state are about the abstraction only.
 
 ## Sizes
 
@@ -29,7 +26,7 @@ the net fits (4x2 = 16/16/16/2/1, SPEC = 32/48/32/4/2, BIG = 64/64/48/8/4).
 
 | Net | Places | Rows | Timed | Counters | Channels | Preset |
 |---|---|---|---|---|---|---|
-| `gpib_talker.pn` | 11 | 11 | 1 | 0 | 1 | 4x2 |
+| `gpib_talker.pn` | 11 | 11 | 2 | 0 | 1 | 4x2 |
 | `gpib_bus.pn` (system) | 16 | 16 | 0 | 0 | 0 | 4x2 |
 | `i2c_referee.pn` | 21 | 38 | 1 | 1 | 0 | SPEC |
 | `uart_spi_bridge2.pn` (2 slots) | 22 | 28 | 14 | 2 | 2 | SPEC |
@@ -69,18 +66,24 @@ two builds agree. `sw/tests` checks that the protocols are right.
 NRFD in 9, NDAC in 10. Per byte: unroll the 8 bits onto DIO (8 immediate
 rows, one shift each), then **one** row asserts DAV, guarded `NRFD high,
 NDAC low after S-1` (S-clock settle time, and no DAV when no listener is
-present). DAV is released when NDAC goes high.
+present). DAV is released when NDAC has been high for S clocks, so a shorter spike
+on NDAC does no harm. S = 100 is 2 us at 50 MHz, the settling time (T1) that
+IEEE 488.1 asks for with open-drain drivers.
 
 The net puts each byte's bits on the wires as they are. GPIB data lines are
 active low, so the host must invert every byte before it writes it.
 
 Test: three reference listeners (fast 0-2, medium 3-25, slow 40-160
-clocks per step, random per byte), NRFD/NDAC wired-OR. 40 random bytes, 3
-seeds, S = 4, 8, 20: every listener receives every byte in order; at each
+clocks per step, random per byte), NRFD/NDAC wired-OR. 40 random bytes, 4
+runs, S = 4, 8, 20, 100: every listener receives every byte in order; at each
 DAV fall the NRFD input was high and NDAC low for exactly the S clocks the
 guard saw, and stays high through the fall; DIO settled >= S clocks before
 DAV and stable while DAV is low; DAV rises only after all three accepted.
 With no listener, or all stuck not-ready, DAV never moves.
+
+The first gate-level run (`gates/logs/nets.log`) and the first outside decoder run used
+earlier versions of the talker: S = 8 and S = 100, both without the NDAC wait. Both runs
+were repeated with this version (`notes/GATES.md`, `notes/OUTSIDE-DECODERS.md`).
 
 **What is proved.** `gpib_bus.pn` models the talker and the three
 listeners with the wired-OR lines as joins (NRFD high = all three in RDY,
@@ -116,6 +119,10 @@ The watchdog is a separate two-place net running beside the byte tracker:
 concurrency for free. At a byte boundary, SCL high with an SDA edge is a
 legal repeated START or STOP. After a byte fault the referee waits for the
 next STOP.
+
+Limits: there is no 50 ns spike filter, which Fast-mode asks for, so one 20 ns
+spike can give a wrong verdict. TO is a choice, because the I2C specification sets
+no limit on SCL low. With TO = 1000 (20 us) a bus below 25 kHz always alarms.
 
 Test: random legal bus (1-2 segments joined by repeated START, reads and
 writes, 1-4 data bytes, random quarter period 3-12 clocks) with every

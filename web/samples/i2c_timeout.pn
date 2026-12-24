@@ -13,6 +13,9 @@
 # marked. TOUT blocks the START row and drains the FIFO until the host clears it
 # (TOKEN_CLR); while ERR is marked too, only the ERR row drains. The IDLE row catches a target that holds SDA low.
 # TO = 50000 is 1 ms at 50 MHz; one row can wait at most 65536 clocks (1.31 ms).
+# Limits: TO is a choice. The I2C specification sets no limit on stretching, so a
+# legal target that holds SCL for longer than TO is reported as stuck. There is no
+# 50 ns spike filter, as in i2c_ctrl.pn.
 const Q = 125
 const TO = 50000
 net i2c_timeout

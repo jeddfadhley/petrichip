@@ -1,5 +1,5 @@
 """Wait timeouts as a net idiom: nets/i2c_timeout.pn (stuck bus) and
-nets/modbus_rx.pn (3.5-character gap). One token, two rows: the guarded row
+nets/modbus_rx.pn (the silence that ends a frame). One token, two rows: the guarded row
 takes it if the world moves, a timed row takes it if it does not. On the model,
 with the sizes of `spec` and of the finished chip (`feat-safe`). Every limit is
 checked to the clock."""
@@ -133,7 +133,7 @@ def modbus(cfg, B, chars):
     for x, quiet in chars:
         script += [("frame", x, 1, 0.0), ("idle", B + quiet)]   # B: second stop bit
     snd, dr = UartSender(9, B, script), Drainer(0)
-    b = Bench(net_text("modbus_rx", B=B), cfg, peers=[snd, dr])
+    b = Bench(net_text("modbus_rx", B=B, GAP=GAP), cfg, peers=[snd, dr])
     marks, last = [], 0
     while b.t < len(snd.levels):
         b.clock()
@@ -144,8 +144,11 @@ def modbus(cfg, B, chars):
     return b, dr.got, marks, [s + 11 * B for s in snd.frame_starts]
 
 
+GAP = "55*B/2"          # the file's rule up to 19,200 baud: 2.5 characters
+
+
 def gap(B):
-    return 77 * B // 2
+    return 55 * B // 2
 
 
 @pytest.mark.parametrize("cfg", SIZES)
@@ -163,7 +166,7 @@ def test_modbus_random_frames(cfg, seed):
     assert got == sum(frames, [])
     cuts = [0] + [n for _, n in marks]
     assert [got[i:j] for i, j in zip(cuts, cuts[1:])] == frames
-    # EOF moves exactly 3.5 characters + 4 clocks after the last character
+    # EOF moves exactly GAP + 4 clocks after the last character
     last = [sum(map(len, frames[:k + 1])) - 1 for k in range(len(frames))]
     assert [t for t, _ in marks] == [ends[i] + G + 4 for i in last]
 
@@ -188,7 +191,7 @@ def test_modbus_glitch_and_bad_stop(cfg):
               ("frame", 0x11, 1, 0.0), ("idle", B + G // 2), ("glitch", 5), ("idle", G - 8),
               ("frame", 0x22, 0, 0.0), ("idle", 3 * G)]
     snd, dr = UartSender(9, B, script), Drainer(0)
-    b = Bench(net_text("modbus_rx", B=B), cfg, peers=[snd, dr])
+    b = Bench(net_text("modbus_rx", B=B, GAP=GAP), cfg, peers=[snd, dr])
     b.clock(len(snd.levels))
     eof = b.wave(8)
     assert sum(x != y for x, y in zip(eof, eof[1:])) == 1
@@ -196,13 +199,13 @@ def test_modbus_glitch_and_bad_stop(cfg):
 
 
 def test_modbus_19200_baud_fits():
-    """3.5 characters at 19200 baud and 50 MHz: two delays of about 52,000
+    """GAP and WAIT at 19200 baud and 50 MHz: two delays of about 37,800
     clocks, which one 16-bit delay could not hold. 9600 needs a third place."""
-    a = asm.assemble_full(net_text("modbus_rx", B=2604), SPEC)
+    a = asm.assemble_full(net_text("modbus_rx", B=2604, GAP=GAP), SPEC)
     d = sorted(r.delay for r in a.rows if r)
     assert d[-1] < 65536 < sum(d[-2:])
     with pytest.raises(asm.AsmError, match="does not fit"):
-        asm.assemble(net_text("modbus_rx", B=5208), SPEC)
+        asm.assemble(net_text("modbus_rx", B=5208, GAP=GAP), SPEC)
 
 
 # ------------------------------------------------------------ static checks

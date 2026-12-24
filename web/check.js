@@ -7,6 +7,7 @@
  *   node web/check.js NET.pn TRACE.json  one net and one trace (made by
  *                                        web/samples/make_traces.py or Model.trace_json)
  *   node web/check.js --symbols NET.pn [CONFIG_JSON]   print what pn.js assembled (tests)
+ *   node web/check.js --batch JOBS.json OUT  parse many texts, one JSON line each: the image or the error (tests)
  *   node web/check.js --sync             rewrite web/js/samples.js from web/samples/
  *                                        (the page embeds samples so it works from file://)
  *
@@ -112,6 +113,21 @@ function main(argv) {
       process.stdout.write(JSON.stringify({ places: net.places, init: net.init, rows, pinOut: net.pinOut,
         pinOe: net.pinOe, reloads: net.reloads, chanCfg: net.chanCfg, home: net.home, terminal: net.terminal }) + '\n');
     } catch (e) { process.stdout.write(JSON.stringify({ error: e.message }) + '\n'); }
+    return 0;
+  }
+  if (argv[0] === '--batch') {        // for sw/tests/test_web_mutants.py
+    const { cfgs, jobs } = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+    const lines = jobs.map(([text, c]) => {
+      try {
+        const n = PN.parse(text, cfgs[c]);
+        const rows = new Array(n.cfg.rows).fill(null);
+        for (const r of n.rows) rows[r.slot] = r.name;
+        return { image: PN.toImage(n), places: n.places, rows, mutex: n.mutex, home: n.home, terminal: n.terminal, notes: n.warnings,
+          pins: Object.fromEntries(n.pins.map((x) => [x.name, x.index])), chans: Object.fromEntries(n.chans.map((x) => [x.name, x.index])),
+          counters: Object.fromEntries(n.counters.map((x) => [x.name, x.index])) };
+      } catch (e) { return e instanceof PN.AsmError ? { error: e.message } : { crash: String(e.stack) }; }
+    });
+    fs.writeFileSync(argv[2], lines.map((x) => JSON.stringify(x)).join('\n') + '\n');
     return 0;
   }
   if (argv.length >= 2) {

@@ -1,15 +1,16 @@
 # PetriChip net format, config image and model API
 
-Lane A, owner of `sw/petri/`. Authoritative semantics: SPEC.md 1.3. Choices
+The rules are in SPEC.md 1.3. Choices
 SPEC leaves open are logged in `notes/QUESTIONS-A.md` (Q numbers below).
 All sizes come from `petri.config.Config` (P places, R rows, T timed rows,
-C counters, K channels, D FIFO depth); `SPEC` is the SPEC.md preset.
+C counters, K channels, D FIFO depth); `DEFAULT` is the shipped
+chip, preset `feat-safe`: P 32, R 40, T 24, C 8, K 4, D 4. `SPEC` is the first plan, with 48 rows.
 
-## 1. Python API (stable; other lanes code against this)
+## 1. Python API (stable)
 
 ```python
-from petri import Config, SPEC, Model, asm
-cfg   = SPEC
+from petri import Config, DEFAULT, Model, asm
+cfg   = DEFAULT                          # the shipped chip
 words = asm.assemble(text, cfg)          # flat config image, list of 16-bit ints
 a     = asm.assemble_full(text, cfg)     # .words .symbols .rows .dot() .writes()
 text2 = asm.disassemble(words, cfg)      # assemble(text2, cfg) == words
@@ -39,13 +40,15 @@ pin TX = 0 high               # engine pin index, optional init: high|low|z (def
 pin RX = 9
 chan D0 = 0 in RX lsb         # channel index, SHIFT input pin, lsb|msb first
 counter n = 0 reload 8        # counter index (omit "= i" to auto-allocate), reload
-mutex {A.DATA A.STOP} {B.DATA B.STOP}   # property for the checker, no hardware
+mutex {IDLE} {DATA} {STOP}    # property for the checker, no hardware
 
 IDLE -> DATA  do load D0, TX low, reload n
 DATA -> DATA  when n != 0 after B-1 do TX data D0, shift D0, dec n
 DATA -> STOP  when n == 0 after B-1 do TX high
-STOP -> IDLE  after B-1
+STOP -> IDLE  after B-2
 ```
+
+In a text with several nets, a `mutex` can name places in each: `mutex {A.DATA A.STOP} {B.DATA B.STOP}`.
 
 Row: `[@index] INS -> OUTS [when GUARDS] [after EXPR] [do ACTIONS]`.
 `INS`/`OUTS` are space-separated places or `-` for none. A row needs at
@@ -72,7 +75,7 @@ DATA/OD_DATA pin actions; they must name the same channel.
 `after N` sets the raw DELAY field to N: the row fires on its (N+1)th
 consecutive enabled clock, so a self-loop with `after N` has period N+1
 (Q3). Expressions: integers (dec/0x), constants, `+ - * / ( )`, and
-`2Q` meaning `2*Q`; `/` is floor division.
+`2Q` meaning `2*Q`; `/` (or `//`) is floor division. Text outside comments is plain ASCII.
 
 Row placement: rows with `after N`, N > 0, take timed slots 0..T-1 in source
 order; other rows take slots T..R-1, then spare timed slots, in source order
@@ -100,12 +103,12 @@ is the first word streamed through ROW_DATA). Widths: `pb = clog2(P)`,
 | CG | cb + 2 | CTR, MODE: 0 none, 1 ==0, 2 !=0 |
 | DG | 2 | 0 none, 1 bit==1, 2 bit==0, 3 TX empty |
 | PA0, PA1 | 4 + 3 | PIN, MODE: 0 none, 1 HIGH, 2 LOW, 3 TOGGLE, 4 DATA, 5 RELEASE, 6 OD_DATA |
-| CA | cb + 2 | CTR, MODE: 0 none, 1 RELOAD, 2 DEC |
+| CA | cb + 2 | CTR, MODE: 0 none, 1 RELOAD, 2 DEC, 3 INC (section 9) |
 | DA | kb + 2 | CHAN, MODE: 0 none, 1 LOAD, 2 SHIFT, 3 PUSH |
 | DELAY | delay_bits | starts at the next word boundary; stored for rows < T only |
 
-Exact offsets: `petri.config.row_fields(cfg)`. SPEC preset: 119 bits + DELAY
-in word 8 = 9 words per row. Immediate rows' DELAY bits are ignored and read
+Exact offsets: `petri.config.row_fields(cfg)`. The shipped chip has 122 bits, then DELAY
+in word 8, so 9 words per row (`SPEC`: 119 bits, also 9 words). Immediate rows' DELAY bits are ignored and read
 back as 0.
 
 ## 4. Config image (flat word list)
@@ -118,9 +121,9 @@ reloads, D_CFG, PIN_OUT/OE). `Model.load(words)` has the same effect,
 immediately, and clears ages, counters to 0, FIFOs, shift registers, faults,
 FIRED.
 
-D_CFG word: bits 3..0 SHIFT input pin, bit 4 MSB-first (0 = LSB first).
+D_CFG word: bits 3..0 SHIFT input pin, bit 4 MSB-first (0 = LSB first), bit 5 bridge (section 9).
 
-## 5. Registers (`config.regmap(cfg)`; SPEC preset matches SPEC 1.4)
+## 5. Registers (`config.regmap(cfg)`; addresses: SPEC 1.4 and 1.5)
 
 | Name | Words | Read | Write |
 |---|---|---|---|
@@ -131,7 +134,7 @@ D_CFG word: bits 3..0 SHIFT input pin, bit 4 MSB-first (0 = LSB first).
 | PIN_OUT, PIN_OE | 1 each | register | register (a firing row's action on the same pin wins) |
 | PIN_IN | 1 | synchronised inputs | - |
 | COUNTER | C | value | reload |
-| CHAN | 2 per channel | D_CFG: cfg bits 4..0, bit8 TX empty, 9 TX full, 10 RX empty, 11 RX full, 12 overrun; D_FIFO: pop RX (0 if empty) | D_CFG: cfg; D_FIFO: push TX (dropped if full) |
+| CHAN | 2 per channel | D_CFG: cfg bits 5..0, bit8 TX empty, 9 TX full, 10 RX empty, 11 RX full, 12 overrun; D_FIFO: pop RX (0 if empty) | D_CFG: cfg; D_FIFO: push TX (dropped if full) |
 | ROW_SEL | 1 | row | row (word pointer to 0) |
 | ROW_DATA | 1 | word at pointer, advance | word at pointer, advance (row, word) |
 | FIRED | ceil(R/16) | sticky fired bits; reading a word clears it | - |
@@ -152,11 +155,11 @@ STEP while stopped steps exactly once at the following edge.
 `Model(cfg, trace=True)`; `m.trace_json(symbols)` returns
 
 ```json
-{"config": {"places":32, "rows":48, "timed":32, ...},
+{"config": {"places":32, "rows":40, "timed":24, ...},
  "symbols": {"places": ["IDLE", ...], "rows": ["IDLE->DATA", ...], "pins": {"TX":0}},
  "clocks": [{"t":0, "pins_in":0, "pins_out":1, "oe":1, "marking":[0],
              "enabled":[0], "ready":[0], "fired":[0], "ages":{"3":5},
-             "counters":[8,0,0,0], "faults":0,
+             "counters":[8,0,0,0,0,0,0,0], "faults":0,
              "chan":[{"sr":165,"tx":[1,2],"rx":[]}]}, ...]}
 ```
 
@@ -183,7 +186,7 @@ On any net that pncheck accepts, full and lean give equal `StepResult`s on
 every clock.
 
 
-## 8. `home` and `terminal` (lane I)
+## 8. `home` and `terminal`
 
 Properties for pncheck, like `mutex`; no hardware, no image bits.
 
@@ -202,6 +205,8 @@ directly before a name means multiply (`2Q`) only when it starts a token, so
 `T0H`, `Q2` and `0x1F` are what they look like (fixed 23 Dec; `T0H` used
 to read as `T0*H`).
 
+`sw/tests/test_web_mutants.py` checks that `web/js/pn.js` accepts and rejects the same
+texts as `asm.py`, with the same images and the same errors.
 The browser viewer (`web/js/pn.js`, `web/js/model.js`) is a port of
 `asm.py` and `model.py`: same grammar, slots, names and clocks.
 `web/samples/make_traces.py` makes a model trace per `nets/*.pn` and
@@ -211,8 +216,8 @@ The browser viewer (`web/js/pn.js`, `web/js/model.js`) is a port of
 
 `Config` switches `bridge`, `fault_capture`, `breakpoint`, `ctr_inc`, all
 False by default (then everything above holds unchanged, including
-`regmap` and the image). Presets `feat`, `feat-lean` (P 32, R 44, T 28 as lane G's default, C = 8,
-K = 4, D = 4, all four on) and `config.SMALL_FEAT` (cosim size, P16 R8 T4 C4 K2
+`regmap` and the image). The shipped `feat-safe` has all four on, and so do
+`feat` and `feat-lean` (P 32, R 44, T 28, C = 8, K = 4, D = 4) and `config.SMALL_FEAT` (cosim size, P16 R8 T4 C4 K2
 D4). `cfg.chan_cfg_mask` is 0x3F with the bridge, else 0x1F.
 
 | Text | Field | Needs |
@@ -245,3 +250,66 @@ FIFO that a bridge pushed into at this edge is dropped).
 `sw/tests/test_features.py` tests each switch, and runs every SPEC net on
 `spec`/`mid`, `feat` and `feat-lean` in lockstep (identical while the
 features are unused). `nets/bridge_uart_spi.pn` is the bridge demo.
+## 10. Not used
+
+This number belongs to a tool that is not in this repository.
+
+## 11. Text expansions: `after long` and `then`
+
+Both only write more rows of the kind above. The image format, the chip and the
+model do not know about them. Helper places have a `~` in their name (it cannot
+be typed) and come after every declared place, so declared indexes do not move.
+Helper rows take their slots after all written rows, so a written row has the slot it would have without them.
+
+**`after long N`** is exactly `after N`, for N up to 2^counter_bits x 2^delay_bits - 1
+(16,777,215 clocks, 335 ms at 50 MHz), or it is refused. N below 2^delay_bits gives the
+ordinary row. Otherwise `W -> X when G after long N do ACT` becomes
+
+```
+W W~wait -> X W~rest     when G, n == 0 after J do ACT                   # the row, in its own slot
+W~rest -> W~wait         when W, G do reload n                           # start, on clock 1
+W~wait -> W~wait         when W, G, n != 0 after K do dec n              # tick
+W~wait -> W~wait         when W, G, n == 0 after J+1 do reload n         # again
+W~wait -> W~rest         when not W                                      # cancel; one per condition in G, negated
+```
+
+with `reload n` = c >= 1 and 2 + c(K+1) + J = N + 1, so it fires on the (N+1)th clock in a row on
+which W and G hold. `again` is there only if another row takes W. It covers the clock on which this row is due but a
+row in a lower slot has the token: a plain wait then starts afresh, and so does this one.
+Cost: 2 places, the lowest free counter, 1 or 2 more timed rows, and 1 undelayed row plus one per condition.
+`W~rest` starts marked and is added to `home` and `terminal` markings.
+
+A plain wait restarts when any enabling condition of its row fails for a clock. The loop can watch at most 2 places (IN places, read
+arcs and `not` places together) and 2 pin levels. Refused, because it can't watch them: `load` in the row's first action group, a counter guard, a
+data guard, an edge guard, a third place. Write two rows instead: `W -> V after long N`, then `V -> X do load D`.
+That waits first and tests afterwards, which isn't the same as a wait that restarts.
+`push` is allowed: a full FIFO drops the byte and doesn't stop the row.
+
+One difference is left to the host: a write to `MARK` on a stopped chip replaces the helper places too. Keep the
+`~rest` bit set in it, or use `TOKEN_SET` and `TOKEN_CLR`.
+`sw/tests/test_after_long.py` compares every allowed combination with the plain row over all input sequences.
+
+**`do A then B then C`**: each `then` is one more undelayed row and one more place.
+Its actions happen one clock after the group before it, and the OUT tokens arrive
+with the last group. Every group has a row's own action limits and channel.
+Between groups the token is in the helper place `P~then`. In each `mutex` that place
+joins the groups that name an OUT place of the row, or, if none does, those
+that name an IN place. Test arcs elsewhere do not see it.
+
+## 12. What the assembler refuses
+
+Anything two readers could take two ways is an error.
+
+* Declarations that disagree (the last one used to win for every row): a constant, pin, channel
+  or counter with two values, two start levels for one pin, two option sets for one
+  channel, two reload values for one counter (no `reload` means 0), an explicit counter index already given
+  to an unindexed counter. The same line twice is fine, so linked texts can share a header.
+* Names: a word of the language, `then` and `long` included; anything but `[A-Za-z_][A-Za-z0-9_.]*`.
+* Sets and sides: a place named twice in one `{..}` or on one side of a row, an empty `mutex` group,
+  text outside the braces, `-` beside a name.
+* Lists: an empty item (`when C and`, `do X high,`), an empty `when` or `do`.
+* Expressions: `6/2Q`, division by 0, `007`.
+* Characters: outside comments, anything but printable ASCII, space and tab. Anywhere, also in a comment, a line
+  break other than LF and CR LF (CR alone, U+000B, U+000C, U+001C to U+001E, U+0085, U+2028, U+2029).
+
+`Assembly.notes` lists what each `after long` costs, rows with no IN place and rows with nothing after `->` (read as `-`); `pncheck` prints them.

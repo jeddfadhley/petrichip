@@ -39,8 +39,7 @@ module No_features = struct
   let start_high = false
 end
 
-(* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
-   settles notes/AREA.md. *)
+(* The SPEC.md 1.1 sizes. `make verilog` emits [Ship], below. *)
 module Default : S = struct
   let places = 32
   let rows = 48

@@ -1,4 +1,4 @@
-(* Host SPI target (Chronium's wire format): mode 0, MSB first, CS_N low,
+(* Host SPI target: mode 0, MSB first, CS_N low,
    command byte {R/W, addr[6:0]} (1 = read), then 16-bit words with address
    auto-increment (except at stream addresses, [no_inc]). SCK, CS_N and MOSI
    are oversampled through two flops, so SCK must be at most clk/8.

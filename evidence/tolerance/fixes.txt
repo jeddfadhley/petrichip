@@ -1,0 +1,10 @@
+modbus_rx, silence of 3.5 characters of the sender's clock, 200 messages a point
+  GAP = 16709: errors -2%: 200, -1%: 200, +0%: 200, +1%: 0, +2%: 0
+  GAP = 55*B/2: errors -2%: 0, -1%: 0, +0%: 0, +1%: 0, +2%: 0
+modbus_rx, 1750 us between frames, 750 us inside, both 2% off either way, 200 messages
+  GAP = 87500: errors -2%: 200, +0%: 200, +2%: 0
+  GAP = 62500: errors -2%: 0, +0%: 0, +2%: 0
+gpib_talker S = 8: 0 errors in 50 messages, T1 = 8 clocks
+gpib_talker S = 100: 0 errors in 50 messages, T1 = 100 clocks
+gpib_talker, as shipped: errors in 200 messages, one glitch each: g=0: 0, g=1: 43, g=4: 43, g=7: 43, g=8: 54, g=20: 58
+gpib_talker, NDAC high after S-1: errors in 200 messages, one glitch each: g=0: 0, g=1: 0, g=4: 0, g=7: 0, g=8: 56, g=20: 57

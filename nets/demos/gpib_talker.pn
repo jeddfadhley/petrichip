@@ -8,11 +8,14 @@
 #           accepted the byte (low = "not data accepted")
 # Host pushes bytes into D0. For each byte: put the 8 bits on DIO, then
 # assert DAV only after NRFD has been high and NDAC low for S clocks (the
-# settle time, and a check that listeners exist); release DAV when NDAC goes
-# high (all accepted). The only row that drives DAV low is guarded by
-# "NRFD high": the talker never asserts DAV while a listener holds NRFD
-# (up to the 2-clock input synchroniser; see README).
-const S = 8
+# settle time, and a check that listeners exist); release DAV when NDAC has
+# been high for S clocks (all accepted, and not a spike on the wire).
+# S = 100 is 2 us at 50 MHz: IEEE 488.1 asks for 2 us of settled data (T1)
+# with open-drain drivers. A faster chip clock needs a larger S.
+# DIO lines are active low, so the host inverts every byte. The only row that
+# drives DAV low is guarded by "NRFD high": the talker never asserts DAV while a
+# listener holds NRFD (up to the 2-clock input synchroniser; see README).
+const S = 100
 net gpib_talker
 place IDLE* P1 P2 P3 P4 P5 P6 P7 P8 SETTLE DAVL
 pin DIO1 = 0 z
@@ -38,4 +41,4 @@ P6     -> P7     do DIO6 od D0, shift D0
 P7     -> P8     do DIO7 od D0, shift D0
 P8     -> SETTLE do DIO8 od D0
 SETTLE -> DAVL   when NRFD high, NDAC low after S-1 do DAV low
-DAVL   -> IDLE   when NDAC high do DAV high
+DAVL   -> IDLE   when NDAC high after S-1 do DAV high

@@ -1,7 +1,7 @@
 """PetriChip sizes and the derived row / image / register layouts.
 
-Every size is a parameter. SPEC is the SPEC.md v0.1 preset (8x4); lane G
-picks the shipping default (notes/AREA.md). All other modules take a Config.
+Every size is a parameter. SPEC is the SPEC.md v0.1 preset (8x4); DEFAULT
+is the shipped chip, with sizes that AI agents chose (notes/AREA.md, FEATURES.md). All other modules take a Config.
 See sw/petri/netfmt.md for the bit layout these functions compute.
 """
 from dataclasses import dataclass, field, replace
@@ -175,7 +175,7 @@ def regmap(cfg):
 SPEC = Config(name="spec")                                       # SPEC.md v0.1, 8x4
 TT4X2 = Config(places=16, rows=16, timed=16, counters=2, channels=1, name="4x2")
 MID = Config(places=48, rows=64, timed=32, counters=8, channels=4, name="mid")
-BIG = Config(places=64, rows=64, timed=48, counters=8, channels=4, name="big")  # lane G candidate
+BIG = Config(places=64, rows=64, timed=48, counters=8, channels=4, name="big")
 
 
 def lean_of(cfg):
@@ -185,7 +185,7 @@ def lean_of(cfg):
 
 SPEC_LEAN, MID_LEAN, BIG_LEAN = lean_of(SPEC), lean_of(MID), lean_of(BIG)
 
-# SPEC 1.5: lane G's default sizes (notes/AREA.md: P32 R44 T28), 8 counters,
+# SPEC 1.5: the default sizes (notes/AREA.md: P32 R44 T28), 8 counters,
 # 4 channels with 4-deep FIFOs, every feature on. Must equal hw/src/config.ml
 # Feat. Predicted area: notes/FEATURES.md.
 FEAT = Config(places=32, rows=44, timed=28, counters=8, channels=4, fifo_depth=4,
@@ -196,7 +196,7 @@ FEAT_LEAN = lean_of(FEAT)
 FIT_DEFAULT = Config(places=32, rows=44, timed=28, lean=True, name="fit-default")
 FIT_SAFE = replace(FIT_DEFAULT, rows=40, timed=24, name="fit-safe")
 FIT_STRETCH = replace(SPEC_LEAN, name="fit-stretch")
-# feat-lean on lane Q's fit-safe sizes (P32 R40 T24), hw/src/config.ml Feat_safe
+# feat-lean on the fit-safe sizes (P32 R40 T24), hw/src/config.ml Feat_safe
 FEAT_SAFE = replace(FEAT_LEAN, rows=40, timed=24, name="feat-safe")
 DEFAULT = FEAT_SAFE     # the shipped chip: must equal hw/src/config.ml Ship
 # small build with every feature (hw/src/config.ml Small_feat), for cosim

@@ -353,7 +353,7 @@ module Make (C : Config.S) = struct
     (* faults *)
     let ovf = wire 1
     and clash = wire 1 in
-    (* lane A model Q8/Q11: the engine updates first (sticky faults OR in;
+    (* notes/QUESTIONS-A.md Q8/Q11: the engine updates first (sticky faults OR in;
        with HALT_ON_FAULT any sticky fault clears RUN), then the host write
        at the same edge (CTRL sets RUN, CLR_FAULT clears the faults) *)
     let ovf_eng = ovf |: step.overflow

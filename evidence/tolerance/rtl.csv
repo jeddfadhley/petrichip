@@ -1,0 +1,35 @@
+sweep,value,messages,errors,clocks,output changes,rx bytes,rtl vs model,control
+uart_rx clock b2b,-4.95,300,0,12720405,1,2400,equal,
+uart_rx clock b2b,-5,1,1,42392,1,2,equal,
+uart_rx clock b2b,5.55,300,0,13814090,1,2400,equal,
+uart_rx clock b2b,5.6,1,1,46072,1,7,equal,
+uart_rx jitter,107,300,0,13236008,1,2400,equal,
+uart_rx jitter,108,1,1,44128,1,5,equal,
+uart_rx glitch,1,265,1,3641108,1,265,equal,
+uart_rx slow edge,215,60,0,2647208,1,480,equal,
+uart_rx slow edge,216,1,1,44128,1,6,equal,
+modbus_rx 3.5 char silence,0.015,100,0,7852113,201,595,equal,differs
+modbus_rx 3.5 char silence,0,1,1,78761,2,6,equal,differs
+modbus_rx clock,-5.5,100,0,8307080,201,601,equal,differs
+modbus_rx clock,-5.55,2,1,161498,5,11,equal,differs
+"spi_dev half period, echo",5,500,0,1519548,5870,1213,equal,differs
+"spi_dev half period, echo",4.75,5,1,15144,54,12,equal,differs
+"spi_dev glitch, echo",1,3,1,9704,45,8,equal,differs
+"spi_dev slow edge, echo",1,500,0,1587208,6153,1275,equal,differs
+"spi_dev slow edge, echo",1.25,8,1,24328,71,12,equal,differs
+i2c_ctrl ACK delay,499,200,0,3383746,13467,0,equal,differs
+i2c_ctrl ACK delay,500,3,1,35759,127,0,equal,differs
+i2c_ctrl glitch,249,100,0,1909032,7005,0,equal,differs
+i2c_ctrl glitch,250,6,1,109542,407,0,equal,differs
+i2c_ctrl slow edge,50,30,0,594259,2063,0,equal,differs
+i2c_timeout stretch past release,49997,30,0,4038373,1719,0,equal,differs
+i2c_timeout stretch past release,49998,1,1,5502892,57,0,equal,differs
+i2c_referee quarter period,1,500,0,1802080,251,0,equal,differs
+i2c_referee quarter period,0.95,3,1,10806,3,0,equal,differs
+i2c_referee SDA skew,32.5,500,0,4324558,251,0,equal,differs
+i2c_referee SDA skew,32.75,3,1,22808,3,0,equal,differs
+i2c_referee glitch,1,1,1,9753,3,0,equal,differs
+i2c_referee slow edge,1,500,0,4273273,251,0,equal,differs
+i2c_referee slow edge,1.25,5,1,33913,5,0,equal,differs
+"gpib_talker glitch, paced",0,500,0,27785,248,0,equal,differs
+"gpib_talker glitch, paced",1,12,1,27803,246,0,equal,differs

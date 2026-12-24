@@ -1,5 +1,4 @@
-(* Cyclesim bench for petrichip_core: SPI host bit-bang (Chronium's wire
-   format, SCK = clk/8, same timing as sw/petri_host.py), row encoder from
+(* Cyclesim bench for petrichip_core: SPI host bit-bang (SCK = clk/8, same timing as sw/petri_host.py), row encoder from
    Layout, and helpers. *)
 
 open! Base

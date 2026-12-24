@@ -6,6 +6,10 @@
 # SCL be high. NACK: STOP, then ERR blocks the START row until the host
 # removes the ERR token (TOKEN_CLR). While ERR is marked, ERR -> ERR drains
 # the FIFO, so the next transaction starts clean.
+# Limits: no 50 ns spike filter. Each bus level must hold for 2Q clocks before a
+# row acts, so a short spike loses no byte. A spike that runs into SCL's real rise
+# counts as high time, and can cut it below the 4.0 us minimum. No timeout: the
+# net waits for a stretching target for ever. The I2C specification sets no limit.
 const Q = 125
 net i2c_ctrl
 place IDLE* S1 LO SET RISE ASET ARISE ACKED NSTOP P1 P2 P3 ERR

@@ -1,4 +1,4 @@
-(* RTL side of the co-simulation with lane A's model (hw/test/cosim.py).
+(* RTL side of the co-simulation with the Python model (hw/test/cosim.py).
    Reads a case file (whitespace-separated ints, written by cosim.py):
      n_cycles, R*W row words, mark words, C reloads, K channel cfgs,
      pin_out, pin_oe, per channel (count, bytes...), then n_cycles+1 pin

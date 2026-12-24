@@ -30,7 +30,7 @@ The 16 pin numbers reach 23 pads, because pins 8 to 14 each have an output pad a
 
 `ui[4]`, `ui[5]` and `ui[6]` also carry the host SPI. A net that reads protocol pins 12 to 14 sees the host's traffic.
 
-`sw/petri/asm.py` turns a `.pn` text file into register writes. `sw/petri/pncheck.py` searches the states a net can reach before you load it. It reports a place that could get two tokens and rows that could act on one pin, counter or channel together. It does not check timing. In this version `pncheck` can wrongly pass three kinds of net. One names a place twice in a set on a `mutex` line. One names a counter `C0` to `C7`. One hides text after an unusual line break, such as a form feed. Avoid all three.
+`sw/petri/asm.py` turns a `.pn` text file into register writes. `sw/petri/pncheck.py` searches the states a net can reach before you load it. It reports a place that could get two tokens and rows that could act on one pin, counter or channel together. It does not check timing.
 
 `sw/petri/netfmt.md` describes the text format, and `nets/` has examples for UART, SPI, I2C, WS2812 and 1-Wire reset.
 
@@ -38,7 +38,7 @@ The design is written in Hardcaml. It has been tested in simulation, with formal
 
 ## How to test
 
-You need a computer with Python 3 and a Raspberry Pi Pico or similar board running MicroPython. On the Tiny Tapeout demo board, the RP2350 does the Pico's job. The test loads a UART transmitter, sends two bytes and reads them back from `uo[0]`. It runs at 1,000 baud so the Pico can sample the line without a UART or a scope.
+You need a computer with Python 3 and a Raspberry Pi Pico or similar board running MicroPython. The Tiny Tapeout demo board's microcontroller can do the Pico's job. The test loads a UART transmitter, sends two bytes and reads them back from `uo[0]`. It runs at 1,000 baud so the Pico can sample the line without a UART or a scope.
 
 1. In a copy of this repository, turn the net into register writes:
 

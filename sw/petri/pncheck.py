@@ -30,7 +30,7 @@ not a deadlock. Home-state PASS does not prove the chip returns home, since
 the outside world may never supply the needed pin events. Timing is not
 checked. If the state bound is hit, unproved properties are INCOMPLETE.
 
-Input: a `Net` (below). `from_model(obj)` adapts lane A's objects by duck
+Input: a `Net` (below). `from_model(obj)` adapts the assembler's objects by duck
 typing until sw/petri/netfmt.md fixes the format.
 """
 
@@ -44,7 +44,7 @@ from typing import Iterable, Optional
 
 # ---------------------------------------------------------------- sizes
 
-try:  # lane A's Config (sw/petri/config.py); DEFAULT is the shipping preset
+try:  # Config (sw/petri/config.py); DEFAULT is the shipping preset
     from petri.config import DEFAULT as _Config  # type: ignore
 except Exception:  # pragma: no cover - fallback if config is absent
     _Config = None
@@ -133,7 +133,7 @@ def _get(obj, *names, default=None):
 
 
 def from_model(obj) -> Net:
-    """Best-effort adapter from lane A's parsed net (dict or object)."""
+    """Best-effort adapter from the assembler's parsed net (dict or object)."""
     if isinstance(obj, Net):
         return obj
     rows = []
@@ -184,20 +184,34 @@ def from_image(words, cfg, symbols=None, mutex=(), home=None, terminal=(), name=
     "pins": {name: idx}}). Rows with no IN place are treated as unused slots
     (netfmt Q5: a real row needs at least one IN place). The data guard uses
     the row's single channel field DA_CHAN (netfmt section 2)."""
-    from petri.config import row_fields, image_layout  # lane A
+    from petri.config import row_fields, image_layout
+    from petri.asm import check_image
+    check_image(words, cfg)
     symbols = symbols or {}
     f = row_fields(cfg)
     lay = image_layout(cfg)
     rw = cfg.row_words
-    pnames = [n or f"p{i}" for i, n in enumerate(symbols.get("places") or [])][:cfg.places]
-    pnames += [f"p{i}" for i in range(len(pnames), cfg.places)]
-    cname = {v: k for k, v in (symbols.get("counters") or {}).items() if isinstance(v, int)}
-    kname = {v: k for k, v in (symbols.get("channels") or {}).items() if isinstance(v, int)}
-    cn = lambda i: cname.get(i, f"C{i}")  # noqa: E731
-    kn = lambda i: kname.get(i, f"D{i}")  # noqa: E731
+
+    def labels(n, prefix, given):
+        """One label per index, all different, so a name stands for its index
+        in the Net. The author's names win; a made-up one steps aside."""
+        out, taken = [], set(given.values())
+        for i in range(n):
+            s = given.get(i, f"{prefix}{i}")
+            while i not in given and s in taken:
+                s = f"({s})"
+            taken.add(s)
+            out.append(s)
+        return out
+
+    def by_index(key):
+        return {v: k for k, v in (symbols.get(key) or {}).items() if isinstance(v, int)}
+    pnames = labels(cfg.places, "p", {i: n for i, n in enumerate((symbols.get("places") or [])[:cfg.places]) if n})
+    # an index past the end (possible in a raw image) gets a label too
+    cn = labels(1 << cfg.counter_idx_bits, "C", by_index("counters")).__getitem__
+    kn = labels(1 << cfg.chan_idx_bits, "D", by_index("channels")).__getitem__
+    pin = labels(16, "pin", by_index("pins")).__getitem__
     rnames = list(symbols.get("rows") or [])
-    pin_names = {v: k for k, v in (symbols.get("pins") or {}).items()}
-    pin = lambda i: pin_names.get(i, f"pin{i}")  # noqa: E731
 
     def val(bits, key):
         o, w = f[key]
@@ -255,7 +269,7 @@ def from_image(words, cfg, symbols=None, mutex=(), home=None, terminal=(), name=
 
 
 def check_text(text, cfg=None, name="net", **kw):
-    """Assemble .pn text with lane A's assembler and check it."""
+    """Assemble .pn text with the assembler and check it."""
     from petri import asm  # type: ignore
     from petri.config import DEFAULT
     cfg = cfg or DEFAULT
@@ -264,7 +278,9 @@ def check_text(text, cfg=None, name="net", **kw):
     terminal = kw.pop("terminal", [a.place_names(t) for t in a.terminals])
     net = from_image(a.words, cfg, symbols=a.symbols, mutex=a.mutexes, home=home,
                      terminal=terminal, name=name)
-    return check(net, sizes=cfg, **kw)
+    rep = check(net, sizes=cfg, **kw)
+    rep.notes = list(a.notes)
+    return rep
 
 
 # ---------------------------------------------------------------- compiled form
@@ -360,6 +376,8 @@ class _Compiled:
                       for g in groups]
             if len(groups) == 1:  # at most one place of the group
                 groups = [[p] for p in groups[0]]
+            if len(groups) < 2 or not all(groups):
+                raise NetError(f"mutex {groups}: an empty group can never be marked")
             self.mutex.append(([self._mask(g, None) for g in groups], groups))
 
     def _c(self, c, r):
@@ -432,6 +450,7 @@ class Checker:
         self.max_states = max_states
         self.dec_at_zero = dec_at_zero
         self.max_step_rows = max_step_rows
+        self.capped = False         # max_step_rows left a step out
         self.rows = [r for r in self.cn.rows if _self_consistent(r)]
         n = len(self.rows)
         self.compat = [[(self.rows[i].inm & self.rows[j].inm) == 0
@@ -465,6 +484,8 @@ class Checker:
                     res.append(tuple(chosen))
                     if cap is None or len(chosen) < cap:
                         rec(i + 1, chosen)
+                    elif not self.capped:
+                        self.capped = any(all(self.compat[e][j] for j in chosen) for e in en[i + 1:])
                     chosen.pop()
         rec(0, [])
         return res
@@ -589,6 +610,7 @@ class Checker:
                     edges.append(tid)
             succs.append((sid, edges))
         self.states, self.parent = states, parent
+        complete = complete and not self.capped
         return self._report(first, dead, waits, wait_example, complete, succs)
 
     def path(self, sid):
@@ -621,7 +643,7 @@ class Checker:
                               self._trace(sid, step),
                               self._firing_seq(sid, step))
             return Result(title, "PASS" if complete else "INCOMPLETE",
-                          "" if complete else "state bound hit before proof")
+                          "" if complete else "search bound hit before proof")
 
         res.append(safety("overflow", "1-safety (no OVERFLOW)"))
         res.append(safety("pinclash", "pin-driver exclusion (no PINCLASH)"))
@@ -728,11 +750,15 @@ class Report:
     results: list
     info: dict
     soundness: str = SOUNDNESS_NOTE
+    notes: list = field(default_factory=list)       # from the assembler
 
     def verdict(self, prop_prefix):
-        for r in self.results:
-            if r.prop.startswith(prop_prefix):
-                return r.verdict
+        """The worst verdict among the properties that start with this text
+        (a net can have several mutex lines)."""
+        vs = [r.verdict for r in self.results if r.prop.startswith(prop_prefix)]
+        for v in ("FAIL", "INCOMPLETE", "PASS"):
+            if v in vs:
+                return v
         raise KeyError(prop_prefix)
 
     @property
@@ -747,6 +773,7 @@ class Report:
                f"pin waits {self.info['pin_waits']}"]
         if self.info.get("wait_example"):
             out.append(f"  e.g. waiting in {self.info['wait_example']}")
+        out.extend(f"note: {n}" for n in self.notes)
         for r in self.results:
             out.append(f"{r.verdict:<10} {r.prop}" + (f": {r.detail}" if r.detail else ""))
             out.extend(r.trace)
@@ -759,17 +786,34 @@ def check(net, **kw) -> Report:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("net", help=".pn file (parsed by lane A's assembler)")
-    ap.add_argument("--max-states", type=int, default=10**7)
-    ap.add_argument("--dec-at-zero", choices=("wrap", "saturate"), default="wrap")
-    a = ap.parse_args(argv)
+    """Exit code 0: every line PASS. 1: some FAIL or INCOMPLETE. 2: not checked."""
     try:
-        text = open(a.net).read()
-        rep = check_text(text, max_states=a.max_states, dec_at_zero=a.dec_at_zero)
+        from petri.asm import AsmError
+        from petri.config import DEFAULT, PRESETS
     except ImportError as e:
-        print(f"pncheck: assembler not available yet ({e})", file=sys.stderr)
+        print(f"pncheck: assembler not available ({e}); run it as "
+              "python3 -m petri.pncheck from sw/", file=sys.stderr)
         return 2
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("net", help=".pn file")
+    ap.add_argument("--preset", choices=sorted(PRESETS), default=DEFAULT.name,
+                    help="chip sizes to assemble and check for (default: %(default)s, the shipped chip)")
+    ap.add_argument("--max-states", type=int, default=10**7)
+    ap.add_argument("--dec-at-zero", choices=("wrap", "saturate"), default="wrap",
+                    help="the chip wraps; saturate is a what-if")
+    a = ap.parse_args(argv)
+    c = PRESETS[a.preset]
+    try:
+        with open(a.net, encoding="utf-8", newline="") as f:    # line ends as they are in the file
+            text = f.read()
+        rep = check_text(text, c, name=a.net, max_states=a.max_states, dec_at_zero=a.dec_at_zero)
+    except (AsmError, NetError, OSError, UnicodeDecodeError) as e:
+        print(f"pncheck: {a.net}: not checked: {e}", file=sys.stderr)
+        return 2
+    print(f"preset {c.name}: {c.places} places, {c.rows} rows ({c.timed} timed), "
+          f"{c.counters} counters, {c.channels} channels")
+    if a.dec_at_zero != "wrap":
+        print("NOTE: --dec-at-zero saturate is not what the chip does")
     print(rep.text())
     return 0 if rep.ok else 1
 

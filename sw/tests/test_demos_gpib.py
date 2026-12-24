@@ -61,7 +61,7 @@ class Listener:
 SPEEDS = [(0, 2), (3, 25), (40, 160)]      # fast, medium, slow
 
 
-@pytest.mark.parametrize("S,seed", [(8, 1), (4, 2), (20, 3)])
+@pytest.mark.parametrize("S,seed", [(8, 1), (4, 2), (20, 3), (100, 4)])
 def test_gpib_three_listeners(S, seed):
     rng = random.Random(seed)
     data = [rng.randrange(256) for _ in range(40)]
@@ -92,7 +92,8 @@ def test_gpib_three_listeners(S, seed):
         assert tf - last_change >= S, (k, tf, last_change)
         assert len(set(dio[tf:tr])) == 1 and dio[tf] == data[k]
         # DAV released only after every listener accepted (NDAC high)
-        assert ndac[tr - 3] == 1
+        # and NDAC has been high for the S clocks the guard saw
+        assert all(ndac[tr - S - 2:tr - 2])
         assert all(l.accept_t[k] < tr for l in ls)
         # the slowest listener sets the pace
     gaps = [r2 - r1 for r1, r2 in zip(rises, rises[1:])]

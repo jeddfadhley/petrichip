@@ -1,0 +1,374 @@
+sweep,value,messages,errors,note
+uart_rx clock b2b,-6,500,500,
+uart_rx clock b2b,-5.5,500,500,
+uart_rx clock b2b,-5.2,500,500,
+uart_rx clock b2b,-5.05,500,500,
+uart_rx clock b2b,-5,500,500,
+uart_rx clock b2b,-4.95,500,0,
+uart_rx clock b2b,-4.9,500,0,
+uart_rx clock b2b,-4.5,500,0,
+uart_rx clock b2b,-4,500,0,
+uart_rx clock b2b,-3,500,0,
+uart_rx clock b2b,-2.5,500,0,
+uart_rx clock b2b,-1,500,0,
+uart_rx clock b2b,0,500,0,
+uart_rx clock b2b,1,500,0,
+uart_rx clock b2b,2.3,500,0,
+uart_rx clock b2b,3,500,0,
+uart_rx clock b2b,4,500,0,
+uart_rx clock b2b,5,500,0,
+uart_rx clock b2b,5.5,500,0,
+uart_rx clock b2b,5.55,500,0,
+uart_rx clock b2b,5.6,500,465,
+uart_rx clock b2b,5.65,500,498,
+uart_rx clock b2b,6,500,495,
+uart_rx clock idle,-6,500,497,
+uart_rx clock idle,-5.6,500,500,
+uart_rx clock idle,-5.55,500,491,
+uart_rx clock idle,-5.5,500,0,
+uart_rx clock idle,-5.45,500,0,
+uart_rx clock idle,-5,500,0,
+uart_rx clock idle,0,500,0,
+uart_rx clock idle,5.5,500,0,
+uart_rx clock idle,5.55,500,0,
+uart_rx clock idle,5.6,500,494,
+uart_rx clock idle,6,500,498,
+uart_rx jitter,10,500,0,
+uart_rx jitter,50,500,0,
+uart_rx jitter,80,500,0,
+uart_rx jitter,100,500,0,
+uart_rx jitter,105,500,0,
+uart_rx jitter,106,500,0,
+uart_rx jitter,107,500,0,
+uart_rx jitter,108,500,483,
+uart_rx jitter,109,500,500,
+uart_rx jitter,110,500,500,
+uart_rx jitter,115,500,500,
+uart_rx jitter,130,500,500,
+uart_rx glitch,1,4000,12,
+uart_rx glitch,2,4000,19,
+uart_rx glitch,4,4000,43,
+uart_rx glitch,10,4000,85,
+uart_rx glitch,27,4000,261,
+uart_rx glitch,54,4000,482,
+uart_rx glitch,109,4000,980,
+uart_rx glitch,217,4000,2010,
+uart_rx glitch,434,4000,4000,
+uart_rx slow edge,2,100,0,
+uart_rx slow edge,13,100,0,
+uart_rx slow edge,50,100,0,
+uart_rx slow edge,100,100,0,
+uart_rx slow edge,150,100,0,
+uart_rx slow edge,200,100,0,
+uart_rx slow edge,213,100,0,
+uart_rx slow edge,214,100,0,
+uart_rx slow edge,215,100,0,
+uart_rx slow edge,216,100,91,
+uart_rx slow edge,217,100,100,
+uart_rx slow edge,218,100,100,
+uart_rx slow edge,230,100,100,
+modbus_rx clock,-6,500,489,
+modbus_rx clock,-5.6,500,493,
+modbus_rx clock,-5.55,500,470,
+modbus_rx clock,-5.5,500,0,
+modbus_rx clock,-5.45,500,0,
+modbus_rx clock,-5,500,0,
+modbus_rx clock,-2,500,0,
+modbus_rx clock,0,500,0,
+modbus_rx clock,2,500,0,
+modbus_rx clock,5,500,0,
+modbus_rx clock,5.5,500,0,
+modbus_rx clock,5.55,500,0,
+modbus_rx clock,5.6,500,471,
+modbus_rx clock,5.65,500,496,
+modbus_rx clock,6,500,487,
+modbus_rx 3.5 char silence,-2,300,300,
+modbus_rx 3.5 char silence,-1,300,300,
+modbus_rx 3.5 char silence,-0.1,300,300,
+modbus_rx 3.5 char silence,-0.01,300,300,
+modbus_rx 3.5 char silence,0,300,300,
+modbus_rx 3.5 char silence,0.005,300,272,
+modbus_rx 3.5 char silence,0.01,300,0,
+modbus_rx 3.5 char silence,0.015,300,0,
+modbus_rx 3.5 char silence,0.02,300,0,
+modbus_rx 3.5 char silence,0.1,300,0,
+modbus_rx 3.5 char silence,1,300,0,
+modbus_rx 3.5 char silence,2,300,0,
+modbus_rx silence chars,1.5,300,300,
+modbus_rx silence chars,2.5,300,300,
+modbus_rx silence chars,3,300,300,
+modbus_rx silence chars,3.4,300,300,
+modbus_rx silence chars,3.49,300,300,
+modbus_rx silence chars,3.5,300,300,
+modbus_rx silence chars,3.51,300,0,
+modbus_rx silence chars,3.6,300,0,
+modbus_rx silence chars,4,300,0,
+"modbus_rx 1750 us silence, GAP 87500",87498,100,100,
+"modbus_rx 1750 us silence, GAP 87500",87500,100,100,
+"modbus_rx 1750 us silence, GAP 87500",87501,100,100,
+"modbus_rx 1750 us silence, GAP 87500",87502,100,0,
+"modbus_rx 1750 us silence, GAP 87500",87503,100,0,
+"modbus_rx 1750 us silence, GAP 87500",87600,100,0,
+modbus_rx pause in frame,7161,300,0,
+modbus_rx pause in frame,16700,300,0,
+modbus_rx pause in frame,16707,300,0,
+modbus_rx pause in frame,16708,300,0,
+modbus_rx pause in frame,16709,300,0,
+modbus_rx pause in frame,16710,300,0,
+modbus_rx pause in frame,16711,300,300,
+modbus_rx pause in frame,16712,300,300,
+modbus_rx pause in frame,20000,300,300,
+modbus_rx pause in frame,37500,300,300,
+"modbus_rx pause in frame, GAP 87500",16712,300,0,
+"modbus_rx pause in frame, GAP 87500",37500,300,0,
+modbus_rx jitter,50,500,0,
+modbus_rx jitter,100,500,0,
+modbus_rx jitter,107,500,0,
+modbus_rx jitter,108,500,0,
+modbus_rx jitter,109,500,500,
+modbus_rx jitter,110,500,500,
+modbus_rx jitter,130,500,500,
+modbus_rx glitch,1,2000,362,
+modbus_rx glitch,10,2000,424,
+modbus_rx glitch,54,2000,527,
+modbus_rx glitch,109,2000,631,
+modbus_rx glitch,217,2000,884,
+modbus_rx glitch,434,2000,2000,
+modbus_rx slow edge,13,100,0,
+modbus_rx slow edge,130,100,0,
+modbus_rx slow edge,200,100,0,
+modbus_rx slow edge,214,100,0,
+modbus_rx slow edge,215,100,0,
+modbus_rx slow edge,216,100,0,
+modbus_rx slow edge,217,100,96,
+modbus_rx slow edge,218,100,100,
+modbus_rx slow edge,230,100,100,
+spi_dev half period,2,1000,999,rx_wrong=747
+spi_dev half period,2.5,1000,865,rx_wrong=383
+spi_dev half period,2.75,1000,865,rx_wrong=205
+spi_dev half period,3,1000,769,rx_wrong=0
+spi_dev half period,3.25,1000,687,rx_wrong=0
+spi_dev half period,4,1000,558,rx_wrong=0
+spi_dev half period,4.5,1000,278,rx_wrong=0
+spi_dev half period,4.75,1000,136,rx_wrong=0
+spi_dev half period,5,1000,0,rx_wrong=0
+spi_dev half period,5.25,1000,0,rx_wrong=0
+spi_dev half period,6,1000,0,rx_wrong=0
+spi_dev half period,8,1000,0,rx_wrong=0
+spi_dev half period,50,1000,0,rx_wrong=0
+spi_dev half period,5000,1000,0,rx_wrong=0
+spi_dev jitter,0.5,1000,0,rx_wrong=0
+spi_dev jitter,1,1000,0,rx_wrong=0
+spi_dev jitter,1.25,1000,0,rx_wrong=0
+spi_dev jitter,1.5,1000,0,rx_wrong=0
+spi_dev jitter,1.75,1000,93,rx_wrong=0
+spi_dev jitter,2,1000,172,rx_wrong=0
+spi_dev jitter,2.5,1000,269,rx_wrong=0
+spi_dev jitter,3,1000,862,rx_wrong=327
+spi_dev MOSI skew,-8,1000,1000,rx_wrong=1000
+spi_dev MOSI skew,-7.5,1000,509,rx_wrong=509
+spi_dev MOSI skew,-7.25,1000,260,rx_wrong=260
+spi_dev MOSI skew,-7,1000,0,rx_wrong=0
+spi_dev MOSI skew,-6.75,1000,0,rx_wrong=0
+spi_dev MOSI skew,-4,1000,0,rx_wrong=0
+spi_dev MOSI skew,0,1000,0,rx_wrong=0
+spi_dev MOSI skew,4,1000,0,rx_wrong=0
+spi_dev MOSI skew,7.75,1000,0,rx_wrong=0
+spi_dev MOSI skew,8,1000,0,rx_wrong=0
+spi_dev MOSI skew,8.25,1000,247,rx_wrong=247
+spi_dev MOSI skew,8.5,1000,497,rx_wrong=497
+spi_dev glitch,1,1000,497,rx_wrong=480
+spi_dev glitch,2,1000,566,rx_wrong=544
+spi_dev glitch,3,1000,564,rx_wrong=548
+spi_dev glitch,4,1000,613,rx_wrong=598
+spi_dev glitch,8,1000,782,rx_wrong=757
+spi_dev slow edge,0.5,1000,0,rx_wrong=0
+spi_dev slow edge,1,1000,0,rx_wrong=0
+spi_dev slow edge,1.25,1000,262,rx_wrong=261
+spi_dev slow edge,1.5,1000,489,rx_wrong=486
+spi_dev slow edge,2,1000,995,rx_wrong=986
+spi_dev slow edge,3,1000,1000,rx_wrong=997
+i2c_referee quarter period,0.5,1000,911,
+i2c_referee quarter period,0.75,1000,699,
+i2c_referee quarter period,0.9,1000,217,
+i2c_referee quarter period,0.95,1000,137,
+i2c_referee quarter period,1,1000,0,
+i2c_referee quarter period,1.05,1000,0,
+i2c_referee quarter period,1.5,1000,0,
+i2c_referee quarter period,3,1000,0,
+i2c_referee quarter period,12.5,1000,0,
+i2c_referee quarter period,31.25,1000,0,
+i2c_referee quarter period,125,1000,0,
+i2c_referee quarter period,400,1000,0,
+i2c_referee quarter period,499,1000,0,
+i2c_referee quarter period,499.5,1000,0,
+i2c_referee quarter period,500,1000,750,
+i2c_referee quarter period,500.5,1000,750,
+i2c_referee quarter period,550,1000,750,
+i2c_referee jitter,2,1000,0,
+i2c_referee jitter,8,1000,0,
+i2c_referee jitter,15,1000,0,
+i2c_referee jitter,16,1000,0,
+i2c_referee jitter,16.25,1000,0,
+i2c_referee jitter,16.5,1000,753,
+i2c_referee jitter,17,1000,773,
+i2c_referee jitter,20,1000,781,
+i2c_referee SDA skew,-35,1000,761,
+i2c_referee SDA skew,-33,1000,400,
+i2c_referee SDA skew,-32.75,1000,199,
+i2c_referee SDA skew,-32.5,1000,0,
+i2c_referee SDA skew,-32,1000,0,
+i2c_referee SDA skew,0,1000,0,
+i2c_referee SDA skew,32,1000,0,
+i2c_referee SDA skew,32.5,1000,0,
+i2c_referee SDA skew,32.75,1000,195,
+i2c_referee SDA skew,33,1000,351,
+i2c_referee SDA skew,35,1000,759,
+i2c_referee glitch,1,1000,560,
+i2c_referee glitch,2,1000,556,
+i2c_referee glitch,3,1000,559,
+i2c_referee glitch,5,1000,591,
+i2c_referee glitch,10,1000,561,
+i2c_referee glitch,30,1000,622,
+i2c_referee slow edge,0.5,1000,0,
+i2c_referee slow edge,1,1000,0,
+i2c_referee slow edge,1.25,1000,218,
+i2c_referee slow edge,1.5,1000,387,
+i2c_referee slow edge,2,1000,777,
+i2c_referee slow edge,3,1000,770,
+i2c_referee slow edge,15,1000,750,
+gpib_talker listener step,0,50,0,T1=8
+gpib_talker listener step,1,50,0,T1=8
+gpib_talker listener step,2,50,0,T1=8
+gpib_talker listener step,10,50,0,T1=8
+gpib_talker listener step,100,50,0,T1=97
+gpib_talker listener step,10000,50,0,T1=9997
+gpib_talker listener step,1000000,50,0,T1=999997
+gpib_talker NDAC lag,1,50,0,T1=39
+gpib_talker NDAC lag,10,50,0,T1=37
+gpib_talker NDAC lag,100,50,0,T1=96
+gpib_talker NDAC lag,1000,50,0,T1=996
+gpib_talker NDAC lag,10000,50,0,T1=9996
+gpib_talker glitch,1,500,127,T1=8
+gpib_talker glitch,2,500,119,T1=8
+gpib_talker glitch,4,500,112,T1=8
+gpib_talker glitch,7,500,118,T1=9
+gpib_talker glitch,8,500,149,T1=8
+gpib_talker glitch,9,500,145,T1=10
+gpib_talker glitch,20,500,152,T1=9
+gpib_talker glitch,100,500,214,T1=8
+gpib_talker NRFD lag,1,1000,0,T1=38
+gpib_talker NRFD lag,10,1000,0,T1=47
+gpib_talker NRFD lag,50,1000,0,T1=8
+gpib_talker NRFD lag,80,1000,0,T1=8
+gpib_talker NRFD lag,90,1000,0,T1=8
+gpib_talker NRFD lag,92,1000,0,T1=8
+gpib_talker NRFD lag,94,1000,0,T1=8
+gpib_talker NRFD lag,95,1000,0,T1=8
+gpib_talker NRFD lag,96,1000,0,T1=8
+gpib_talker NRFD lag,97,1000,1,T1=8
+gpib_talker NRFD lag,98,1000,3,T1=8
+gpib_talker NRFD lag,99,1000,10,T1=8
+gpib_talker NRFD lag,100,1000,14,T1=8
+gpib_talker NRFD lag,105,1000,79,T1=8
+gpib_talker NRFD lag,110,1000,182,T1=8
+gpib_talker NRFD lag,120,1000,471,T1=8
+gpib_talker NRFD lag,150,1000,964,T1=8
+gpib_talker NRFD lag,200,1000,1000,T1=8
+gpib_talker NRFD lag,400,1000,1000,T1=8
+gpib_talker slow edge,1,300,0,T1=8
+gpib_talker slow edge,5,300,0,T1=8
+gpib_talker slow edge,13,300,0,T1=8
+gpib_talker slow edge,14,300,0,T1=8
+gpib_talker slow edge,15,300,0,T1=9
+gpib_talker slow edge,20,300,1,T1=11
+gpib_talker slow edge,30,300,1,T1=17
+gpib_talker slow edge,40,300,4,T1=8
+gpib_talker slow edge,50,300,3,T1=10
+gpib_talker slow edge,100,300,14,T1=22
+gpib_talker slow edge,200,300,22,T1=9
+i2c_ctrl stretch,0,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl stretch,100,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl stretch,600,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl stretch,50000,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl stretch,1250000,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl stretch,5000000,300,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,20,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,172,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,250,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,400,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,498,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,499,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,500,500,381,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,501,500,369,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK delay,520,500,378,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,-100,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,-13,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,0,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,1,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,100,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,248,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,249,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,250,500,447,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,251,500,448,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl ACK after SCL release,270,500,446,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,1,1000,0,tHD;STA=250 tHIGH=251 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,3,1000,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,25,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,125,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,200,1000,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,248,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,249,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,250,1000,28,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,251,1000,32,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,260,1000,27,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,300,1000,49,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl glitch,400,1000,68,tHD;STA=250 tHIGH=1 tLOW=250 tSU;STO=252
+i2c_ctrl slow edge,5,100,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_ctrl slow edge,15,100,0,tHD;STA=250 tHIGH=257 tLOW=250 tSU;STO=259
+i2c_ctrl slow edge,50,100,0,tHD;STA=250 tHIGH=290 tLOW=250 tSU;STO=293
+i2c_ctrl slow edge,100,100,0,tHD;STA=250 tHIGH=339 tLOW=250 tSU;STO=348
+i2c_ctrl slow edge,249,100,0,tHD;STA=250 tHIGH=489 tLOW=250 tSU;STO=494
+i2c_ctrl slow edge,250,100,0,tHD;STA=250 tHIGH=488 tLOW=250 tSU;STO=495
+i2c_ctrl slow edge,500,100,0,tHD;STA=250 tHIGH=740 tLOW=250 tSU;STO=746
+i2c_timeout stretch past release,1000,200,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout stretch past release,49900,200,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout stretch past release,49996,200,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout stretch past release,49997,200,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout stretch past release,49998,200,174,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=2
+i2c_timeout stretch past release,49999,200,185,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=1
+i2c_timeout stretch past release,60000,200,175,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout stretch past release,1250000,200,181,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,20,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,172,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,250,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,400,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,498,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,499,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,500,500,380,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,501,500,371,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK delay,520,500,381,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK after SCL release,0,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK after SCL release,248,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK after SCL release,249,500,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK after SCL release,250,500,450,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout ACK after SCL release,251,500,447,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,1,1000,0,tHD;STA=250 tHIGH=251 tLOW=250 tSU;STO=252
+i2c_timeout glitch,3,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_timeout glitch,25,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_timeout glitch,125,1000,0,tHD;STA=250 tHIGH=127 tLOW=250 tSU;STO=252
+i2c_timeout glitch,200,1000,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,248,1000,0,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_timeout glitch,249,1000,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,250,1000,27,tHD;STA=250 tHIGH=250 tLOW=250 tSU;STO=252
+i2c_timeout glitch,251,1000,39,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,260,1000,46,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,300,1000,43,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout glitch,400,1000,64,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout slow edge,5,100,0,tHD;STA=250 tHIGH=252 tLOW=250 tSU;STO=252
+i2c_timeout slow edge,15,100,0,tHD;STA=250 tHIGH=257 tLOW=250 tSU;STO=260
+i2c_timeout slow edge,50,100,0,tHD;STA=250 tHIGH=292 tLOW=250 tSU;STO=297
+i2c_timeout slow edge,100,100,0,tHD;STA=250 tHIGH=341 tLOW=250 tSU;STO=345
+i2c_timeout slow edge,249,100,0,tHD;STA=250 tHIGH=492 tLOW=250 tSU;STO=496
+i2c_timeout slow edge,250,100,0,tHD;STA=250 tHIGH=492 tLOW=250 tSU;STO=494
+i2c_timeout slow edge,500,100,0,tHD;STA=250 tHIGH=736 tLOW=250 tSU;STO=746

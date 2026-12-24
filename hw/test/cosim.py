@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Co-simulation: Hardcaml RTL (Cyclesim) vs lane A's model
+"""Co-simulation: Hardcaml RTL (Cyclesim) vs the Python model
 (sw/petri/model.py), compared on every clock.
 
 Each case is a random program (rows with random fields, including

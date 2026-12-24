@@ -1,19 +1,26 @@
-# Modbus RTU receiver: 8N2 characters (11 bits), frames ended by 3.5 characters
-# of silence. The bytes go to D0; EOF toggles at the end of each frame, so the
+# Modbus RTU receiver: 8N2 characters (11 bits), frames ended by a silence.
+# The bytes go to D0; EOF toggles at the end of each frame, so the
 # host knows which bytes belong together without timing anything itself.
 #
 # The timeout idiom: after a character the token waits in GAP1, then GAP2. A
 # falling edge takes it to START (the frame goes on); a plain timed row takes it
 # onwards when the line stays quiet (the frame is over). Two places in a row
-# because one delay is at most 65536 clocks and 3.5 characters can be longer.
+# because one delay is at most 65536 clocks and the wait can be longer.
 #
 # OPEN is marked while a frame is open. A bad stop bit drops the byte and marks
 # FRAME_ERR, which stays until the host clears it.
-# GAP: 3.5 characters x 11 bits. Above 19200 baud the standard recommends a
-# fixed 1750 us: then use GAP = 87500 (50 MHz). WAIT adds the 1.5 bits from the
-# middle of the first stop bit, where it is sampled, to the character's end.
-const B = 434
-const GAP = 77*B/2
+# GAP is the silence that ends a frame. MODBUS over Serial Line V1.02 (2.5.1.1)
+# allows pauses of up to 1.5 characters inside a frame and asks for at least 3.5
+# between frames. Above 19200 baud it recommends fixed times, 750 us and 1750 us.
+# GAP lies in the middle, so a sender with 2% clock error is safe on both sides:
+#   up to 19200 baud   GAP = 55*B/2   2.5 characters
+#   above 19200 baud   GAP = 62500    1250 us at 50 MHz
+# WAIT adds the 1.5 bits from the middle of the first stop bit, where it is
+# sampled, to the character's end. GAP1 and GAP2 together hold 131072 clocks,
+# enough from 11065 baud up. At 9600 baud the net needs a third waiting place.
+# A pause between 1.5 and 2.5 characters should void the frame. This net accepts it.
+const B = 434           # 115200 baud at 50 MHz
+const GAP = 62500
 const WAIT = GAP + B + B/2
 net modbus_rx
 place IDLE* START BITS STOPW GAP1 GAP2 OPEN FRAME_ERR

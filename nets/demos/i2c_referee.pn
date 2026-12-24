@@ -15,6 +15,9 @@
 # before its R/W bit, RDA/WRA address byte of a read/write, RD/WR data.
 # n counts bits: reload 7 at bit 1's SCL rise, dec at bits 2-8, so in H
 # n == 0 means bit 8 (the R/W bit of an address byte).
+# Limits: no 50 ns spike filter, which Fast-mode asks for. One 20 ns spike can
+# give a wrong verdict. TO is a choice: the I2C specification sets no limit on
+# SCL low. With TO = 1000 (20 us at 50 MHz) a bus below 25 kHz always alarms.
 const TO = 1000
 net ref
 place IDLE* S BL BH L H AKL AKH HUNT ADDRB RDA WRA RD WR
