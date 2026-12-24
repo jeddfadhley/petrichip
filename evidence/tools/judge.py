@@ -9,7 +9,7 @@
 
     python3 evidence/tools/judge.py uart_tx                 # all decoders available
     python3 evidence/tools/judge.py uart_tx --seed abc      # beacon value (hex text)
-    python3 evidence/tools/judge.py uart_tx --standin ~/xj-trees/score/sw/pemu/sigrok.py
+    python3 evidence/tools/judge.py uart_tx --standin path/to/sigrok.py
 
 Decoders, in order of standing:
   sigrok-cli   the judge of record. Used when `sigrok-cli` is on PATH.
@@ -217,7 +217,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("case")
     ap.add_argument("--seed", default="practice", help="beacon value; 'practice' for dry runs")
-    ap.add_argument("--standin", help="path to the owner's sigrok stand-in (sw/pemu/sigrok.py)")
+    ap.add_argument("--standin", help="path to a Python stand-in for libsigrokdecode")
     a = ap.parse_args()
     case = importlib.import_module(f"cases.{a.case}")
     os.makedirs(OUT, exist_ok=True)

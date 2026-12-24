@@ -38,7 +38,7 @@ LibreLane (src/config.json, shared by every ci config): Chronium's v5-speed repa
 
 ## 3. Pre-layout measurement (local)
 
-There is no OpenSTA on the Mac, so the measurement is Yosys plus ABC `stime` with the IHP **slow** liberty (sg13cmos5l_stdcell_slow_1p08V_125C). The flow is the same as sizing/synth_rtl.sh (latch_map, dfflibmap). The "raw" column is after area mapping (map -B 0.9). The "sized" column is after `buffer -p; upsize; dnsize`, which stands in for the PnR repair. There is no wire load, so these figures measure logic depth only. The routed baseline came out at 2.3x the sized figure. Script: ~/xj-trees/lane-t-work/scripts/sta_abc.sh.
+There is no OpenSTA on the Mac, so the measurement is Yosys plus ABC `stime` with the IHP **slow** liberty (sg13cmos5l_stdcell_slow_1p08V_125C). The flow is the same as sizing/synth_rtl.sh (latch_map, dfflibmap). The "raw" column is after area mapping (map -B 0.9). The "sized" column is after `buffer -p; upsize; dnsize`, which stands in for the PnR repair. There is no wire load, so these figures measure logic depth only. The routed baseline came out at 2.3x the sized figure.
 
 | Config | Raw path, before → after | Sized path, before → after | Cell area (um2), before → after |
 |---|---|---|---|

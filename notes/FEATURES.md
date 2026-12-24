@@ -38,8 +38,7 @@ AREA.md 2. If the default does not route, the same features on G's **Safe** step
    about 30k um2 (est., 1.2 points of the core, 15x IDEAS's 1.5k). Place / pin / channel come from
    vectors the chip already computes, about 2k. The row follows from the symbol table
    (rows producing into that place, acting on that pin, pushing that channel) and FIRED.
-   Reversible: a row-precise version was written and cosim-checked first; it is kept in
-   `~/xj-trees/lane-o-park/` (hw.patch, outside the repo) if the owner wants it.
+   Reversible: a row-precise version was written and cosim-checked first. It is not in this repository.
 4. **Bridge pairs fixed** (0-1, 2-3), no free partner index (saves 2 config bits per channel).
 5. **Breakpoint "becomes marked" = a token is produced into it** (cheapest; a self-loop on a masked
    place breaks every firing). Host TOKEN_SET does not trigger it.
