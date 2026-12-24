@@ -1,7 +1,7 @@
 """Compares pn2 with a copy of pncheck on random nets.
    python3 compare.py SW_DIR [-n 6000] [--seed 0] [--max-states 3000] [--show 3] [--pn2 PATH] [--pn2-args=--levels] [--keep DIR]
 Prints how many agree, each kind of difference with a count, and the smallest net found for each kind."""
-import argparse, collections, concurrent.futures, os, re, subprocess, tempfile
+import argparse, atexit, collections, concurrent.futures, os, re, shutil, subprocess, tempfile
 import gen
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = ["safety", "pin", "counter", "channel", "deadlock", "home"]
@@ -14,7 +14,8 @@ def runs(cmd, files, jobs=1):
             return out
     p = subprocess.run(cmd, input="\n".join(files), capture_output=True, text=True, errors="replace")
     out = {l.split("\t")[0]: l.split("\t")[1:] for l in p.stdout.splitlines()}
-    if set(out) != set(files): raise SystemExit(f"{cmd[0]} stopped early: {p.stderr[-800:]}")
+    if p.returncode not in (0, 1) or set(out) != set(files):        # 1: some net fails or is refused
+        raise SystemExit(f"{cmd[0]} stopped early, exit code {p.returncode}, {len(out)} of {len(files)} nets answered: {p.stderr[-800:]}")
     return out
 
 def kind(a, b):
@@ -38,6 +39,7 @@ class Pair:
     def __init__(s, o):
         s.sw, s.jobs = o.sw, o.jobs
         s.dir = tempfile.mkdtemp(prefix="cmp", dir=os.environ.get("TMPDIR"))
+        atexit.register(shutil.rmtree, s.dir, ignore_errors=True)
         s.pn2 = [o.pn2, "--batch", "--max-states", str(o.max_states)] + o.pn2_args.split()
         s.old = ["python3", os.path.join(HERE, "first.py"), o.sw, str(o.max_states)]
     def ask(s, texts):

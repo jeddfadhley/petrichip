@@ -23,9 +23,10 @@ def swap(path, old, new):
     open(path, "w").write(s.replace(old, new))
 
 def ask(sw, pn2, n):
-    out = subprocess.run([sys.executable, os.path.join(HERE, "compare.py"), sw, "-n", str(n), "--seed", "700000", "--no-repeats", "--quiet", "--pn2", pn2],
-                         capture_output=True, text=True).stdout
-    return sum(int(k) for k, t in re.findall(r"^\[(\d+)\] (.*)", out, re.M) if "REJECT" not in t and "CRASH" not in t)
+    p = subprocess.run([sys.executable, os.path.join(HERE, "compare.py"), sw, "-n", str(n), "--seed", "700000", "--no-repeats", "--quiet", "--pn2", pn2],
+                       capture_output=True, text=True)
+    if p.returncode or f"{n} nets, seeds" not in p.stdout: raise SystemExit(f"compare.py did not finish: {p.stderr[-800:]}")
+    return sum(int(k) for k, t in re.findall(r"^\[(\d+)\] (.*)", p.stdout, re.M) if "REJECT" not in t and "CRASH" not in t)
 
 def main():
     sw = sys.argv[1]; n = int(sys.argv[3]) if len(sys.argv) > 3 else 1500

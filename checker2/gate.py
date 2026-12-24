@@ -16,7 +16,7 @@ def want(ok, text):
 
 for what, pattern, test in [
     ("small nets with a known answer", r"(\d+) small nets, (\d+) wrong", lambda n, w: n >= 40 and w == 0),
-    ("library nets, lines that differ", r"library nets: +(\d+), .*lines that differ: (\d+)", lambda n, d: n >= 20 and d == 0),
+    ("library nets asked, compared, lines that differ", r"library nets: (\d+) asked, (\d+) compared, .*lines that differ: (\d+)", lambda a, n, d: a == n >= 20 and d == 0),
     ("random nets differ, accepted by one only", r"over the bound, (\d+) differ\n.*accepted by one only: (\d+)", lambda d, one: d == one),   # so no verdict differs
     ("random nets searched by both", r"searched to the end: (\d+);", lambda n: n >= 5000),
     ("nothing planted, answers differ", r"nothing planted: (\d+) of (\d+) answers differ", lambda d, n: d == 0 and n >= 1000),

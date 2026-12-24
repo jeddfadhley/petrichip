@@ -1,5 +1,6 @@
 """Checks pn2 against the numbers printed in the manual and against small nets with a known answer.
-Uses nothing from sw/petri.   python3 checker2/test_pn2.py"""
+Uses nothing from sw/petri.   python3 checker2/test_pn2.py
+The manual is a draft that is not in this repository: MANUAL=FILE checks its examples too."""
 import os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 PN2 = os.environ.get("PN2", os.path.join(HERE, "pn2"))
@@ -9,8 +10,11 @@ def run(texts, *opt):
         fs = []
         for i, t in enumerate(texts):
             fs.append(f"{d}/{i}.pn"); open(fs[-1], "w").write(t)
-        out = subprocess.run([PN2, "--batch", *opt], input="\n".join(fs), capture_output=True, text=True).stdout
-    return [l.split("\t")[1:] for l in out.splitlines()]
+        p = subprocess.run([PN2, "--batch", *opt], input="\n".join(fs), capture_output=True, text=True)
+    rows = [l.split("\t") for l in p.stdout.splitlines()]
+    if p.returncode not in (0, 1) or [r[0] for r in rows] != fs:        # 1: some net fails or is refused
+        sys.exit(f"WRONG {PN2} answered {len(rows)} of {len(fs)} nets, exit code {p.returncode} {p.stderr[-300:]}")
+    return [r[1:] for r in rows]
 
 # safety, pin, counter, channel, deadlock, home; then one letter per mutex
 SMALL = {
@@ -66,14 +70,15 @@ SMALL = {
 
 def main():
     bad = 0
-    for (name, (_, want, mx)), got in zip(SMALL.items(), run([t for t, _, _ in SMALL.values()])):
+    answers = run([t for t, _, _ in SMALL.values()])
+    for (name, (_, want, mx)), got in zip(SMALL.items(), answers):
         good = got[0] == "REJECT" if want is None else got[0] == "ACCEPT" and got[4] == want and got[5] == mx
         if not good: bad += 1; print("WRONG", name, got, "wanted", want, mx)
-    path = os.path.join(HERE, "../drafts/manual.md")
-    if not os.path.exists(path):        # the draft manual is not in this repository
-        print(f"{len(SMALL)} small nets, {bad} wrong; manual examples not run: no drafts/manual.md")
+    print(f"{len(answers)} small nets, {bad} wrong")
+    if not os.environ.get("MANUAL"):
+        print("the examples of the draft manual were not checked: set MANUAL to its file")
         return bad
-    man = open(path).read()
+    man = open(os.environ["MANUAL"]).read()
     ex = dict(re.findall(r"<!-- example: (\w+) -->\n```\n(.*?)```", man, re.S))
     want = {"uart_tx": 11, "uart_rx": 24, "spi_ctrl": 19, "i2c_ctrl": 38, "two_senders": 21, "bridge": 456, "handshake_system": 5}
     for (n, k), got in zip(want.items(), run([ex[n] for n in want])):
@@ -82,6 +87,6 @@ def main():
     c = ex["credits"]
     a, b = run([c, c.replace("READY L -> PULSE L", "READY -> PULSE")])
     if a[4] != "PPPPPP" or b[4][2] != "F": bad += 1; print("WRONG credits", a, b)
-    print(f"{len(SMALL)} small nets, {len(want) + 1} manual examples, {bad} wrong")
+    print(f"with {len(want) + 1} examples of the manual: {bad} wrong")
     return bad
 if __name__ == "__main__": sys.exit(bool(main()))
