@@ -1,10 +1,12 @@
 # PetriChip: a protocol chip whose program is a timed Petri net
 
-Spec v0.1, 23 Dec 2026. No RTL yet.
+Spec v0.2, 24 Dec 2026. The design is finished: preset `feat-safe`, start-high option included. Its RTL is `src/petrichip_core.v`. It has been simulated, formally checked and laid out ([notes/FORMAL.md](notes/FORMAL.md), [notes/TIMING.md](notes/TIMING.md)). No chip has been made.
+
+Sections 0 and 1.1 to 1.5 describe that design. The area estimate (1.6), the "Fit" paragraph (2) and the plan (5) are the original ones of 23 Dec, kept as a record.
 
 ## 0. Idea
 
-The program is a net: **places** hold tokens, **transitions** (rows) move them. A row can wait on a pin, wait a fixed number of clocks, change a pin and move a data bit. All 48 rows are evaluated in parallel on every 50 MHz clock, so several protocols run at once with no program counter. A host tool checks each net before loading.
+The program is a net: **places** hold tokens, **transitions** (rows) move them. A row can wait on a pin, wait a fixed number of clocks, change a pin and move a data bit. All 40 rows are evaluated in parallel on every 50 MHz clock, so several protocols run at once with no program counter. A host tool checks each net before loading.
 
 ## 1. Architecture
 
@@ -13,12 +15,12 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 | Item | Count | Notes |
 |---|---|---|
 | Places | 32 | 1 bit each |
-| Transitions | 48 | rows 0-31 timed (16-bit delay), rows 32-47 immediate |
-| Counters | 4 x 8 bit | each has a reload register |
-| Data channels | 2 | 8-bit shift register, 8-deep TX FIFO, 8-deep RX FIFO |
+| Transitions | 40 | rows 0-23 timed (16-bit delay), rows 24-39 immediate |
+| Counters | 8 x 8 bit | each has a reload register |
+| Data channels | 4 | 8-bit shift register, 4-deep TX FIFO, 4-deep RX FIFO |
 | Pins | 16 | same mapping as Chronium |
 
-### 1.2 Transition row (144 bits, nine 16-bit words)
+### 1.2 Transition row (nine 16-bit words)
 
 | Field | Bits | Meaning |
 |---|---|---|
@@ -26,11 +28,11 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 | OUT | 32 | places that receive a token |
 | TEST0, TEST1 | 2 x 7 | place index, valid, polarity: read arc (token needed, kept) or inhibitor arc (no token allowed) |
 | PG0, PG1 | 2 x 7 | pin guard: pin index, mode none/high/low/rise/fall |
-| CG | 4 | counter guard: counter, none / ==0 / !=0 |
+| CG | 5 | counter guard: counter, none / ==0 / !=0 |
 | DG | 2 | data guard: none / bit==1 / bit==0 / TX FIFO empty |
 | PA0, PA1 | 2 x 7 | pin action: pin, none/HIGH/LOW/TOGGLE/DATA/RELEASE/OD_DATA |
-| CA | 4 | counter action: counter, none/RELOAD/DEC (/INC, 1.5) |
-| DA | 3 | channel, none/LOAD/SHIFT/PUSH |
+| CA | 5 | counter action: counter, none/RELOAD/DEC (/INC, 1.5) |
+| DA | 4 | channel, none/LOAD/SHIFT/PUSH |
 | DELAY | 16 | timed rows only |
 
 `DATA` drives the shift register's end bit as it was before the firing. `OD_DATA` releases the pin for a 1 and drives low for a 0 (open drain). `SHIFT` shifts by one and fills from the channel's configured input pin. A row with `LOAD` (pop the TX FIFO) is enabled only while that FIFO holds data, so the FIFO acts as a counting place. `PUSH` never blocks; a full RX FIFO sets a sticky overrun flag.
@@ -64,15 +66,18 @@ Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8
 | 0x02 | STATUS: faults, FIFO flags |
 | 0x03-08 | MARK (read; write when stopped), TOKEN_SET, TOKEN_CLR (inject or remove tokens while running) |
 | 0x09-0B | PIN_OUT, PIN_OE, PIN_IN |
-| 0x0C-0F | counter reload (write), value (read) |
-| 0x10-13 | D0_CFG, D0_FIFO, D1_CFG, D1_FIFO (FIFO ports stream) |
-| 0x18-19 | ROW_SEL, ROW_DATA (streams nine words per row) |
-| 0x1A-1C | FIRED: sticky bit per row since last read |
-| after FIRED | FAULT_INFO, BP_PLACE, BP_ROW: only with the 1.5 features |
+| 0x0C-13 | counters 0-7: reload (write), value (read) |
+| 0x14-1B | D0_CFG, D0_FIFO, then the same for D1 to D3 (FIFO ports stream) |
+| 0x20-21 | ROW_SEL, ROW_DATA (streams nine words per row) |
+| 0x22-24 | FIRED: sticky bit per row since last read |
+| 0x25 | FAULT_INFO (1.5) |
+| 0x26-27, 0x28-2A | BP_PLACE, BP_ROW (1.5) |
 
-A full load is 48 x 9 words: under 2 ms at 6 MHz SCK. Reset clears RUN and the marking.
+A full load is 40 x 9 words: under 2 ms at 6 MHz SCK. Reset clears RUN and the marking.
 
-### 1.5 Features (presets `feat`, `feat-lean`)
+### 1.5 Features (presets `feat`, `feat-lean`, `feat-safe`)
+
+The finished design is `feat-safe`: 40 rows, 24 of them timed, the lean rules of 1.3b, and every switch below on.
 
 Five additions, each a Config switch that defaults off (`bridge`, `fault_capture`, `breakpoint`, `ctr_inc`, `start_high` in sw/petri/config.py and hw/src/config.ml). Off, the chip is exactly 1.3: every existing preset's image, registers and Verilog are unchanged. Preset `feat` is lane G's default sizes (notes/AREA.md: 32 places, 44 rows, 28 timed) with 8 counters, 4 channels, FIFO depth 4 and every switch on; `feat-lean` adds 1.3b (the one to harden: lean is G's recommendation). With 8 counters and 4 channels the row is 122 bits, still nine words. Predicted area: notes/FEATURES.md. Decisions taken overnight on 23 Dec under the owner's rule (take the recommended option) are marked *decided for you*; area: notes/FEATURES.md.
 
@@ -86,7 +91,7 @@ Five additions, each a Config switch that defaults off (`bridge`, `fault_capture
 
 ### 1.6 Area
 
-Estimates until first synthesis; cell areas from memory (flop about 49 um2, NAND2 about 7 um2).
+Estimates of 23 Dec, made before the first synthesis; cell areas from memory (flop about 49 um2, NAND2 about 7 um2).
 
 | Block | Flops | Gates |
 |---|---|---|
@@ -120,11 +125,11 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 
 **I2C.** Per bit: `LO -> SET` SDA OD_DATA; `SET -> RISE` SCL RELEASE; `RISE -> LO` guarded "SCL high", delay 2Q: SCL low, SHIFT, DEC. That row is clock stretching: the delay runs only while the target lets SCL be high. ACK: the controller releases SDA; the ACK row needs SCL high and SDA low for 2Q; the NACK row needs SDA high and marks `ERR`. The START row has an inhibitor arc on `ERR`, so the controller stays off the bus until the host clears that token.  Reads add about 3 places and 5 rows.
 
-**WS2812.** `NEXT` branches on the data bit to `H0` or `H1` (pin HIGH, SHIFT, DEC); timed rows drop the line and return through `L0`/`L1`. At n == 0 a self-loop on `NEXT` loads the next byte (one extra clock per byte, inside tolerance). TX empty leads to the 280 us reset. Limit: no packet RAM, so the host must refill the 8-deep FIFO (one byte per 10 us).
+**WS2812.** `NEXT` branches on the data bit to `H0` or `H1` (pin HIGH, SHIFT, DEC); timed rows drop the line and return through `L0`/`L1`. At n == 0 a self-loop on `NEXT` loads the next byte (one extra clock per byte, inside tolerance). TX empty leads to the 280 us reset. Limit: no packet RAM, so the host must refill the 4-deep FIFO (one byte per 10 us).
 
 **Two senders.** Two UART TX nets on one pin. Each start row also consumes `BUS_FREE`; each stop row returns it. If both are ready on one clock the lower row wins. The checker proves the two senders' `DATA`/`STOP` places are never marked together.
 
-**Fit:** UART TX + RX, SPI and I2C together use 25 of 32 places, 32 of 48 rows, 22 of 32 timed rows. But there are only 2 channels and 4 counters, so two of the four move data at once unless a net unrolls its bits into places. This is the real concurrency limit.
+**Fit (estimate of 23 Dec for 48 rows, 2 channels and 4 counters):** UART TX + RX, SPI and I2C together use 25 of 32 places, 32 of 48 rows, 22 of 32 timed rows. But there are only 2 channels and 4 counters, so two of the four move data at once unless a net unrolls its bits into places. This is the real concurrency limit.
 
 ## 3. Tooling
 
@@ -149,7 +154,7 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 4. Gate-level simulation of the worked nets from the first harden on.
 5. Tiny Tapeout harden and precheck.
 
-## 5. Plan, gates, kill criteria
+## 5. Original plan, gates, kill criteria (23 Dec)
 
 | Dates | Work | Gate |
 |---|---|---|

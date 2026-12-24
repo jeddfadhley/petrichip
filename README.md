@@ -1,3 +1,43 @@
-# PetriChip (private)
+# PetriChip
 
-PetriChip is a Tiny Tapeout protocol chip (IHP SG13CMOS5L, 8x4 tiles, 50 MHz) whose behaviour is a timed Petri net loaded over SPI. The RTL is written in Hardcaml under `hw/` and generated to `src/petrichip_core.v` with `make verilog`; until then `src/petrichip_core_stub.v` ties the core's outputs off so the flow runs. `src/tt_um_petrichip.v` is the hand-written pin wrapper, `test/` is the cocotb harness (`cd test && make`), `sw/petri_host.py` is the SPI host driver, and `scripts/smoke.sh` is a quick iverilog + yosys check. The design is described in `SPEC.md`. This repo has no remote; the workflows in `.github/workflows` are ready for when it gets one.
+PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles at 50 MHz. [SPEC.md](SPEC.md) explains how it works.
+
+All results so far come from simulation, formal proof and layout. No chip has been made.
+
+## Run the checks
+
+You need Python 3.11 or newer, make, [Icarus Verilog](https://github.com/steveicarus/iverilog) and [Yosys](https://github.com/YosysHQ/yosys). Clone into a path without spaces, because the test Makefile cannot handle them. From the root of the clone:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r test/requirements.txt
+make test                        # the chip's Verilog, driven through its pins
+python -m pytest -q sw/tests     # model, assembler and net checker
+make smoke                       # compile and generic synthesis
+```
+
+On an Apple silicon Mac, `make test` takes about 15 seconds, and the other two about 2 minutes each. `make smoke` prints two "Latch inferred" warnings. They are expected, because the rows are stored in latches.
+
+## Regenerate the Verilog
+
+`src/petrichip_core.v` is generated from the Hardcaml in `hw/`, and the generated file is committed. You only need OCaml if you change `hw/`. With [opam](https://opam.ocaml.org) installed:
+
+```sh
+opam switch create petrichip 5.3.0
+opam install --switch=petrichip dune.3.25.0 base.v0.17.3 stdio.v0.17.0 hardcaml.v0.17.1 ppx_hardcaml.v0.17.1 ppx_jane.v0.17.0
+make verilog
+git diff --exit-code src/        # no output: the file matches
+```
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `src/` | Verilog for the chip, and the layout settings |
+| `hw/` | Hardcaml source |
+| `sw/petri/` | assembler, model and net checker; `netfmt.md` describes the net format |
+| `nets/` | example nets |
+| `test/`, `sw/tests/`, `hw/test/` | tests |
+| `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
+| `notes/TIMING.md` | layout results |
