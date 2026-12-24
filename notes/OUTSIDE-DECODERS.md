@@ -4,7 +4,7 @@
 
 Net versions: everything before the last section ran on the first published nets, those of commit d4ece4a, with `gpib_talker` at S = 100. Three nets were corrected afterwards. The last section has their runs. Other commit numbers here and in the logs belong to the development history, which is not in this repository.
 
-**What was done.** Each net but one (`token_ring`) was loaded over the host SPI pins into the shipped Verilog (`src/petrichip_core.v`, feat-safe) and given random messages. Bytes went in one at a time, at least 204 clocks apart. The pins were recorded on every clock at 50 MHz and read by Ubuntu 24.04's own `sigrok-cli` 0.7.2 with `libsigrokdecode` 0.5.3. `dpkg --verify` found no changed file in those packages.
+**What was done.** Each net but two (`token_ring`, and `uart_spi_bridge4`, which needs the `big` core) was loaded over the host SPI pins into the shipped Verilog (`src/petrichip_core.v`, feat-safe) and given random messages. Bytes went in one at a time, at least 204 clocks apart. The pins were recorded on every clock at 50 MHz and read by Ubuntu 24.04's own `sigrok-cli` 0.7.2 with `libsigrokdecode` 0.5.3. `dpkg --verify` found no changed file in those packages.
 
 **Result.** Every message in the table was decoded as sent: 28 decodings of 19 nets. In each, ten copies with one wrong bit in one random message were all noticed. A copy with every line held still gave no messages, so a decoder that read nothing could not have passed.
 
@@ -80,7 +80,7 @@ This is a replay of recorded signals into simulated hardware. It is not a hardwa
 - `dmx 500khz_all_85`, 2 samples a bit: one start bit was recorded half a bit long. sigrok reports a bad stop bit there; the net reads 55, the value the file's name gives.
 - `amulet_lcd/bootup`: contact noise at power-up. sigrok reads two bytes FF from pulses far shorter than a bit; the net ignores them.
 
-**I2C referee, 2 differences.** In `cat24c256` and `rding_temper` SCL and SDA often change in the same sample (1 us and 0.5 us apart), so the recording does not say which came first. As recorded, `cat24c256` raises 103 alarms for 159 refused bytes. With SDA placed a quarter sample after SCL, the alarms match the faults one for one: 159 and 35. `rding_temper` raises the right 35 alarms as recorded; my first reading of its bus was the wrong side.
+**I2C referee, 2 differences.** In `cat24c256` and `rding_temper` SCL and SDA often change in the same sample (1 us and 0.5 us apart), so the recording does not say which came first. As recorded, `cat24c256` raises 103 alarms for 159 refused bytes. With SDA placed a quarter sample after SCL, the alarms match the faults one for one: 159 and 35. `rding_temper` raises the right 35 alarms as recorded; our first reading of its bus was the wrong side.
 
 What the first round never exercised:
 
@@ -91,11 +91,11 @@ What the first round never exercised:
 
 **What this does not show.**
 
-- sigrok has no alarm for a stuck clock or a late SDA change. Those were checked against my own reading of the two lines, written with the referee's rules in view.
+- sigrok has no alarm for a stuck clock or a late SDA change. Those were checked against our own reading of the two lines, written with the referee's rules in view.
 - Modbus frame ends were checked against gaps between sigrok's bytes, not sigrok's Modbus decoder. 62 of the 82 frames have a right CRC. (Most of the rest were joined messages: see the last section.)
 - Each recording was used for at most half a second. The replies the nets would drive were not checked, because a recording cannot answer back.
 
-**Corrections made after the first run.** The first run gave 19 of 74 for UART: my test host stopped before reading the last byte of a recording. That was fixed and every UART and SPI case was run again. The nets, the list and the pass condition did not change. Logs of all three runs are in `evidence/outside-decoders/replay/log/`. GitHub time: 45 minutes.
+**Corrections made after the first run.** The first run gave 19 of 74 for UART: our test host stopped before reading the last byte of a recording. That was fixed and every UART and SPI case was run again. The nets, the list and the pass condition did not change. Logs of all three runs are in `evidence/outside-decoders/replay/log/`. GitHub time: 45 minutes.
 
 # The three corrected nets, old and new
 
@@ -112,10 +112,14 @@ What the first round never exercised:
 | First round: `spi_dev`, `modbus_rx`, `gpib_talker` | 7 of 7 checks | 7 of 7 checks |
 
 - **Still different: 36 SPI cases.** They are the same 36 that are too fast for the net or its host. They deliver the same number of bytes as before and all raise the overrun flag. Played slower, 34 match in full. The other two differ by one last byte, where the 20,000-change window ends inside a clock pulse.
-- **The old Modbus 7 of 7 hid a fault.** The net and my comparison both waited for 3.5 characters of silence. The four `flowmeter` recordings have shorter pauses between messages, so both joined messages together. The CRC showed it: 20 of 82 frames were wrong, 19 of them in those four.
+- **The old Modbus 7 of 7 hid a fault.** The net and our comparison both waited for 3.5 characters of silence. The four `flowmeter` recordings have shorter pauses between messages, so both joined messages together. The CRC showed it: 20 of 82 frames were wrong, 19 of them in those four.
 - **What changed in the comparison, committed before the run (79e6e2c2).** It now splits sigrok's bytes at 2.5 characters, as the corrected net does, and sets GAP = 55*B/2, the net's rule up to 19200 baud. By the old 3.5-character split, the four `flowmeter` cases would differ. The limit again follows the net, so the CRC is the independent evidence.
 - **The two frames still wrong** are in `flowmeter_target_20liter` and in the `wizmodbus` line with 22 bad stop bits. sigrok marks bad stop bits in both, and those bytes are missing from the frames.
 - **The Modbus clock is still 25 MHz.** At 50 MHz the wait at 9600 baud does not fit.
 - **GPIB.** The first round already ran with S = 100, so what is new there is only the wait before DAV is released. sigrok reads all 100 bytes, active low, as before.
 
 Logs: `replay/log/fourth-run-corrected-nets.txt` and `log/decode-corrected-nets.txt`. GitHub time: 17 minutes.
+
+**Run it again.** `.github/workflows/outside-replay.yaml`, started by hand, now runs only the 96 cases of `spi_dev` and `modbus_rx`, the corrected nets. With its `ONLY` list empty it runs all 206, on the nets as they are now.
+
+**A fault in the script, repaired after these runs.** `replay/ci.sh` could not report a crash or the time limit, because a pipe hid the exit code. So we read the logs again. The first run has a line for each of the 206 cases, the second for its 168 and the fourth for its 96. No line reports a crash. Each of these logs ends with the totals, which are printed after the last case, and the totals match the lines. The third run, a list of single checks, reaches its last line too. We found no failure that had been hidden.

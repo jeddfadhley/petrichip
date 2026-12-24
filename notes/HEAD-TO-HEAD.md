@@ -4,6 +4,8 @@
 predictions, `HEAD-TO-HEAD-PLAN.md`, were committed first and are unchanged.
 Code and tests: `notes/head-to-head/`. All of it is simulation. The commits that
 show this order are in the development history, not in this repository.
+The question at the top of the plan came from an AI agent that we asked to
+question the chip as a judge would. "The judge" in the plan's rule 4 means that.
 
 **Answer: we found no protocol job this chip does that the RP2350 cannot.** Of
 seven tests the RP2350 wins six, one is a tie, and the chip wins none. One job,

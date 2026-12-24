@@ -7,6 +7,8 @@ messages, exact clock checks) and `sw/tests/test_nets_four.py`. Run with
 
 ## Budget per net
 
+Every net in this table fits the finished chip (`feat-safe`: 32 places, 40 rows, 24 timed, 8 counters, 4 channels).
+
 Counted by the assembler (`asm.assemble_full`), SPEC preset (four.pn: SPEC
 with 4 channels). "4x2" = fits the 4x2 preset (16 places, 16 rows, 2
 counters, 1 channel).

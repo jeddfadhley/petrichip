@@ -29,6 +29,8 @@ The netlist has 1,233 flops and 5,264 latches. `gates/env.sh` stops a run if the
 | 4 | Equivalence of the RTL and the netlist, stored bit by stored bit | proved equal; nothing unmatched except seven RTL flops proved to stay 0 | `equiv.log` |
 | 4 | The same planted faults through the equivalence check | 30 of 30 caught | `faults-equiv.log` |
 
+The second run of the eight nets does not exercise the correction of `spi_dev`. The net gets random levels there, not whole SPI bytes, and 7 of its 10 rows fire. Three never do: the row that the correction added, which stores a last byte that ends with the clock high; the row that stores every other byte; and the row that releases DMISO in IDLE. We ran the same test on the RTL to see which rows these are. The correction is tested on the RTL by the replay in [OUTSIDE-DECODERS.md](OUTSIDE-DECODERS.md) and on the model by `sw/tests`.
+
 Part 2's first run of the eight nets and all of part 3 were made on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.
 
 `ref.h` was written from a draft of the chip's manual that is not in this repository. Its comments give that draft's section numbers.

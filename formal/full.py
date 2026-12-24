@@ -305,8 +305,8 @@ def holds(m, p):
 
 
 def whole(m):
-    """the pieces give the original: all 43 goals imply yosys' own conjunction of
-    every assertion in the file, and the conjunction has exactly 43 members"""
+    """the pieces give the original: all 45 goals imply yosys' own conjunction of
+    every assertion in the file, and the conjunction has exactly 45 members"""
     if len(m.whole) != len(PROPS):
         raise Bad(f"the model asserts {len(m.whole)} things, not {len(PROPS)}")
     return solve(m, [m.pred(p, 1) for p in PROPS] + ["(not (and " + " ".join(m.at(e, 2) for e in m.whole) + "))"])

@@ -14,7 +14,7 @@ Measured on 24 Dec 2026 by an AI agent, on the model of the shipped chip (`feat-
 
 No standard was found that asks `gpib_talker` to ignore spikes, but one 20 ns spike on NDAC could lose a byte. *Fixed: DAV is released after NDAC has been high for S clocks, so spikes up to S - 1 clocks do no harm.*
 
-`uart_rx` and `i2c_ctrl` met everything asked of them. A spike that runs into SCL's real rise can still cut `i2c_ctrl`'s high time below the 4.0 us minimum (seen: 2.5 us). No byte was lost.
+`uart_rx` and `i2c_ctrl` met everything asked of them. A spike that runs into SCL's real rise can still cut `i2c_ctrl`'s high time below the 4.0 us minimum. We saw it in `i2c_timeout`, which drives SCL the same way: 127 clocks, 2.5 us, with a spike of 125 clocks. Neither net lost a byte to a spike of up to 249 clocks.
 
 `sw/tests/test_legal_limits.py` fails on the measured versions and passes on the new ones, on the model. It was also run against the RTL, with a test bench that is not in this repository.
 

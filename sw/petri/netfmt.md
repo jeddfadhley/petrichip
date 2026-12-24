@@ -250,9 +250,10 @@ FIFO that a bridge pushed into at this edge is dropped).
 `sw/tests/test_features.py` tests each switch, and runs every SPEC net on
 `spec`/`mid`, `feat` and `feat-lean` in lockstep (identical while the
 features are unused). `nets/bridge_uart_spi.pn` is the bridge demo.
-## 10. Not used
 
-This number is not used.
+## 10. (no section)
+
+Left out on purpose: code and notes cite sections 11 and 12 by number.
 
 ## 11. Text expansions: `after long` and `then`
 

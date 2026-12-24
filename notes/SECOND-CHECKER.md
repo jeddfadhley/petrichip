@@ -34,7 +34,7 @@ takes, all 63 got the same answers. `checker2/QUESTIONS.md` lists the causes.
 
 **What both could share.** A mistake in the manual, since both follow it. The same view of waits: any wait may take any
 time, so neither checks timing. One AI model wrote both. The random nets are small, and 3,000 positions was the
-limit for each. The model that settled differences loads rows built by `asm.py`. This is testing, not proof. `checker2/rerun.sh COMMIT` repeats the table.
+limit for each. The model that settled differences loads rows built by `asm.py`. This is testing, not proof. `sh checker2/rerun.sh HEAD 800000` repeats the table; without the seed it takes other random texts.
 
 **Build it and run it** from the top folder. Some home lines FAIL on purpose, for error places the host clears.
 

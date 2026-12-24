@@ -21,6 +21,9 @@ Deadlock and home-state are about the abstraction only.
 
 ## Sizes
 
+Every net in this table but `uart_spi_bridge4.pn` (44 places) fits the finished chip (`feat-safe`: 32 places, 40 rows, 24 timed,
+8 counters, 4 channels).
+
 Counted by the assembler. Preset = smallest preset in `sw/petri/config.py`
 the net fits (4x2 = 16/16/16/2/1, SPEC = 32/48/32/4/2, BIG = 64/64/48/8/4).
 

@@ -13,7 +13,7 @@ side. Without CRC / with CRC:
 | Top clock, ten builds | 120 to 143 / 109 to 124 MHz | 50 to 54 / 43 to 50 MHz | 172 to 186 / 161 to 184 MHz | designed for 50 MHz |
 | From a clean start | 1.7 / 1.6 s | 1.4 / 1.8 s | 2.4 / 2.6 s | assemble 0.03 s, `pncheck` 14.5 s |
 | After the change | 1.3 / 1.5 s | 1.4 / 1.7 s | 2.3 / 2.6 s | assemble 0.03 s, `pncheck` 14.4 s |
-| Load, from documents | 13 to 53 ms, typical [1] | 50 to 140 ms, maximum [2] | 72 ms, worked out [3] | 0.99 ms, simulated (SPEC 1.4 says about 1 ms) |
+| Load, from documents | 13 to 53 ms, typical [1] | 50 to 140 ms, maximum [2] | 72 ms, worked out [3] | 1.04 ms at 6.25 MHz SCK, 26 ms at the host library's default 250 kHz, simulated [4] |
 | On the desk | 2.2 GB of open tools, Verilog, pin file, board with flash; starts by itself | same | same | Python, 140 kB of tools, one text file; a host must load it at each power-up |
 | Checked before it runs | syntax, fit, timing at 50 MHz | same | same | fit; no lost token, pin clash or deadlock in any of 190,608 states |
 
@@ -24,7 +24,8 @@ side. Without CRC / with CRC:
 - **`pncheck` on `uart_tx.pn` alone takes 0.04 s.** The 14 s is for all four nets as one image, which is what gets loaded.
 - **The FPGA could avoid this rebuild** by putting the baud rate in a register the host writes.
 
-What is left for PetriChip: a faster load, small tools and an exhaustive check nobody has to write a bench for.
+What is left for PetriChip: a load of about 1 ms if the host drives SCK at 6.25 MHz (at the library's default it is no faster than the
+HX1K), small tools and an exhaustive check nobody has to write a bench for.
 
 ## Predictions that were wrong (`small-fpga/PLAN.md`)
 
@@ -35,3 +36,4 @@ What is left for PetriChip: a faster load, small tools and an exhaustive check n
 Files: `small-fpga/` (`test.sh` simulates RTL and netlists, with two controls that must fail; `bench.py` times; `log/`, where one line's folder name was shortened for publication).
 Yosys 0.72, nextpnr 0.11.1. [1] Lattice DS1040 3.4, page 3-17, by flash speed. [2] FPGA-DS-02008 2.0, table 4.23. [3] 4.45 Mb uncompressed
 (FPGA-TN-02039 2.6, table 4.1) at 62 MHz on one data line (FPGA-DS-02012 3.4). Our compressed file is 0.87 Mb: 14 ms.
+[4] `load` in `host/petrichip.py` on the Python model: 19 frames, 6,488 bits, for any net. The host's own computing is not counted.

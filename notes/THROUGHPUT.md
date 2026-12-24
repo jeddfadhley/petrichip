@@ -2,7 +2,7 @@
 
 **390,625 bytes a second is real, but only one way and without polling. Through the host library a steady stream runs at up to 130,000 bytes/s one way, or 61,000 each way at once. At the library's default 250 kHz the link is 25 times slower and cannot keep up with a 115,200 baud UART.**
 
-Simulation only: the shipped Verilog (feat-safe) under Verilator at 50 MHz, with the host on the SPI pins. Each run moved 2,000 random bytes. To pass, every byte must be right, with no overrun and no gap. The predictions were committed first and are unchanged (`THROUGHPUT-PLAN.md`). The commits that show this order are in the development history, not in this repository.
+Simulation only: the shipped Verilog (feat-safe) under Verilator at 50 MHz, with the host on the SPI pins. Each run moved 2,000 random bytes. To pass, every byte must be right, with no overrun and no gap. The predictions were committed first and are unchanged (`THROUGHPUT-PLAN.md`). The commits that show this order are in the development history, not in this repository. The plan also names a branch and a commit for the host library it used. Both belong to that history and cannot be looked up here. We left the plan as it was written.
 
 A pair is last good / first bad.
 
@@ -10,7 +10,7 @@ A pair is last good / first bad.
 |---|---|---|---|---|
 | Raw in, bytes/s | 252,424 | 390,625 | 10,097 | |
 | Raw out, bytes/s | 132,979 / 134,409 | 390,625 | | |
-| Raw both ways, each, bytes/s | 126,263 | 172,414 T | 5,051 | |
+| Raw both ways, each, bytes/s | 126,263 | 170,212 T | 5,051 | |
 | `uart_tx`, Mbaud | 1.32 / 1.35 | 3.85 / 4.17 T | 0.0532 / 0.0538 | 337 us at 115,200 |
 | `uart_rx`, Mbaud | 1.32 / 1.35 | 1.67 / 1.72 J | 0.0526 / 0.0532 | 336 us at 115,200 |
 | `modbus_rx`, Mbaud | 1.43 / 1.47 | 1.79 / 1.85 J | 0.0585 / 0.0592 | 370 us at 115,200 |
@@ -29,6 +29,21 @@ A pair is last good / first bad.
 **The limit** is the link and the 4-byte queues in every case except `gpib_talker` T, where it is the net's settling time. Through the library, a stream without gaps needs about 380 clocks a byte one way and 820 both ways.
 
 **Fast SPI.** At its default 3.1 MHz, `spi_ctrl` cannot hold chip select through a long two-way transfer. `four.pn` with its own constants lost nothing at 6.25 MHz, but its SPI bytes went out in 12,703 separate frames.
+
+**Predictions that missed.** All of these were too high. The plan counted 318 clocks a byte for the library and 253 for one joined frame. Without gaps the runs needed about 380 and 300 one way.
+
+| Case | Predicted: library / joined | Measured, last good: library / joined |
+|---|---|---|
+| `uart_tx`, Mbaud | 1.56 / - | 1.32 / - |
+| `uart_rx`, Mbaud | 1.56 / 1.92 | 1.32 / 1.67 |
+| `modbus_rx`, Mbaud | 1.7 / 2.17 | 1.43 / 1.79 |
+| `spi_ctrl` both ways, MHz | 0.63 / - | 0.49 / - |
+| `spi_dev` both ways, MHz | 0.63 / 1.0 | 0.48 / 0.74 |
+| `spi_dev` receive only, MHz | 1.25 / 1.56 | 1.04 / 1.32 |
+| `i2c_ctrl`, MHz | 1.3 / - | 1.19 / - |
+| `ws2812`, MHz | 1.25 / - | 1.06 / - |
+
+The pauses the host may take were 3 to 6 us shorter than predicted. The raw figures (128, 198 and 294 clocks a byte), the timed limits of `uart_tx`, `spi_ctrl` and `i2c_ctrl`, the `four.pn` limit and the failures at 250 kHz came out as predicted. The raw run with bursts of 8 was not made.
 
 **Controls.** All three failed, as they must: 2,000 bytes sent to `uart_tx` in one burst (63 came out, and the chip set no flag), a UART faster than the link, and one wrong bit.
 

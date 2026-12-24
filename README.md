@@ -2,7 +2,7 @@
 
 PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles, and meets 50 MHz with nominal wiring.
 
-When two senders share a wire, a net gives the wire one token, and only the sender holding it may drive. `nets/` has UART, SPI, I2C, WS2812, GPIB and Modbus, and a checker looks for clashes before you load a net.
+When two senders share a wire, a net gives the wire one token, and only the sender holding it may drive. `nets/` has UART, SPI, I2C, WS2812, 1-Wire reset, GPIB and Modbus, and a checker looks for clashes before you load a net.
 
 This is the core of a UART sender, from [nets/uart_tx.pn](nets/uart_tx.pn). Each row moves a token from one place to another.
 
@@ -31,7 +31,7 @@ python -m pytest -q sw/tests     # model, assembler and net checker
 make smoke                       # compile and generic synthesis
 ```
 
-On an Apple silicon Mac, `make test` takes about 15 seconds, and the other two about 2 minutes each. `make smoke` prints two "Latch inferred" warnings. They are expected, because the rows are stored in latches.
+On an Apple silicon Mac, `make test` takes about 15 seconds, `sw/tests` 2 to 3 minutes and `make smoke` about 2 minutes. `make smoke` prints two "Latch inferred" warnings. They are expected, because the rows are stored in latches.
 
 ## Regenerate the Verilog
 
@@ -58,6 +58,13 @@ git diff --exit-code src/        # no output: the file matches
 | `test/`, `sw/tests/`, `hw/test/` | tests |
 | `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
 | `notes/TIMING.md` | layout results, with nominal wiring |
-| [`notes/WIRE-CORNERS.md`](notes/WIRE-CORNERS.md) | the same layout with worse wires: it misses 50 MHz by 0.049 ns |
+| [`notes/WIRE-CORNERS.md`](notes/WIRE-CORNERS.md) | the same layout with worse wires, from our own maximum-wire models: it misses 50 MHz by 0.049 ns, or by 0.122 ns if the wire resistance is also taken at 125 °C |
+| `checker2/`, [`notes/SECOND-CHECKER.md`](notes/SECOND-CHECKER.md) | a second net checker, and where the two disagreed |
+| [`notes/HEAD-TO-HEAD.md`](notes/HEAD-TO-HEAD.md) | seven jobs against an RP2350 microcontroller, in simulation: the RP2350 wins six, one is a tie, PetriChip wins none |
+| [`notes/SMALL-FPGA.md`](notes/SMALL-FPGA.md), [`notes/FIXED-CIRCUITS.md`](notes/FIXED-CIRCUITS.md) | the same protocols on a small FPGA, and as fixed circuits |
+| [`notes/OUTSIDE-DECODERS.md`](notes/OUTSIDE-DECODERS.md) | the nets read by sigrok, and recordings of real devices replayed into simulated nets |
+| [`notes/TOLERANCE.md`](notes/TOLERANCE.md) | how much timing error and noise the listening nets take |
+| [`notes/THROUGHPUT.md`](notes/THROUGHPUT.md) | how many bytes a second the host link sustains |
+| `evidence/`, `scripts/` | logs, data and scripts behind these notes |
 | `gates/`, `notes/GATES.md` | tests on the layout's netlist, and how to repeat them |
 | `blind/` | rules of a blind programming test, fixed before it began |

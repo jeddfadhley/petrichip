@@ -42,7 +42,7 @@ The old tool, then the first repaired version. The later choices are in the last
 
 ## `after long` and `then`
 
-Added later from `sw/petri/netfmt.md` section 11 and a note about it. I had read `asm.py` of the first repaired
+Added later from `sw/petri/netfmt.md` section 11 and a note about it. The agent that wrote pn2 had read `asm.py` of the first repaired
 version, so for these two forms pn2 is separate code but not a separate reading.
 
 | # | Question | Reading in pn2 |

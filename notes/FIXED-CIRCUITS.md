@@ -32,4 +32,6 @@ All 13 runs, 1,696,169 clocks: no difference. As a control, each run is repeated
 ## Repeat it
 
     python3 notes/fixed-circuits/compare.py            # needs iverilog; log in compare.log
-    bash notes/fixed-circuits/synth.sh WORK_DIR        # needs Docker and the PDK; table in table.log
+    bash notes/fixed-circuits/synth.sh WORK_DIR        # needs Docker and the PDK
+
+`table.log` has the output. `synth.sh` prints its first six rows, the fixed circuits. The last row, `wokwi`, is PetriChip. It comes from the shipped run's own reports: `python3 notes/fixed-circuits/table.py WORK_DIR SHIPPED_RUN_DIR`, with the `runs/wokwi` folder of run 51513358370.

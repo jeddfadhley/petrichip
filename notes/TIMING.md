@@ -85,7 +85,7 @@ With local yosys 0.69 and `buffer -p; upsize; dnsize` after mapping: 6.72 ns -> 
 
 ## 7. Layouts that meet 50 MHz with nominal wiring (24 Dec)
 
-With the PDK's maximum wires, the shipped layout misses 50 MHz by 0.049 ns: [WIRE-CORNERS.md](WIRE-CORNERS.md).
+With our own maximum-wire models, built from PDK data, the shipped layout misses 50 MHz by 0.049 ns, or by 0.122 ns if the wire resistance is also taken at 125 °C: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
 The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more wire than AREA 0 on fit-safe and could not be routed in 6 h (comment in `src/config.json`). With AREA 0 and the section 2 RTL and repair settings, public repo commit 5decd5f, CLOCK_PERIOD 20:
 
@@ -128,7 +128,7 @@ So the 0.194 ns is what is left after 0.25 ns and the 5%. It is still small.
 
 **Which violations stop the flow?** Setup and hold, at every corner: `TIMING_VIOLATION_CORNERS` is `*` (`resolved.json:553`), setup falls back to it (556), and hold is `*` (557). Both passed (`flow.log:2253` and `2255`). Slew and capacitance do **not** stop it: their corner lists are empty (560 and 563), so a violation is only a warning. That is how the four slew violations below got through. The fan-out limit has no checker; two buffers are over it, 10 and 9 loads against 8 (slow checks.rpt:407-408).
 
-**Which wiring corners were used?** The layout run used one, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. A later study timed the same layout with minimum, typical and maximum wires, made from the PDK's own process files. **With maximum wires, setup at the slow corner misses 50 MHz by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz).** So the 0.194 ns does not cover the wiring spread. Hold, recovery and removal pass with every set of wires. Method and limits: [WIRE-CORNERS.md](WIRE-CORNERS.md).
+**Which wiring corners were used?** The layout run used one, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. A later study timed the same layout with our own minimum, typical and maximum wire models, built from the PDK's process files. **With maximum wires, setup at the slow corner misses 50 MHz by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz). If the wire resistance is also taken at 125 °C, it misses by 0.122 ns and passes at 20.13 ns.** So the 0.194 ns does not cover the wiring spread. Hold, recovery and removal pass with every set of wires. Method and limits: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
 **Is the slew 0.06 ns or 0.13 ns over the limit?** 0.06 ns for the shipped layout: `_58295_/B2` has 0.811 ns against 0.75 ns (slow checks.rpt:398; four pins, count at line 429; none at the other corners). The 0.13 ns in section 7 belongs to the earlier layout without start-high, run 51422966735. Its reports are no longer at hand, so that figure was not checked again. The 0.75 ns limit is our setting; the slow library's own default is 2.51 ns.
 

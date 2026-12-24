@@ -1,4 +1,4 @@
-"""The claims of notes/HEAD-TO-HEAD.md as tests. A few minutes.
+"""The claims of notes/HEAD-TO-HEAD.md as tests. About half a minute.
 
     python3 -m pytest notes/head-to-head
 

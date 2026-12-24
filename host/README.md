@@ -24,7 +24,7 @@ Copy `petrichip.py` and `images/uart.bin` to the board first. `BoardSpi()` has t
 
 | Call | What it does |
 |---|---|
-| `load(image, test=None, unchecked=None)` | resets the chip, loads, checks. The net is left stopped. Returns a text that says what is known about the net. |
+| `load(image, reset=True, test=None, unchecked=None)` | resets the chip, loads, checks. If your transport cannot reset, reset the chip yourself and pass `reset=False`; old counter values, waits and FIFO bytes then stay. The net is left stopped. Returns a text that says what is known about the net. |
 | `start(halt_on_fault=False)`, `stop()`, `running()`, `reset()` | `start` clears old faults and carries on where `stop` froze the net |
 | `write(ch, data)`, `read(ch, n)` | wait for the 4-byte FIFOs, up to `timeout_ms`. `read(ch)` returns what is there. |
 | `exchange(ch, data, ch2)` | for nets that return one byte per byte sent, such as SPI |
@@ -40,7 +40,7 @@ Every failure raises `PetriError` and says what to check. Bytes that had already
 - Some nets end a frame when their FIFO runs empty (SPI, I2C). Write up to 4 bytes before `start()` so they are sent as one frame.
 - A FIFO holds 4 bytes. If the net receives faster than you read, `read` raises an error rather than skip bytes quietly.
 - Do not `write` to a channel that a bridge fills. A byte can be lost and the chip does not report it.
-- The default SPI clock is 250 kHz, so a load takes about 25 ms. The comment in `BoardSpi` says why, and how to go faster.
+- The default SPI clock is 250 kHz, so a load takes about 26 ms. The comment in `BoardSpi` says why, and how to go faster.
 - At 250 kHz a steady UART stream works only up to about 53,000 baud, and 115,200 baud, 100 kHz I2C and WS2812 LEDs all fail. Shorter messages with pauses fit in the 4-byte queues. At 6.25 MHz all of them work in simulation. `notes/THROUGHPUT.md` has the table.
 
 ## Checked images and the load self-test

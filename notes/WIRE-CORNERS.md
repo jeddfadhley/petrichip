@@ -1,6 +1,6 @@
 # Wiring corners (24 Dec)
 
-**Does the shipped layout meet 50 MHz when the wires are worse than nominal? No, not quite.** With the PDK's maximum wires, setup at the slow corner misses by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz). Hold, recovery, removal and the row latches pass with every set of wires.
+**Does the shipped layout meet 50 MHz when the wires are worse than nominal? No, not quite.** With our own maximum-wire models, built from PDK data, setup at the slow corner misses by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz). If the wire resistance is also taken at 125 °C, it misses by 0.122 ns and passes at 20.13 ns (see the scaling study). Hold, recovery, removal and the row latches pass with the minimum, typical and maximum models.
 
 These are calculated figures for run 51513358370 (netlist d3e2a218). OpenSTA and OpenROAD come from the LibreLane image of the layout run. The shipped files give the shipped 0.1944 and 0.1876 ns again, and extracting again with the shipped rules gives the shipped SPEF, line for line.
 

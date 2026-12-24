@@ -8,7 +8,7 @@ On 23 Dec an AI agent brought the checks back to green on the current core: asyn
 
 | Core | Sizes (P R T C K D) | Variant | Check | Result |
 |---|---|---|---|---|
-| `src/petrichip_core.v` = `ci/configs/feat-safe` (**shipped**) | 32 40 24 8 4 4 | lean, latch, every SPEC 1.5 feature, start-high | induction from reset, `full.py` | PROVED, all controls caught (local, 24 Dec) |
+| `src/petrichip_core.v` = `ci/configs/feat-safe` (**shipped**) | 32 40 24 8 4 4 | lean, latch, every SPEC 1.5 feature, start-high | induction from reset, `full.py` | PROVED (local, 24 Dec); every control caught except `h03` (see "Controls" in the unbounded section) |
 | `generate.exe -small` (Config.Small) | 16 8 4 2 1 4 | full rules, flop config | BMC 12 + k-induction 4 | PASS, PROVED (local, 23 Dec) |
 | `-config small-lean-latch` | 16 8 4 2 1 4 | lean, latch config | BMC 8 + k-induction 4; 3 latch mutants | PASS, PROVED, 3/3 killed (local) |
 | `-config small-feat-lean` | 16 8 4 4 2 4 | lean, every SPEC 1.5 feature | BMC 6 + k-induction 4; 6 feature mutants | PASS, PROVED, 6/6 killed (local; CI runs BMC 8) |
@@ -218,7 +218,7 @@ The checker's starting values are `f_past`, `f_go`, `f_sync` and `obs_ok`, all 0
 - `formal/crosscheck.py` runs base and step, all goals at once, through yosys-smtbmc, which does not use `full.py`'s own unrolling. Result on 24 Dec: both pass, in about 5 minutes, and the base fails when it does not start in reset.
 - What all of these share is yosys' reading of the Verilog.
 
-**The other cores, after this change to `petri_props.sv`** (local, 24 Dec; no CI run yet).
+**The other cores, after this change to `petri_props.sv`** (run on our own machine, 24 Dec). `.github/workflows/formal.yaml` runs `run.sh`, `unit.sh` and the six modes of `full.py` (its `shipped` jobs) when the design or the properties change on `main`.
 
 - `selftest`, `small`, `small-lean-latch` and `small-feat-lean` with all their mutants, and `unit.sh all`: pass, every mutant killed. The `PETRI_START_CTRL` control still fails, as it must.
 - The three reset properties, `p_reset` and `p_row_land` also hold, base and step, on all 11 full-size presets of `ci/configs` other than feat-safe. The other properties did not change.
@@ -229,7 +229,7 @@ The checker's starting values are `f_past`, `f_go`, `f_sync` and `obs_ok`, all 0
 - **One end-to-end SPI-to-register proof.** Framing is proved on the decoder and register effects on the core with the decoder's state free. The two meet at the decoder's ports (`p_spi_wires`, `p_stream`); no single run goes from SCK edges to a register.
 - **SPI electrical timing.** SCK, CS_N and MOSI are values sampled once per clock. Metastability, and MISO delay through the pad, are not modelled.
 - **A reset during a config write.** `rst_n` acts at once, inside the clock, and it clears the latch pulse, the row and word select and the data together. If it falls in the one clock a config pulse is open, the model shows a clean hold, but in the chip the word being written, and word 0 of row 0, could end up wrong. No property covers this. What to do: after any reset during loading, load the whole net again. The manual's load sequence does that anyway: it writes every row, and a reset does not clear the rows.
-- **Latch timing.** The latch model is at clock granularity. Glitches on G and setup/hold around the pulse are not covered here, and the layout tool's timing run skips them too ("unclocked register/latch pins"). `ci/latch_timing.py` checks them on the finished layout's delays. feat-safe (run 51422966735, without the start-high option): all 5,264 latches pass at all three corners. Worst margins, slow corner: decode 14.8 ns before the pulse, pulse width 18.3 ns over the minimum, data 34.5 ns before the close. Controls fail: `--lead 0`, `--period 4`, a data input wired to a gate net.
+- **Latch timing.** The latch model is at clock granularity. Glitches on G and setup/hold around the pulse are not covered here, and the layout tool's timing run skips them too ("unclocked register/latch pins"). `ci/latch_timing.py` checks them on the finished layout's delays. On the shipped layout (run 51513358370) all 5,264 latches pass at all three corners. Worst margins, slow corner: decode 13.9 ns before the pulse, pulse width 18.3 ns over the minimum, data 33.1 ns before the close (TIMING.md, section 7). Controls, run on the earlier layout without the start-high option (run 51422966735), fail: `--lead 0`, `--period 4`, a data input wired to a gate net.
 - **The fit-stretch, fit-safe and feat presets** are not run at full size. They are the same generator with different sizes or the full pin rule, all covered by the small proofs above. feat-safe, the shipped one, is proved at full size ("The shipped size, unbounded" above).
 - **The reset synchroniser.** The properties see `rst_s2`. The pin synchroniser is checked (`p_sync` from the fourth clock out of reset, `p_areset` and `p_sync_rst` in reset). In between, only the lemma `J_sync` covers its first two flops. The engine is stopped in those clocks: reset clears CTRL, and starting it takes a host write of at least 16 SCK bits.
 - **Unbounded proofs of the other full-size builds.** Only the shipped core (feat-safe) is proved without a depth limit. fit-default, feat-lean, spec, mid and big are bounded (depth 5).
