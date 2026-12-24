@@ -1,0 +1,5137 @@
+{
+ "fpga": {
+  "hx1k CRC=0": {
+   "clean": [
+    {
+     "synth": 1.0305348339999938,
+     "pnr": 0.9518566209999975,
+     "all": 0.00996297500000054,
+     "total": 1.9923544299999918,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       688,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 134.57,
+     "bitstream": 32220,
+     "seed": 1
+    },
+    {
+     "synth": 1.006806124999997,
+     "pnr": 0.688002173000001,
+     "all": 0.0099792910000005,
+     "total": 1.7047875889999986,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       688,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 123.73,
+     "bitstream": 32220,
+     "seed": 2
+    },
+    {
+     "synth": 0.6481767569999946,
+     "pnr": 0.6568278149999998,
+     "all": 0.010143017000004306,
+     "total": 1.3151475889999986,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       688,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 132.94,
+     "bitstream": 32220,
+     "seed": 3
+    },
+    {
+     "synth": 1.2760028889999973,
+     "pnr": 0.6952085740000058,
+     "all": 0.010349316000002773,
+     "total": 1.9815607790000058,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       688,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 129.1,
+     "bitstream": 32220,
+     "seed": 4
+    },
+    {
+     "synth": 0.6278351139999998,
+     "pnr": 0.6871506069999995,
+     "all": 0.010527224999997031,
+     "total": 1.3255129459999964,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       688,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 119.99,
+     "bitstream": 32220,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 1.4184206759999967,
+     "pnr": 0.857469082999998,
+     "all": 0.22765368199999614,
+     "total": 2.503543440999991,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       682,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 136.11,
+     "bitstream": 32220,
+     "seed": 1
+    },
+    {
+     "synth": 0.6508904840000014,
+     "pnr": 0.6538080229999963,
+     "all": 0.019311217000002046,
+     "total": 1.3240097239999997,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       682,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 142.78,
+     "bitstream": 32220,
+     "seed": 2
+    },
+    {
+     "synth": 1.579446163,
+     "pnr": 1.2054765800000027,
+     "all": 0.23844535499999608,
+     "total": 3.023368097999999,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       682,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 126.92,
+     "bitstream": 32220,
+     "seed": 3
+    },
+    {
+     "synth": 0.6152698970000046,
+     "pnr": 0.6781883869999987,
+     "all": 0.009760282000002007,
+     "total": 1.3032185660000053,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       682,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 132.21,
+     "bitstream": 32220,
+     "seed": 4
+    },
+    {
+     "synth": 0.6668597950000006,
+     "pnr": 0.6603336280000036,
+     "all": 0.010877382000003877,
+     "total": 1.338070805000008,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       682,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 127.15,
+     "bitstream": 32220,
+     "seed": 5
+    }
+   ]
+  },
+  "up5k CRC=0": {
+   "clean": [
+    {
+     "synth": 0.6261980920000028,
+     "pnr": 0.7541063800000032,
+     "all": 0.012593432999999266,
+     "total": 1.3928979050000052,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       697,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 51.08,
+     "bitstream": 104090,
+     "seed": 1
+    },
+    {
+     "synth": 0.6329879659999875,
+     "pnr": 0.7953587180000028,
+     "all": 0.012609070999999972,
+     "total": 1.4409557549999903,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       697,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.23,
+     "bitstream": 104090,
+     "seed": 2
+    },
+    {
+     "synth": 0.6643773810000084,
+     "pnr": 0.7494715729999939,
+     "all": 0.012545047999992676,
+     "total": 1.426394001999995,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       697,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 51.09,
+     "bitstream": 104090,
+     "seed": 3
+    },
+    {
+     "synth": 0.6680405150000013,
+     "pnr": 0.7395361829999985,
+     "all": 0.012256113999995932,
+     "total": 1.4198328119999957,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       697,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 53.55,
+     "bitstream": 104090,
+     "seed": 4
+    },
+    {
+     "synth": 0.6456767239999976,
+     "pnr": 0.7227213269999879,
+     "all": 0.012429161999989446,
+     "total": 1.380827212999975,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       697,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.54,
+     "bitstream": 104090,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 0.6486998190000008,
+     "pnr": 0.7426332779999996,
+     "all": 0.012613587000004145,
+     "total": 1.4039466840000046,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       694,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 52.84,
+     "bitstream": 104090,
+     "seed": 1
+    },
+    {
+     "synth": 0.6560981089999984,
+     "pnr": 0.8084742829999954,
+     "all": 0.012938028999997186,
+     "total": 1.477510420999991,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       694,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 51.36,
+     "bitstream": 104090,
+     "seed": 2
+    },
+    {
+     "synth": 0.653958007,
+     "pnr": 0.7879986239999965,
+     "all": 0,
+     "total": 1.4419566309999965,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       694,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 49.97,
+     "bitstream": 0,
+     "seed": 3
+    },
+    {
+     "synth": 0.6396636940000064,
+     "pnr": 0.7004094039999984,
+     "all": 0.012267879999996012,
+     "total": 1.3523409780000009,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       694,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 51.36,
+     "bitstream": 104090,
+     "seed": 4
+    },
+    {
+     "synth": 0.7118604599999969,
+     "pnr": 0.7508198129999926,
+     "all": 0.012293111999994721,
+     "total": 1.4749733849999842,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       694,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 51.36,
+     "bitstream": 104090,
+     "seed": 5
+    }
+   ]
+  },
+  "ecp5 CRC=0": {
+   "clean": [
+    {
+     "synth": 0.8604744790000041,
+     "pnr": 1.5135915270000027,
+     "all": 0.1913309990000016,
+     "total": 2.5653970050000083,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       609,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       345,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       345,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       627,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 172.44,
+     "bitstream": 108950,
+     "seed": 1
+    },
+    {
+     "synth": 0.9786734980000062,
+     "pnr": 1.268139595000008,
+     "all": 0.19759267700000294,
+     "total": 2.4444057700000172,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       609,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       345,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       345,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       627,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 178.51,
+     "bitstream": 109202,
+     "seed": 2
+    },
+    {
+     "synth": 0.8855716759999979,
+     "pnr": 1.2360311799999977,
+     "all": 0.18817952399999172,
+     "total": 2.3097823799999873,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       609,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       345,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       345,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       627,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 185.77,
+     "bitstream": 109498,
+     "seed": 3
+    },
+    {
+     "synth": 0.8634569820000024,
+     "pnr": 1.3152272740000086,
+     "all": 0.18849860399998875,
+     "total": 2.3671828599999998,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       609,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       345,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       345,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       627,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 175.07,
+     "bitstream": 109031,
+     "seed": 4
+    },
+    {
+     "synth": 0.9018526409999907,
+     "pnr": 1.2429498849999874,
+     "all": 0.18939041200000872,
+     "total": 2.334192937999987,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       609,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       345,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       345,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       627,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 177.27,
+     "bitstream": 109385,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 1.228043103999994,
+     "pnr": 1.2850311790000006,
+     "all": 0.19458197699999857,
+     "total": 2.707656259999993,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       575,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       343,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       343,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       593,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 177.4,
+     "bitstream": 108399,
+     "seed": 1
+    },
+    {
+     "synth": 0.8766207620000017,
+     "pnr": 1.3129974409999932,
+     "all": 0.1987349110000025,
+     "total": 2.3883531139999974,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       575,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       343,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       343,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       593,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 178.32,
+     "bitstream": 108938,
+     "seed": 2
+    },
+    {
+     "synth": 0.8618160660000029,
+     "pnr": 1.0299669829999942,
+     "all": 0.1900234069999982,
+     "total": 2.0818064559999954,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       575,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       343,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       343,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       593,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 173.58,
+     "bitstream": 109216,
+     "seed": 3
+    },
+    {
+     "synth": 0.860792263999997,
+     "pnr": 1.2873373299999997,
+     "all": 0.18975565300000596,
+     "total": 2.3378852470000027,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       575,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       343,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       343,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       593,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 184.71,
+     "bitstream": 108509,
+     "seed": 4
+    },
+    {
+     "synth": 0.8346139430000079,
+     "pnr": 1.3112593489999966,
+     "all": 0.1926572060000069,
+     "total": 2.3385304980000114,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       575,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       343,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       343,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       593,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 182.28,
+     "bitstream": 108511,
+     "seed": 5
+    }
+   ]
+  },
+  "hx1k CRC=1": {
+   "clean": [
+    {
+     "synth": 0.6944956560000008,
+     "pnr": 0.8506341370000001,
+     "all": 0.01031993299999101,
+     "total": 1.555449725999992,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       790,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 110.69,
+     "bitstream": 32220,
+     "seed": 1
+    },
+    {
+     "synth": 0.7026540030000064,
+     "pnr": 0.8215109479999967,
+     "all": 0.010393692999997484,
+     "total": 1.5345586440000005,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       790,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 122.99,
+     "bitstream": 32220,
+     "seed": 2
+    },
+    {
+     "synth": 0.7086527680000074,
+     "pnr": 0.8522152759999955,
+     "all": 0.0109829029999986,
+     "total": 1.5718509470000015,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       790,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 115.43,
+     "bitstream": 32220,
+     "seed": 3
+    },
+    {
+     "synth": 0.7143547690000105,
+     "pnr": 0.8214349120000008,
+     "all": 0.010575839999987124,
+     "total": 1.5463655209999985,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       790,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 124.49,
+     "bitstream": 32220,
+     "seed": 4
+    },
+    {
+     "synth": 0.7024367749999954,
+     "pnr": 0.8764369860000158,
+     "all": 0.010936133999990716,
+     "total": 1.589809895000002,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       790,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 108.51,
+     "bitstream": 32220,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 0.7082654640000072,
+     "pnr": 0.7974541930000072,
+     "all": 0.009785047999997687,
+     "total": 1.515504705000012,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       785,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 118.4,
+     "bitstream": 32220,
+     "seed": 1
+    },
+    {
+     "synth": 0.7008846629999965,
+     "pnr": 0.7910064640000058,
+     "all": 0.009958838999992281,
+     "total": 1.5018499659999947,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       785,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 119.89,
+     "bitstream": 32220,
+     "seed": 2
+    },
+    {
+     "synth": 0.6954225489999999,
+     "pnr": 0.8250390449999969,
+     "all": 0.010798934999996845,
+     "total": 1.5312605289999937,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       785,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 120.8,
+     "bitstream": 32220,
+     "seed": 3
+    },
+    {
+     "synth": 0.688956552999997,
+     "pnr": 0.7385852799999952,
+     "all": 0.01030807699999059,
+     "total": 1.4378499099999829,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       785,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 118.6,
+     "bitstream": 32220,
+     "seed": 4
+    },
+    {
+     "synth": 0.7337476730000105,
+     "pnr": 0.7712630380000007,
+     "all": 0.010342631000014535,
+     "total": 1.5153533420000258,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       785,
+       1280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       16
+      ],
+      "SB_IO": [
+       14,
+       96
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ]
+     },
+     "fmax": 113.42,
+     "bitstream": 32220,
+     "seed": 5
+    }
+   ]
+  },
+  "up5k CRC=1": {
+   "clean": [
+    {
+     "synth": 0.7437516439999854,
+     "pnr": 1.0095322819999808,
+     "all": 0.012759006000010231,
+     "total": 1.7660429319999764,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       801,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.24,
+     "bitstream": 104090,
+     "seed": 1
+    },
+    {
+     "synth": 0.7884509280000032,
+     "pnr": 1.0016755519999947,
+     "all": 0.013079070000003412,
+     "total": 1.8032055500000013,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       801,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.24,
+     "bitstream": 104090,
+     "seed": 2
+    },
+    {
+     "synth": 0.7807462009999995,
+     "pnr": 0.9489544540000168,
+     "all": 0.013455386000003955,
+     "total": 1.7431560410000202,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       801,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.14,
+     "bitstream": 104090,
+     "seed": 3
+    },
+    {
+     "synth": 0.7654080499999907,
+     "pnr": 1.0248046760000022,
+     "all": 0,
+     "total": 1.790212725999993,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       801,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 47.64,
+     "bitstream": 0,
+     "seed": 4
+    },
+    {
+     "synth": 0.8138593840000112,
+     "pnr": 0.982051752000018,
+     "all": 0,
+     "total": 1.7959111360000293,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       801,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 47.4,
+     "bitstream": 0,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 0.7208802229999947,
+     "pnr": 1.0693542779999916,
+     "all": 0.013134543000006715,
+     "total": 1.803369043999993,
+     "good": true,
+     "use": {
+      "ICESTORM_LC": [
+       784,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 50.0,
+     "bitstream": 104090,
+     "seed": 1
+    },
+    {
+     "synth": 0.7653907979999985,
+     "pnr": 0.9784756110000217,
+     "all": 0,
+     "total": 1.7438664090000202,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       784,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 46.84,
+     "bitstream": 0,
+     "seed": 2
+    },
+    {
+     "synth": 0.74706036500001,
+     "pnr": 0.9859135269999797,
+     "all": 0,
+     "total": 1.7329738919999897,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       784,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 49.87,
+     "bitstream": 0,
+     "seed": 3
+    },
+    {
+     "synth": 0.7508995080000034,
+     "pnr": 1.0558267639999883,
+     "all": 0,
+     "total": 1.8067262719999917,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       784,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 43.42,
+     "bitstream": 0,
+     "seed": 4
+    },
+    {
+     "synth": 0.7920807990000185,
+     "pnr": 0.8579676109999923,
+     "all": 0,
+     "total": 1.6500484100000108,
+     "good": false,
+     "use": {
+      "ICESTORM_LC": [
+       784,
+       5280
+      ],
+      "ICESTORM_RAM": [
+       0,
+       30
+      ],
+      "SB_IO": [
+       14,
+       39
+      ],
+      "SB_GB": [
+       2,
+       8
+      ],
+      "ICESTORM_PLL": [
+       0,
+       1
+      ],
+      "SB_WARMBOOT": [
+       0,
+       1
+      ],
+      "ICESTORM_DSP": [
+       0,
+       8
+      ],
+      "ICESTORM_HFOSC": [
+       0,
+       1
+      ],
+      "ICESTORM_LFOSC": [
+       0,
+       1
+      ],
+      "SB_I2C": [
+       0,
+       2
+      ],
+      "SB_SPI": [
+       0,
+       2
+      ],
+      "IO_I3C": [
+       0,
+       2
+      ],
+      "SB_LEDDA_IP": [
+       0,
+       1
+      ],
+      "SB_RGBA_DRV": [
+       0,
+       1
+      ],
+      "ICESTORM_SPRAM": [
+       0,
+       4
+      ],
+      "SB_FILTER_50NS": [
+       0,
+       2
+      ]
+     },
+     "fmax": 48.9,
+     "bitstream": 0,
+     "seed": 5
+    }
+   ]
+  },
+  "ecp5 CRC=1": {
+   "clean": [
+    {
+     "synth": 1.0882790590000013,
+     "pnr": 1.609994764000021,
+     "all": 0.19577905599999212,
+     "total": 2.8940528790000144,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       628,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       387,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       387,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       646,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 164.61,
+     "bitstream": 109313,
+     "seed": 1
+    },
+    {
+     "synth": 1.0219009869999809,
+     "pnr": 1.4127222289999963,
+     "all": 0.19827147799998102,
+     "total": 2.6328946939999582,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       628,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       387,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       387,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       646,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 167.81,
+     "bitstream": 109800,
+     "seed": 2
+    },
+    {
+     "synth": 1.0244064510000044,
+     "pnr": 1.4571834310000042,
+     "all": 0.19200195499999495,
+     "total": 2.6735918370000036,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       628,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       387,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       387,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       646,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 173.76,
+     "bitstream": 109249,
+     "seed": 3
+    },
+    {
+     "synth": 1.0550641479999854,
+     "pnr": 1.3026781380000045,
+     "all": 0.19700466800000527,
+     "total": 2.554746953999995,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       628,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       387,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       387,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       646,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 161.08,
+     "bitstream": 109555,
+     "seed": 4
+    },
+    {
+     "synth": 1.027751335000005,
+     "pnr": 1.2971899570000005,
+     "all": 0.20164454399997567,
+     "total": 2.526585835999981,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       628,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       387,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       387,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       646,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 166.83,
+     "bitstream": 109939,
+     "seed": 5
+    }
+   ],
+   "change": [
+    {
+     "synth": 1.0155354690000138,
+     "pnr": 1.5135501120000185,
+     "all": 0.1923137459999964,
+     "total": 2.7213993270000287,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       643,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       385,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       385,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       657,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 184.06,
+     "bitstream": 109449,
+     "seed": 1
+    },
+    {
+     "synth": 0.9816569310000034,
+     "pnr": 1.4251888999999949,
+     "all": 0.1930498929999942,
+     "total": 2.5998957239999925,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       643,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       385,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       385,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       657,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 181.09,
+     "bitstream": 109878,
+     "seed": 2
+    },
+    {
+     "synth": 1.008738300999994,
+     "pnr": 1.6819021020000093,
+     "all": 0.19320132999999373,
+     "total": 2.883841732999997,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       643,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       385,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       385,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       657,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 175.25,
+     "bitstream": 109520,
+     "seed": 3
+    },
+    {
+     "synth": 1.0174829759999966,
+     "pnr": 1.3274486180000054,
+     "all": 0.20329706900000133,
+     "total": 2.5482286630000033,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       643,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       385,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       385,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       657,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 182.58,
+     "bitstream": 109874,
+     "seed": 4
+    },
+    {
+     "synth": 1.001021847000004,
+     "pnr": 1.4451973639999949,
+     "all": 0.19733248599999342,
+     "total": 2.6435516969999924,
+     "good": true,
+     "use": {
+      "LUT4s": [
+       643,
+       24288
+      ],
+      "LUTs": [
+       0,
+       6072
+      ],
+      "DFFs": [
+       385,
+       24288
+      ],
+      "TRELLIS_IO": [
+       14,
+       197
+      ],
+      "DCCA": [
+       1,
+       56
+      ],
+      "DP16KD": [
+       0,
+       56
+      ],
+      "MULT18X18D": [
+       0,
+       28
+      ],
+      "ALU54B": [
+       0,
+       14
+      ],
+      "EHXPLLL": [
+       0,
+       2
+      ],
+      "EXTREFB": [
+       0,
+       1
+      ],
+      "PCSCLKDIV": [
+       0,
+       2
+      ],
+      "IOLOGIC": [
+       0,
+       128
+      ],
+      "SIOLOGIC": [
+       0,
+       69
+      ],
+      "GSR": [
+       0,
+       1
+      ],
+      "JTAGG": [
+       0,
+       1
+      ],
+      "OSCG": [
+       0,
+       1
+      ],
+      "SEDGA": [
+       0,
+       1
+      ],
+      "DTR": [
+       0,
+       1
+      ],
+      "USRMCLK": [
+       0,
+       1
+      ],
+      "CLKDIVF": [
+       0,
+       4
+      ],
+      "ECLKSYNCB": [
+       0,
+       10
+      ],
+      "DLLDELD": [
+       0,
+       8
+      ],
+      "DDRDLL": [
+       0,
+       4
+      ],
+      "DQSBUFM": [
+       0,
+       8
+      ],
+      "TRELLIS_ECLKBUF": [
+       0,
+       8
+      ],
+      "ECLKBRIDGECS": [
+       0,
+       2
+      ],
+      "DCSC": [
+       0,
+       2
+      ],
+      "GND": [
+       1,
+       1
+      ],
+      "TRELLIS_FF": [
+       385,
+       24288
+      ],
+      "VCC": [
+       1,
+       1
+      ],
+      "TRELLIS_COMB": [
+       657,
+       24288
+      ],
+      "TRELLIS_RAMW": [
+       0,
+       3036
+      ]
+     },
+     "fmax": 174.55,
+     "bitstream": 109539,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "petri": {
+  "four before": {
+   "assemble": [
+    0.05013440299998706,
+    0.03153002099998048,
+    0.03060406000000171,
+    0.02972933300000591,
+    0.03132474299999899
+   ],
+   "pncheck": [
+    14.548140748999998,
+    14.446893807999999,
+    14.118868926999994,
+    14.284848712000013,
+    14.836528618000017
+   ]
+  },
+  "four change": {
+   "assemble": [
+    0.036589453000033245,
+    0.0338601379999659,
+    0.03406947299998819,
+    0.035042385999986436,
+    0.03401939799999809
+   ],
+   "pncheck": [
+    14.290833252000027,
+    14.37816705900002,
+    14.231120017999956,
+    14.597503924999955,
+    14.526129290000029
+   ]
+  },
+  "uart_tx change": {
+   "assemble": [
+    0.030744190000007166,
+    0.03006208400000787,
+    0.030872633000001315,
+    0.029852548000008028,
+    0.029609643999947366
+   ],
+   "pncheck": [
+    0.04103017400001363,
+    0.04298718800004053,
+    0.04287717099998645,
+    0.041046639999990475,
+    0.042115445999968415
+   ]
+  }
+ },
+ "simulation": [
+  1.897447580000005,
+  1.897571207999988,
+  1.8723808900000165,
+  1.892835524999981,
+  1.9062817669999959
+ ]
+}

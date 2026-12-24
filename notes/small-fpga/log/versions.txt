@@ -1,0 +1,8 @@
+model name	: AMD EPYC 9V45 96-Core Processor
+2
+Yosys 0.72+113 (git sha1 9e486d9dc, Release, Clang /usr/bin/clang++ 21.1.8)
+"nextpnr-ice40" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de)
+Python 3.12.16
+2.2G	/home/runner/work/_temp/oss-cad-suite
+140K	sw/petri

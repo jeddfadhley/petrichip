@@ -1,0 +1,12 @@
+ok  RTL CRC=0 B=434: PASS (wanted PASS)  60 UART out, 60 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ok  RTL CRC=0 B=217: PASS (wanted PASS)  60 UART out, 60 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1150 clocks: 0 wrong
+ok  RTL CRC=1 B=434: PASS (wanted PASS)  62 UART out, 62 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ok  RTL CRC=1 B=217: PASS (wanted PASS)  62 UART out, 62 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1150 clocks: 0 wrong
+ok  RTL CRC=1, constants for a 25 MHz clock, 120 bytes: PASS (wanted PASS)  122 UART out, 122 in, 120 SPI each way, 120 I2C in 21 transactions, all four busy on at least 1415 clocks: 0 wrong
+ok  control: bit time 1/16 too long: FAIL (wanted FAIL)  timeout: FAIL
+ok  control: CRC with another polynomial: FAIL (wanted FAIL)  62 UART out, 62 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 3 wrong
+ok  iCE40 netlist CRC=0: PASS (wanted PASS)  60 UART out, 60 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ok  ECP5 netlist CRC=0: PASS (wanted PASS)  60 UART out, 60 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ok  iCE40 netlist CRC=1: PASS (wanted PASS)  62 UART out, 62 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ok  ECP5 netlist CRC=1: PASS (wanted PASS)  62 UART out, 62 in, 60 SPI each way, 60 I2C in 11 transactions, all four busy on at least 1798 clocks: 0 wrong
+ALL AS EXPECTED
