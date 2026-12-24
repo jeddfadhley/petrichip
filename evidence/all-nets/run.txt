@@ -1,0 +1,198 @@
+24 .pn files in nets/ and nets/demos/. Left out: uart_spi_bridge4 (needs a larger core); gpib_bus (no pins, for the checker only); token_ring_system (no pins, for the checker only); i2c_referee_36 (a smaller i2c_referee; it runs beside it and is not counted).
+20 nets: uart_tx, uart_rx, spi_ctrl, spi_dev, i2c_ctrl, i2c_timeout, ws2812, onewire_reset, two_senders, bridge_uart_spi, modbus_rx, four, drums, fair_senders, gpib_talker, i2c_ctrl_rw, i2c_referee, railway, token_ring, uart_spi_bridge2
+Chip: src/tt_um_petrichip.v and src/petrichip_core.v. Compared on every clock: uo_out[6:0], uio_out, uio_oe.
+
+uart_tx           same on  11,347 clocks, loads  1, rows  4/ 4  12 bytes back to back
+    bit  1 of word 8 of row  1 cleared: clock 946: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    bit  4 of word 8 of row  1 cleared: clock 932: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    bit  7 of word 6 of row  1 cleared: clock 948: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a wait lasts one clock longer: clock 588: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+uart_rx           same on  23,156 clocks, loads  1, rows  8/ 8  30 frames with glitches, bad stop bits and 2% rate error
+    bit  1 of word 0 of row  0 cleared: clock 748: register 0x0c reads [0], model [3]
+    bit  1 of word 5 of row 25 cleared: clock 748: register 0x0c reads [0], model [3]
+    bit  3 of word 5 of row  0 cleared: NOT NOTICED
+    no rows in the chip: clock 748: register 0x0c reads [0], model [3]
+    no rows in the model: clock 748: register 0x0c reads [3], model [0]
+    model where a wait lasts one clock longer: clock 748: register 0x0c reads [3], model [4]
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: clock 6668: register 0x0c reads [0], model [3]
+spi_ctrl          same on  15,551 clocks, loads  1, rows  7/ 7  5 transfers of 1 to 8 bytes, device replies
+    bit 15 of word 5 of row  2 cleared: NOT NOTICED
+    bit  2 of word 0 of row  0 cleared: clock 439: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 04 00 00
+    bit  4 of word 2 of row  2 cleared: clock 891: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 08 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 10 00 00, model 00 00 00
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 10 00 00
+    model where a wait lasts one clock longer: clock 439: pads uo_out[6:0], uio_out, uio_oe = 04 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+spi_dev           same on  63,308 clocks, loads  6, rows 10/10  26 transfers, each way to end one, with and without replies
+    bit  4 of word 5 of row 30 cleared: clock 483: pads uo_out[6:0], uio_out, uio_oe = 00 04 04, model 00 00 04
+    bit  1 of word 6 of row 25 cleared: clock 2667: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 04 04
+    bit  1 of word 5 of row 28 cleared: clock 459: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 04
+    no rows in the chip: clock 267: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 04
+    no rows in the model: clock 267: pads uo_out[6:0], uio_out, uio_oe = 00 00 04, model 00 00 00
+    model where a wait lasts one clock longer: no difference
+    model where a row that lost a conflict fires too: clock 7996: register 0x01 reads [0, 0, 1, 0], model [0, 2, 1, 0]
+    model where `fall` needs only a low level: no difference
+i2c_ctrl          same on  12,030 clocks, loads  1, rows 16/16  6 writes, clock stretching, refused bytes
+    bit  1 of word 8 of row  4 cleared: clock 715: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 03
+    bit  0 of word 8 of row 10 cleared: clock 1085: pads uo_out[6:0], uio_out, uio_oe = 00 00 02, model 00 00 03
+    bit  0 of word 8 of row  1 cleared: clock 431: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 03
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 02
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 02, model 00 00 00
+    model where a wait lasts one clock longer: clock 424: pads uo_out[6:0], uio_out, uio_oe = 00 00 03, model 00 00 02
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+i2c_timeout       same on  46,338 clocks, loads  5, rows 21/21  SCL stuck in three places, SDA stuck, NACK then stuck
+    bit  0 of word 2 of row 12 cleared: clock 5520: register 0x01 reads [0, 0, 0, 0], model [0, 0, 1, 0]
+    bit  2 of word 8 of row  3 cleared: clock 454: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 00
+    bit  7 of word 6 of row  5 cleared: clock 4046: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 02
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 02, model 00 00 00
+    model where a wait lasts one clock longer: clock 424: pads uo_out[6:0], uio_out, uio_oe = 00 00 03, model 00 00 02
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+ws2812            same on  17,498 clocks, loads  1, rows 10/10  2 LED frames
+    bit  0 of word 6 of row 25 cleared: clock 913: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    bit  1 of word 0 of row 27 cleared: clock 914: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  7 of word 6 of row 25 cleared: clock 409: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the chip: clock 409: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the model: clock 409: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a wait lasts one clock longer: clock 429: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+onewire_reset     same on 103,904 clocks, loads  2, rows  6/ 6  one reset with an answer, one without
+    bit  5 of word 8 of row  0 cleared: clock 24172: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 08
+    bit  0 of word 8 of row  2 cleared: NOT NOTICED
+    bit  0 of word 8 of row  1 cleared: NOT NOTICED
+    no rows in the chip: clock 204: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 08
+    no rows in the model: clock 204: pads uo_out[6:0], uio_out, uio_oe = 00 00 08, model 00 00 00
+    model where a wait lasts one clock longer: clock 24204: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 08
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+two_senders       same on  38,584 clocks, loads  2, rows  8/ 8  two queues, full together, then random
+    bit  1 of word 8 of row  3 cleared: clock 6898: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    bit  7 of word 6 of row  1 cleared: clock 3308: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  5 of word 0 of row  3 cleared: clock 6908: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a wait lasts one clock longer: clock 608: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: clock 1608: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where `fall` needs only a low level: no difference
+bridge_uart_spi   same on  22,968 clocks, loads  2, rows 15/15  UART with glitches and bad stop bits; SPI device
+    bit  1 of word 5 of row 28 cleared: clock 7347: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 10 00 00
+    bit  6 of word 6 of row 32 cleared: clock 759: pads uo_out[6:0], uio_out, uio_oe = 00 10 10, model 10 00 00
+    bit  9 of word 7 of row 26 cleared: clock 661: pads uo_out[6:0], uio_out, uio_oe = 10 00 00, model 00 00 00
+    no rows in the chip: clock 544: register 0x03 reads [33, 0], model [34, 0]
+    no rows in the model: clock 544: register 0x03 reads [34, 0], model [33, 0]
+    model where a wait lasts one clock longer: clock 661: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 10 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+modbus_rx         same on  32,204 clocks, loads  2, rows 14/14  6 frames, glitches, bad stop bits
+    bit  8 of word 8 of row  5 cleared: clock 1602: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    bit  6 of word 6 of row  5 cleared: clock 1858: pads uo_out[6:0], uio_out, uio_oe = 00 01 01, model 01 00 00
+    bit  1 of word 8 of row  3 cleared: clock 1856: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    no rows in the chip: clock 544: register 0x03 reads [1, 0], model [2, 0]
+    no rows in the model: clock 544: register 0x03 reads [2, 0], model [1, 0]
+    model where a wait lasts one clock longer: clock 1858: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+four              same on  27,539 clocks, loads  1, rows 35/35  all four protocols at once, with errors
+    bit  3 of word 1 of row 16 cleared: clock 8408: pads uo_out[6:0], uio_out, uio_oe = 04 00 00, model 04 00 01
+    bit  6 of word 3 of row 18 cleared: clock 8488: pads uo_out[6:0], uio_out, uio_oe = 00 00 03, model 00 00 02
+    bit  2 of word 5 of row 15 cleared: clock 1944: pads uo_out[6:0], uio_out, uio_oe = 04 00 01, model 04 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 11 00 00, model 11 00 02
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 11 00 02, model 11 00 00
+    model where a wait lasts one clock longer: clock 488: pads uo_out[6:0], uio_out, uio_oe = 11 00 03, model 11 00 02
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: clock 18406: register 0x17 reads [110], model [218]
+drums             same on  17,072 clocks, loads  2, rows 14/14  none needed: 5 bars at L = 600, 5 at 1200
+    bit  3 of word 0 of row  2 cleared: clock 805: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 07 00 00
+    bit  9 of word 0 of row 28 cleared: clock 205: pads uo_out[6:0], uio_out, uio_oe = 03 00 00, model 07 00 00
+    bit  5 of word 8 of row  7 cleared: clock 293: pads uo_out[6:0], uio_out, uio_oe = 04 00 00, model 00 00 00
+    no rows in the chip: clock 205: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 07 00 00
+    no rows in the model: clock 205: pads uo_out[6:0], uio_out, uio_oe = 07 00 00, model 00 00 00
+    model where a wait lasts one clock longer: clock 215: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 07 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+fair_senders      same on  27,054 clocks, loads  2, rows 10/10  two queues, full together, then random
+    bit 12 of word 5 of row  3 cleared: clock 1128: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  6 of word 6 of row  1 cleared: clock 840: pads uo_out[6:0], uio_out, uio_oe = 01 01 01, model 01 00 00
+    bit  1 of word 8 of row  2 cleared: clock 886: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the chip: clock 408: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    no rows in the model: clock 408: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a wait lasts one clock longer: clock 504: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: clock 936: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where `fall` needs only a low level: no difference
+gpib_talker       same on  21,740 clocks, loads  1, rows 11/11  40 bytes to 3 listeners of different speed
+    bit  4 of word 6 of row 32 cleared: clock 416: pads uo_out[6:0], uio_out, uio_oe = 01 00 26, model 01 00 86
+    bit  9 of word 6 of row 28 cleared: clock 412: pads uo_out[6:0], uio_out, uio_oe = 01 00 0e, model 01 00 06
+    bit 14 of word 4 of row  0 cleared: clock 436: pads uo_out[6:0], uio_out, uio_oe = 01 00 86, model 00 00 86
+    no rows in the chip: clock 410: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 01 00 02
+    no rows in the model: clock 410: pads uo_out[6:0], uio_out, uio_oe = 01 00 02, model 01 00 00
+    model where a wait lasts one clock longer: clock 436: pads uo_out[6:0], uio_out, uio_oe = 00 00 86, model 01 00 86
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+i2c_ctrl_rw       same on  92,631 clocks, loads  2, rows 36/36  9 transfers: reads, writes, stretching, repeated START, NACK
+    bit  8 of word 6 of row  7 cleared: clock 2380: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 01
+    bit  8 of word 6 of row 12 cleared: clock 7143: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 03
+    bit  0 of word 6 of row  2 cleared: clock 2258: pads uo_out[6:0], uio_out, uio_oe = 00 00 03, model 00 00 01
+    no rows in the chip: clock 409: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 02
+    no rows in the model: clock 409: pads uo_out[6:0], uio_out, uio_oe = 00 00 02, model 00 00 00
+    model where a wait lasts one clock longer: clock 489: pads uo_out[6:0], uio_out, uio_oe = 00 00 03, model 00 00 02
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+i2c_referee       same on  23,592 clocks, loads  1, rows 38/38  23 stretches of legal and faulty I2C traffic
+i2c_referee_36    same on  23,592 clocks, loads  1, rows 36/36  23 stretches of legal and faulty I2C traffic
+    bit  2 of word 5 of row 32 cleared: clock 544: register 0x03 reads [1, 12], model [520, 12]
+    bit 12 of word 0 of row 14 cleared: clock 1918: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  6 of word 2 of row 39 cleared: clock 559: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    no rows in the chip: clock 544: register 0x03 reads [1, 12], model [520, 12]
+    no rows in the model: clock 544: register 0x03 reads [520, 12], model [1, 12]
+    model where a wait lasts one clock longer: clock 559: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: clock 449: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+railway           same on  24,080 clocks, loads  1, rows 14/14  two trains and random buttons
+    bit 13 of word 0 of row 32 cleared: clock 1318: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 04 00 00
+    bit  6 of word 6 of row 27 cleared: clock 209: pads uo_out[6:0], uio_out, uio_oe = 00 04 04, model 04 00 00
+    bit  5 of word 6 of row  1 cleared: clock 640: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 11 00 00
+    no rows in the chip: clock 209: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 04 00 00
+    no rows in the model: clock 209: pads uo_out[6:0], uio_out, uio_oe = 04 00 00, model 00 00 00
+    model where a wait lasts one clock longer: clock 640: pads uo_out[6:0], uio_out, uio_oe = 11 00 00, model 01 00 00
+    model where a row that lost a conflict fires too: clock 3462: pads uo_out[6:0], uio_out, uio_oe = 03 00 00, model 07 00 00
+    model where `fall` needs only a low level: no difference
+token_ring        same on 153,584 clocks, loads 15, rows  8/ 8  three chips in a ring, 5 runs
+    bit  2 of word 0 of row 26 cleared: clock 1276: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  2 of word 6 of row 26 cleared: clock 1276: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  1 of word 8 of row  0 cleared: clock 773: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 00
+    no rows in the chip: clock 1068: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 01
+    no rows in the model: clock 1068: pads uo_out[6:0], uio_out, uio_oe = 00 00 01, model 00 00 00
+    model where a wait lasts one clock longer: clock 1164: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 00 00 01
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: no difference
+uart_spi_bridge2  same on  37,059 clocks, loads  3, rows 28/28  UART that obeys CTS_N; glitches and bad stop bits
+    bit  2 of word 8 of row  0 cleared: clock 377: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    bit  0 of word 1 of row  8 cleared: clock 554: pads uo_out[6:0], uio_out, uio_oe = 04 00 00, model 06 00 00
+    bit  1 of word 8 of row  6 cleared: clock 788: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 03 00 00
+    no rows in the chip: clock 381: pads uo_out[6:0], uio_out, uio_oe = 01 00 00, model 00 00 00
+    no rows in the model: clock 381: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a wait lasts one clock longer: clock 381: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 01 00 00
+    model where a row that lost a conflict fires too: no difference
+    model where `fall` needs only a low level: clock 8548: pads uo_out[6:0], uio_out, uio_oe = 00 00 00, model 09 00 00
+
+20 of 20 nets the same as the model, 811,239 clocks compared
+One bit cleared in a loaded row: 56 of 60 noticed
+Rows in one side only: 40 of 40 noticed
+Model where a wait lasts one clock longer: noticed by 19 of 20 nets; not by spi_dev
+Model where a row that lost a conflict fires too: noticed by 4 of 20 nets; not by uart_tx, uart_rx, spi_ctrl, i2c_ctrl, i2c_timeout, ws2812, onewire_reset, bridge_uart_spi, modbus_rx, four, drums, gpib_talker, i2c_ctrl_rw, i2c_referee, token_ring, uart_spi_bridge2
+Model where `fall` needs only a low level: noticed by 4 of 20 nets; not by uart_tx, spi_ctrl, spi_dev, i2c_ctrl, i2c_timeout, ws2812, onewire_reset, two_senders, bridge_uart_spi, modbus_rx, drums, fair_senders, gpib_talker, i2c_ctrl_rw, railway, token_ring
+Ring, start frames that end with chip select high: 3 chips held a token at once, 2 drove the line at once
+Ring, one status read while the ring runs: 2 chips held a token at once, 2 drove the line at once
+NOT NOTICED uart_rx: bit (5, 3)
+NOT NOTICED spi_ctrl: bit (23, 15)
+NOT NOTICED onewire_reset: bit (26, 0)
+NOT NOTICED onewire_reset: bit (17, 0)
