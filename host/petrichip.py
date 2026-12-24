@@ -16,7 +16,7 @@ optional: reset(), which pulses rst_n, and ticks_ms().
 """
 import time
 
-# Register addresses of the shipped chip (manual, section 9.5)
+# Register addresses of the shipped chip (SPEC.md 1.4)
 CTRL, STATUS, MARK, TOKEN_SET, TOKEN_CLR = 0x01, 0x02, 0x03, 0x05, 0x07
 PIN_OUT, COUNTER, CHAN = 0x09, 0x0C, 0x14
 ROW_SEL, ROW_DATA, FAULT_INFO, SIZES = 0x20, 0x21, 0x25, 0x79

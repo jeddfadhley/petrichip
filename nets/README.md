@@ -34,10 +34,10 @@ counters, but **4 channels** (SPEC has 2). Tested on SPEC + 4 channels and
 on the `BIG` preset. The finished chip (`feat-safe`) has
 4 channels, and the net fits it.
 
-Differences from SPEC section 2: UART RX is 5/8 (spec 4/6): the stop check
+UART RX has 5 places and 8 rows: the stop check
 needs its own place, since a timed row with an "RX high" guard would need
 the line high for the whole wait, and a non-halting FRAME_ERR takes two
-rows. I2C is 13/16 (spec 13/15): an added `ERR -> ERR do load` row drains
+rows. I2C has 13 places and 16 rows: the `ERR -> ERR do load` row drains
 the FIFO after a NACK so the next transaction starts clean.
 
 ## pncheck (all SPEC preset, complete search)

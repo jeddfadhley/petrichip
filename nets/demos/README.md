@@ -2,7 +2,7 @@
 
 Nets that show what a Petri-net protocol chip is good at: handshakes with
 many parties, exclusion and fairness, watching a bus, backpressure, several
-chips cooperating, and safety you can prove. Format: `sw/petri/netfmt.md`.
+chips cooperating, and safety you can check. Format: `sw/petri/netfmt.md`.
 Tests: `sw/tests/test_demos_*.py` (each net on the cycle-exact model against
 reference peers written in the test, random data, exact clock checks, plus
 pncheck). Run with `cd sw && python3 -m pytest tests/test_demos_*.py`.
@@ -15,9 +15,12 @@ Two kinds of net appear:
   pncheck can prove a property that spans several devices. A test checks
   that the chip net's pin guards match the system net's joins.
 
-pncheck PASS on a safety property (1-safety, PINCLASH, mutex) holds for
-every pin input sequence, timing and priority (SPEC section 3); deadlock
-and home-state are about the abstraction.
+pncheck searches every state of its abstraction, for any pin inputs, timing and
+priority (SPEC section 3). A safety property is 1-safety, PINCLASH or mutex.
+Deadlock and home-state are about the abstraction only. This version has known
+false PASSes: a place named twice in a set on a `mutex` line, a counter named
+`C0` to `C7`, and text hidden after an unusual line break. The nets in this
+folder have none of the three.
 
 ## Sizes
 
@@ -67,6 +70,9 @@ NRFD in 9, NDAC in 10. Per byte: unroll the 8 bits onto DIO (8 immediate
 rows, one shift each), then **one** row asserts DAV, guarded `NRFD high,
 NDAC low after S-1` (S-clock settle time, and no DAV when no listener is
 present). DAV is released when NDAC goes high.
+
+The net puts each byte's bits on the wires as they are. GPIB data lines are
+active low, so the host must invert every byte before it writes it.
 
 Test: three reference listeners (fast 0-2, medium 3-25, slow 40-160
 clocks per step, random per byte), NRFD/NDAC wired-OR. 40 random bytes, 3
@@ -134,8 +140,9 @@ design: `ERR` waits for the host.
 10, MOSI 11, CS_N 8 (mode 0, LSB first, one byte per CS_N frame); CTS_N 9
 (low = clear to send).
 
-The chip has no path from an RX FIFO to a TX FIFO, so the buffer is the
-channels' shift registers: a ring of K one-byte slots. The UART receiver
+These nets do not use the chip's channel bridge (SPEC 1.5), which came later
+and which `nets/bridge_uart_spi.pn` shows. Their buffer is the channels' shift
+registers: a ring of K one-byte slots. The UART receiver
 shifts a byte straight into slot k; the SPI sender shifts it out of the
 same register. Each slot holds one token, `FREE_k` or `FULL_k`; the
 receiver's and the sender's position tokens walk the ring in the same

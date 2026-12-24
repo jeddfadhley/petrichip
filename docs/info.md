@@ -6,7 +6,7 @@ This file is used to generate your project datasheet.
 
 PetriChip runs pin protocols as timed Petri nets. A net has places, which hold one token or none, and rows, which move tokens between places. You load the net over SPI, so the protocol can change after the chip is made.
 
-A row fires when all its input places hold tokens and its conditions are true. A condition can be a pin level or edge, a counter compared with zero, a data bit, another place, or a wait of up to 65,535 clocks. A firing row can change two pins, change one counter and act once on a data channel (load a byte, shift a bit or store a byte).
+A row fires when all its input places hold tokens and its conditions are true. A condition can be a pin level or edge, a counter compared with zero, a data bit, another place, or a wait of up to 65,536 clocks. A firing row can change two pins, change one counter and act once on a data channel (load a byte, shift a bit or store a byte).
 
 The chip checks every row on every clock. It has no program counter, and separate nets run side by side. When two ready rows want the same token, the lower-numbered row takes it.
 
@@ -26,9 +26,13 @@ Protocol pins map to the Tiny Tapeout pins like this:
 | 8 to 14 | `uo[0]` to `uo[6]`, always driven | `ui[0]` to `ui[6]` |
 | 15 | none | `ui[7]` |
 
+The 16 pin numbers reach 23 pads, because pins 8 to 14 each have an output pad and an input pad.
+
 `ui[4]`, `ui[5]` and `ui[6]` also carry the host SPI. A net that reads protocol pins 12 to 14 sees the host's traffic.
 
-`sw/petri/asm.py` turns a `.pn` text file into register writes. `sw/petri/pncheck.py` searches the states a net can reach before you load it. It reports a place that could get two tokens and rows that could act on one pin, counter or channel together. It does not check timing. `sw/petri/netfmt.md` describes the text format, and `nets/` has examples for UART, SPI, I2C, WS2812 and 1-Wire reset.
+`sw/petri/asm.py` turns a `.pn` text file into register writes. `sw/petri/pncheck.py` searches the states a net can reach before you load it. It reports a place that could get two tokens and rows that could act on one pin, counter or channel together. It does not check timing. In this version `pncheck` can wrongly pass three kinds of net. One names a place twice in a set on a `mutex` line. One names a counter `C0` to `C7`. One hides text after an unusual line break, such as a form feed. Avoid all three.
+
+`sw/petri/netfmt.md` describes the text format, and `nets/` has examples for UART, SPI, I2C, WS2812 and 1-Wire reset.
 
 The design is written in Hardcaml. It has been tested in simulation, with formal proofs of parts of it and gate-level tests of the finished layout. The layout meets 50 MHz at the slow corner (1.08 V, 125 °C) with 0.194 ns to spare. No chip has been made.
 
@@ -102,7 +106,7 @@ for byte in b"Hi":
 
 It should print `0x5043`, `H stop bit 1` and `i stop bit 1`. If the ID is wrong, check the clock, the reset and the four SPI wires first.
 
-The host SPI is mode 0, most significant bit first. Read `MISO` before `SCK` rises or right on the edge. The last bit of each word lasts only 3 to 4 chip clocks (60 to 80 ns) after it. A transfer is one command byte (bit 7 set for a read, then a 7-bit address) followed by 16-bit words. `SCK` can run at up to one eighth of the chip clock, which is 6.25 MHz at 50 MHz. Keep `ui[7]` steady from the start of reset until 5 clocks after it ends. High makes `uo[0]` to `uo[6]` start high, and low makes them start low.
+The host SPI is mode 0, most significant bit first. Read `MISO` before `SCK` rises or right on the edge. The last bit of each word lasts only 3 to 4 chip clocks (60 to 80 ns) after it. A transfer is one command byte (bit 7 set for a read, then a 7-bit address) followed by 16-bit words. In simulation `SCK` runs at up to 1/8 of the chip clock: 6.25 MHz at 50 MHz. Keep `ui[7]` steady from the start of reset until 5 clocks after it ends. High makes `uo[0]` to `uo[6]` start high, and low makes them start low.
 
 This script has only been run in simulation, where stand-ins for the MicroPython pin, SPI and time calls drove the chip's Verilog. It has not been run on a Pico.
 

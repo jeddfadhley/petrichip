@@ -1,6 +1,20 @@
 # PetriChip
 
-PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles at 50 MHz. [docs/info.md](docs/info.md) explains how it works and how to test it. [SPEC.md](SPEC.md) has the full rules and registers.
+PetriChip is a protocol chip that you program with a timed Petri net, loaded over SPI. It targets Tiny Tapeout on IHP SG13CMOS5L, using 8x4 tiles at 50 MHz.
+
+When two senders share a wire, a net gives the wire one token, and only the sender holding it may drive. `nets/` has UART, SPI, I2C, WS2812, GPIB and Modbus, and a checker looks for clashes before you load a net.
+
+This is the core of a UART sender, from [nets/uart_tx.pn](nets/uart_tx.pn). Each row moves a token from one place to another.
+
+```
+place IDLE* DATA STOP
+IDLE -> DATA  do load D0, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data D0, shift D0, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE  after B-2
+```
+
+[docs/info.md](docs/info.md) explains how it works and how to test it. [SPEC.md](SPEC.md) has the full rules and registers.
 
 All results so far come from simulation, formal proof and layout. No chip has been made.
 
@@ -39,6 +53,7 @@ git diff --exit-code src/        # no output: the file matches
 | `hw/` | Hardcaml source |
 | `sw/petri/` | assembler, model and net checker; `netfmt.md` describes the net format |
 | `nets/` | example nets; `nets/README.md` lists what each one does and its tests |
+| `nets/demos/` | larger nets, such as GPIB, an I2C bus monitor and a railway junction; `nets/demos/README.md` explains each |
 | `web/` | net viewer: open `web/index.html` in a browser |
 | `test/`, `sw/tests/`, `hw/test/` | tests |
 | `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
