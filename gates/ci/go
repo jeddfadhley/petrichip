@@ -1,0 +1,3 @@
+#!/bin/bash
+# Part 3: the layout's netlist with its SDF. Run setup.sh first.
+W=$PWD/../w; time gates/run_timing.sh $W/cvc64 $W/sg13cmos5l_stdcell.v $W/sg13cmos5l_udp.v $W/final $W/work $PWD/out; cat out/*.log; ls -la $W/work

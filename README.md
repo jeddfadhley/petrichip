@@ -43,4 +43,5 @@ git diff --exit-code src/        # no output: the file matches
 | `test/`, `sw/tests/`, `hw/test/` | tests |
 | `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
 | `notes/TIMING.md` | layout results |
+| `gates/`, `notes/GATES.md` | tests on the layout's netlist, and how to repeat them |
 | `blind/` | rules of a blind programming test, fixed before it began |

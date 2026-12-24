@@ -1,0 +1,33 @@
+The simulator on one flop and one latch (check_cells.v)
+HOLD: 6 numbers, 4 of them zero or negative
+REMOVAL: 1 numbers, 0 of them zero or negative
+A: D arrives 0.4 ns before CLK (setup 0.3): no message, Q goes high 0.5 ns after CLK
+  +0.4 q=0 (want 0)
+  +0.6 q=1 (want 1)
+B: D arrives 0.2 ns before CLK: a setup message and Q unknown
+**timed.v(774) WARN** now 60800 ps [566] timing violation in check_cells.u.f (diff. 200 ps)
+ $setup((negedge D):60600 ps, (posedge CLK):60800 ps, 300 ps);
+  q=x (want x)
+C: D moves 0.05 ns before CLK, inside setup: a setup message
+**timed.v(772) WARN** now 107650 ps [566] timing violation in check_cells.u.f (diff. 50 ps)
+ $setup((posedge D):107600 ps, (posedge CLK):107650 ps, 300 ps);
+  q=x
+D: latch D moves 0.2 ns before GATE falls: a setup message, latch unknown
+**timed.v(883) WARN** now 159850 ps [566] timing violation in check_cells.u.h (diff. 200 ps)
+ $setup((negedge D):159650 ps, (negedge GATE):159850 ps, 300 ps);
+  l=0 (want x)
+E: latch D moves 0.05 ns after GATE falls (hold -0.1, run as +0.1): a hold message, stricter than the library
+**timed.v(882) WARN** now 211900 ps [566] timing violation in check_cells.u.h (diff. 50 ps)
+ $hold((negedge GATE):211850 ps, (posedge D):211900 ps, 100 ps);
+  l=0
+F: flop k's D moves 0.1 ns after CLK (hold +0.2): a hold message on u.k only
+**timed.v(775) WARN** now 222000 ps [566] timing violation in check_cells.u.k (diff. 100 ps)
+ $hold((posedge CLK):221900 ps, (negedge D):222000 ps, 200 ps);
+  q2=1 (want x)
+G: reset of u.f released 0.1 ns before CLK (recovery 0.3): a recovery message
+   (CVC runs $removal in the same direction, so with a positive number it speaks up here too)
+**timed.v(776) WARN** now 254100 ps [566] timing violation in check_cells.u.f (diff. 100 ps)
+ $recovery((posedge RESET_B):254000 ps, (posedge CLK):254100 ps, 300 ps);
+H: reset of u.f released 0.1 ns after CLK (removal 0.2): should give a removal message; CVC gives none
+Halted at location **check_cells.v(35) time 304200 ps from call to $finish.
+  There were 0 error(s), 6 warning(s), and 96 inform(s).

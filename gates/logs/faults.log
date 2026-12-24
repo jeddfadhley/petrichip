@@ -1,0 +1,31 @@
+caught, seed 900007 clock 102774: _58260_ (sg13cmos5l_mux2_1, drives _00768_): A0 and A1 swapped
+NOT CAUGHT in 60 seeds: _68477_ (sg13cmos5l_nand2b_1, drives _05271_): A_N and B swapped
+NOT CAUGHT in 60 seeds: _64590_ (sg13cmos5l_o21ai_1, drives _33572_): A1 and B1 swapped
+caught, seed 900012 clock 80800: _74459_ (sg13cmos5l_dlhq_1, drives \u_core._175[10]): latch stuck shut
+caught, seed 900006 clock 107389: _76032_ (sg13cmos5l_dlhq_1, drives \u_core._1217[1]): latch stuck open
+NOT CAUGHT in 60 seeds: _74908_ (sg13cmos5l_dlhq_1, drives \u_core._187[93]): D taken from latch _74906_ of the same word
+caught, seed 900001 clock 89884: _73636_ (sg13cmos5l_dfrbpq_1, drives \u_core._151[34]): D stuck at 1
+caught, seed 900001 clock 89830: _73493_ (sg13cmos5l_dfrbpq_1, drives \u_core._125[33]): reset pin cut (tied high)
+NOT CAUGHT in 60 seeds: _47034_ (sg13cmos5l_nand2_1, drives _18880_): nand2 replaced by nor2
+caught, seed 900003 clock 97706: _40784_ (sg13cmos5l_inv_1, drives _13271_): inv replaced by buf
+caught, seed 900001 clock 107613: _65220_ (sg13cmos5l_mux2_1, drives _00053_): A0 and A1 swapped
+NOT CAUGHT in 60 seeds: _37539_ (sg13cmos5l_nand2b_1, drives _10350_): A_N and B swapped
+caught, seed 900001 clock 103401: _66870_ (sg13cmos5l_o21ai_1, drives _03825_): A1 and B1 swapped
+caught, seed 900003 clock 105836: _77136_ (sg13cmos5l_dlhq_1, drives \u_core._270[3]): latch stuck shut
+caught, seed 900024 clock 90126: _77488_ (sg13cmos5l_dlhq_1, drives \u_core._280[111]): latch stuck open
+NOT CAUGHT in 60 seeds: _78919_ (sg13cmos5l_dlhq_1, drives \u_core._340[78]): D taken from latch _78920_ of the same word
+caught, seed 900001 clock 91567: _73628_ (sg13cmos5l_dfrbpq_1, drives \u_core.chan1.rx_mem0[2]): D stuck at 1
+NOT CAUGHT in 60 seeds: _73184_ (sg13cmos5l_dfrbpq_1, drives \u_core.row11._10[3]): reset pin cut (tied high)
+caught, seed 900014 clock 120323: _65665_ (sg13cmos5l_nand2_1, drives _34140_): nand2 replaced by nor2
+caught, seed 900044 clock 79126: _41251_ (sg13cmos5l_inv_1, drives _13691_): inv replaced by buf
+NOT CAUGHT in 60 seeds: _63899_ (sg13cmos5l_mux2_1, drives _00484_): A0 and A1 swapped
+NOT CAUGHT in 60 seeds: _37597_ (sg13cmos5l_nand2b_1, drives _10402_): A_N and B swapped
+NOT CAUGHT in 60 seeds: _38054_ (sg13cmos5l_a21oi_1, drives _10814_): A1 and B1 swapped
+caught, seed 900001 clock 89418: _74151_ (sg13cmos5l_dlhq_1, drives \u_core._301[0]): latch stuck shut
+caught, seed 900011 clock 100784: _78378_ (sg13cmos5l_dlhq_1, drives \u_core._320[25]): latch stuck open
+NOT CAUGHT in 60 seeds: _74018_ (sg13cmos5l_dlhq_1, drives \u_core._256[11]): D taken from latch _74019_ of the same word
+caught, seed 900005 clock 87283: _73159_ (sg13cmos5l_dfrbpq_1, drives \u_core.row13._10[10]): D stuck at 1
+NOT CAUGHT in 60 seeds: _72775_ (sg13cmos5l_dfrbpq_1, drives \u_core.chan0._180): reset pin cut (tied high)
+caught, seed 900028 clock 71244: _60150_ (sg13cmos5l_nand2_1, drives _30157_): nand2 replaced by nor2
+NOT CAUGHT in 60 seeds: _48790_ (sg13cmos5l_inv_1, drives _20460_): inv replaced by buf
+17 of 30 planted faults caught

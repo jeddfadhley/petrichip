@@ -1,0 +1,12 @@
+#!/bin/bash
+# Part 2: test/nets_gl.py (eight nets, 40,000 clocks each, RTL against the layout's netlist, no delays)
+set -e
+sudo apt-get update -q >/dev/null; sudo apt-get install -yq iverilog >/dev/null; pip install -q -r test/requirements.txt
+mkdir -p out; W=$PWD/../w; L=$W/pdk/ihp-sg13cmos5l/libs.ref
+mkdir -p $L/sg13cmos5l_stdcell/verilog $L/sg13cmos5l_io/verilog; cp $W/sg13cmos5l_{stdcell,udp}.v $L/sg13cmos5l_stdcell/verilog
+curl -sSfL -o $L/sg13cmos5l_io/verilog/sg13cmos5l_io.v https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
+cp $W/final/nl/tt_um_petrichip.nl.v test/gate_level_netlist.v
+{ iverilog -V 2>/dev/null | head -1; sha256sum src/petrichip_core.v src/tt_um_petrichip.v test/gate_level_netlist.v test/test_nets.py test/nets_gl.py; } > out/nets.log
+PDK_ROOT=$W/pdk python3 test/nets_gl.py > out/nets-full.txt 2>&1 || { tail -40 out/nets-full.txt; exit 1; }
+grep -E "gates differ|^PASS|^FAIL" out/nets-full.txt | tee -a out/nets.log
+grep -E "clocks 40000" test/sim_build/nets_gl.* | sed 's/.*:net/gates: net/' | tee -a out/nets.log

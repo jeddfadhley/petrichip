@@ -1,0 +1,49 @@
+netlist d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d  tt_um_petrichip.nl.v
+6195912aab737567a068fcdff6dc4455537a18947e87074da943708a3ccbe4bc  fuzz.cpp
+63afdb84947d7d0d439076eeb43cd51e6e668be83fa9a31fa674fd777af87da5  ref.h
+a579db93fde011617664ea4c0e2a56ea5f9e5d1870abcd84ab66aca386d15f38  cells.py
+9cc817e5194d62757691fbd8fe6e7b2d0f8f168698249e30dde15d1669544f23  udp_fast.v
+cell tables: 200000 input changes, flop high in 27976, differences 0
+random nets, 30,000 clocks each after loading:
+400 seeds, 0 mismatching, 44385658 clocks compared
+  blocked                      5267359
+  break                        145
+  bridge_drop                  869606
+  bridge_push                  999057
+  bridge_push_full_with_load   42879
+  bridge_push_with_host_push   342
+  channel_tie                  711288
+  clr_with_fault               561
+  counter_tie                  292454
+  dec_wrap                     8297
+  fire                         8306287
+  fire_delayed                 731811
+  fired_clear_with_fire        923
+  halt                         132
+  host_pin_write_with_fire     310
+  host_pop                     2322
+  host_push_full               9757
+  host_push_full_with_load     37
+  host_read_empty              8076
+  inc_wrap                     4602
+  live_row_write               3886
+  load                         132644
+  overflow                     1561639
+  pinclash                     1205972
+  push_full_with_host_pop      1025
+  reload_with_host_write       6
+  rx_drop                      2023683
+  shift                        826939
+  step                         1594
+echo nets with a fast host:
+60 seeds, 0 mismatching, 5590118 clocks compared
+  bridge_push                  243
+  fire                         10847
+  fire_delayed                 5404
+  host_pop                     4588
+  host_push_full               3
+  host_read_empty              629
+  load                         5443
+  push_full_with_host_pop      1
+  push_with_host_pop           12
+  rx_drop                      241

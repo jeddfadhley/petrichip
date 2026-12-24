@@ -1,0 +1,39 @@
+netlist d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d
+Icarus Verilog version 12.0 (stable) (v12_0)
+pin 8 -> 1 at clock 49017 (+49018)
+pin 8 -> 0 at clock 49938 (+921)
+pin 8 -> 1 at clock 50372 (+434)
+pin 8 -> 0 at clock 50806 (+434)
+pin 8 -> 1 at clock 51240 (+434)
+pin 8 -> 0 at clock 51674 (+434)
+pin 8 -> 1 at clock 52108 (+434)
+pin 8 -> 0 at clock 52542 (+434)
+pin 8 -> 1 at clock 52976 (+434)
+pin 8 -> 0 at clock 53410 (+434)
+pin 8 -> 1 at clock 53844 (+434)
+pin 8 -> 0 at clock 54278 (+434)
+pin 8 -> 1 at clock 54712 (+434)
+pin 8 -> 0 at clock 55146 (+434)
+pin 8 -> 1 at clock 55580 (+434)
+pin 8 -> 0 at clock 56014 (+434)
+pin 8 -> 1 at clock 56448 (+434)
+pin 8 -> 0 at clock 56882 (+434)
+pin 8 -> 1 at clock 57316 (+434)
+pin 8 -> 0 at clock 57750 (+434)
+pin 8 -> 1 at clock 58184 (+434)
+pin 8 -> 0 at clock 58618 (+434)
+pin 8 -> 1 at clock 62524 (+3906)
+pin 8 -> 0 at clock 62958 (+434)
+pin 8 -> 1 at clock 63826 (+868)
+pin 8 -> 0 at clock 64694 (+868)
+pin 8 -> 1 at clock 65562 (+868)
+pin 8 -> 0 at clock 65996 (+434)
+pin 8 -> 1 at clock 66430 (+434)
+build/uart_tx.vec: 69031 clocks of 20.00 ns, 0 with a pad different from the RTL
+build/uart_tx.vec: latest pad change 0.000 ns after the clock pad rises
+
+frame 1: starts at clock 49938, line 0101010101, byte 0x55
+frame 2: starts at clock 54278, line 0101010101, byte 0x55
+frame 3: starts at clock 58618, line 0000000001, byte 0x00
+frame 4: starts at clock 62958, line 0011001011, byte 0xA6
+28 edges of the line; 0 not a whole number of 434 clocks after the first; 23 gaps of exactly 434 clocks

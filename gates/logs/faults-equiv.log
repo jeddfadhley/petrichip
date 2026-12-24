@@ -1,0 +1,31 @@
+differs: _58260_ (sg13cmos5l_mux2_1, drives _00768_): A0 and A1 swapped
+differs: _68477_ (sg13cmos5l_nand2b_1, drives _05271_): A_N and B swapped
+differs: _64590_ (sg13cmos5l_o21ai_1, drives _33572_): A1 and B1 swapped
+differs: _74459_ (sg13cmos5l_dlhq_1, drives \u_core._175[10]): latch stuck shut
+differs: _76032_ (sg13cmos5l_dlhq_1, drives \u_core._1217[1]): latch stuck open
+differs: _74908_ (sg13cmos5l_dlhq_1, drives \u_core._187[93]): D taken from latch _74906_ of the same word
+differs: _73636_ (sg13cmos5l_dfrbpq_1, drives \u_core._151[34]): D stuck at 1
+differs: _73493_ (sg13cmos5l_dfrbpq_1, drives \u_core._125[33]): reset pin cut (tied high)
+differs: _47034_ (sg13cmos5l_nand2_1, drives _18880_): nand2 replaced by nor2
+differs: _40784_ (sg13cmos5l_inv_1, drives _13271_): inv replaced by buf
+differs: _65220_ (sg13cmos5l_mux2_1, drives _00053_): A0 and A1 swapped
+differs: _37539_ (sg13cmos5l_nand2b_1, drives _10350_): A_N and B swapped
+differs: _66870_ (sg13cmos5l_o21ai_1, drives _03825_): A1 and B1 swapped
+differs: _77136_ (sg13cmos5l_dlhq_1, drives \u_core._270[3]): latch stuck shut
+differs: _77488_ (sg13cmos5l_dlhq_1, drives \u_core._280[111]): latch stuck open
+differs: _78919_ (sg13cmos5l_dlhq_1, drives \u_core._340[78]): D taken from latch _78920_ of the same word
+differs: _73628_ (sg13cmos5l_dfrbpq_1, drives \u_core.chan1.rx_mem0[2]): D stuck at 1
+differs: _73184_ (sg13cmos5l_dfrbpq_1, drives \u_core.row11._10[3]): reset pin cut (tied high)
+differs: _65665_ (sg13cmos5l_nand2_1, drives _34140_): nand2 replaced by nor2
+differs: _41251_ (sg13cmos5l_inv_1, drives _13691_): inv replaced by buf
+differs: _63899_ (sg13cmos5l_mux2_1, drives _00484_): A0 and A1 swapped
+differs: _37597_ (sg13cmos5l_nand2b_1, drives _10402_): A_N and B swapped
+differs: _38054_ (sg13cmos5l_a21oi_1, drives _10814_): A1 and B1 swapped
+differs: _74151_ (sg13cmos5l_dlhq_1, drives \u_core._301[0]): latch stuck shut
+differs: _78378_ (sg13cmos5l_dlhq_1, drives \u_core._320[25]): latch stuck open
+differs: _74018_ (sg13cmos5l_dlhq_1, drives \u_core._256[11]): D taken from latch _74019_ of the same word
+differs: _73159_ (sg13cmos5l_dfrbpq_1, drives \u_core.row13._10[10]): D stuck at 1
+differs: _72775_ (sg13cmos5l_dfrbpq_1, drives \u_core.chan0._180): reset pin cut (tied high)
+differs: _60150_ (sg13cmos5l_nand2_1, drives _30157_): nand2 replaced by nor2
+differs: _48790_ (sg13cmos5l_inv_1, drives _20460_): inv replaced by buf
+30 of 30 planted faults caught
