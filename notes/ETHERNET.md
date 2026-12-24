@@ -20,7 +20,7 @@ A study of 23 Dec 2026. No hardware was changed for it. The experiments are in `
 | IEEE 802.3 clauses 4, 14, 22 | **Not read** (not openly accessible). Values marked "memory" or "vendor" |
 | Tiny Tapeout I/O and clock numbers | Read on tinytapeout.com. They are SKY130-era measurements. **No IHP shuttle figure was found** |
 | IHP pad delay | Search snippet of the IHP PDK docs only, page not opened |
-| Transmit net | Ran on the Python model only. Not on RTL, not at gate level, no PHY |
+| Transmit net | Ran on the Python model, and in lockstep with the chip's RTL for 13,858 clocks (24 Dec 2026). Not at gate level, no PHY |
 
 ## 1. Interfaces
 
@@ -161,7 +161,7 @@ Run (`python3 notes/ethernet-proto/run_rmii_tx.py`, about 1 s), with the host li
 
 Limits of this result:
 
-- **Model only.** Not run on the RTL, in cosim or at gate level. No PHY model: the decoder checks logic levels per clock, not setup and hold.
+- **Simulation only.** One frame shape ran on the RTL in cosim (24 Dec 2026): 13,858 clocks, none different from the model. Not run at gate level. No PHY model: the decoder checks logic levels per clock, not setup and hold.
 - The first version failed pncheck's PINCLASH and counter checks with false alarms, because the checker ignores delays. The net was restructured (lanes do their preloads in sequence; lane 1 waits for a token from the SFD row) so the checker can prove them. That cost 1 row and 2 places.
 - The destination is fixed to broadcast and the payload to 4 bytes. A unicast destination needs 6 more host bytes that the FIFOs do not have.
 - Lockstep depends on both lanes counting the same clocks. Nothing re-aligns them if the host injects GO twice or underfills a FIFO.

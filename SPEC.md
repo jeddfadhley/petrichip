@@ -45,7 +45,7 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 4. **Step**: all ready, unblocked rows fire together (a maximal step under that rule). `M' = (M & ~consumed) | produced`.
 5. **Faults** (sticky, readable, optional halt): `OVERFLOW` if a token arrives at a place that keeps one; `PINCLASH` if two firing rows act on one pin (lower index wins).
 
-Pin changes appear on the clock after firing. Pin-in to pin-out latency is fixed (target 3 clocks).
+Pin changes appear on the clock after firing. Pin-in to pin-out latency is fixed at 2 clocks, from the edge that samples the input to the edge that changes the output. That is 3 edges if you count the sampling edge.
 
 ### 1.3b Lean variant
 
@@ -54,7 +54,7 @@ Same sizes, row format, registers and rules as 1.3, except two places that only 
 1. **Pins.** Each acting pin-action slot (PA0 or PA1 of a firing row, mode not 0) gives a 3-bit code: HIGH 1, LOW 2, TOGGLE 3, RELEASE 5, DATA 1 if the bit is 1 else 2, OD_DATA 6 if the bit is 1 else 2, mode 7 gives 0. A pin takes the bitwise OR of the codes of all slots acting on it this clock, then applies it: 0 and 4 keep; 1 out=1, oe=1; 2 out=0, oe=1; 3 out flips, oe=1; 5 oe=0, out kept; 6 and 7 out=0, oe=0. With one acting slot this is exactly the 1.3 result. With two or more, `PINCLASH` is set as in 1.3 (PA0 and PA1 of one row count; mode 7 counts). Example: HIGH and LOW together give 3, so the pin toggles.
 2. **Tokens.** Marking update unchanged, `M' = (M & ~consumed) | produced`. `OVERFLOW` is set only when a token is produced into a place that is marked and not consumed this clock. Lean does **not** flag two firing rows producing into the same place when that place is empty (or consumed) this clock: the place gets one token and nothing is raised. A cheap detector for that case costs as much as the full check, so it was dropped.
 
-pncheck proves no `PINCLASH` and no `OVERFLOW` (1-safety, which covers both producer cases) for every net it accepts. So on accepted nets, lean and full behave the same clock for clock (tested: sw/tests/test_lean.py, `hw/test/cosim.py --nets`). Area: notes/LEAN.md.
+pncheck searches every state of its abstraction for a `PINCLASH` or an `OVERFLOW` (1-safety, which covers both producer cases). This version has known false PASSes: a place named twice in a set on a `mutex` line, a counter named `C0` to `C7`, and text hidden after an unusual line break. On a net that truly has neither fault, lean and full behave the same clock for clock (tested: sw/tests/test_lean.py, `hw/test/cosim.py --nets`). Area: notes/LEAN.md.
 
 ### 1.4 Pins and host
 
@@ -72,18 +72,20 @@ Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8
 | 0x22-24 | FIRED: sticky bit per row since last read |
 | 0x25 | FAULT_INFO (1.5) |
 | 0x26-27, 0x28-2A | BP_PLACE, BP_ROW (1.5) |
+| 0x79-0x7E | build sizes, read only: counters (high byte) and channels (low byte), timed rows, rows, places, FIFO depth, words per row |
+| 0x7F | ID, read only: 0x5043 |
 
-A full load is 40 x 9 words: under 2 ms at 6 MHz SCK. Reset clears RUN and the marking.
+A full load is 40 x 9 words: about 1 ms at 6.25 MHz `SCK`. The host library's default of 250 kHz takes about 25 ms. Reset clears RUN and the marking.
 
 ### 1.5 Features (presets `feat`, `feat-lean`, `feat-safe`)
 
 The finished design is `feat-safe`: 40 rows, 24 of them timed, the lean rules of 1.3b, and every switch below on.
 
-Five additions, each a Config switch that defaults off (`bridge`, `fault_capture`, `breakpoint`, `ctr_inc`, `start_high` in sw/petri/config.py and hw/src/config.ml). Off, the chip is exactly 1.3: every existing preset's image, registers and Verilog are unchanged. Preset `feat` is lane G's default sizes (notes/AREA.md: 32 places, 44 rows, 28 timed) with 8 counters, 4 channels, FIFO depth 4 and every switch on; `feat-lean` adds 1.3b (the one to harden: lean is G's recommendation). With 8 counters and 4 channels the row is 122 bits, still nine words. Predicted area: notes/FEATURES.md. Decisions taken overnight on 23 Dec under the owner's rule (take the recommended option) are marked *decided for you*; area: notes/FEATURES.md.
+Five additions, each a Config switch that defaults off (`bridge`, `fault_capture`, `breakpoint`, `ctr_inc`, `start_high` in sw/petri/config.py and hw/src/config.ml). Off, the chip is exactly 1.3: every existing preset's image, registers and Verilog are unchanged. Preset `feat` is the default size of notes/AREA.md (32 places, 44 rows, 28 timed) with 8 counters, 4 channels, FIFO depth 4 and every switch on; `feat-lean` adds 1.3b, as an AI agent recommended. `feat-safe` is `feat-lean` with 40 rows, 24 of them timed. With 8 counters and 4 channels the row is 122 bits, still nine words. On 23 Dec the AI agents chose the options marked *AI decision*, under the owner's rule to take the recommended one. Area: notes/FEATURES.md.
 
-1. **Channel bridge** (`bridge`). D_CFG bit 5. When set on channel k, a row's `PUSH` on k writes k's shift register into the TX FIFO of the partner channel k^1 (pairs 0-1, 2-3) instead of k's own RX FIFO. The partner pops with `LOAD` as usual, so a receiving net feeds a sending net with no host traffic; the FIFO between them is a counting place. Rules, all *decided for you*: `PUSH` still never blocks; if the partner FIFO is full (after a `LOAD` pop on that clock, which goes first) the byte is dropped and k's overrun flag is set. A host D_FIFO write to the partner on the same clock as a bridged push is dropped. A channel with no partner (odd K) ignores the bit. Fixed pairs, not a free partner index (saves 2 config bits per channel). `chan D0 = 0 in RX lsb bridge` in the net text.
-2. **First-fault capture** (`fault_capture`). Read-only `FAULT_INFO`: bit 15 valid, bits 14..12 the kinds raised on that clock (12 OVERFLOW, 13 PINCLASH, 14 RX/bridge overrun), bits 7..0 *where*. It is written on the first engine clock that raises any of these while valid is 0, and then holds until `CLR_FAULT` (a fault on the clearing clock is lost, as for STATUS). *Where* is, in this order: for OVERFLOW the lowest place that overflowed (a token produced into a place that is marked and not consumed, or, full rules only, produced by two firing rows); for PINCLASH the lowest clashing pin; for overrun the lowest channel whose `PUSH` was dropped. The rows involved follow from the assembler's symbol table (the rows that produce into that place, act on that pin, or push that channel) and FIRED. *Decided for you* (23 Dec, area): place/pin/channel instead of a row index. A row index needs per-row R x P and 2R x 16 detection, about 30k um2 (est.) against about 2k for this; notes/FEATURES.md. Overrun counts as a captured kind (it does not set STATUS bits 0-1 or halt).
-3. **Breakpoint** (`breakpoint`). `BP_PLACE` (one bit per place) and `BP_ROW` (one bit per row), read/write, reset 0. On an engine clock (RUN or STEP) where a firing row produces a token into a masked place, or a masked row fires, that step happens and RUN clears at the same edge, like HALT_ON_FAULT; STATUS bit 3 (BREAK) is set until `CLR_FAULT`. Host `TOKEN_SET` does not trigger it. A CTRL write at the same edge wins (RUN=1 resumes). *Decided for you*: "becomes marked" means "a token is produced into it", so a self-loop on a masked place breaks every time it fires.
+1. **Channel bridge** (`bridge`). D_CFG bit 5. When set on channel k, a row's `PUSH` on k writes k's shift register into the TX FIFO of the partner channel k^1 (pairs 0-1, 2-3) instead of k's own RX FIFO. The partner pops with `LOAD` as usual, so a receiving net feeds a sending net with no host traffic; the FIFO between them is a counting place. Rules, all *AI decision*: `PUSH` still never blocks; if the partner FIFO is full (after a `LOAD` pop on that clock, which goes first) the byte is dropped and k's overrun flag is set. A host D_FIFO write to the partner on the same clock as a bridged push is dropped. A channel with no partner (odd K) ignores the bit. Fixed pairs, not a free partner index (saves 2 config bits per channel). `chan D0 = 0 in RX lsb bridge` in the net text.
+2. **First-fault capture** (`fault_capture`). Read-only `FAULT_INFO`: bit 15 valid, bits 14..12 the kinds raised on that clock (12 OVERFLOW, 13 PINCLASH, 14 RX/bridge overrun), bits 7..0 *where*. It is written on the first engine clock that raises any of these while valid is 0, and then holds until `CLR_FAULT` (a fault on the clearing clock is lost, as for STATUS). *Where* is, in this order: for OVERFLOW the lowest place that overflowed (a token produced into a place that is marked and not consumed, or, full rules only, produced by two firing rows); for PINCLASH the lowest clashing pin; for overrun the lowest channel whose `PUSH` was dropped. The rows involved follow from the assembler's symbol table (the rows that produce into that place, act on that pin, or push that channel) and FIRED. *AI decision* (23 Dec, area): it names a place, pin or channel and not a row. A row index needs per-row R x P and 2R x 16 detection, about 30k um2 (est.) against about 2k for this; notes/FEATURES.md. Overrun counts as a captured kind (it does not set STATUS bits 0-1 or halt).
+3. **Breakpoint** (`breakpoint`). `BP_PLACE` (one bit per place) and `BP_ROW` (one bit per row), read/write, reset 0. On an engine clock (RUN or STEP) where a firing row produces a token into a masked place, or a masked row fires, that step happens and RUN clears at the same edge, like HALT_ON_FAULT; STATUS bit 3 (BREAK) is set until `CLR_FAULT`. Host `TOKEN_SET` does not trigger it. A CTRL write at the same edge wins (RUN=1 resumes). *AI decision*: "becomes marked" means "a token is produced into it", so a self-loop on a masked place breaks every time it fires.
 4. **Counter INC** (`ctr_inc`). `CA` mode 3, reserved (no action) in 1.3, becomes INC: value + 1, wrapping at 2^8. `inc C` in the net text. Lowest firing row wins among rows acting on one counter, as for RELOAD and DEC.
 5. **Sizes.** 8 counters, 4 channels, FIFO depth 4: no new rules, only the `feat` sizes. Registers move: with K = 4 and C = 8 (P 32, R 44), ROW_SEL is at 0x20, ROW_DATA 0x21, FIRED 0x22-0x24, then `FAULT_INFO` 0x25, `BP_PLACE` 0x26-0x27, `BP_ROW` 0x28-0x2A (`regmap(cfg)`; the new registers exist only when their switch is on, after FIRED).
 
@@ -111,9 +113,9 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 | Net | Places | Rows | Timed |
 |---|---|---|---|
 | UART TX | 3 | 4 | 3 |
-| UART RX | 4 | 6 | 3 |
+| UART RX | 5 | 8 | 3 |
 | SPI mode 0 controller | 5 | 7 | 3 |
-| I2C controller (write, stretch, ACK) | 13 | 15 | 13 |
+| I2C controller (write, stretch, ACK) | 13 | 16 | 13 |
 | WS2812 | 7 | 10 | 5 |
 | Two senders, one wire | 7 | 8 | 6 |
 
@@ -136,7 +138,7 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 - **Net format** (`.pn`, text): `place`, `pin`, `chan`, `counter` declarations, then rows such as `RISE -> LO when SCL high after 2Q do SCL low, shift D0, dec C0`. `mutex {A.DATA A.STOP} {B.DATA B.STOP}` states properties. Several nets link into one image.
 - **Assembler** (`sw/petri/asm.py`): emits the row words and register writes and a Graphviz picture. Rejects edge guards with a delay and over-budget nets.
 - **Model** (`sw/petri/model.py`): Python, one call per clock, the executable form of section 1.3.
-- **Checker** (`sw/petri/pncheck.py`): explicit breadth-first reachability over (marking, counters), with pins, data bits and FIFO state left free. Timing and priority only remove behaviour, so safety results are sound for the chip: 1-safety (no `OVERFLOW`), no `PINCLASH`, no two rows acting on one counter or one channel at one edge, declared mutexes. It also reports dead markings. **Limits:** the abstraction can raise false alarms; "waits forever on a pin" depends on the outside world and is reported as a wait, not a deadlock; timing properties are not checked here; the search stops at 10^7 states and then says `INCOMPLETE`. The four-protocol image should be near 10^6.
+- **Checker** (`sw/petri/pncheck.py`): explicit breadth-first reachability over (marking, counters), with pins, data bits and FIFO state left free. Timing and priority only remove behaviour, so safety results are sound for the chip: 1-safety (no `OVERFLOW`), no `PINCLASH`, no two rows acting on one counter or one channel at one edge, declared mutexes. It also reports dead markings. **Limits:** the abstraction can raise false alarms; "waits forever on a pin" depends on the outside world and is reported as a wait, not a deadlock; timing properties are not checked here; the search stops at 10^7 states and then says `INCOMPLETE`. The four-protocol image, `nets/four.pn`, has 190,608 states.
 - **Viewer**: STEP mode plus MARK reads give a token-by-token animation beside the pin waveform, exact in clocks.
 
 ## 4. RTL in Hardcaml, and verification
@@ -154,19 +156,19 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 4. Gate-level simulation of the worked nets from the first harden on.
 5. Tiny Tapeout harden and precheck.
 
-## 5. Original plan, gates, kill criteria (23 Dec)
+## 5. Original plan and gates (23 Dec)
 
 | Dates | Work | Gate |
 |---|---|---|
 | 23-24 Dec | opam, OCaml 5, hardcaml, ppx_hardcaml on macOS; a counter to Verilog, through yosys and a TT harden | **G0.** Fails by end of 24 Dec: write plain Verilog instead |
-| 25-29 Dec | Python model, assembler, UART and SPI nets; `Row`/`Step` RTL; first synthesis | **G1** 29 Dec: area known. Over budget after the three fallbacks: kill |
+| 25-29 Dec | Python model, assembler, UART and SPI nets; `Row`/`Step` RTL; first synthesis | **G1** 29 Dec: area known. Over budget after the three fallbacks: stop |
 | 30 Dec-4 Jan | Full RTL, SPI host, lockstep cocotb, all six nets, checker | **G2** 4 Jan: six nets pass on RTL, 50 MHz timing closes |
 | 5-9 Jan | Formal, gate-level, harden, precheck, four-at-once demo | **G3** 9 Jan: precheck and gate-level clean |
 | 10-13 Jan | Write-up, viewer, freeze 13 Jan | |
 
-**Kill if:** G1 or G3 fails.
+The plan was to stop if G1 or G3 failed.
 
 ## 6. Prior art
 
-Petrify and Workcraft synthesise asynchronous controllers from signal transition graphs at design time. Many papers map Petri nets to FPGA logic, one flop per place. PLCs run net-like programs (Grafcet/SFC, IEC 61131-3). Time Petri nets (Merlin) and their checkers (TINA, Romeo) cover the timed theory; inhibitor arcs and priorities are textbook. What PetriChip adds is narrower: the net is loaded after fabrication into a fixed synchronous array, aimed at wire protocols, with a per-program checker and a clock-exact model. We have not found a taped-out chip of this kind, and have not searched well enough to claim there is none.
+Petrify and Workcraft synthesise asynchronous controllers from signal transition graphs at design time. Many papers map Petri nets to FPGA logic, one flop per place. PLCs run net-like programs (Grafcet/SFC, IEC 61131-3). Time Petri nets (Merlin) and their checkers (TINA, Romeo) cover the timed theory; inhibitor arcs and priorities are textbook. Processors that load a net as data already exist on FPGAs. The one by [Ventre, Micolini and Daniele (CACIC 2020)](https://sedici.unlp.edu.ar/handle/10915/114087) stores the net as matrices that form its program, with inhibitor arcs and time windows. Its authors published an earlier one for ordinary nets in 2017. So loading a net into finished hardware is not what PetriChip adds. Here every ready, unblocked row fires in one clock, rows act on pins and shift registers for wire protocols, and the target is an ASIC. Each net can be checked before it is loaded. We have not found a taped-out chip of this kind, and have not searched well enough to claim there is none.
 
