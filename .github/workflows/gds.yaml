@@ -1,4 +1,4 @@
-# Tiny Tapeout ttihp template workflow (tt-gds-action@ttihp27a, as Chronium uses).
+# Tiny Tapeout ttihp template workflow (tt-gds-action@ttihp27a).
 name: gds
 
 on:

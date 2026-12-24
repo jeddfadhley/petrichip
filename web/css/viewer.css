@@ -1,12 +1,12 @@
-/* Owner's site palette (docs/site/report.css, play.css): dark tiles, only the
+/* Palette: dark tiles, only the
    current item lit, sunset order violet -> pink -> orange -> gold, pixel labels. */
-@font-face {font-family:"Chronium Pixel";src:url("../fonts/chronium-pixel.ttf") format("truetype");font-display:swap}
+@font-face {font-family:"Viewer Pixel";src:url("../fonts/pixel.ttf") format("truetype");font-display:swap}
 :root {
   color-scheme: dark;
   --bg:#100D12; --card:#1C1920; --deep:#3A3150; --rule:#34303A; --guide:#4A4452;
   --text:#E9E7EC; --muted:#ABA6B2; --dim:#77707F;
   --violet:#C9A0FF; --pink:#FF7AC8; --orange:#FFAA55; --gold:#FFE45C; --btn:#FF66B8; --ink:#1A0A12; --ok:#7FD99A; --bad:#FF8095;
-  --pix:"Chronium Pixel",ui-monospace,Menlo,Consolas,monospace;
+  --pix:"Viewer Pixel",ui-monospace,Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,Menlo,Consolas,monospace;
 }

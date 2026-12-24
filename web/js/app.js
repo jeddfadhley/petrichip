@@ -405,7 +405,7 @@
     const nextC = S.clocks[k + 1];
     if (nextC && nextC.pins && c.pins) net.pins.forEach((_, p) => { if (nextC.pins[p] !== c.pins[p]) litPins.add(p); });
 
-    ctx.font = '11px "Chronium Pixel", ui-monospace, monospace';
+    ctx.font = '11px "Viewer Pixel", ui-monospace, monospace';
     ctx.textBaseline = 'middle';
     // time axis
     const pxPer = (g0.w - LABW - 8) / W;
@@ -608,6 +608,6 @@
     }
     requestAnimationFrame(tick);
   }
-  document.fonts && document.fonts.load('11px "Chronium Pixel"').then(() => draw());
+  document.fonts && document.fonts.load('11px "Viewer Pixel"').then(() => draw());
   init();
 })();
