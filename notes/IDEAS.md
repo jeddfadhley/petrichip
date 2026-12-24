@@ -20,7 +20,7 @@
 | 4 | Breakpoint: halt on place or on row | 4.9k | S | low | **YES** |
 | 5 | Counter INC (counted places) | 0.5k | S | low | **YES** |
 | 6 | Fairness as a net idiom | 0 | done | none | **YES (net, not RTL)** |
-| 7 | Live load while running, as a demo and loader rule | 0 | M | low | **YES (no RTL)** |
+| 7 | Live load while running, as a demo and loader rule | 0 | M | low | YES (no RTL) on 23 Dec, **withdrawn 24 Dec** |
 | 8 | Wait timeouts as a documented idiom | 0 | S | none | **YES (no RTL)** |
 | 9 | CRC unit per channel | about 13k | L | med | LATER |
 | 10 | Counter capture into FIFO (pulse width) | about 1.5k on top of 2 | M | low | LATER |
@@ -52,7 +52,7 @@ Rule needed: a host write to that TX FIFO on the same clock loses. Risk is in FI
 
 **6. Fairness without hardware.** `nets/README.md` records that sender B can starve. A net fix works today: one place `LAST_A`, set by A's start row, which also has an inhibitor arc on it; B gets a second start row that consumes it; a row `LAST_A ->` (no output) guarded "B's TX FIFO empty" clears it when B has nothing to send. Cost: 1 place, 2 rows. An AI agent ran it on the Python model: frames alternate A B A B, data intact, no faults, A alone does not stall, and pncheck passes every property in 32 states. The net is in `notes/ideas-proto/fair_two_senders.pn`. For N senders the same pattern needs N places.
 
-**7. Live load.** A row whose IN places hold no token cannot fire, and rule 5 of notes/QUESTIONS-A.md makes an all-zero row inert. So the host can write a second protocol into free rows while the first keeps running, then start it with `TOKEN_SET`. No new hardware. What is needed: a loader rule (write a row's IN words last; clear them first when reusing a slot), a test that a running UART keeps exact bit timing during the load, and the formal properties run with config writes free (already the default, notes/QUESTIONS-E.md, item 9). Demo: "add I2C to a chip that is mid-transfer". notes/QUESTIONS-B.md, item 8, applies: pncheck's result covers the new image only if the combined net is checked.
+**7. Live load.** **Withdrawn 24 Dec:** on the finished layout a new row bit can take longer than a clock to settle, so rows must not be written while the engine runs (TIMING.md, section 7). The original idea was: a row whose IN places hold no token cannot fire, and rule 5 of notes/QUESTIONS-A.md makes an all-zero row inert. So the host can write a second protocol into free rows while the first keeps running, then start it with `TOKEN_SET`. No new hardware. What is needed: a loader rule (write a row's IN words last; clear them first when reusing a slot), a test that a running UART keeps exact bit timing during the load, and the formal properties run with config writes free (already the default, notes/QUESTIONS-E.md, item 9). Demo: "add I2C to a chip that is mid-transfer". notes/QUESTIONS-B.md, item 8, applies: pncheck's result covers the new image only if the combined net is checked.
 
 **8. Wait timeouts.** These need no new hardware: from one place, a guarded row races a plain timed row; whichever is ready first takes the token. Zero area. Worth one named example each in the net library: I2C stuck-bus timeout and the Modbus 3.5-character gap. **Built 23 Dec:** `nets/i2c_timeout.pn`, `nets/modbus_rx.pn`, `sw/tests/test_timeouts.py`.
 

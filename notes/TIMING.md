@@ -100,6 +100,8 @@ The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1
 
 The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing"). On the shipped layout all 5,264 pass at the three corners. At the slow corner the smallest margins are 13.9 ns (row address before the write pulse), 18.3 ns (pulse width) and 33.1 ns (data before the latch closes). Four pins there are over the 0.75 ns slew limit, by 0.06 ns at most.
 
+**Never write rows while the engine runs.** At the slow corner a newly written row bit takes up to 25.8 ns from the write pulse to a flop with maximum wires, and 25.1 ns with minimum wires ([latches.log](wire-corners/latches.log)). The clock is 20 ns, and `ci/latch_timing.py` only asks for 16 clocks.
+
 Simulation of the shipped netlist with its delays, and a proof that it matches the RTL, are in [GATES.md](GATES.md).
 
 ## 8. Questions about timing (24 Dec)

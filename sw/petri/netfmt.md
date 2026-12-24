@@ -252,7 +252,7 @@ FIFO that a bridge pushed into at this edge is dropped).
 features are unused). `nets/bridge_uart_spi.pn` is the bridge demo.
 ## 10. Not used
 
-This number belongs to a tool that is not in this repository.
+This number is not used.
 
 ## 11. Text expansions: `after long` and `then`
 
