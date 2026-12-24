@@ -18,7 +18,7 @@ So for one known protocol, a fixed circuit wins on area and speed. PetriChip's a
 
 ## Reading the numbers
 
-- **The clocks are estimates for comparing, not speeds to promise.** They are 1 / (20 ns - worst flop-to-flop slack), with ideal clocks and no wires. Layout changes them: PetriChip meets 50 MHz after the layout tools resize its gates, and the small circuits would lose some speed to wires.
+- **The clocks are estimates for comparing, not speeds to promise.** They are 1 / (20 ns - worst flop-to-flop slack), with ideal clocks and no wires. Layout changes them: PetriChip meets 50 MHz with nominal wiring ([WIRE-CORNERS.md](WIRE-CORNERS.md)) after the layout tools resize its gates, and the small circuits would lose some speed to wires.
 - **Resets and pads are left out of the clock column.** At this step PetriChip's reset drives 1,231 flops with no buffers. Counting that path gives 26.6 MHz at the slow corner and 38.5 MHz at the typical one. Pad paths carry 8 ns of allowances for the outside.
 - **The comparison favours the fixed circuits.** Their bit times are constants, and they have no host SPI port, no registers to read back and no debugging. PetriChip has all of these, and four channels.
 - The fixed circuits were not laid out.

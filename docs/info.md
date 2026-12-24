@@ -34,7 +34,7 @@ The 16 pin numbers reach 23 pads, because pins 8 to 14 each have an output pad a
 
 `sw/petri/netfmt.md` describes the text format, and `nets/` has examples for UART, SPI, I2C, WS2812 and 1-Wire reset.
 
-The design is written in Hardcaml. It has been tested in simulation, with formal proofs of parts of it and gate-level tests of the finished layout. The layout meets 50 MHz at the slow corner (1.08 V, 125 °C) with 0.194 ns to spare. No chip has been made.
+The design is written in Hardcaml. It has been tested in simulation, with formal proofs of parts of it and gate-level tests of the finished layout. With nominal wiring, the layout meets 50 MHz at the slow corner (1.08 V, 125 °C) with 0.194 ns to spare. With the PDK's maximum wires it misses 50 MHz there by 0.049 ns, and passes at 20.05 ns ([notes/WIRE-CORNERS.md](https://github.com/jeddfadhley/petrichip/blob/main/notes/WIRE-CORNERS.md)). No chip has been made.
 
 ## How to test
 

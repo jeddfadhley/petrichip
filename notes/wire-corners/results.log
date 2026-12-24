@@ -1,0 +1,61 @@
+# shipped SPEF, then extracted min / typ / max wires
+RESULT shipped/slow setup 0.1944 tns 0.000 hold 0.8339 tns 0.000 reg2reg_setup 0.1944 recovery 10.3220 removal 0.9600 slew_viol 4 cap_viol 0
+RESULT shipped/typ setup 7.5178 tns 0.000 hold 0.4329 tns 0.000 reg2reg_setup 7.5178 recovery 13.6338 removal 0.4938 slew_viol 0 cap_viol 0
+RESULT shipped/fast setup 11.3359 tns 0.000 hold 0.1876 tns 0.000 reg2reg_setup 11.6148 recovery 15.6942 removal 0.2358 slew_viol 0 cap_viol 0
+RESULT min/slow setup 0.5310 tns 0.000 hold 0.8317 tns 0.000 reg2reg_setup 0.5310 recovery 10.4984 removal 0.9595 slew_viol 4 cap_viol 0
+RESULT min/typ setup 7.7695 tns 0.000 hold 0.4366 tns 0.000 reg2reg_setup 7.7695 recovery 13.7929 removal 0.4959 slew_viol 0 cap_viol 0
+RESULT min/fast setup 11.3424 tns 0.000 hold 0.1965 tns 0.000 reg2reg_setup 11.8597 recovery 15.8433 removal 0.2394 slew_viol 0 cap_viol 0
+RESULT typ/slow setup 0.2577 tns 0.000 hold 0.8334 tns 0.000 reg2reg_setup 0.2577 recovery 10.3929 removal 0.9634 slew_viol 4 cap_viol 0
+RESULT typ/typ setup 7.5867 tns 0.000 hold 0.4377 tns 0.000 reg2reg_setup 7.5867 recovery 13.7125 removal 0.4968 slew_viol 0 cap_viol 0
+RESULT typ/fast setup 11.3371 tns 0.000 hold 0.1972 tns 0.000 reg2reg_setup 11.7296 recovery 15.7794 removal 0.2387 slew_viol 0 cap_viol 0
+RESULT max/slow setup -0.0489 tns -0.061 hold 0.8355 tns 0.000 reg2reg_setup -0.0489 recovery 10.2479 removal 0.9651 slew_viol 12 cap_viol 0
+RESULT max/typ setup 7.3673 tns 0.000 hold 0.4371 tns 0.000 reg2reg_setup 7.3673 recovery 13.5861 removal 0.4967 slew_viol 0 cap_viol 0
+RESULT max/fast setup 11.3309 tns 0.000 hold 0.1906 tns 0.000 reg2reg_setup 11.5524 recovery 15.6633 removal 0.2376 slew_viol 0 cap_viol 0
+
+# period.sh
+RESULT max-T20.04/slow setup -0.0089 tns -0.009 hold 0.8355 tns 0.000 reg2reg_setup -0.0089 recovery 10.2879 removal 0.9651 slew_viol 12 cap_viol 0
+RESULT max-T20.05/slow setup 0.0011 tns 0.000 hold 0.8355 tns 0.000 reg2reg_setup 0.0011 recovery 10.2979 removal 0.9651 slew_viol 12 cap_viol 0
+RESULT max-T20.10/slow setup 0.0511 tns 0.000 hold 0.8355 tns 0.000 reg2reg_setup 0.0511 recovery 10.3479 removal 0.9651 slew_viol 12 cap_viol 0
+# floor of the solved C factor for Metal2 to Metal4 (field.py), 20 ns
+RESULT scaled-R1-C1.0213/slow setup -0.0180 tns -0.018 hold 0.8353 tns 0.000 reg2reg_setup -0.0180 recovery 10.2576 removal 0.9645 slew_viol 12 cap_viol 0
+# scaled: R at 125 C and max C, at the period its own slack asks for
+RESULT scaled-R1.343-C1.0244-T20.13/slow setup 0.0081 tns 0.000 hold 0.8357 tns 0.000 reg2reg_setup 0.0081 recovery 10.3128 removal 0.9617 slew_viol 12 cap_viol 0
+
+# study.sh: SCALED, not corners
+# R and C together
+RESULT scaled-R0.8-C0.8/slow setup 1.7257 tns 0.000 hold 0.7957 tns 0.000 reg2reg_setup 1.7257 recovery 10.9866 removal 0.9201 slew_viol 0 cap_viol 0
+RESULT scaled-R0.9-C0.9/slow setup 1.0848 tns 0.000 hold 0.8249 tns 0.000 reg2reg_setup 1.0848 recovery 10.6535 removal 0.9400 slew_viol 0 cap_viol 0
+RESULT scaled-R1.0-C1.0/slow setup 0.1944 tns 0.000 hold 0.8339 tns 0.000 reg2reg_setup 0.1944 recovery 10.3220 removal 0.9600 slew_viol 4 cap_viol 0
+RESULT scaled-R1.05-C1.05/slow setup -0.3157 tns -1.176 hold 0.8371 tns 0.000 reg2reg_setup -0.3157 recovery 10.1584 removal 0.9700 slew_viol 12 cap_viol 0
+RESULT scaled-R1.1-C1.1/slow setup -0.8304 tns -14.108 hold 0.8402 tns 0.000 reg2reg_setup -0.8304 recovery 9.9923 removal 0.9790 slew_viol 20 cap_viol 0
+RESULT scaled-R1.2-C1.2/slow setup -1.8571 tns -184.456 hold 0.8464 tns 0.000 reg2reg_setup -1.8571 recovery 9.6581 removal 0.9984 slew_viol 27 cap_viol 0
+RESULT scaled-R1.3-C1.3/slow setup -2.8724 tns -471.319 hold 0.8526 tns 0.000 reg2reg_setup -2.8724 recovery 9.3225 removal 1.0179 slew_viol 49 cap_viol 0
+RESULT scaled-R0.1-C0.1/fast setup 11.5185 tns 0.000 hold 0.0678 tns 0.000 reg2reg_setup 13.8104 recovery 15.8582 removal 0.1767 slew_viol 0 cap_viol 0
+RESULT scaled-R0.5-C0.5/fast setup 11.4386 tns 0.000 hold 0.1294 tns 0.000 reg2reg_setup 12.9439 recovery 15.9674 removal 0.2037 slew_viol 0 cap_viol 0
+RESULT scaled-R0.8-C0.8/fast setup 11.3772 tns 0.000 hold 0.1650 tns 0.000 reg2reg_setup 12.1979 recovery 15.9927 removal 0.2222 slew_viol 0 cap_viol 0
+RESULT scaled-R0.9-C0.9/fast setup 11.3567 tns 0.000 hold 0.1760 tns 0.000 reg2reg_setup 11.9082 recovery 15.8420 removal 0.2285 slew_viol 0 cap_viol 0
+RESULT scaled-R1.0-C1.0/fast setup 11.3359 tns 0.000 hold 0.1876 tns 0.000 reg2reg_setup 11.6148 recovery 15.6942 removal 0.2358 slew_viol 0 cap_viol 0
+RESULT scaled-R1.1-C1.1/fast setup 11.2215 tns 0.000 hold 0.1842 tns 0.000 reg2reg_setup 11.2215 recovery 15.5445 removal 0.2424 slew_viol 0 cap_viol 0
+RESULT scaled-R1.2-C1.2/fast setup 10.7898 tns 0.000 hold 0.1746 tns 0.000 reg2reg_setup 10.7898 recovery 15.3937 removal 0.2492 slew_viol 0 cap_viol 0
+RESULT scaled-R1.3-C1.3/fast setup 10.3553 tns 0.000 hold 0.1645 tns 0.000 reg2reg_setup 10.3553 recovery 15.2426 removal 0.2560 slew_viol 0 cap_viol 0
+RESULT scaled-R2.0-C2.0/fast setup 7.2942 tns 0.000 hold 0.0774 tns 0.000 reg2reg_setup 7.2942 recovery 14.1457 removal 0.3040 slew_viol 1 cap_viol 0
+RESULT scaled-R3.0-C3.0/fast setup 2.5668 tns 0.000 hold -0.1126 tns -0.269 reg2reg_setup 2.5668 recovery 12.4307 removal 0.3744 slew_viol 123 cap_viol 4
+# C alone
+RESULT scaled-R1-C1.01/slow setup 0.0948 tns 0.000 hold 0.8346 tns 0.000 reg2reg_setup 0.0948 recovery 10.2920 removal 0.9621 slew_viol 9 cap_viol 0
+RESULT scaled-R1-C1.015/slow setup 0.0449 tns 0.000 hold 0.8349 tns 0.000 reg2reg_setup 0.0449 recovery 10.2773 removal 0.9632 slew_viol 12 cap_viol 0
+RESULT scaled-R1-C1.02/slow setup -0.0050 tns -0.005 hold 0.8352 tns 0.000 reg2reg_setup -0.0050 recovery 10.2617 removal 0.9642 slew_viol 12 cap_viol 0
+RESULT scaled-R1-C1.022/slow setup -0.0250 tns -0.025 hold 0.8353 tns 0.000 reg2reg_setup -0.0250 recovery 10.2554 removal 0.9646 slew_viol 12 cap_viol 0
+RESULT scaled-R1-C1.05/slow setup -0.3053 tns -1.122 hold 0.8371 tns 0.000 reg2reg_setup -0.3053 recovery 10.1677 removal 0.9704 slew_viol 12 cap_viol 0
+RESULT scaled-R1-C1.1/slow setup -0.8081 tns -12.017 hold 0.8401 tns 0.000 reg2reg_setup -0.8081 recovery 10.0114 removal 0.9803 slew_viol 20 cap_viol 0
+RESULT scaled-R1-C1.206/slow setup -1.8701 tns -180.017 hold 0.8466 tns 0.000 reg2reg_setup -1.8701 recovery 9.6810 removal 1.0021 slew_viol 27 cap_viol 0
+# R alone, and R at 125 C (x1.343, process spec 3.3)
+RESULT scaled-R1.05-C1/slow setup 0.1842 tns 0.000 hold 0.8340 tns 0.000 reg2reg_setup 0.1842 recovery 10.3132 removal 0.9596 slew_viol 4 cap_viol 0
+RESULT scaled-R1.1-C1/slow setup 0.1738 tns 0.000 hold 0.8340 tns 0.000 reg2reg_setup 0.1738 recovery 10.3045 removal 0.9592 slew_viol 5 cap_viol 0
+RESULT scaled-R1.343-C1/slow setup 0.1226 tns 0.000 hold 0.8342 tns 0.000 reg2reg_setup 0.1226 recovery 10.2583 removal 0.9566 slew_viol 6 cap_viol 0
+RESULT scaled-R1.343-C1.0244/slow setup -0.1219 tns -0.294 hold 0.8357 tns 0.000 reg2reg_setup -0.1219 recovery 10.1828 removal 0.9617 slew_viol 12 cap_viol 0
+RESULT scaled-R1.343-C1.206/slow setup -1.9516 tns -213.747 hold 0.8468 tns 0.000 reg2reg_setup -1.9516 recovery 9.6101 removal 0.9981 slew_viol 29 cap_viol 0
+# R at -40 C (x0.766)
+RESULT scaled-R0.766-C1/fast setup 11.3364 tns 0.000 hold 0.1894 tns 0.000 reg2reg_setup 11.6976 recovery 15.7429 removal 0.2370 slew_viol 0 cap_viol 0
+RESULT scaled-R0.766-C0.9756/fast setup 11.3415 tns 0.000 hold 0.1865 tns 0.000 reg2reg_setup 11.7598 recovery 15.7721 removal 0.2353 slew_viol 0 cap_viol 0
+RESULT scaled-R1-C1.206/fast setup 10.8225 tns 0.000 hold 0.1920 tns 0.000 reg2reg_setup 10.8225 recovery 15.4323 removal 0.2508 slew_viol 0 cap_viol 0
+RESULT scaled-R1-C0.794/fast setup 11.3780 tns 0.000 hold 0.1623 tns 0.000 reg2reg_setup 12.1503 recovery 15.9619 removal 0.2198 slew_viol 0 cap_viol 0

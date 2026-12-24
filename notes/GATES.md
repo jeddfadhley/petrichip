@@ -82,7 +82,7 @@ If both start in the same state, they stay the same for ever, with no limit on c
 
 - Hardware. These are the PDK's models, not silicon.
 - Timing of all paths. The SDF runs use two nets. The slowest path they use is well short of the worst one: static timing leaves 0.19 ns at 20 ns, while `four.pn` still ran at 14 ns. Static timing covers the rest.
-- Other wiring corners, supply drop, noise, crosstalk or clock jitter. The SDFs are the nominal wiring only.
+- Other wiring corners, supply drop, noise, crosstalk or clock jitter. The SDFs are the nominal wiring only. Static timing with other wires is in [WIRE-CORNERS.md](WIRE-CORNERS.md).
 - Asynchronous inputs. The timing runs change the pads at a safe moment.
 - Long pauses in the fuzz. Its rows almost always wait under 360 clocks, so the upper bits of the wait counters are hardly used. The equivalence check covers their logic.
 - That the netlist matches the drawn layout. That is LVS, in the layout run.

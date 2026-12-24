@@ -83,7 +83,9 @@ Step block alone (fit-safe, slow liberty, no wire load), with the yosys 0.71 of 
 
 With local yosys 0.69 and `buffer -p; upsize; dnsize` after mapping: 6.72 ns -> 3.87 ns. Whole fit-safe chip, same method: 7.17 ns with abc_speed; the AREA 0 whole-chip figure is not measured yet. Whether this closes 50 MHz after routing is for the layout to show.
 
-## 7. Layouts that meet 50 MHz (24 Dec)
+## 7. Layouts that meet 50 MHz with nominal wiring (24 Dec)
+
+With the PDK's maximum wires, the shipped layout misses 50 MHz by 0.049 ns: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
 The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more wire than AREA 0 on fit-safe and could not be routed in 6 h (comment in `src/config.json`). With AREA 0 and the section 2 RTL and repair settings, public repo commit 5decd5f, CLOCK_PERIOD 20:
 
@@ -112,7 +114,7 @@ All answers are for the shipped layout, run 51513358370, read from its own repor
 | nom_typ_1p20V_25C | 7.518 (max.rpt:256) | 0.433 (min.rpt:82) | 13.634 (max.rpt:133856) | 0.494 (min.rpt:7834) |
 | nom_fast_1p32V_m40C | 11.336 (max.rpt:41) | 0.188 (min.rpt:82) | 15.694 (max.rpt:136322) | 0.236 (min.rpt:5719) |
 
-The fast setup figure is a path from pad to pad (`ui_in[7]` to `uo_out[3]`). The worst flop-to-flop path there has 11.615 ns (max.rpt:554). These three corners are all that were run (`resolved.json:12`). The latches are outside this table: section 7 covers them.
+The fast setup figure is a path from pad to pad (`ui_in[7]` to `uo_out[3]`). The worst flop-to-flop path there has 11.615 ns (max.rpt:554). These three corners, all with nominal wiring, are all that the layout run checked (`resolved.json:12`). The latches are outside this table: section 7 covers them.
 
 **What margin is already inside those numbers?**
 
@@ -124,7 +126,7 @@ So the 0.194 ns is what is left after 0.25 ns and the 5%. It is still small.
 
 **Which violations stop the flow?** Setup and hold, at every corner: `TIMING_VIOLATION_CORNERS` is `*` (`resolved.json:553`), setup falls back to it (556), and hold is `*` (557). Both passed (`flow.log:2253` and `2255`). Slew and capacitance do **not** stop it: their corner lists are empty (560 and 563), so a violation is only a warning. That is how the four slew violations below got through. The fan-out limit has no checker; two buffers are over it, 10 and 9 loads against 8 (slow checks.rpt:407-408).
 
-**Which wiring corners were used?** One, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. No run used thick or thin wiring, so the reports do not say what wiring variation does to the 0.194 ns. The 5% and the 0.25 ns are the only cover for it.
+**Which wiring corners were used?** The layout run used one, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. A later study timed the same layout with minimum, typical and maximum wires, made from the PDK's own process files. **With maximum wires, setup at the slow corner misses 50 MHz by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz).** So the 0.194 ns does not cover the wiring spread. Hold, recovery and removal pass with every set of wires. Method and limits: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
 **Is the slew 0.06 ns or 0.13 ns over the limit?** 0.06 ns for the shipped layout: `_58295_/B2` has 0.811 ns against 0.75 ns (slow checks.rpt:398; four pins, count at line 429; none at the other corners). The 0.13 ns in section 7 belongs to the earlier layout without start-high, run 51422966735. Its reports are no longer at hand, so that figure was not checked again. The 0.75 ns limit is our setting; the slow library's own default is 2.51 ns.
 

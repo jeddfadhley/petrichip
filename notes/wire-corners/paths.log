@@ -1,0 +1,343 @@
+=== shipped.slow
+clk period_min = 19.81 fmax = 50.49
+_73650_/CLK (high)                      0.2407    9.9590    9.7182 (MET)
+_73650_/CLK (high)                      0.2407    9.9590    9.7182 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5076   10.1857   10.3220 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5083   10.1857   10.3226 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5085   10.1858   10.3227 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5080   10.1850   10.3230 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5083   10.1853   10.3231 (MET)
+max_delay/setup group clk
+_73342_/D (sg13cmos5l_dfrbpq_1)        20.7120   20.5176    0.1944 (MET)
+_72721_/D (sg13cmos5l_dfrbpq_1)        20.6418   20.4131    0.2287 (MET)
+_72730_/D (sg13cmos5l_dfrbpq_1)        20.7268   20.4823    0.2445 (MET)
+_73333_/D (sg13cmos5l_dfrbpq_1)        20.7072   20.4101    0.2971 (MET)
+_73928_/D (sg13cmos5l_dfrbpq_1)        20.6658   20.3009    0.3649 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1675    2.1275    0.9600 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1544    2.4983    1.3440 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1513    2.4981    1.3468 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1503    2.4973    1.3469 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1438    2.4989    1.3551 (MET)
+min_delay/hold group clk
+_73208_/D (sg13cmos5l_dfrbpq_1)         1.2650    2.0989    0.8339 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         1.2508    2.0851    0.8343 (MET)
+_72973_/D (sg13cmos5l_dfrbpq_1)         1.2660    2.1175    0.8515 (MET)
+_72940_/D (sg13cmos5l_dfrbpq_1)         1.2390    2.0936    0.8546 (MET)
+_73684_/D (sg13cmos5l_dfrbpq_1)         1.3626    2.2174    0.8548 (MET)
+=== min.slow
+clk period_min = 19.47 fmax = 51.36
+_73650_/CLK (high)                      0.2324    9.9545    9.7222 (MET)
+_73650_/CLK (high)                      0.2324    9.9545    9.7222 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4456    9.9472   10.4984 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4458    9.9472   10.4986 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4459    9.9473   10.4986 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4457    9.9470   10.4987 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4458    9.9470   10.4988 (MET)
+max_delay/setup group clk
+_73342_/D (sg13cmos5l_dfrbpq_1)        20.6148   20.0839    0.5310 (MET)
+_72721_/D (sg13cmos5l_dfrbpq_1)        20.5493   19.9812    0.5681 (MET)
+_72730_/D (sg13cmos5l_dfrbpq_1)        20.6311   20.0501    0.5811 (MET)
+_73333_/D (sg13cmos5l_dfrbpq_1)        20.6115   19.9824    0.6291 (MET)
+_73928_/D (sg13cmos5l_dfrbpq_1)        20.5841   19.9418    0.6423 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0667    2.0262    0.9595 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0484    2.3908    1.3424 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0483    2.3933    1.3451 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0435    2.3904    1.3469 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0434    2.3936    1.3501 (MET)
+min_delay/hold group clk
+_73208_/D (sg13cmos5l_dfrbpq_1)         1.2005    2.0323    0.8317 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         1.1885    2.0207    0.8322 (MET)
+_72973_/D (sg13cmos5l_dfrbpq_1)         1.1986    2.0478    0.8491 (MET)
+_72940_/D (sg13cmos5l_dfrbpq_1)         1.1802    2.0323    0.8522 (MET)
+_73069_/D (sg13cmos5l_dfrbpq_1)         1.1947    2.0490    0.8544 (MET)
+=== typ.slow
+clk period_min = 19.74 fmax = 50.65
+_73650_/CLK (high)                      0.2358    9.9543    9.7185 (MET)
+_73650_/CLK (high)                      0.2358    9.9543    9.7185 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4722   10.0793   10.3929 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4725   10.0794   10.3932 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4726   10.0794   10.3932 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4724   10.0790   10.3934 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.4725   10.0791   10.3934 (MET)
+max_delay/setup group clk
+_73342_/D (sg13cmos5l_dfrbpq_1)        20.6515   20.3937    0.2577 (MET)
+_72721_/D (sg13cmos5l_dfrbpq_1)        20.5831   20.2872    0.2959 (MET)
+_72730_/D (sg13cmos5l_dfrbpq_1)        20.6674   20.3582    0.3092 (MET)
+_73333_/D (sg13cmos5l_dfrbpq_1)        20.6473   20.2851    0.3623 (MET)
+_73928_/D (sg13cmos5l_dfrbpq_1)        20.6168   20.1753    0.4415 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1030    2.0663    0.9634 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0858    2.4355    1.3496 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0849    2.4366    1.3517 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0811    2.4349    1.3538 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    1.0797    2.4370    1.3573 (MET)
+min_delay/hold group clk
+_73208_/D (sg13cmos5l_dfrbpq_1)         1.2275    2.0609    0.8334 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         1.2150    2.0489    0.8339 (MET)
+_72973_/D (sg13cmos5l_dfrbpq_1)         1.2265    2.0772    0.8507 (MET)
+_72940_/D (sg13cmos5l_dfrbpq_1)         1.2056    2.0598    0.8542 (MET)
+_73069_/D (sg13cmos5l_dfrbpq_1)         1.2226    2.0789    0.8563 (MET)
+=== max.slow
+clk period_min = 20.05 fmax = 49.88
+_73650_/CLK (high)                      0.2426    9.9584    9.7159 (MET)
+_73650_/CLK (high)                      0.2426    9.9584    9.7159 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5181   10.2702   10.2479 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5188   10.2702   10.2485 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5189   10.2703   10.2486 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5185   10.2695   10.2489 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.5188   10.2698   10.2490 (MET)
+max_delay/setup group clk
+_73342_/D (sg13cmos5l_dfrbpq_1)        20.7243   20.7732   -0.0489 (VIOLATED)
+_72721_/D (sg13cmos5l_dfrbpq_1)        20.6520   20.6642   -0.0122 (VIOLATED)
+_72730_/D (sg13cmos5l_dfrbpq_1)        20.7391   20.7361    0.0030 (MET)
+_73333_/D (sg13cmos5l_dfrbpq_1)        20.7189   20.6582    0.0607 (MET)
+_73339_/D (sg13cmos5l_dfrbpq_1)        20.6995   20.5605    0.1390 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1781    2.1432    0.9651 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1648    2.5180    1.3532 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1623    2.5168    1.3545 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1606    2.5169    1.3562 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    1.1546    2.5176    1.3630 (MET)
+min_delay/hold group clk
+_73208_/D (sg13cmos5l_dfrbpq_1)         1.2759    2.1114    0.8355 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         1.2614    2.0973    0.8359 (MET)
+_72973_/D (sg13cmos5l_dfrbpq_1)         1.2769    2.1297    0.8529 (MET)
+_72940_/D (sg13cmos5l_dfrbpq_1)         1.2496    2.1061    0.8565 (MET)
+_73069_/D (sg13cmos5l_dfrbpq_1)         1.2728    2.1312    0.8584 (MET)
+=== shipped.fast
+clk period_min = 8.39 fmax = 119.26
+_73650_/CLK (low)                       0.1331   10.0087    9.8756 (MET)
+_73650_/CLK (low)                       0.1331   10.0087    9.8756 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1523    4.4582   15.6942 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1531    4.4582   15.6949 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1532    4.4583   15.6950 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1527    4.4574   15.6953 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1531    4.4577   15.6954 (MET)
+max_delay/setup group clk
+uo_out[3] (output)                     15.7500    4.4141   11.3359 (MET)
+uo_out[6] (output)                     15.7500    4.4090   11.3410 (MET)
+uo_out[5] (output)                     15.7500    4.4084   11.3416 (MET)
+uo_out[4] (output)                     15.7500    4.3982   11.3518 (MET)
+uo_out[1] (output)                     15.7500    4.3938   11.3562 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7587    0.9946    0.2358 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7605    1.1457    0.3853 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7608    1.1468    0.3861 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7563    1.1459    0.3896 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7516    1.1467    0.3950 (MET)
+min_delay/hold group clk
+_73684_/D (sg13cmos5l_dfrbpq_1)         0.8043    0.9919    0.1876 (MET)
+_73126_/D (sg13cmos5l_dfrbpq_1)         0.8388    1.0316    0.1928 (MET)
+_73062_/D (sg13cmos5l_dfrbpq_1)         0.7876    0.9904    0.2028 (MET)
+_72957_/D (sg13cmos5l_dfrbpq_1)         0.8552    1.0585    0.2034 (MET)
+_72846_/D (sg13cmos5l_dfrbpq_1)         0.7737    0.9772    0.2035 (MET)
+=== min.fast
+clk period_min = 8.14 fmax = 122.85
+_73650_/CLK (low)                       0.1224   10.0112    9.8888 (MET)
+_73650_/CLK (low)                       0.1224   10.0112    9.8888 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.0849    4.2416   15.8433 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.0851    4.2416   15.8435 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.0852    4.2416   15.8435 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.0850    4.2413   15.8436 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.0851    4.2414   15.8437 (MET)
+max_delay/setup group clk
+uo_out[3] (output)                     15.7500    4.4076   11.3424 (MET)
+uo_out[6] (output)                     15.7500    4.4029   11.3471 (MET)
+uo_out[5] (output)                     15.7500    4.4025   11.3475 (MET)
+uo_out[4] (output)                     15.7500    4.3923   11.3577 (MET)
+uo_out[1] (output)                     15.7500    4.3881   11.3619 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6427    0.8821    0.2394 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6397    1.0307    0.3910 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6385    1.0302    0.3918 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6386    1.0319    0.3933 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6363    1.0321    0.3958 (MET)
+min_delay/hold group clk
+_73684_/D (sg13cmos5l_dfrbpq_1)         0.7090    0.9055    0.1965 (MET)
+_73208_/D (sg13cmos5l_dfrbpq_1)         0.6656    0.8748    0.2092 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         0.6608    0.8704    0.2096 (MET)
+_73393_/D (sg13cmos5l_dfrbpq_1)         0.7025    0.9143    0.2118 (MET)
+_73116_/D (sg13cmos5l_dfrbpq_1)         0.6913    0.9039    0.2125 (MET)
+=== typ.fast
+clk period_min = 8.27 fmax = 120.91
+_73650_/CLK (low)                       0.1262   10.0113    9.8851 (MET)
+_73650_/CLK (low)                       0.1262   10.0113    9.8851 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1091    4.3297   15.7794 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1095    4.3298   15.7797 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1096    4.3298   15.7798 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1093    4.3293   15.7800 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1095    4.3295   15.7800 (MET)
+max_delay/setup group clk
+uo_out[3] (output)                     15.7500    4.4129   11.3371 (MET)
+uo_out[6] (output)                     15.7500    4.4080   11.3420 (MET)
+uo_out[5] (output)                     15.7500    4.4076   11.3424 (MET)
+uo_out[4] (output)                     15.7500    4.3972   11.3528 (MET)
+uo_out[1] (output)                     15.7500    4.3928   11.3572 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6801    0.9189    0.2387 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6781    1.0696    0.3914 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6771    1.0689    0.3918 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6762    1.0698    0.3936 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    0.6734    1.0702    0.3968 (MET)
+min_delay/hold group clk
+_73684_/D (sg13cmos5l_dfrbpq_1)         0.7410    0.9382    0.1972 (MET)
+_73208_/D (sg13cmos5l_dfrbpq_1)         0.6892    0.8992    0.2100 (MET)
+_73237_/D (sg13cmos5l_dfrbpq_1)         0.6840    0.8943    0.2103 (MET)
+_73116_/D (sg13cmos5l_dfrbpq_1)         0.7169    0.9278    0.2109 (MET)
+_73393_/D (sg13cmos5l_dfrbpq_1)         0.7329    0.9456    0.2127 (MET)
+=== max.fast
+clk period_min = 8.45 fmax = 118.38
+_73650_/CLK (low)                       0.1342   10.0092    9.8749 (MET)
+_73650_/CLK (low)                       0.1342   10.0092    9.8749 (MET)
+== worst setup paths
+max_delay/setup group asynchronous
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1574    4.4941   15.6633 (MET)
+_72968_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1582    4.4942   15.6640 (MET)
+_72967_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1583    4.4943   15.6641 (MET)
+_72970_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1578    4.4934   15.6644 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.1582    4.4937   15.6645 (MET)
+max_delay/setup group clk
+uo_out[3] (output)                     15.7500    4.4191   11.3309 (MET)
+uo_out[6] (output)                     15.7500    4.4138   11.3362 (MET)
+uo_out[5] (output)                     15.7500    4.4133   11.3367 (MET)
+uo_out[4] (output)                     15.7500    4.4028   11.3472 (MET)
+uo_out[1] (output)                     15.7500    4.3982   11.3518 (MET)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7644    1.0020    0.2376 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7661    1.1546    0.3885 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7664    1.1557    0.3893 (MET)
+_72759_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7621    1.1543    0.3923 (MET)
+_73335_/RESET_B (sg13cmos5l_dfrbpq_1)    0.7573    1.1551    0.3978 (MET)
+min_delay/hold group clk
+_73684_/D (sg13cmos5l_dfrbpq_1)         0.8101    1.0007    0.1906 (MET)
+_73126_/D (sg13cmos5l_dfrbpq_1)         0.8457    1.0385    0.1927 (MET)
+_72957_/D (sg13cmos5l_dfrbpq_1)         0.8620    1.0648    0.2029 (MET)
+_73062_/D (sg13cmos5l_dfrbpq_1)         0.7933    0.9962    0.2029 (MET)
+_72846_/D (sg13cmos5l_dfrbpq_1)         0.7795    0.9839    0.2044 (MET)
+
+=== max.slow, the failing path in full
+Startpoint: _72808_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _73342_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.2331    0.2331 ^ clk (in)
+   0.2548    0.4879 ^ clkbuf_0_clk/X (sg13cmos5l_buf_16)
+   0.2206    0.7085 ^ clkbuf_2_2_0_clk/X (sg13cmos5l_buf_8)
+   0.2023    0.9108 ^ clkbuf_4_9_0_clk/X (sg13cmos5l_buf_8)
+   0.1594    1.0701 ^ clkbuf_5_18__f_clk/X (sg13cmos5l_buf_16)
+   0.2105    1.2806 ^ clkbuf_leaf_27_clk/X (sg13cmos5l_buf_8)
+   0.0023    1.2829 ^ _72808_/CLK (sg13cmos5l_dfrbpq_2)
+   0.4297    1.7126 ^ _72808_/Q (sg13cmos5l_dfrbpq_2)
+   0.2444    1.9570 ^ wire22891/X (sg13cmos5l_buf_8)
+   0.2280    2.1850 ^ place21120/X (sg13cmos5l_buf_8)
+   0.2386    2.4236 ^ wire22855/X (sg13cmos5l_buf_8)
+   0.3587    2.7823 ^ wire22854/X (sg13cmos5l_buf_4)
+   0.1362    2.9185 v _52801_/Y (sg13cmos5l_inv_1)
+   0.1738    3.0923 v place19722/X (sg13cmos5l_buf_4)
+   0.2221    3.3144 v place19721/X (sg13cmos5l_buf_2)
+   0.2637    3.5781 ^ _60202_/Y (sg13cmos5l_a22oi_1)
+   0.2097    3.7878 v _60280_/Y (sg13cmos5l_nand4_1)
+   0.2256    4.0135 v wire26433/X (sg13cmos5l_buf_2)
+   0.5036    4.5170 ^ _60291_/Y (sg13cmos5l_nor4_2)
+   0.2907    4.8078 ^ wire26418/X (sg13cmos5l_buf_8)
+   0.2407    5.0485 ^ place18318/X (sg13cmos5l_buf_2)
+   0.3862    5.4346 v _60302_/Y (sg13cmos5l_nand3_1)
+   0.2603    5.6949 v wire22331/X (sg13cmos5l_buf_8)
+   0.1723    5.8672 v place18226/X (sg13cmos5l_buf_1)
+   0.2922    6.1594 ^ _61580_/Y (sg13cmos5l_nor4_1)
+   0.2574    6.4168 ^ place18187/X (sg13cmos5l_buf_2)
+   0.2057    6.6226 v _61646_/Y (sg13cmos5l_nand4_1)
+   0.2179    6.8404 v place18143/X (sg13cmos5l_buf_4)
+   0.1659    7.0063 v wire26339/X (sg13cmos5l_buf_8)
+   0.1684    7.1747 ^ _62102_/Y (sg13cmos5l_nor2_2)
+   0.1960    7.3707 ^ wire22296/X (sg13cmos5l_buf_8)
+   0.2088    7.5795 ^ max_cap22295/X (sg13cmos5l_buf_4)
+   0.2208    7.8003 ^ place18106/X (sg13cmos5l_buf_4)
+   0.1787    7.9789 ^ _40331_/X (sg13cmos5l_and2_1)
+   0.0864    8.0653 v _40332_/Y (sg13cmos5l_nor4_2)
+   0.1796    8.2449 v wire22267/X (sg13cmos5l_buf_2)
+   0.1653    8.4101 v max_cap22266/X (sg13cmos5l_buf_1)
+   0.2262    8.6364 v _42516_/Y (sg13cmos5l_nand2b_2)
+   0.1076    8.7439 ^ _42517_/Y (sg13cmos5l_o21ai_1)
+   0.1043    8.8482 v _42529_/Y (sg13cmos5l_nor4_1)
+   0.1756    9.0238 v wire26298/X (sg13cmos5l_buf_1)
+   0.1945    9.2183 v wire22238/X (sg13cmos5l_buf_2)
+   0.1669    9.3852 v max_cap22237/X (sg13cmos5l_buf_1)
+   0.2181    9.6033 v place17740/X (sg13cmos5l_buf_2)
+   0.1358    9.7391 ^ _45200_/Y (sg13cmos5l_nand3_1)
+   0.1575    9.8966 v _58973_/Y (sg13cmos5l_a221oi_1)
+   0.2318   10.1284 v wire22158/X (sg13cmos5l_buf_8)
+   0.2199   10.3484 ^ _62370_/Y (sg13cmos5l_a22oi_1)
+   0.4447   10.7931 v _62371_/Y (sg13cmos5l_nand4_1)
+   0.5111   11.3042 ^ _62372_/Y (sg13cmos5l_a221oi_1)
+   0.4993   11.8034 v _62376_/Y (sg13cmos5l_nand4_1)
+   0.5561   12.3595 ^ _62377_/Y (sg13cmos5l_a221oi_1)
+   0.5981   12.9576 v _62382_/Y (sg13cmos5l_nand4_1)
+   0.3583   13.3158 ^ _62383_/Y (sg13cmos5l_a221oi_1)
+   0.2581   13.5740 ^ wire25952/X (sg13cmos5l_buf_2)
+   0.4574   14.0314 v _62387_/Y (sg13cmos5l_nand4_1)
+   0.4850   14.5164 ^ _62388_/Y (sg13cmos5l_a221oi_1)
+   0.7235   15.2399 v _62393_/Y (sg13cmos5l_nand4_1)
+   0.5800   15.8199 ^ _62394_/Y (sg13cmos5l_a221oi_1)
+   0.6638   16.4836 v _62398_/Y (sg13cmos5l_nand4_1)
+   0.3826   16.8662 ^ _62399_/Y (sg13cmos5l_a221oi_1)
+   0.2730   17.1392 ^ wire25615/X (sg13cmos5l_buf_2)
+   0.4590   17.5982 v _62404_/Y (sg13cmos5l_nand4_1)
+   0.5985   18.1967 ^ _62405_/Y (sg13cmos5l_a221oi_1)
+   0.4586   18.6553 v _62408_/Y (sg13cmos5l_nand3_1)
+   0.2852   18.9406 ^ _62409_/Y (sg13cmos5l_a221oi_1)
+   0.2406   19.1812 ^ wire25475/X (sg13cmos5l_buf_2)
+   0.3613   19.5425 v _62414_/Y (sg13cmos5l_nand4_1)
+   0.5805   20.1230 ^ _62415_/Y (sg13cmos5l_a221oi_1)
+   0.3494   20.4723 v _62475_/Y (sg13cmos5l_nand2_1)
+   0.3007   20.7731 ^ _62556_/X (sg13cmos5l_mux2_1)
+   0.0001   20.7732 ^ _73342_/D (sg13cmos5l_dfrbpq_1)
+            20.7732   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock source latency
+   0.2075   20.2075 ^ clk (in)
+   0.2280   20.4355 ^ clkbuf_0_clk/X (sg13cmos5l_buf_16)
+   0.1871   20.6226 ^ clkbuf_2_1_0_clk/X (sg13cmos5l_buf_8)
+   0.2111   20.8337 ^ clkbuf_4_4_0_clk/X (sg13cmos5l_buf_8)
+   0.1408   20.9744 ^ clkbuf_5_9__f_clk/X (sg13cmos5l_buf_16)
+   0.1351   21.1095 ^ clkbuf_leaf_88_clk/X (sg13cmos5l_buf_8)
+   0.0059   21.1155 ^ _73342_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.2500   20.8655   clock uncertainty
+   0.0524   20.9179   clock reconvergence pessimism
+  -0.1937   20.7243   library setup time
+            20.7243   data required time
+-------------------------------------------------------------
+            20.7243   data required time
+           -20.7732   data arrival time
+-------------------------------------------------------------
+            -0.0489   slack (VIOLATED)
