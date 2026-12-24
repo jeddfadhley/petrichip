@@ -22,6 +22,7 @@ SOLVER=${SOLVER:-bitwuzla}
 K_IND=${K_IND:-5}   # above 3: the pin synchronisers settle within the window
 SRC=$F/../src/petrichip_core.v
 BRC=$F/../ci/configs/feat-lean/petrichip_core.v
+PLN=$F/../ci/configs/spec/petrichip_core.v   # the channel without a bridge (not the shipped one)
 RC=0
 
 module_text() { awk -v m="$2" '$1=="module" && $2==m {p=1} p {print} /^endmodule/ {p=0}' "$1"; }
@@ -109,7 +110,7 @@ mutants() {   # mutants DEPTH
 
 same() {
   s0=$(module_text $SRC petrichip_spi | sum)
-  c0=$(module_text $SRC petrichip_channel | sum)
+  c0=$(module_text $PLN petrichip_channel | sum)
   b0=$(module_text $BRC petrichip_channel_br | sum)
   n=0
   for c in $SRC $F/../ci/configs/*/petrichip_core.v; do
@@ -132,7 +133,7 @@ case $mode in
   all)
     same
     setup spi $SRC; prove 110; mutants ${MUT_DEPTH_SPI:-90}
-    for c in $SRC $BRC; do setup chan $c; prove 24; mutants ${MUT_DEPTH_CHAN:-16}; done ;;
+    for c in $SRC $BRC $PLN; do setup chan $c; prove 24; mutants ${MUT_DEPTH_CHAN:-16}; done ;;
   *) sed -n 2,20p "$0"; exit 2 ;;
 esac
 exit $RC
