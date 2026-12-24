@@ -99,3 +99,37 @@ The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1
 The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing"). On the shipped layout all 5,264 pass at the three corners. At the slow corner the smallest margins are 13.9 ns (row address before the write pulse), 18.3 ns (pulse width) and 33.1 ns (data before the latch closes). Four pins there are over the 0.75 ns slew limit, by 0.06 ns at most.
 
 Simulation of the shipped netlist with its delays, and a proof that it matches the RTL, are in [GATES.md](GATES.md).
+
+## 8. Questions about timing (24 Dec)
+
+All answers are for the shipped layout, run 51513358370, read from its own reports. Paths start at the run folder, `runs/wokwi/`; the timing reports are in `57-openroad-stapostpnr/<corner>/`. These are calculated figures. No chip has been measured.
+
+**What is the worst slack at each corner?** In ns, with the line that holds the number:
+
+| Corner | Setup | Hold | Recovery | Removal |
+|---|---|---|---|---|
+| nom_slow_1p08V_125C | 0.194 (max.rpt:256) | 0.834 (min.rpt:76) | 10.322 (max.rpt:132385) | 0.960 (min.rpt:10291) |
+| nom_typ_1p20V_25C | 7.518 (max.rpt:256) | 0.433 (min.rpt:82) | 13.634 (max.rpt:133856) | 0.494 (min.rpt:7834) |
+| nom_fast_1p32V_m40C | 11.336 (max.rpt:41) | 0.188 (min.rpt:82) | 15.694 (max.rpt:136322) | 0.236 (min.rpt:5719) |
+
+The fast setup figure is a path from pad to pad (`ui_in[7]` to `uo_out[3]`). The worst flop-to-flop path there has 11.615 ns (max.rpt:554). These three corners are all that were run (`resolved.json:12`). The latches are outside this table: section 7 covers them.
+
+**What margin is already inside those numbers?**
+
+- Clock uncertainty 0.25 ns, for setup and hold alike (`resolved.sdc:11`; subtracted at slow max.rpt:248).
+- Derating 5% each way: early paths x0.95, late paths x1.05 (`resolved.sdc:101-102`, the same at all three corners). It acts: the same clock buffer counts as 0.252 ns on the launch side and 0.225 ns on the capture side (slow max.rpt:19 and 233). 0.052 ns is given back for the shared part of the clock path (max.rpt:249).
+- Pads: 4 ns allowed outside the chip on each input and output.
+
+So the 0.194 ns is what is left after 0.25 ns and the 5%. It is still small.
+
+**Which violations stop the flow?** Setup and hold, at every corner: `TIMING_VIOLATION_CORNERS` is `*` (`resolved.json:553`), setup falls back to it (556), and hold is `*` (557). Both passed (`flow.log:2253` and `2255`). Slew and capacitance do **not** stop it: their corner lists are empty (560 and 563), so a violation is only a warning. That is how the four slew violations below got through. The fan-out limit has no checker; two buffers are over it, 10 and 9 loads against 8 (slow checks.rpt:407-408).
+
+**Which wiring corners were used?** One, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. No run used thick or thin wiring, so the reports do not say what wiring variation does to the 0.194 ns. The 5% and the 0.25 ns are the only cover for it.
+
+**Is the slew 0.06 ns or 0.13 ns over the limit?** 0.06 ns for the shipped layout: `_58295_/B2` has 0.811 ns against 0.75 ns (slow checks.rpt:398; four pins, count at line 429; none at the other corners). The 0.13 ns in section 7 belongs to the earlier layout without start-high, run 51422966735. Its reports are no longer at hand, so that figure was not checked again. The 0.75 ns limit is our setting; the slow library's own default is 2.51 ns.
+
+**What is the mean time between failures of the input synchronisers?** We cannot give one. The usual formula is MTBF = e^(t/tau) / (T0 x clock rate x input edge rate). tau (how fast an undecided flop settles) and T0 (how wide its window is) are not in the library: its files have delays, setup, hold and pulse widths only. Getting them means a SPICE characterisation of `sg13cmos5l_dfrbpq_1`, which has not been done. The rate of input edges depends on the use.
+
+What the layout does give is t. Each of the 17 synchronised inputs (16 pins, and the SPI select's own pair) goes through two ordinary `dfrbpq_1` flops, and the first drives only the second. At the slow corner the first flop has at least 17.48 ns of its 20 ns clock to settle, after its normal delay, the setup time, the uncertainty and the derating (`notes/fixed-circuits/sync_slack.tcl`, which also reproduces the 0.194 ns). As a sense of scale only, with assumed numbers: if T0 were 1 ns and all 17 inputs had 25 million edges a second, 1,000 years would need tau below about 0.43 ns.
+
+One input has a second use that is not synchronised. `ui_in[7]` sets the start-high level during reset and reaches 14 flops directly. SPEC.md asks for it to be steady until 5 clocks after reset for this reason.

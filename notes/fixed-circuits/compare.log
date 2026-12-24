@@ -1,0 +1,14 @@
+uart send    B=16      57520 clocks,   304 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 3445 differ
+uart receive B=16      51305 clocks,   478 changes of an output, overrun flag set 0, error flag set 26: 0 differ; control (bit time + 1) 51091 differ
+uart send    B=23      62560 clocks,   330 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 5827 differ
+uart receive B=23      73691 clocks,   214 changes of an output, overrun flag set 1, error flag set 37: 0 differ; control (bit time + 1) 33588 differ
+uart send    B=434     86712 clocks,    70 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 16977 differ
+uart receive B=434    231506 clocks,    80 changes of an output, overrun flag set 0, error flag set 6: 0 differ; control (bit time + 1) 226514 differ
+spi          H=4      145200 clocks,  2663 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 144198 differ
+spi          H=8      155400 clocks,  2649 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 46214 differ
+spi          H=11     163050 clocks,  2644 changes of an output, overrun flag set 1, error flag set 0: 0 differ; control (bit time + 1) 55493 differ
+i2c          Q=4      173880 clocks,  1623 changes of an output, overrun flag set 0, error flag set 17: 0 differ; control (bit time + 1) 20840 differ
+i2c          Q=8      168480 clocks,  1407 changes of an output, overrun flag set 0, error flag set 13: 0 differ; control (bit time + 1) 151457 differ
+i2c          Q=13     176715 clocks,  1765 changes of an output, overrun flag set 0, error flag set 7: 0 differ; control (bit time + 1) 161758 differ
+i2c          Q=125    150150 clocks,   520 changes of an output, overrun flag set 0, error flag set 0: 0 differ; control (bit time + 1) 145808 differ
+PASS

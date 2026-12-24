@@ -1,0 +1,7 @@
+fixed_i2c_0         183 cells       3119 um2    32 flops     0 latches | slow: flop to flop slack 17.65 ns = 425 MHz, recovery 15.26, pads 11.14 | typ_: flop to flop slack 18.40 ns = 626 MHz, recovery 15.44, pads 11.37
+fixed_i2c_4         332 cells       6192 um2    71 flops     0 latches | slow: flop to flop slack 16.73 ns = 305 MHz, recovery 14.91, pads 14.18 | typ_: flop to flop slack 17.79 ns = 452 MHz, recovery 15.20, pads 14.77
+fixed_spi_0          91 cells       1969 um2    25 flops     0 latches | slow: flop to flop slack 18.05 ns = 514 MHz, recovery 15.32, pads 11.59 | typ_: flop to flop slack 18.67 ns = 751 MHz, recovery 15.48, pads 11.65
+fixed_spi_4         351 cells       8117 um2   104 flops     0 latches | slow: flop to flop slack 16.81 ns = 314 MHz, recovery 14.64, pads 14.48 | typ_: flop to flop slack 17.85 ns = 464 MHz, recovery 15.01, pads 14.92
+fixed_uart_0        258 cells       4518 um2    54 flops     0 latches | slow: flop to flop slack 16.96 ns = 329 MHz, recovery 15.05, pads 11.53 | typ_: flop to flop slack 17.95 ns = 488 MHz, recovery 15.30, pads 11.61
+fixed_uart_4        463 cells      10590 um2   133 flops     0 latches | slow: flop to flop slack 17.33 ns = 375 MHz, recovery 14.41, pads 14.44 | typ_: flop to flop slack 18.17 ns = 548 MHz, recovery 14.85, pads 14.92
+wokwi             43099 cells     575240 um2  1233 flops  5264 latches | slow: flop to flop slack -1.61 ns = 46 MHz, recovery -17.64, pads 11.39 | typ_: flop to flop slack 6.02 ns = 72 MHz, recovery -6.01, pads 11.52

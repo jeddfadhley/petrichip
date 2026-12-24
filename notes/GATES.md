@@ -23,12 +23,13 @@ The netlist has 1,233 flops and 5,264 latches. `gates/env.sh` stops a run if the
 | 1 | Fuzz against a separate reference model, `ref.h`, every pad, every clock, no delays | 0 of 460 random runs differ, 49,975,776 clocks compared (400 random nets, 60 echo nets with a fast host) | `fuzz.log` |
 | 1 | Planted faults, one at a time, same fuzz | 17 of 30 caught within 60 runs | `faults.log` |
 | 2 | UART bit on the gates, no delays | all 28 edges of four back-to-back frames fall on whole multiples of 434 clocks, and 23 gaps are exactly 434. Bytes 0x55 0x55 0x00 0xA6 read back | `uart.log` |
-| 2 | Eight nets, 40,000 clocks each, gates against RTL, no delays | 0 clocks differ in any net. A host and partner one clock late change every trace | `nets.log` |
+| 2 | Eight nets, 40,000 clocks each, gates against RTL, no delays. First versions of the nets | 0 clocks differ in any net. A host and partner one clock late change every trace | `nets.log` |
+| 2 | The same eight nets after `gpib_talker` and `spi_dev` were corrected | 0 clocks differ in any net. The same control changes every trace | `nets-corrected.log` |
 | 3 | The layout's SDF at 20 ns, slow and fast corner: `uart_tx.pn` (69,031 clocks) and `four.pn` (80,379 clocks), both loaded over SPI | 0 clocks differ from the RTL; 0 setup, hold, recovery or pulse-width messages from the first clock edge on | `timing.log` |
 | 4 | Equivalence of the RTL and the netlist, stored bit by stored bit | proved equal; nothing unmatched except seven RTL flops proved to stay 0 | `equiv.log` |
 | 4 | The same planted faults through the equivalence check | 30 of 30 caught | `faults-equiv.log` |
 
-Part 2's eight nets and all of part 3 were run on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.
+Part 2's first run of the eight nets and all of part 3 were made on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.
 
 `ref.h` was written from a draft of the chip's manual that is not in this repository. Its comments give that draft's section numbers.
 
