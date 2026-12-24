@@ -35,6 +35,7 @@ git diff --exit-code src/        # no output: the file matches
 | Path | Contents |
 |---|---|
 | `src/` | Verilog for the chip, and the layout settings |
+| `host/` | library that loads a net and moves bytes; `host/README.md` starts with an example |
 | `hw/` | Hardcaml source |
 | `sw/petri/` | assembler, model and net checker; `netfmt.md` describes the net format |
 | `nets/` | example nets; `nets/README.md` lists what each one does and its tests |
