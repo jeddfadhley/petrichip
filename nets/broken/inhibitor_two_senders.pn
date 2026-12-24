@@ -1,0 +1,25 @@
+# WRONG ON PURPOSE. Do not load this net. Two UART senders share one wire, and
+# each only looks to see whether the other is busy. If both have a byte on the
+# same clock, both look, both see an idle wire, and both start.
+# pncheck rejects it. nets/two_senders.pn is the version that works.
+const B = 434
+pin UTX = 8 high
+chan DA = 0 in UTX lsb
+chan DB = 1 in UTX lsb
+mutex {A.DATA A.STOP} {B.DATA B.STOP}
+
+net A
+place IDLE* DATA STOP
+counter n = 0 reload 8
+IDLE -> DATA when not B.DATA, not B.STOP do load DA, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DA, shift DA, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE after B-2
+
+net B
+place IDLE* DATA STOP
+counter n = 1 reload 8
+IDLE -> DATA when not A.DATA, not A.STOP do load DB, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data DB, shift DB, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE after B-2

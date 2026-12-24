@@ -123,6 +123,18 @@ Tests: `sw/tests/test_timeouts.py`, on the Python model.
   19200 baud fits at 50 MHz (2 x 52,080 clocks); 9600 needs a third.
   Limits: no parity bit (8E1), no 1.5-character check, no CRC (the host does it).
 
+## A net that is wrong on purpose
+
+`broken/inhibitor_two_senders.pn` is `two_senders.pn` without the shared token.
+Each sender only checks that the other is idle, so both can start on one clock.
+`pncheck` rejects it and prints the path. To see that, from the root of the clone:
+
+    cd sw
+    python3 -m petri.pncheck ../nets/broken/inhibitor_two_senders.pn    # FAIL
+    python3 -m petri.pncheck ../nets/two_senders.pn                     # PASS
+
+Test: `sw/tests/test_broken_net.py`.
+
 ## Limits
 
 - The I2C nets here only write. `demos/i2c_ctrl_rw.pn` adds reads and repeated
