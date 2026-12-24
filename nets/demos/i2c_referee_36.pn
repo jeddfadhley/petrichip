@@ -1,0 +1,69 @@
+# The I2C referee of i2c_referee.pn in 36 rows, so that it fits the 40 rows of
+# the shipped chip beside uart_tx.pn (4 rows). Same pins, same four faults, same
+# error rows, same ALARM on the same clock (sw/tests/test_demos_i2c_referee_36.py).
+# See i2c_referee.pn for the rules and the limits.
+# Only the byte kind is stored differently, in three places instead of five:
+#   ADDRB  inside an address byte, until its ACK
+#   RP     that byte's R/W bit was 1
+#   RD     inside read data
+# Written data is "none of the three". That needs one R/W row instead of two, and
+# one HUNT row less. H's two error rows come before its R/W row: the lower slot wins.
+const TO = 1000
+net ref
+place IDLE* S BL BH L H AKL AKH HUNT ADDRB RP RD
+place E1 E2 ERR ALM ALQ* WD* WDF
+pin SCL = 8
+pin SDA = 9
+pin ALARM = 8 low
+counter n = 0 reload 7
+mutex {IDLE} {ADDRB RP RD}
+mutex {RD} {ADDRB RP}
+mutex {ERR} {ALQ}
+
+# START, boundaries, repeated START, STOP
+IDLE -> S ADDRB    when SDA fall, SCL high
+S    -> BL         when SCL fall
+S ADDRB -> IDLE    when SDA rise, SCL high
+BL   -> BH         when SCL rise do reload n
+BH   -> L          when SCL fall
+BH ADDRB -> S ADDRB when SDA fall, SCL high
+BH RD -> S ADDRB   when SDA fall, SCL high
+BH   -> S ADDRB    when SDA fall, SCL high, not ADDRB, not RD
+BH ADDRB -> IDLE   when SDA rise, SCL high
+BH RD -> IDLE      when SDA rise, SCL high
+BH   -> IDLE       when SDA rise, SCL high, not ADDRB, not RD
+
+# bits 2-8
+L    -> H          when SCL rise do dec n
+H    -> L          when SCL fall, n != 0
+H    -> HUNT E1    when SDA fall, SCL high, not E1
+H    -> HUNT E1    when SDA rise, SCL high, not E1
+H ADDRB -> H ADDRB RP when n == 0, SDA high, not RP
+H    -> AKL        when SCL fall, n == 0
+
+# ACK bit
+AKL ADDRB RP -> AKH RD when SCL rise, SDA low
+AKL ADDRB -> AKH   when SCL rise, SDA low, not RP
+AKL  -> AKH        when SCL rise, SDA low, not ADDRB
+AKL  -> AKH        when SCL rise, SDA high, RD
+AKL  -> HUNT E1    when SCL rise, SDA high, not RD, not E1
+AKH  -> BL         when SCL fall
+AKH  -> HUNT E1    when SDA fall, SCL high, not E1
+AKH  -> HUNT E1    when SDA rise, SCL high, not E1
+
+# after an error: wait for a STOP, dropping the byte kind
+HUNT ADDRB RP -> IDLE when SDA rise, SCL high
+HUNT ADDRB -> IDLE when SDA rise, SCL high, not RP
+HUNT RD -> IDLE    when SDA rise, SCL high
+HUNT -> IDLE       when SDA rise, SCL high, not ADDRB, not RD
+
+# SCL watchdog, independent of the byte tracker
+WD   -> WDF E2     when SCL low, not E2 after TO-1
+WDF  -> WD         when SCL high
+
+# error tokens -> sticky ERR and ALARM pin (ALQ/ALM: alarm quiet/raised)
+E1 ALQ -> ERR ALM  do ALARM high
+E1   -> -          when ERR
+E2 ALQ -> ERR ALM  do ALARM high
+E2   -> -          when ERR
+ALM  -> ALQ        when not ERR do ALARM low

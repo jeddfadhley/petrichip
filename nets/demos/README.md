@@ -29,6 +29,7 @@ the net fits (4x2 = 16/16/16/2/1, SPEC = 32/48/32/4/2, BIG = 64/64/48/8/4).
 | `gpib_talker.pn` | 11 | 11 | 2 | 0 | 1 | 4x2 |
 | `gpib_bus.pn` (system) | 16 | 16 | 0 | 0 | 0 | 4x2 |
 | `i2c_referee.pn` | 21 | 38 | 1 | 1 | 0 | SPEC |
+| `i2c_referee_36.pn` | 19 | 36 | 1 | 1 | 0 | SPEC |
 | `uart_spi_bridge2.pn` (2 slots) | 22 | 28 | 14 | 2 | 2 | SPEC |
 | `uart_spi_bridge4.pn` (4 slots) | 44 | 56 | 28 | 2 | 4 | BIG |
 | `token_ring.pn` (per chip) | 6 | 8 | 5 | 1 | 1 | 4x2 |
@@ -139,6 +140,17 @@ transaction token left over), `mutex {ADDRB} {RDA} {WRA} {RD} {WR}` (at
 most one byte kind), and `mutex {ERR} {ALQ}`: **whenever ERR is set the
 alarm is raised**. All for any SCL/SDA input sequence. Home state FAILs by
 design: `ERR` waits for the host.
+
+**A smaller version.** `i2c_referee_36.pn` is the same referee in 36 rows. The
+kind of byte is held in three places instead of five. With `uart_tx.pn` it uses
+40 of the shipped chip's 40 rows, so the chip can referee a bus and send UART
+bytes at once. The tests above pass on it, and on random buses its ALARM, ERR,
+IDLE and HUNT equal those of the 38-row net on every clock. That is tested, not
+proved. The tests are in `sw/tests/test_demos_i2c_referee_36.py`, on the Python
+model. It was also run on the RTL, where all 36 rows fired, with a test bench that
+is not in this repository. pncheck: 1280 states alone, 14,080 with the UART
+sender, the same verdicts. Recorded results elsewhere in this repository use the
+38-row net, except job 5 in `notes/HEAD-TO-HEAD.md`.
 
 ## 3. UART -> SPI bridge with backpressure
 
