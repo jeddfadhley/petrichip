@@ -32,6 +32,6 @@ A pair is last good / first bad.
 
 **Controls.** All three failed, as they must: 2,000 bytes sent to `uart_tx` in one burst (63 came out, and the chip set no flag), a UART faster than the link, and one wrong bit.
 
-**Limits.** No board and no chip. The host's own computing costs nothing here, so a real microcontroller will be slower. Partners are ideal: no line delay and no clock error. Edges are one step of a constant apart, from one to three starting phases. Pauses came about 90 times a run, at random moments. The table was measured with an earlier version of `host/petrichip.py`. With the version here, 115 of its runs (controls, `uart_tx`, `uart_rx`, `ws2812` and part of the 250 kHz column) were repeated and every result is the same.
+**Limits.** No board and no chip. The host's own computing costs nothing here, so a real microcontroller will be slower. Partners are ideal: no line delay and no clock error. Edges are one step of a constant apart, from one to three starting phases. Pauses came about 90 times a run, at random moments. The table was measured with an earlier version of `host/petrichip.py`. With the version here, 120 of its runs (the controls, `uart_tx`, `uart_rx` and `ws2812`, and `uart_tx`, `i2c_ctrl` and `ws2812` at 250 kHz) were repeated and every result is the same.
 
 Rerun with `python3 scripts/throughput/sweep.py control|raw|nets|slow|four|busy`. Every run is a row in `evidence/throughput/runs.csv`.
