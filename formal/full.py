@@ -198,10 +198,12 @@ class Model:
                 self.init.append(ln.strip())
             elif mode == "a":
                 self.whole.append(ln.strip())
-        # assume 1 must be the write spacing, the one A_wr_space takes as its goal
+        # A_wr_space takes the write spacing as its goal: found by its line, as yosys versions number the two differently
         spacing = [i for i, ln in enumerate(open(props), 1) if "assume (!(reg_we" in ln and "cfg_arm" in ln]
-        if len(assumes) != 2 or len(spacing) != 1 or f".sv:{spacing[0]}." not in assumes[1]:
+        mine = [ln.split()[2] for ln in assumes if len(spacing) == 1 and re.search(rf"\.sv:{spacing[0]}\D", ln)]
+        if len(assumes) != 2 or len(mine) != 1:
             raise Bad(f"expected the two assumes of petri_props.sv, got {assumes}")
+        self.spacing = f"_u {mine[0]}"
         # what is free on every clock must be the chip's pins and nothing else
         pins = "clk rst_n spi_sck spi_cs_n spi_mosi pins_in".split()
         free = [k for k in self.sort if k.startswith("#") and k not in self.expr and k not in self.next]
@@ -217,7 +219,7 @@ class Model:
         if name in self.props:
             return f"|{self.props[name]}@{k + 1}|"
         if LEMMAS[name] == "ASSUME":
-            return f"|_u 1@{k}|"
+            return f"|{self.spacing}@{k}|"
         return re.sub(r"\{([^}]*)\}", lambda m: f"|_n {m[1]}@{k}|", LEMMAS[name])
 
     def guard(self, name, k):
