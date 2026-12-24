@@ -4,7 +4,7 @@ name: tests
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'hw/**', 'sw/**', 'test/**', 'nets/**', 'ci/**', '.github/workflows/tests.yaml']
+    paths: ['src/**', 'hw/**', 'sw/**', 'host/**', 'checker2/**', 'test/**', 'nets/**', 'ci/**', '.github/workflows/tests.yaml']
   workflow_dispatch:
     inputs:
       cosim_cases:
@@ -30,9 +30,17 @@ jobs:
       - run: pip install pytest==8.4.2
       - name: pytest sw/tests
         run: python -m pytest -q sw/tests 2>&1 | tee pytest.log
+      - name: second checker, and the host library
+        run: |
+          c++ -O2 -std=c++17 -o checker2/pn2 checker2/pn2.cpp
+          PYTHONPATH=sw python -m pytest -q checker2 host 2>&1 | tee pytest-host.log
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: pytest-log, path: pytest.log}
+        with:
+          name: pytest-log
+          path: |
+            pytest.log
+            pytest-host.log
 
   cocotb:
     runs-on: ubuntu-latest
