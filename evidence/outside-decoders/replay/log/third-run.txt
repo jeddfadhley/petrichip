@@ -1,0 +1,24 @@
+r008 as recorded | alarms 103 faults on the bus 159 alarms without fault 73 faults without alarm 129 [('start_mid', 6100), ('sda_change', 12600), ('start_mid', 26450)] | sigrok nacks 163 stops 9
+r008 SDA after SCL | alarms 159 faults on the bus 159 alarms without fault 0 faults without alarm 0 [] | sigrok nacks 176 stops 82
+r008 SDA before SCL | alarms 20 faults on the bus 20 alarms without fault 0 faults without alarm 0 [] | sigrok nacks 273 stops 44
+r022 as recorded | alarms 35 faults on the bus 35 alarms without fault 0 faults without alarm 0 [] | sigrok nacks 0 stops 61
+r022 SDA after SCL | alarms 35 faults on the bus 35 alarms without fault 0 faults without alarm 0 [] | sigrok nacks 0 stops 72
+r022 SDA before SCL | alarms 47 faults on the bus 47 alarms without fault 0 faults without alarm 0 [] | sigrok nacks 0 stops 91
+r070 bytes 806 clock high at chip select rise 403 both in one sample 0 | 3 times slower: sigrok 806 net 403, lost to clock high 403, cut before the last clock fall False, all explained True
+r086 bytes 32 clock high at chip select rise 0 both in one sample 6 
+r146 bytes 1589 clock high at chip select rise 0 both in one sample 1240 
+r155 bytes 950 clock high at chip select rise 2 both in one sample 48 | 80 times slower: sigrok 950 net 948, lost to clock high 2, cut before the last clock fall False, all explained True
+r156 bytes 950 clock high at chip select rise 2 both in one sample 48 | 80 times slower: sigrok 950 net 948, lost to clock high 2, cut before the last clock fall False, all explained True
+r103 bytes 43680 clock high at chip select rise 0 both in one sample 0 | 20 times slower: sigrok 1249 net 1248, lost to clock high 0, cut before the last clock fall True, all explained True
+r148 bytes 1250 clock high at chip select rise 0 both in one sample 0 | 3 times slower: sigrok 1242 net 1241, lost to clock high 0, cut before the last clock fall True, all explained True
+r170 32 times slower: sigrok 6219 net 6219 overruns 0 same True 
+   first levels, in bits: [(0, 1.0), (1, 2.0), (0, 5.67), (1, 1.0), (0, 1.0), (1, 3.0), (0, 1.0), (1, 1.0), (0, 3.0), (1, 1.0), (0, 4.0), (1, 2.0), (0, 3.0), (1, 1.0), (0, 2.0), (1, 1.0), (0, 6.0), (1, 1.0), (0, 9.0), (1, 1.0), (0, 4.0), (1, 1.0), (0, 3.67), (1, 1.0)]
+r178 1 times slower: sigrok 654 net 655 overruns 0 same False ['delete net[192:193]=55 sigrok[192:192]=']
+   first levels, in bits: [(1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 5.5), (0, 9.0)]
+   sigrok around the first difference (byte, first sample, last sample, stop bit good): [[0, 5619, 5635, True], [0, 5649, 5665, True], [85, 5678, 5694, False], [213, 5712, 5728, True], [0, 5737, 5753, True], [0, 5766, 5782, True]]
+   levels there, in bits: [(0, 9.0), (1, 5.5), (0, 1.0), (1, 1.0), (0, 1.0), (1, 1.0), (0, 1.0), (1, 1.0), (0, 1.0), (1, 1.0), (0, 1.0), (1, 6.0), (0, 0.5), (1, 1.5), (0, 1.0), (1, 1.0), (0, 1.0), (1, 1.0), (0, 1.0), (1, 1.0), (0, 1.0), (1, 5.5), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0), (0, 9.0), (1, 5.5), (0, 9.0), (1, 6.0)]
+r187 1 times slower: sigrok 3 net 1 overruns 0 same False ['insert net[0:0]= sigrok[0:2]=ffff']
+   first levels, in bits: [(1, 0.02), (0, 0.13), (1, 0.21), (0, 0.01), (1, 0.07), (0, 0.01), (1, 0.26), (0, 0.01), (1, 93.3), (0, 0.07), (1, 0.02), (0, 0.05), (1, 0.01), (0, 0.12), (1, 7.73), (0, 0.01), (1, 0.17), (0, 0.02), (1, 0.08), (0, 0.01), (1, 0.05), (0, 0.01), (1, 0.05), (0, 0.01)]
+   sigrok around the first difference (byte, first sample, last sample, stop bit good): [[0, 18998, 19693, False], [255, 45100, 45795, True], [0, 66503, 67198, False], [255, 71893, 72588, True]]
+   levels there, in bits: [(0, 0.02), (1, 0.01), (0, 0.01), (1, 0.01), (0, 0.02), (1, 0.01), (0, 0.01), (1, 0.01), (0, 0.02), (1, 0.02), (0, 0.13), (1, 0.01), (0, 0.13), (1, 0.01), (0, 0.12), (1, 0.02), (0, 0.3), (1, 0.01), (0, 0.14), (1, 0.01), (0, 298.67), (1, 0.01), (0, 0.35), (1, 0.01), (0, 0.29), (1, 0.02), (0, 0.01), (1, 0.01), (0, 0.01), (1, 245.86)]
+trailing level held for 0.01 s

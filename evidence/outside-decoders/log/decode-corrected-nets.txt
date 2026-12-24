@@ -1,0 +1,8 @@
+ok   modbus_rx          modbus on uart         sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   modbus_rx          uart (input 9)         sent 473 decoded 473 right 473 damage noticed 10/10 still-line messages 0
+ok   modbus_rx          chip's host got what sigrok read on the wire: 50
+ok   spi_dev            spi (MISO)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   spi_dev            spi (MOSI)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   spi_dev            chip's host got what sigrok read on the wire: 143
+ok   gpib_talker        ieee488                sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+7 of 7 checks passed

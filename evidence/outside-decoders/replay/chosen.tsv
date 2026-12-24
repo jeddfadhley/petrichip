@@ -1,0 +1,252 @@
+case	net	recording	pins	settings	samplerate	seconds	made_by	left_out	sigrok_test
+r001	i2c_referee	i2c/crypto/microchip_atsha204a/atecc508a_snippet.sr	scl=1 sda=0	-	500000	2.0000	device	-	atsha204a/atecc508a_snippet
+r002	i2c_referee	i2c/crypto/microchip_atsha204a/atsha204a_snippet.sr	scl=1 sda=0	-	1000000	1.0000	device	-	atsha204a/atsha204a_snippet
+r003	i2c_referee	i2c/edid/acer_al711_on_dp_dm_hdmi_vga.sr	scl=1 sda=0	-	4000000	0.0834	device	-	edid/acer_al711_on_dp_dm_hdmi_vga
+r004	i2c_referee	i2c/edid/samsung_le46b620r3p.sr	scl=0 sda=1	-	500000	0.1600	device	-	edid/tv
+r005	i2c_referee	i2c/edid/samsung_syncmaster245b.sr	scl=0 sda=1	-	500000	0.1122	device	-	edid/lcd
+r006	i2c_referee	i2c/eeprom_24xx/atmel_at24c128/lcsoft-mini-board-fx2-init.sr	scl=1 sda=0	-	8000000	0.1250	device	-	eeprom24xx/lcsoft-mini-board-fx2-init
+r007	i2c_referee	i2c/eeprom_24xx/microchip_24lc64/amfpga-cpld-board-fx2-init.sr	scl=0 sda=1	-	8000000	0.1250	device	-	eeprom24xx/amfpga-cpld-board-fx2-init
+r008	i2c_referee	i2c/eeprom_24xx/onsemi_cat24c256/glasgow-firmware-flash_snippet.sr	scl=0 sda=1	-	1000000	0.0232	device	-	eeprom24xx/glasgow-firmware-flash_snippet
+r009	i2c_referee	i2c/eeprom_24xx/siemens_sla24c02-s-3/sla24c02-s-3_powerup.sr	scl=5 sda=4	-	4000000	3.2864	device	-	eeprom24xx/sla24c02-s-3_powerup
+r010	i2c_referee	i2c/eeprom_24xx/st_m24c02/st_m24c02_powerup_and_reset.sr	scl=5 sda=4	-	4000000	3.7617	device	-	eeprom24xx/st_m24c02_powerup_and_reset
+r011	i2c_referee	i2c/eeprom_24xx/xicor_x24c02/x24c02_dual.sr	scl=5 sda=4	-	2000000	2.8232	device	-	eeprom24xx/x24c02_dual
+r012	i2c_referee	i2c/gigabyte_6vle-vxl_i2c/gigabyte_6vle_vxl_i2c.sr	scl=0 sda=3	-	2000000	10.0000	device	-	i2c/motherboard
+r013	i2c_referee	i2c/hdcp/unknown_device/hdcp.sr	scl=0 sda=1	-	1000000	8.3866	device	-	hdcp/unknown_device
+r014	i2c_referee	i2c/ltc2607/ltc2607_write_dac.sr	scl=0 sda=1	-	1	5000000.0000	device	no usable time base (says 1 Hz)	ltc26x7/ltc2607_write_dac
+r015	i2c_referee	i2c/melexis_mlx90614/melexis_mlx90614_3600s_24deg.sr	scl=5 sda=7	-	1000000	724.0008	device	-	mlx90614/3600s_24deg
+r016	i2c_referee	i2c/melexis_mlx90614/melexis_mlx90614_5s_24deg.sr	scl=5 sda=7	-	1000000	5.0000	device	-	mlx90614/5s_24deg
+r017	i2c_referee	i2c/melexis_mlx90614/melexis_mlx90614_60s_26deg_34deg.sr	scl=5 sda=7	-	1000000	60.0000	device	-	mlx90614/60s_26deg_34deg
+r018	i2c_referee	i2c/network-transceivers/xfp.sr	scl=0 sda=1	-	1000000	0.9941	device	-	i2c/xfp
+r019	i2c_referee	i2c/nxp_pca9571/pca9571_sequence.sr	scl=1 sda=0	-	2000000	0.0050	device	-	pca9571/pca9571_sequence
+r020	i2c_referee	i2c/nxp_pca9571/pca9571_simple.sr	scl=1 sda=0	-	2000000	0.0001	device	-	pca9571/pca9571_simple
+r021	i2c_referee	i2c/nxp_pca9571/pca9571_warning.sr	scl=1 sda=0	-	2000000	0.0001	device	-	pca9571/pca9571_warning
+r022	i2c_referee	i2c/rding_temper/rding_temper_i2c_eeprom_and_sensor.sr	scl=1 sda=0	-	2000000	10.0000	device	-	lm75/rding_temper_fm75_3
+r023	i2c_referee	i2c/rding_temper/rding_temper_i2c_usb_led_eeprom_and_sensor_5s.sr	scl=1 sda=0	-	12000000	5.0000	device	-	lm75/rding_temper_fm75_1
+r024	i2c_referee	i2c/rding_temper/rding_temper_i2c_usb_led_sensor_5s.sr	scl=1 sda=0	-	12000000	5.0000	device	-	lm75/rding_temper_fm75_2
+r025	i2c_referee	i2c/rohm_bh1750/bh1750_h2resolutionmode.sr	scl=0 sda=1	-	500000	1.0000	device	-	i2c/bh1750_h2resolutionmode
+r026	i2c_referee	i2c/rohm_bh1750/bh1750_hresolutionmode.sr	scl=0 sda=1	-	500000	0.2000	device	-	i2c/bh1750_hresolutionmode
+r027	i2c_referee	i2c/rtc_dallas_ds1307/rtc_ds1307_200khz.sr	scl=0 sda=1	-	200000	0.1229	device	-	ds1307/rtc_ds1307_200khz
+r028	i2c_referee	i2c/rtc_dallas_ds1307/rtc_ds1307_200khz_no_samplerate.sr	scl=0 sda=1	-	0	0.0000	device	no usable time base (says 0 Hz)	i2c/rtc_no_samplerate
+r029	i2c_referee	i2c/rtc_dallas_ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm.sr	scl=0 sda=1	-	500000	0.0020	device	-	ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm
+r030	i2c_referee	i2c/rtc_epson_8564je/rtc_epson_8564je_snippet.sr	scl=0 sda=1	-	1000000	1.0486	device	-	rtc8564/rtc_epson_8564je_snippet
+r031	i2c_referee	i2c/sensirion_sht2x/sensirion_sht21_humidity35.sr	scl=2 sda=1	-	8000000	6.2500	device	-	i2c/sensirion_sht21_humidity35
+r032	i2c_referee	i2c/sensirion_sht3x/sensirion_sht31_25rh_28rh.sr	scl=2 sda=1	-	8000000	12.0375	device	-	i2c/sensirion_sht31_25rh_28rh
+r033	i2c_referee	i2c/ti_tca6408a/tca6408a.sr	scl=0 sda=1	-	500000	13.6315	device	-	tca6408a/tca6408a_all_slaves
+r034	i2c_referee	i2c/trekstor_ebr30_a/trekstor_ebr30_a_i2c_0x15.sr	scl=0 sda=1	-	4000000	2.0972	device	-	eeprom24xx/trekstor_ebr30_a_i2c_0x15
+r035	i2c_referee	i2c/trekstor_ebr30_a/trekstor_ebr30_a_i2c_120s.sr	scl=0 sda=1	-	4000000	120.0000	device	-	mxc6225xu/trekstor_ebr30_a_120s
+r036	i2c_referee	i2c/trekstor_ebr30_a/trekstor_ebr30_a_i2c_30s.sr	scl=0 sda=1	-	4000000	30.0000	device	-	mxc6225xu/trekstor_ebr30_a_30s
+r037	i2c_referee	i2c/wii_nunchuk/wii_nunchuk_data_button_c.sr	scl=0 sda=1	-	1000000	2.0000	device	-	nunchuk/wii_nunchuk_data_button_c
+r038	i2c_referee	i2c/wii_nunchuk/wii_nunchuk_init.sr	scl=0 sda=1	-	1000000	2.0000	device	-	i2c/wii_nunchuk_init
+r039	modbus_rx	uart/modbus_rtu/brainchild_io_16do/brainchild-io-16do.sr	data=0	baud=19200 invert=1 clock=50	1000000	0.3000	device	parity bit	modbus/brainchild_io_16do
+r040	modbus_rx	uart/modbus_rtu/brainchild_io_16do/brainchild-io-16do.sr	data=1	baud=19200 invert=1 clock=50	1000000	0.3000	device	parity bit	modbus/brainchild_io_16do
+r041	modbus_rx	uart/modbus_rtu/flowmeter/flowmeter_graph_tool.sr	data=2	baud=9600 invert=0 clock=25	4000000	0.6242	device	-	modbus/flowmeter_graph_tool
+r042	modbus_rx	uart/modbus_rtu/flowmeter/flowmeter_target_0liter_per_min.sr	data=2	baud=9600 invert=0 clock=25	4000000	4.1533	device	-	modbus/flowmeter_target_0liter_per_min
+r043	modbus_rx	uart/modbus_rtu/flowmeter/flowmeter_target_15liter_per_min.sr	data=2	baud=9600 invert=0 clock=25	4000000	5.0000	device	-	modbus/flowmeter_target_15liter_per_min
+r044	modbus_rx	uart/modbus_rtu/flowmeter/flowmeter_target_20liter_per_min.sr	data=2	baud=9600 invert=0 clock=25	4000000	2.4157	device	-	modbus/flowmeter_target_20liter_per_min
+r045	modbus_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=0	baud=9600 invert=0 clock=25	1000000	5.7601	device	-	modbus/wizmodbus
+r046	modbus_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=2	baud=9600 invert=0 clock=25	1000000	5.7601	device	-	modbus/wizmodbus_bus
+r047	modbus_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=3	baud=9600 invert=0 clock=25	1000000	5.7601	device	-	modbus/wizmodbus
+r048	spi_dev	avr_isp/atmega328p/isp_atmega328p_buspirate_scan.sr	clk=2 data=0 cs=-	-	4000000	0.1686	device	no chip select	avr_isp/atmega328p_scan
+r049	spi_dev	avr_isp/atmega328p/isp_atmega328p_buspirate_scan.sr	clk=2 data=1 cs=-	-	4000000	0.1686	device	no chip select	avr_isp/atmega328p_scan
+r050	spi_dev	avr_isp/atmega88/isp_atmega88_erase_chip.sr	clk=2 data=0 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_erase_chip
+r051	spi_dev	avr_isp/atmega88/isp_atmega88_erase_chip.sr	clk=2 data=3 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_erase_chip
+r052	spi_dev	avr_isp/atmega88/isp_atmega88_read_lfuse.sr	clk=2 data=0 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_read_lfuse
+r053	spi_dev	avr_isp/atmega88/isp_atmega88_read_lfuse.sr	clk=2 data=3 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_read_lfuse
+r054	spi_dev	avr_isp/atmega88/isp_atmega88_scan.sr	clk=2 data=0 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_scan
+r055	spi_dev	avr_isp/atmega88/isp_atmega88_scan.sr	clk=2 data=3 cs=1	-	4000000	3.0000	device	-	avr_isp/atmega88_scan
+r056	spi_dev	dac/ad5626/ad5626_write_dac.sr	clk=0 data=1 cs=2	-	5	1000000.0000	device	no usable time base (says 5 Hz)	ad5626/ad5626_write_dac
+r057	spi_dev	led/ws2801/ws2801_2ch_5mhz.sr	clk=1 data=0 cs=-	-	5000000	2.0070	device	no chip select	rgb_led_spi/ws2801_2ch_5mhz
+r058	spi_dev	sdcard/spi_mode/cmds/cmd17.sr	clk=2 data=0 cs=3	-	24000000	0.0047	device	-	sdcard_spi/cmd17
+r059	spi_dev	sdcard/spi_mode/cmds/cmd17.sr	clk=2 data=1 cs=3	-	24000000	0.0047	device	-	sdcard_spi/cmd17
+r060	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_complete_real.sr	clk=2 data=0 cs=3	-	24000000	0.2084	device	-	sdcard_spi/data_transfer_complete_real
+r061	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_complete_real.sr	clk=2 data=1 cs=3	-	24000000	0.2084	device	-	sdcard_spi/data_transfer_complete_real
+r062	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_complete_simulated.sr	clk=3 data=1 cs=0	-	24000000	0.0020	software	-	sdcard_spi/data_transfer_complete_simulated
+r063	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_complete_simulated.sr	clk=3 data=2 cs=0	-	24000000	0.0020	software	-	sdcard_spi/data_transfer_complete_simulated
+r064	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_start_snippet.sr	clk=3 data=1 cs=0	-	24000000	0.0047	device	-	sdcard_spi/data_transfer_start_snippet
+r065	spi_dev	sdcard/spi_mode/write_single_block/data_transfer_start_snippet.sr	clk=3 data=2 cs=0	-	24000000	0.0047	device	-	sdcard_spi/data_transfer_start_snippet
+r066	spi_dev	sdcard/spi_mode/xmore_512mb/xmore_512mb_get_csd.sr	clk=2 data=1 cs=0	-	4000000	3.0000	device	-	sdcard_spi/xmore_512mb_get_csd
+r067	spi_dev	sdcard/spi_mode/xmore_512mb/xmore_512mb_get_csd.sr	clk=2 data=3 cs=0	-	4000000	3.0000	device	-	sdcard_spi/xmore_512mb_get_csd
+r068	spi_dev	spi/ad7920/ad7920_fast_read.sr	clk=0 data=1 cs=2	-	5	2000000.0000	device	no usable time base (says 5 Hz)	ad79x0/ad7920_fast_read
+r069	spi_dev	spi/adf4351/set-4000mhz.sr	clk=2 data=1 cs=0	-	4000000	0.5000	device	-	adf435x/set-4000mhz
+r070	spi_dev	spi/adns5020/adns5020-cy7c63813_init.sr	clk=4 data=3 cs=5	-	6000000	1.0000	device	-	adns5020/init
+r071	spi_dev	spi/adxl345/adxl345_axis.sr	clk=0 data=1 cs=3	-	0	0.0000	device	no usable time base (says 0 Hz)	adxl345/adxl345_axis
+r072	spi_dev	spi/adxl345/adxl345_axis.sr	clk=0 data=2 cs=3	-	0	0.0000	device	no usable time base (says 0 Hz)	adxl345/adxl345_axis
+r073	spi_dev	spi/adxl345/adxl345_registers.sr	clk=0 data=1 cs=3	-	0	0.0000	device	no usable time base (says 0 Hz)	adxl345/adxl345_registers
+r074	spi_dev	spi/adxl345/adxl345_registers.sr	clk=0 data=2 cs=3	-	0	0.0000	device	no usable time base (says 0 Hz)	adxl345/adxl345_registers
+r075	spi_dev	spi/cc1101/cc1101-burst-read.sr	clk=1 data=0 cs=5	-	16000000	0.0001	device	-	cc1101/cc1101-burst-read
+r076	spi_dev	spi/cc1101/cc1101-burst-read.sr	clk=1 data=2 cs=5	-	16000000	0.0001	device	-	cc1101/cc1101-burst-read
+r077	spi_dev	spi/cc1101/cc1101-burst-write.sr	clk=1 data=0 cs=5	-	16000000	0.0002	device	-	cc1101/cc1101-burst-write
+r078	spi_dev	spi/cc1101/cc1101-burst-write.sr	clk=1 data=2 cs=5	-	16000000	0.0002	device	-	cc1101/cc1101-burst-write
+r079	spi_dev	spi/cc1101/cc1101-command-strobe.sr	clk=1 data=0 cs=5	-	16000000	0.0000	device	-	cc1101/cc1101-command-strobe
+r080	spi_dev	spi/cc1101/cc1101-command-strobe.sr	clk=1 data=2 cs=5	-	16000000	0.0000	device	-	cc1101/cc1101-command-strobe
+r081	spi_dev	spi/cc1101/cc1101-read-write.sr	clk=1 data=0 cs=5	-	16000000	0.0001	device	-	cc1101/cc1101-read-write
+r082	spi_dev	spi/cc1101/cc1101-read-write.sr	clk=1 data=2 cs=5	-	16000000	0.0001	device	-	cc1101/cc1101-read-write
+r083	spi_dev	spi/enc28j60/enc28j60-init-and-ping.sr	clk=2 data=1 cs=0	-	1000000000	1.0175	device	-	enc28j60/enc28j60-init-and-ping
+r084	spi_dev	spi/enc28j60/enc28j60-init-and-ping.sr	clk=2 data=3 cs=0	-	1000000000	1.0175	device	-	enc28j60/enc28j60-init-and-ping
+r085	spi_dev	spi/ltc2422/ltc2422_read_adc.sr	clk=0 data=1 cs=2	-	8000000	1.2500	device	-	ltc242x/ltc2422_read_adc
+r086	spi_dev	spi/max7219/max7219.sr	clk=3 data=0 cs=1	-	2000000	2.5000	device	-	max72xx/max7219
+r087	spi_dev	spi/max7219/max7219.sr	clk=3 data=2 cs=1	-	2000000	2.5000	device	-	max72xx/max7219
+r088	spi_dev	spi/max7219/max7219_4x_cascaded_chips.sr	clk=3 data=0 cs=1	-	2000000	1.6419	device	-	max72xx/max7219_cascaded
+r089	spi_dev	spi/max7219/max7219_4x_cascaded_chips.sr	clk=3 data=2 cs=1	-	2000000	1.6419	device	-	max72xx/max7219_cascaded
+r090	spi_dev	spi/mrf24j40/ecg/mrf24j40ma_many_txfails.sr	clk=6 data=1 cs=0	-	12000000	10.2209	device	-	mrf24j40/mrf24j40ma_many_txfails
+r091	spi_dev	spi/mrf24j40/ecg/mrf24j40ma_many_txfails.sr	clk=6 data=5 cs=0	-	12000000	10.2209	device	-	mrf24j40/mrf24j40ma_many_txfails
+r092	spi_dev	spi/mrf24j40/ecg/mrf24j40ma_no_txfails.sr	clk=6 data=1 cs=0	-	16000000	11.1489	device	-	mrf24j40/mrf24j40ma_no_txfails
+r093	spi_dev	spi/mrf24j40/ecg/mrf24j40ma_no_txfails.sr	clk=6 data=5 cs=0	-	16000000	11.1489	device	-	mrf24j40/mrf24j40ma_no_txfails
+r094	spi_dev	spi/mrf24j40/sensormote/mrf24j40-reset-wakeup.sr	clk=3 data=2 cs=5	-	16000000	0.0100	device	-	mrf24j40/mrf24j40-reset-wakeup
+r095	spi_dev	spi/mrf24j40/sensormote/mrf24j40-reset-wakeup.sr	clk=3 data=4 cs=5	-	16000000	0.0100	device	-	mrf24j40/mrf24j40-reset-wakeup
+r096	spi_dev	spi/mrf24j40/sensormote/mrf24j40-wake-tx-ack.sr	clk=3 data=2 cs=5	-	16000000	0.0200	device	-	mrf24j40/mrf24j40-wake-tx-ack
+r097	spi_dev	spi/mrf24j40/sensormote/mrf24j40-wake-tx-ack.sr	clk=3 data=4 cs=5	-	16000000	0.0200	device	-	mrf24j40/mrf24j40-wake-tx-ack
+r098	spi_dev	spi/mx25l1605d/mx25l1605d_erase.sr	clk=2 data=1 cs=0	-	25000000	0.3355	device	-	spiflash/erase_ascii
+r099	spi_dev	spi/mx25l1605d/mx25l1605d_erase.sr	clk=2 data=3 cs=0	-	25000000	0.3355	device	-	spiflash/erase_ascii
+r100	spi_dev	spi/mx25l1605d/mx25l1605d_probe.sr	clk=2 data=1 cs=0	-	25000000	0.3296	device	-	spi/mx25l1605d_probe
+r101	spi_dev	spi/mx25l1605d/mx25l1605d_probe.sr	clk=2 data=3 cs=0	-	25000000	0.3296	device	-	spi/mx25l1605d_probe
+r102	spi_dev	spi/mx25l1605d/mx25l1605d_read.sr	clk=2 data=1 cs=0	-	25000000	0.3355	device	-	spiflash/read_ascii
+r103	spi_dev	spi/mx25l1605d/mx25l1605d_read.sr	clk=2 data=3 cs=0	-	25000000	0.3355	device	-	spiflash/read_ascii
+r104	spi_dev	spi/mx25l1605d/mx25l1605d_write.sr	clk=2 data=1 cs=0	-	25000000	0.3355	device	-	spiflash/write_ascii
+r105	spi_dev	spi/mx25l1605d/mx25l1605d_write.sr	clk=2 data=3 cs=0	-	25000000	0.3355	device	-	spiflash/write_ascii
+r106	spi_dev	spi/nes_gamepad/nes_gamepad_generated/a.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_a
+r107	spi_dev	spi/nes_gamepad/nes_gamepad_generated/a_b.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_a_b
+r108	spi_dev	spi/nes_gamepad/nes_gamepad_generated/b.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_b
+r109	spi_dev	spi/nes_gamepad/nes_gamepad_generated/b_select_west.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_b_select_west
+r110	spi_dev	spi/nes_gamepad/nes_gamepad_generated/east.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_east
+r111	spi_dev	spi/nes_gamepad/nes_gamepad_generated/no_button.sr	clk=2 data=1 cs=0	-	10000000	0.0005	software	mode 2	nes_gamepad/nes_gamepad_generated_no_button
+r112	spi_dev	spi/nes_gamepad/nes_gamepad_generated/north.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_north
+r113	spi_dev	spi/nes_gamepad/nes_gamepad_generated/select.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_select
+r114	spi_dev	spi/nes_gamepad/nes_gamepad_generated/south.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_south
+r115	spi_dev	spi/nes_gamepad/nes_gamepad_generated/start.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_start
+r116	spi_dev	spi/nes_gamepad/nes_gamepad_generated/unconnected.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_unconnected
+r117	spi_dev	spi/nes_gamepad/nes_gamepad_generated/west.sr	clk=2 data=1 cs=0	-	10000000	0.0001	software	mode 2	nes_gamepad/nes_gamepad_generated_west
+r118	spi_dev	spi/nrf24l01/nrf24l01-communication-rx.sr	clk=1 data=2 cs=0	-	12000000	0.1381	device	-	nrf24l01/communication-rx
+r119	spi_dev	spi/nrf24l01/nrf24l01-communication-rx.sr	clk=1 data=3 cs=0	-	12000000	0.1381	device	-	nrf24l01/communication-rx
+r120	spi_dev	spi/nrf24l01/nrf24l01-communication-tx.sr	clk=1 data=2 cs=0	-	12000000	0.1381	device	-	nrf24l01/communication-tx
+r121	spi_dev	spi/nrf24l01/nrf24l01-communication-tx.sr	clk=1 data=3 cs=0	-	12000000	0.1381	device	-	nrf24l01/communication-tx
+r122	spi_dev	spi/nrf24l01/nrf24l01-test-activate.sr	clk=1 data=2 cs=0	-	1000	0.0760	software	-	nrf24l01/activate
+r123	spi_dev	spi/nrf24l01/nrf24l01-test-activate.sr	clk=1 data=3 cs=0	-	1000	0.0760	software	-	nrf24l01/activate
+r124	spi_dev	spi/nrf24l01/nrf24l01-test-excess-bytes.sr	clk=1 data=2 cs=0	-	1000	0.9800	software	-	nrf24l01/excess-bytes
+r125	spi_dev	spi/nrf24l01/nrf24l01-test-excess-bytes.sr	clk=1 data=3 cs=0	-	1000	0.9800	software	-	nrf24l01/excess-bytes
+r126	spi_dev	spi/nrf24l01/nrf24l01-test-incomplete-cmd.sr	clk=1 data=2 cs=0	-	1000	0.0570	software	-	nrf24l01/incomplete-cmd
+r127	spi_dev	spi/nrf24l01/nrf24l01-test-incomplete-cmd.sr	clk=1 data=3 cs=0	-	1000	0.0570	software	-	nrf24l01/incomplete-cmd
+r128	spi_dev	spi/nrf24l01/nrf24l01-test-misc.sr	clk=1 data=2 cs=0	-	1000	0.4280	software	-	nrf24l01/misc
+r129	spi_dev	spi/nrf24l01/nrf24l01-test-misc.sr	clk=1 data=3 cs=0	-	1000	0.4280	software	-	nrf24l01/misc
+r130	spi_dev	spi/nrf24l01/nrf24l01-test-missing-bytes.sr	clk=1 data=2 cs=0	-	1000	0.0420	software	-	nrf24l01/missing-bytes
+r131	spi_dev	spi/nrf24l01/nrf24l01-test-missing-bytes.sr	clk=1 data=3 cs=0	-	1000	0.0420	software	-	nrf24l01/missing-bytes
+r132	spi_dev	spi/nrf24l01/nrf24l01-test-no-command.sr	clk=1 data=2 cs=-	-	1000	0.0880	software	no chip select	nrf24l01/no-cs
+r133	spi_dev	spi/nrf24l01/nrf24l01-test-no-command.sr	clk=1 data=2 cs=0	-	1000	0.0880	software	-	nrf24l01/no-command
+r134	spi_dev	spi/nrf24l01/nrf24l01-test-no-command.sr	clk=1 data=3 cs=-	-	1000	0.0880	software	no chip select	nrf24l01/no-cs
+r135	spi_dev	spi/nrf24l01/nrf24l01-test-no-command.sr	clk=1 data=3 cs=0	-	1000	0.0880	software	-	nrf24l01/no-command
+r136	spi_dev	spi/nrf24l01/nrf24l01-test-unknown-command.sr	clk=1 data=2 cs=0	-	1000	0.1140	software	-	nrf24l01/unknown-command
+r137	spi_dev	spi/nrf24l01/nrf24l01-test-unknown-command.sr	clk=1 data=3 cs=0	-	1000	0.1140	software	-	nrf24l01/unknown-command
+r138	spi_dev	spi/nrf24l01/nrf24l01-test-unknown-register.sr	clk=1 data=2 cs=0	-	1000	0.0380	software	-	nrf24l01/unknown-register
+r139	spi_dev	spi/nrf24l01/nrf24l01-test-unknown-register.sr	clk=1 data=3 cs=0	-	1000	0.0380	software	-	nrf24l01/unknown-register
+r140	spi_dev	spi/nrf905/nrf905operation.sr	clk=0 data=1 cs=3	-	6000000	10.8950	device	-	nrf905/nrf905_operation
+r141	spi_dev	spi/nrf905/nrf905operation.sr	clk=0 data=2 cs=3	-	6000000	10.8950	device	-	nrf905/nrf905_operation
+r142	spi_dev	spi/rfm12/rfm12.sr	clk=0 data=1 cs=3	-	12000000	8.3333	device	-	rfm12/rfm12
+r143	spi_dev	spi/rfm12/rfm12.sr	clk=0 data=2 cs=3	-	12000000	8.3333	device	-	rfm12/rfm12
+r144	spi_dev	spi/spi-count-lsb.sr	clk=0 data=2 cs=1	-	400000	0.0238	software	lsb first	spi/count_mosi_lsb
+r145	spi_dev	spi/spi-count-msb.sr	clk=0 data=2 cs=1	-	400000	0.0238	software	-	spi/count_mosi_msb
+r146	spi_dev	spi/spi_atmega32/spi_atmega32_00.sr	clk=2 data=1 cs=0	-	500000	2.0000	device	-	spi/atmega32_00
+r147	spi_dev	spi/spiflash/adesto_at45db161e/adesto_at45db161e_basic.sr	clk=0 data=1 cs=2	-	10000000	0.9214	device	-	spiflash/adesto_at45db161e_basic
+r148	spi_dev	spi/spiflash/adesto_at45db161e/adesto_at45db161e_basic.sr	clk=0 data=3 cs=2	-	10000000	0.9214	device	-	spiflash/adesto_at45db161e_basic
+r149	spi_dev	spi/spiflash/winbond_w25q80d/ce_without_wren.sr	clk=1 data=2 cs=0	-	10000000	0.0000	device	-	spiflash/winbond_w25q80dv_ce_without_wren
+r150	spi_dev	spi/spiflash/winbond_w25q80d/ce_without_wren.sr	clk=1 data=3 cs=0	-	10000000	0.0000	device	-	spiflash/winbond_w25q80dv_ce_without_wren
+r151	spi_dev	spi/spiflash/winbond_w25q80d/chip_erase_and_writes_end.sr	clk=1 data=2 cs=0	-	10000000	0.0009	device	-	spiflash/winbond_w25q80dv_chip_erase_and_writes_end
+r152	spi_dev	spi/spiflash/winbond_w25q80d/chip_erase_and_writes_end.sr	clk=1 data=3 cs=0	-	10000000	0.0009	device	-	spiflash/winbond_w25q80dv_chip_erase_and_writes_end
+r153	spi_dev	spi/spiflash/winbond_w25q80d/chip_erase_and_writes_start.sr	clk=1 data=2 cs=0	-	10000000	0.0001	device	-	spiflash/winbond_w25q80dv_chip_erase_and_writes_start
+r154	spi_dev	spi/spiflash/winbond_w25q80d/chip_erase_and_writes_start.sr	clk=1 data=3 cs=0	-	10000000	0.0001	device	-	spiflash/winbond_w25q80dv_chip_erase_and_writes_start
+r155	spi_dev	spi/spiflash_dualio/dualioreads.sr	clk=0 data=1 cs=2	-	100000000	0.0100	device	-	spiflash/dualioreads_ascii
+r156	spi_dev	spi/spiflash_dualio/dualioreads.sr	clk=0 data=3 cs=2	-	100000000	0.0100	device	-	spiflash/dualioreads_ascii
+r157	spi_dev	spi/ssi32/ssi32_bananapi_loop_test.sr	clk=2 data=0 cs=3	-	5000000	0.0049	device	-	ssi32/ssi32_bananapi_loop_test
+r158	spi_dev	spi/ssi32/ssi32_bananapi_loop_test.sr	clk=2 data=1 cs=3	-	5000000	0.0049	device	-	ssi32/ssi32_bananapi_loop_test
+r159	spi_dev	spi/ssi32/ssi32_watchdog.sr	clk=2 data=3 cs=0	-	100000000	0.0101	device	-	ssi32/ssi32_watchdog
+r160	spi_dev	spi/ssi32/ssi32_watchdog.sr	clk=2 data=4 cs=0	-	100000000	0.0101	device	-	ssi32/ssi32_watchdog
+r161	spi_dev	spi/wordwidths/152bit_spi.sr	clk=7 data=8 cs=12	-	40000000	0.0000	device	152-bit words	spi/152bit_spi
+r162	spi_dev	spi/wordwidths/152bit_spi.sr	clk=7 data=9 cs=12	-	40000000	0.0000	device	152-bit words	spi/152bit_spi
+r163	spi_dev	spi/wordwidths/16bit_spi.sr	clk=7 data=8 cs=12	-	40000000	0.0000	device	16-bit words	spi/16bit_spi
+r164	spi_dev	spi/wordwidths/16bit_spi.sr	clk=7 data=9 cs=12	-	40000000	0.0000	device	16-bit words	spi/16bit_spi
+r165	spi_dev	spi/wordwidths/40bit_spi.sr	clk=7 data=8 cs=12	-	40000000	0.0000	device	40-bit words	spi/40bit_spi
+r166	spi_dev	spi/wordwidths/40bit_spi.sr	clk=7 data=9 cs=12	-	40000000	0.0000	device	40-bit words	spi/40bit_spi
+r167	spi_dev	spi/wordwidths/9bit_spi.sr	clk=2 data=5 cs=4	-	32000000	0.0000	device	9-bit words	spi/9bit_spi
+r168	spi_dev	spi/x2444m/x2444m.sr	clk=0 data=1 cs=3	-	24000000	0.0208	device	chip select active high	x2444m/x2444m
+r169	spi_dev	spi/x2444m/x2444m.sr	clk=0 data=2 cs=3	-	24000000	0.0208	device	chip select active high	x2444m/x2444m
+r170	uart_rx	arm_trace/stm32f105/trace_example.sr	data=4	baud=8000000 invert=0	24000000	0.0500	device	-	arm_etmv3/stm32f105_etmv3
+r171	uart_rx	dmx512/dmx4all_mini_usb_dmx/12mhz_all_255.sr	data=0	baud=250000 invert=0	12000000	0.0387	device	-	dmx512/12mhz_all_255
+r172	uart_rx	dmx512/dmx4all_mini_usb_dmx/12mhz_all_85.sr	data=0	baud=250000 invert=0	12000000	0.0401	device	-	dmx512/12mhz_all_85
+r173	uart_rx	dmx512/dmx4all_mini_usb_dmx/1mhz_all_255.sr	data=0	baud=250000 invert=0	1000000	0.0387	device	-	dmx512/1mhz_all_255
+r174	uart_rx	dmx512/dmx4all_mini_usb_dmx/1mhz_all_85.sr	data=0	baud=250000 invert=0	1000000	0.0387	device	-	dmx512/1mhz_all_85
+r175	uart_rx	dmx512/dmx4all_mini_usb_dmx/3mhz_all_255.sr	data=0	baud=250000 invert=0	3000000	0.0387	device	-	dmx512/3mhz_all_255
+r176	uart_rx	dmx512/dmx4all_mini_usb_dmx/3mhz_all_85.sr	data=0	baud=250000 invert=0	3000000	0.0387	device	-	dmx512/3mhz_all_85
+r177	uart_rx	dmx512/dmx4all_mini_usb_dmx/500khz_all_255.sr	data=0	baud=250000 invert=0	500000	0.0387	device	-	dmx512/500khz_all_255
+r178	uart_rx	dmx512/dmx4all_mini_usb_dmx/500khz_all_85.sr	data=0	baud=250000 invert=0	500000	0.0387	device	-	dmx512/500khz_all_85
+r179	uart_rx	dmx512/dmx4all_mini_usb_dmx/6mhz_all_255.sr	data=0	baud=250000 invert=0	6000000	0.0387	device	-	dmx512/6mhz_all_255
+r180	uart_rx	dmx512/dmx4all_mini_usb_dmx/6mhz_all_85.sr	data=0	baud=250000 invert=0	6000000	0.0387	device	-	dmx512/6mhz_all_85
+r181	uart_rx	stepper_motor/grbl_cnc/grbl_cnc_1.sr	data=2	baud=115200 invert=0	2000000	48.3635	device	-	uart/grbl_cnc_1
+r182	uart_rx	stepper_motor/grbl_cnc/grbl_cnc_1.sr	data=3	baud=115200 invert=0	2000000	48.3635	device	-	uart/grbl_cnc_1
+r183	uart_rx	stepper_motor/grbl_cnc/grbl_cnc_2.sr	data=2	baud=115200 invert=0	2000000	97.5462	device	-	uart/grbl_cnc_2
+r184	uart_rx	stepper_motor/grbl_cnc/grbl_cnc_2.sr	data=3	baud=115200 invert=0	2000000	97.5462	device	-	uart/grbl_cnc_2
+r185	uart_rx	stepper_motor/grbl_cnc/grbl_cnc_3.sr	data=2	baud=115200 invert=0	2000000	17.0189	device	-	uart/grbl_cnc_3
+r186	uart_rx	uart/amulet_lcd/bootup.sr	data=0	baud=115200 invert=0	10000000	28.8368	device	-	amulet_ascii/bootup
+r187	uart_rx	uart/amulet_lcd/bootup.sr	data=1	baud=115200 invert=0	10000000	28.8368	device	-	amulet_ascii/bootup
+r188	uart_rx	uart/amulet_lcd/menu_changes.sr	data=0	baud=115200 invert=0	10000000	29.6784	device	-	amulet_ascii/menu_changes
+r189	uart_rx	uart/amulet_lcd/menu_changes.sr	data=1	baud=115200 invert=0	10000000	29.6784	device	-	amulet_ascii/menu_changes
+r190	uart_rx	uart/counter/uart_count_19200_5n1.sr	data=0	baud=19200 invert=0	500000	0.0596	software	7-bit characters	uart/uart_count_19200_5n1_hex
+r191	uart_rx	uart/counter/uart_count_19200_6n1.sr	data=0	baud=19200 invert=0	500000	0.0679	software	8-bit characters	uart/uart_count_19200_6n1
+r192	uart_rx	uart/counter/uart_count_19200_7n1.sr	data=0	baud=19200 invert=0	500000	0.1386	software	9-bit characters	uart/uart_count_19200_7n1
+r193	uart_rx	uart/counter/uart_count_19200_8n1.sr	data=0	baud=19200 invert=0	500000	0.3781	software	-	uart/uart_count_19200_8n1
+r194	uart_rx	uart/counter/uart_count_19200_9n1.sr	data=0	baud=19200 invert=0	500000	0.5935	software	11-bit characters	uart/uart_count_19200_9n1
+r195	uart_rx	uart/cyrustek_es51978/es51978.sr	data=0	baud=2400 invert=0	100000	2.4576	device	-	uart/cyrustek_es51978
+r196	uart_rx	uart/gps/mtk3339/mtk3339_8n1_9600.sr	data=0	baud=9600 invert=0	200000	4.2264	device	-	uart/mtk3339_8n1_9600
+r197	uart_rx	uart/hello_world/7e1/hello_world_7e1_115200.sr	data=0	baud=115200 invert=0	1000000	0.0069	device	-	uart/hello_world_7e1_115200
+r198	uart_rx	uart/hello_world/7o1/hello_world_7o1_115200.sr	data=0	baud=115200 invert=0	1000000	0.0069	device	-	uart/hello_world_7o1_115200
+r199	uart_rx	uart/hello_world/8e1/hello_world_8e1_115200.sr	data=0	baud=115200 invert=0	1000000	0.0072	device	11-bit characters	uart/hello_world_8e1_115200
+r200	uart_rx	uart/hello_world/8n1/hello_world_8n1_115200.sr	data=0	baud=115200 invert=0	1000000	0.0037	device	-	uart/hello_world_8n1_115200
+r201	uart_rx	uart/hello_world/8n1/hello_world_8n1_1200.sr	data=0	baud=1200 invert=0	625000	0.4671	device	-	uart/hello_world_8n1_1200
+r202	uart_rx	uart/hello_world/8n1/hello_world_8n1_19200.sr	data=0	baud=19200 invert=0	1000000	0.0292	device	-	uart/hello_world_8n1_19200
+r203	uart_rx	uart/hello_world/8n1/hello_world_8n1_230400.sr	data=0	baud=230400 invert=0	5000000	0.0024	device	-	uart/hello_world_8n1_230400
+r204	uart_rx	uart/hello_world/8n1/hello_world_8n1_2400.sr	data=0	baud=2400 invert=0	625000	0.2335	device	-	uart/hello_world_8n1_2400
+r205	uart_rx	uart/hello_world/8n1/hello_world_8n1_38400.sr	data=0	baud=38400 invert=0	1000000	0.0146	device	-	uart/hello_world_8n1_38400
+r206	uart_rx	uart/hello_world/8n1/hello_world_8n1_460800.sr	data=0	baud=460800 invert=0	5000000	0.0012	device	-	uart/hello_world_8n1_460800
+r207	uart_rx	uart/hello_world/8n1/hello_world_8n1_4800.sr	data=0	baud=4800 invert=0	625000	0.1168	device	-	uart/hello_world_8n1_4800
+r208	uart_rx	uart/hello_world/8n1/hello_world_8n1_57600.sr	data=0	baud=57600 invert=0	1000000	0.0097	device	-	uart/hello_world_8n1_57600
+r209	uart_rx	uart/hello_world/8n1/hello_world_8n1_921600.sr	data=0	baud=921600 invert=0	5000000	0.0005	device	-	uart/hello_world_8n1_921600
+r210	uart_rx	uart/hello_world/8n1/hello_world_8n1_9600.sr	data=0	baud=9600 invert=0	625000	0.0584	device	-	uart/hello_world_8n1_9600
+r211	uart_rx	uart/hello_world/8o1/hello_world_8o1_115200.sr	data=0	baud=115200 invert=0	1000000	0.0071	device	11-bit characters	uart/hello_world_8o1_115200
+r212	uart_rx	uart/kern_ew_6200-2nm/kern_ew_6200-2nm_tare.sr	data=0	baud=1200 invert=0	1000000	10.0000	device	-	uart/kern_ew_6200-2nm_tare
+r213	uart_rx	uart/lin/lin_generated/burst.sr	data=0	baud=19200 invert=0	1000000	2.0000	software	-	lin/lin_generated_burst
+r214	uart_rx	uart/lin/lin_generated/malformed.sr	data=0	baud=19200 invert=0	50000000	0.2000	software	-	lin/lin_generated_malformed
+r215	uart_rx	uart/lin/lin_generated/malformed2.sr	data=0	baud=19200 invert=0	10000000	1.0000	software	-	lin/lin_generated_malformed2
+r216	uart_rx	uart/lin/lin_generated/single_frame.sr	data=0	baud=19200 invert=0	10000000	1.0000	software	-	lin/lin_generated_single_frame
+r217	uart_rx	uart/lin/lin_generated/stress.sr	data=0	baud=19200 invert=0	2000000	1.0000	software	-	lin/lin_generated_stress
+r218	uart_rx	uart/maxim_max3232e/max3232e_hello_world_57600_8n1.sr	data=1	baud=57600 invert=1	100000000	0.0500	device	-	uart/max3232e_hello_world_57600_8n1
+r219	uart_rx	uart/maxim_max3232e/max3232e_hello_world_57600_8n1.sr	data=2	baud=57600 invert=0	100000000	0.0500	device	-	uart/max3232e_hello_world_57600_8n1
+r220	uart_rx	uart/midi/artifically_generated/channel_modes.sr	data=0	baud=31250 invert=0	100000	0.0078	software	-	midi/channel_modes
+r221	uart_rx	uart/midi/artifically_generated/controller_misc.sr	data=0	baud=31250 invert=0	100000	0.0044	software	-	midi/controller_misc
+r222	uart_rx	uart/midi/artifically_generated/garbage_and_truncations.sr	data=0	baud=31250 invert=0	100000	0.0218	software	-	midi/garbage_and_truncations
+r223	uart_rx	uart/midi/artifically_generated/polyphonic_pressure.sr	data=0	baud=31250 invert=0	100000	0.0011	software	-	midi/polyphonic_pressure
+r224	uart_rx	uart/midi/artifically_generated/realtime_interrupts_note_on.sr	data=0	baud=31250 invert=0	100000	0.0019	software	-	midi/realtime_interrupts_note_on
+r225	uart_rx	uart/midi/artifically_generated/realtime_messages.sr	data=0	baud=31250 invert=0	100000	0.0030	software	-	midi/realtime_messages
+r226	uart_rx	uart/midi/artifically_generated/running_status.sr	data=0	baud=31250 invert=0	100000	0.0189	software	-	midi/running_status
+r227	uart_rx	uart/midi/artifically_generated/sysex_vendor_specific.sr	data=0	baud=31250 invert=0	100000	0.0089	software	-	midi/sysex_vendor_specific
+r228	uart_rx	uart/midi/artifically_generated/system_common.sr	data=0	baud=31250 invert=0	100000	0.0111	software	-	midi/system_common
+r229	uart_rx	uart/midi/falcosoft_midi_player_3/initializes_for_dogos2_full.mid.sr	data=0	baud=31250 invert=0	100000	0.1351	device	-	midi/falcosoft_channel_pressure_program_change_pitch_bend
+r230	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_idle.sr	data=0	baud=31250 invert=0	1000000	5.0000	device	-	midi/rockband_idle
+r231	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_key1.sr	data=0	baud=31250 invert=0	1000000	2.0000	device	-	midi/rockband_key1
+r232	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_key2.sr	data=0	baud=31250 invert=0	1000000	2.0000	device	-	midi/rockband_key2
+r233	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_key3.sr	data=0	baud=31250 invert=0	1000000	2.0000	device	-	midi/rockband_key3
+r234	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_key4.sr	data=0	baud=31250 invert=0	1000000	2.0000	device	-	midi/rockband_key4
+r235	uart_rx	uart/midi/rockband_wireless_keyboard_wii/midi_multiple_keys.sr	data=0	baud=31250 invert=0	1000000	5.0000	device	-	midi/rockband_multiple_keys
+r236	uart_rx	uart/modbus_rtu/brainchild_io_16do/brainchild-io-16do.sr	data=0	baud=19200 invert=1	1000000	0.3000	device	11-bit characters	modbus/brainchild_io_16do
+r237	uart_rx	uart/modbus_rtu/brainchild_io_16do/brainchild-io-16do.sr	data=1	baud=19200 invert=1	1000000	0.3000	device	11-bit characters	modbus/brainchild_io_16do
+r238	uart_rx	uart/modbus_rtu/flowmeter/flowmeter_graph_tool.sr	data=2	baud=9600 invert=0	4000000	0.6242	device	-	modbus/flowmeter_graph_tool
+r239	uart_rx	uart/modbus_rtu/flowmeter/flowmeter_target_0liter_per_min.sr	data=2	baud=9600 invert=0	4000000	4.1533	device	-	modbus/flowmeter_target_0liter_per_min
+r240	uart_rx	uart/modbus_rtu/flowmeter/flowmeter_target_15liter_per_min.sr	data=2	baud=9600 invert=0	4000000	5.0000	device	-	modbus/flowmeter_target_15liter_per_min
+r241	uart_rx	uart/modbus_rtu/flowmeter/flowmeter_target_20liter_per_min.sr	data=2	baud=9600 invert=0	4000000	2.4157	device	-	modbus/flowmeter_target_20liter_per_min
+r242	uart_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=0	baud=9600 invert=0	1000000	5.7601	device	-	modbus/wizmodbus
+r243	uart_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=2	baud=9600 invert=0	1000000	5.7601	device	-	modbus/wizmodbus_bus
+r244	uart_rx	uart/modbus_rtu/wizmodbus/wizmodbus.sr	data=3	baud=9600 invert=0	1000000	5.7601	device	-	modbus/wizmodbus
+r245	uart_rx	uart/panasonic_pan1321/sender_and_receiver/pan1321_JRES.sr	data=0	baud=115200 invert=0	2000000	2.0000	device	-	pan1321/pan1321_jres_baudrate
+r246	uart_rx	uart/panasonic_pan1321/sender_and_receiver/pan1321_JRES.sr	data=3	baud=115200 invert=0	2000000	2.0000	device	-	pan1321/pan1321_jres_baudrate
+r247	uart_rx	uart/panasonic_pan1321/sender_and_receiver/pan1321_JSDA_helloworld.sr	data=0	baud=115200 invert=0	2000000	2.0000	device	-	pan1321/pan1321_jsda_hello_world
+r248	uart_rx	uart/panasonic_pan1321/sender_and_receiver/pan1321_JSDA_helloworld.sr	data=3	baud=115200 invert=0	2000000	2.0000	device	-	pan1321/pan1321_jsda_hello_world
+r249	uart_rx	uart/rxtx_overlapped/rxtx_overlapped.sr	data=3	baud=115200 invert=0	2000000	0.0009	device	-	uart/rxtx_overlapped
+r250	uart_rx	uart/rxtx_overlapped/rxtx_overlapped.sr	data=4	baud=115200 invert=0	2000000	0.0009	device	-	uart/rxtx_overlapped
+r251	uart_rx	uart/trekstor_ebr30_a/trekstor_ebr30_a_uart.sr	data=1	baud=115200 invert=0	1000000	2.4257	device	-	uart/trekstor_ebr30_a

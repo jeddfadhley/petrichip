@@ -1,0 +1,34 @@
+ok   token_ring         uart (shared pin 0)    sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   onewire_reset      onewire_link           sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   modbus_rx          modbus on uart         sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   modbus_rx          uart (input 9)         sent 473 decoded 473 right 473 damage noticed 10/10 still-line messages 0
+ok   modbus_rx          chip's host got what sigrok read on the wire: 50
+ok   four               uart (pin 8)           sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   four               spi (MOSI)             sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   four               spi (MISO)             sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   four               i2c                    sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   four               uart (input 9)         sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   four               chip's host got what sigrok read on the wire: 50
+ok   uart_spi_bridge4   spi (MOSI)             sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   uart_spi_bridge2   spi (MOSI)             sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   i2c_timeout        i2c                    sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   i2c_ctrl           i2c                    sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   i2c_ctrl_rw        i2c                    sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   ws2812             rgb_led_ws281x         sent  50 decoded  50 right  50 damage noticed 10/10 still-line messages 0
+ok   spi_ctrl_1MHz      spi (MOSI)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   spi_ctrl_1MHz      spi (MISO)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   i2c_referee        i2c                    sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   i2c_referee        chip's host got what sigrok read on the wire: 60
+ok   uart_rx            uart (input 9)         sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   uart_rx            chip's host got what sigrok read on the wire: 100
+ok   bridge_uart_spi    spi (MOSI)             sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   uart_tx            uart (pin 8)           sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   two_senders        uart (shared pin 8)    sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   fair_senders       uart (shared pin 8)    sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   spi_dev            spi (MISO)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   spi_dev            spi (MOSI)             sent  60 decoded  60 right  60 damage noticed 10/10 still-line messages 0
+ok   spi_dev            chip's host got what sigrok read on the wire: 143
+ok   spi_ctrl_3MHz      spi (MOSI)             sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   spi_ctrl_3MHz      spi (MISO)             sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+ok   gpib_talker        ieee488                sent 100 decoded 100 right 100 damage noticed 10/10 still-line messages 0
+33 of 33 checks passed

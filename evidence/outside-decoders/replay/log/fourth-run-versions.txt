@@ -1,0 +1,5 @@
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+libsigrokdecode4:amd64	0.5.3-4build3
+sigrok-cli	0.7.2-1build2
+commit 79e6e2c24c990fdf303f82b4e1d7b59e0158cbde
+sigrok-dumps 0ad13477abc959d37fc9a5acbd23901c371c9c76

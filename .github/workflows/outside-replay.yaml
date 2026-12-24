@@ -1,0 +1,41 @@
+# The sigrok project's recordings of real devices,
+# replayed into simulated receiving nets. The recordings stay on the runner. See notes/OUTSIDE-DECODERS.md.
+name: outside-replay
+on: workflow_dispatch      # by hand only
+permissions: {contents: read, actions: read}
+defaults: {run: {shell: bash}}
+env:
+  STEP: replay
+  # the corrected nets: every spi_dev and modbus_rx case
+  ONLY: 'r041 r042 r043 r044 r045 r046 r047 r050 r051 r052 r053 r054 r055 r058 r059 r060 r061 r062 r063 r064 r065 r066 r067 r069 r070 r075 r076 r077 r078 r079 r080 r081 r082 r083 r084 r085 r086 r087 r088 r089 r090 r091 r092 r093 r094 r095 r096 r097 r098 r099 r100 r101 r102 r103 r104 r105 r118 r119 r120 r121 r122 r123 r124 r125 r126 r127 r128 r129 r130 r131 r133 r135 r136 r137 r138 r139 r140 r141 r142 r143 r145 r146 r147 r148 r149 r150 r151 r152 r153 r154 r155 r156 r157 r158 r159 r160'
+  SECONDS_ALLOWED: 960
+  DUMPS: 0ad13477abc959d37fc9a5acbd23901c371c9c76
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: recordings
+        run: |
+          git clone -q https://github.com/sigrokproject/sigrok-dumps "$RUNNER_TEMP/dumps"
+          git -C "$RUNNER_TEMP/dumps" checkout -q "$DUMPS"
+          git clone -q --depth 1 https://github.com/sigrokproject/sigrok-test "$RUNNER_TEMP/sigrok-test"
+      - name: tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends sigrok-cli verilator iverilog
+          pip install -q numpy cocotb==2.0.1 cocotbext-uart==0.1.4 cocotbext-i2c==0.1.2 cocotbext-spi==0.6.2 minimalmodbus==2.1.1
+      - name: first-round decodings of the three corrected nets
+        run: |
+          H=evidence/outside-decoders; export OUT=$PWD/out/t B=$PWD/out/b; mkdir -p "$OUT" "$B" out/log
+          iverilog -g2012 -o "$B/feat-safe.vvp" -s tb $H/tb.v src/tt_um_petrichip.v src/petrichip_core.v
+          printf '%s\n' modbus_rx spi_dev gpib_talker | xargs -P 2 -n 1 timeout 400 $H/run.sh 2>&1 | tee out/log/first-sim.txt
+          set +e; python3 $H/decode.py "$OUT" modbus_rx spi_dev gpib_talker 2>&1 | tee out/log/first-decode.txt
+      - name: run
+        if: always()
+        run: evidence/outside-decoders/replay/ci.sh "$STEP" "$RUNNER_TEMP/dumps" "$RUNNER_TEMP/sigrok-test"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: outside-replay, path: out/log/, retention-days: 3}
