@@ -27,6 +27,7 @@
 //   age[T*DW]     timed rows' age counters
 //   enabled/ready/fire[R]  this clock's decisions; fired[R]  FIRED sticky
 //   pin_s, pin_p  synchronised pin sample and the sample one clock earlier
+//   pin_m         the synchroniser's first flop (only its reset value is checked)
 //   pin_out, pin_oe  engine pin registers
 //   cnt_val, cnt_rld  counters and reloads; ch_*  channel state
 //   faults[1:0]   sticky {PINCLASH, OVERFLOW}
@@ -47,7 +48,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     cnt_val, cnt_rld, ch_sr, ch_tx_head, ch_cfg, ch_tx_n, ch_rx_n, ch_ovr, faults,
     reg_we, reg_re, reg_addr, reg_wdata, rd_word, rd_valid, row_sel, row_ptr,
     bp_place, bp_row, bp_flag, fault_info, start_up,
-    cfg_wdata, cfg_trow, cfg_tword, cfg_arm, cfg_pulse,
+    cfg_wdata, cfg_trow, cfg_tword, cfg_arm, cfg_pulse, pin_m,
     ch_tx_mem, ch_rx_mem, ch_tx_rp, ch_tx_wp, ch_rx_rp, ch_rx_wp, ch_rx_head,
     rd_data, rd_load, spi_rw, spi_dp, spi_bit,
     spi_no_inc, spi_core, spi_port);
@@ -82,6 +83,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   input wire [7:0] cfg_trow;
   input wire [RPB-1:0] cfg_tword;
   input wire cfg_arm, cfg_pulse;
+  input wire [15:0] pin_m;             // first flop of the pin synchroniser (pin_s is the second)
   input wire [K*D*W-1:0] ch_tx_mem, ch_rx_mem;   // PETRI_HOST (every real core), else zeros
   input wire [K*AB-1:0] ch_tx_rp, ch_tx_wp, ch_rx_rp, ch_rx_wp;
   input wire [K*W-1:0] ch_rx_head;
@@ -564,7 +566,9 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   // write while a write is armed or pulsing", and proved of the SPI decoder
   // for every host (32 clocks: p_wr_space in spi_props.sv, formal/unit.sh). The latches are modelled at
   // clock granularity (yosys async2sync: Q = G ? D : held), exact when G and
-  // D settle within a clock, which the flop-driven G and that spacing give.
+  // D settle within a clock. The flop-driven G and that spacing give this on
+  // every clock but one: a reset that falls while a pulse is open clears G and
+  // D inside the clock (notes/FORMAL.md, "Not covered").
   always @* assume (!(reg_we && reg_addr == A_ROW_DATA && (cfg_arm || cfg_pulse)));
   reg [R*RB-1:0] l_hold, l_exp;        // config one clock ago; expected config now
   reg [15:0] l_wd; reg [7:0] l_tr; reg [RPB-1:0] l_tw; reg l_arm, l_pulse;
@@ -699,7 +703,22 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
                         && pin_out == 0 && pin_oe == 0 && pin_s == 0 && pin_p == 0
                         && ch_tx_n == 0 && ch_rx_n == 0 && ch_ovr == 0
                         && row_sel == 0 && row_ptr == 0
-                        && bp_place == 0 && bp_row == 0 && !bp_flag && fault_info == 0);
+                        && bp_place == 0 && bp_row == 0 && !bp_flag && fault_info == 0
+                        && ch_sr == 0 && ch_cfg == 0 && !cfg_arm && !cfg_pulse
+                        && cfg_wdata == 0 && cfg_trow == 0 && cfg_tword == 0
+                        && rd_word == 0 && !rd_valid);
+      p_sync_rst: assert (pin_m == 0);     // the synchroniser's first flop
+      // a clock in reset leaves every stored row alone
+`ifdef PETRI_LATCH_CFG
+      // Not claimed for the one clock in which a config pulse was due (armed
+      // before a reset that has just fallen): the reset clears the latch gate
+      // and its data together inside that clock, which one value per clock
+      // cannot show. notes/FORMAL.md, "Not covered".
+      if (f_past && !(f_go && l_pulse))
+        p_rst_rows: assert ((cfg_row & {R{FMASK}}) == (l_hold & {R{FMASK}}));
+`else
+      if (f_past) p_rst_rows: assert ((cfg_row & {R{FMASK}}) == (e_cfg & {R{FMASK}}));
+`endif
     end
 `endif
     // ---- after a clock in reset: model.reset() state

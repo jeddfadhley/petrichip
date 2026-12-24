@@ -77,6 +77,29 @@ jobs:
             formal/build/**/*.fail
           if-no-files-found: warn
 
+  shipped:      # the shipped core, without a depth limit, and every control (notes/FORMAL.md)
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [prove, classify, selfcheck, mutants, faults, survey]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: formal/full.py ${{ matrix.mode }}
+        run: |
+          set -o pipefail
+          python3 formal/full.py ${{ matrix.mode }} 2>&1 | tee shipped-${{ matrix.mode }}.log
+          tail -1 shipped-${{ matrix.mode }}.log | grep -qx PASS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shipped-${{ matrix.mode }}
+          path: shipped-${{ matrix.mode }}.log
+
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 60

@@ -1,0 +1,33 @@
+# Faults planted in the shipped core's own logic by the independent review of
+# 24 Dec 2026, unlike the mutants*.tsv lists, which mostly break the very signal a
+# property compares. full.py replaces the old text with the new inside the module
+# (it must occur there exactly once; \n is a line break).
+#   core  every property named must fail (full.py faults)
+#   unit  NOT seen by any property in petri_props.sv (full.py survey checks that);
+#         the unit proof of the block must break the property named (unit.sh fault)
+#   none  no property anywhere sees it
+# s18 and s19 were random netlist faults in the SPI decoder; these are the review's
+# source-level twins of them (h21, h22), because unit.sh works on the module's text.
+# tab-separated: id, where, properties, module, old, new, what it does
+h01_chan_cfg_reset	core	p_areset	petrichip_channel_br	            cfg_0 <= _56;	            cfg_0 <= 6'b100000;	D_CFG of every channel resets to 0x20 (bridge on) instead of 0
+h02_chan_shreg_reset	core	p_areset	petrichip_channel_br	            shreg <= _128;	            shreg <= 8'b10100101;	channel shift registers reset to 0xA5 instead of 0
+h03_rst_sync_one_flop	none	-	petrichip_core	            rst_s2 <= rst_s1;	            rst_s2 <= vdd;	reset synchroniser reduced to one flop
+h04_spi_wdata_byteswap	unit	p_wdata	petrichip_spi	    assign wr_data = _60;	    assign wr_data = { _60[7:0], _60[15:8] };	host write data bytes swapped inside the SPI decoder
+h05_spi_addr_inc2	unit	p_addr	petrichip_spi	    assign _70 = 7'b0000001;	    assign _70 = 7'b0000010;	SPI address auto-increments by 2
+h06_spi_miso_inv	unit	p_miso	petrichip_spi	    assign miso = _124;	    assign miso = ~ _124;	MISO inverted inside the SPI decoder
+h07_pin_s1_reset	core	p_sync_rst	petrichip_core	            pin_s1 <= _909;	            pin_s1 <= 16'b1111111111111111;	first pin-synchroniser flop resets to all ones
+h08_fault_beats_clear	core	p_flt	petrichip_core	    assign _6502 = _6500 & _6501;	    assign _6502 = (_38 & _6501) | _6499;	an OVERFLOW raised on the CLR_FAULT edge is kept
+h09_halt_ignores_pinclash	core	p_ctrl	petrichip_core	    assign _6510 = _6500 | _921;	    assign _6510 = _6500;	HALT_ON_FAULT stops on OVERFLOW only, not PINCLASH
+h10_step_with_run	core	p_ctrl	petrichip_core	    assign _72 = _69 & _71;	    assign _72 = _69;	CTRL write with STEP and RUN both set leaves a pending step
+h11_fired_clear_beats_fire	core	p_fired	petrichip_core	    assign _916 = _915 | _438;	    assign _916 = (_4 | _438) & _914;	a FIRED read-clear also clears a bit that fires at that edge
+h12_host_beats_bridge	core	p_tx_data	petrichip_channel_br	    assign _195 = _33 ? _28 : _194;	    assign _195 = _35 ? _194 : _28;	a host push at the edge of a bridged push stores the host byte
+h13_rx_pop_when_empty	core	p_fifo_bound p_ch_fifo p_rx_data	petrichip_channel_br	    assign _101 = _19 & _100;	    assign _101 = _19;	RX pop not gated by empty
+h14_age_counts_past_delay	core	p_age	petrichip_row_timed	    assign _181 = _10 < _9;	    assign _181 = _10 != _9;	a timed row keeps counting when age > DELAY (only after DELAY is rewritten lower)
+h15_start_one_clock_short	core	p_pin_port	petrichip_core	    assign _866 = ~ start_up2;	    assign _866 = ~ start_up1;	start-high pads released one clock early
+h16_delay_latch_any_word	core	p_row_land	petrichip_regs	    assign _588 = _587 & _446;	    assign _588 = _587;	row 0 DELAY latch opens on a write to any word of row 0
+h17_token_clr_words_swapped	core	p_mark	petrichip_core	    assign _6493 = { _6485,\n                     _6492 };	    assign _6493 = { _6492,\n                     _6485 };	TOKEN_CLR masks of word 0 and word 1 swapped
+h18_bp_row_no_halt	core	p_ctrl	petrichip_debug	    assign bp_hit = _75;	    assign bp_hit = _50;	a BP_ROW hit sets the flag but does not stop RUN
+h19_cfg_pulse_reset_1	core	p_areset p_rst_rows	petrichip_regs	            cfg_pulse <= _434;	            cfg_pulse <= vdd;	the config-latch pulse flop resets to 1: every reset rewrites one config word
+h20_cfg_arm_reset_1	core	p_areset J_wr	petrichip_regs	            cfg_arm <= _434;	            cfg_arm <= vdd;	the config-latch arm flop resets to 1
+s18_spi_tx_bit7	unit	p_miso	petrichip_spi	    assign _120 = cs_s2 ? _119 : _122;	    assign _120 = (cs_s2 ? _119 : _122) ^ (16'd128 & {16{~(cs_s2 ? _119[13] : _122[13])}});	read shift register bit 7 inverted whenever bit 13 is 0
+s19_spi_addr_bit6	unit	p_addr	petrichip_spi	    assign _72 = _69 ? _71 : _7;	    assign _72 = _69 ? (_71 ^ 7'b1000000) : _7;	address bit 6 flips on every auto-increment

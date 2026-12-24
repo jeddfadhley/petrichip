@@ -1,0 +1,24 @@
+# Controls aimed at the split proof of the shipped core (formal/full.py). The
+# other lists mostly break index 0; these break the LAST row, place, pin,
+# counter, channel and FIFO entry, and give a control to each property and
+# lemma that had none. Every property named must fail (not just one of them).
+# id | probe | bit | mode | properties that must fail
+last_row_enable  | enabled   | R-1                 | inv    | p_enabled
+last_row_fire    | fire      | R-1                 | const0 | p_fire
+last_timed_ready | ready     | T-1                 | const1 | p_ready p_timing
+last_place       | mark      | P-1                 | const1 | p_mark p_areset p_reset
+last_age_bit     | age       | T*DW-1              | inv    | p_age p_obs_age
+last_counter     | cnt_val   | NC*CW-1             | inv    | p_cnt
+last_channel     | ch_sr     | K*W-1               | inv    | p_ch_sr
+last_rx_entry    | ch_rx_mem | K*D*W-1             | inv    | p_rx_data
+last_pin_out     | pin_out   | 15                  | inv    | p_pins
+last_pin_sync    | pin_p     | 15                  | inv    | p_sync
+last_row_word    | cfg_row   | (R-1)*RB+CFGB-1     | inv    | p_row_land
+last_delay_bit   | cfg_row   | (T-1)*RB+O_DELAY+15 | inv    | p_row_land
+write_always     | reg_we    | 0                   | const1 | p_bus_onehot p_start_quiet A_wr_space
+arm_always       | cfg_arm   | 0                   | const1 | J_wr p_cfg_pipe
+ptr_past_end     | row_ptr   | 0                   | const1 | p_ptr_bound
+last_pin_first   | =pin_s1   | 15                  | inv    | J_sync p_sync_rst
+pulse_always     | cfg_pulse | 0                   | const1 | p_areset p_rst_rows p_cfg_pipe
+count_past_full  | ch_tx_n   | 2                   | const1 | p_fifo_bound
+pad_last         | =pins_out | 14                  | inv    | p_pin_port

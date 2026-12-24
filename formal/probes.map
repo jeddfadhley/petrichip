@@ -30,6 +30,7 @@ fire          R             petrichip_step.fire|petrichip_step_fc.fire
 fired         R             fired
 pin_s         16            pin_lvl
 pin_p         16            pin_prev
+pin_m         16            pin_s1
 pin_out       16            petrichip_pins.pin_out_q|petrichip_pins_fc.pin_out_q
 pin_oe        16            petrichip_pins.pin_oe_q|petrichip_pins_fc.pin_oe_q
 cnt_val       NC*CW         count%d*NC

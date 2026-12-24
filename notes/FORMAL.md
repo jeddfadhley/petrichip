@@ -8,17 +8,18 @@ On 23 Dec an AI agent brought the checks back to green on the current core: asyn
 
 | Core | Sizes (P R T C K D) | Variant | Check | Result |
 |---|---|---|---|---|
+| `src/petrichip_core.v` = `ci/configs/feat-safe` (**shipped**) | 32 40 24 8 4 4 | lean, latch, every SPEC 1.5 feature, start-high | induction from reset, `full.py` | PROVED, all controls caught (local, 24 Dec) |
 | `generate.exe -small` (Config.Small) | 16 8 4 2 1 4 | full rules, flop config | BMC 12 + k-induction 4 | PASS, PROVED (local, 23 Dec) |
 | `-config small-lean-latch` | 16 8 4 2 1 4 | lean, latch config | BMC 8 + k-induction 4; 3 latch mutants | PASS, PROVED, 3/3 killed (local) |
 | `-config small-feat-lean` | 16 8 4 4 2 4 | lean, every SPEC 1.5 feature | BMC 6 + k-induction 4; 6 feature mutants | PASS, PROVED, 6/6 killed (local; CI runs BMC 8) |
 | `ci/configs/fit-default` (candidate) | 32 44 28 4 2 8 | lean, latch config | BMC 5 | PASS (local, steps 0-4 in 11 min) |
 | `ci/configs/feat-lean` (candidate) | 32 44 28 8 4 4 | lean, latch, every SPEC 1.5 feature | BMC 5 | PASS (local, steps 0-4 in 13 min) |
 | `src/petrichip_core.v` (feat-safe, shipped) | 32 40 24 8 4 4 | lean, latch, every SPEC 1.5 feature | BMC 5 | PASS (24 Dec) |
-| `ci/configs/spec` | 32 48 32 4 2 8 | full rules, flop config | BMC 5 | CI only |
+| `ci/configs/spec` (was `src/` until 24 Dec) | 32 48 32 4 2 8 | full rules, flop config | BMC 5 | CI only |
 | `ci/configs/mid`, `big` | 48 64 32 8 4 8 / 64 64 48 8 4 8 | full rules, flop config | BMC 5 | CI only |
 | self-test core (tiny) | 8 8 4 2 2 4 | its own sync-reset core | BMC 12 + k-induction 4; 19 mutants | PASS, PROVED, 19/19 killed (local, after the property changes) |
 
-"Free state" means BMC starts from any register values: any configuration, marking, ages, counters, FIFO counts and SPI state. Every next-state property is a one-clock relation, so a bounded pass of depth 2 or more already checks each relation from every state (reachable or not); the extra depth covers the multi-clock checks (DELAY timing observer, the pin synchroniser, the two-clock latch write). The unbounded results (k-induction) are for the small builds only. The candidates and spec, mid and big are bounded.
+"Free state" means BMC starts from any register values: any configuration, marking, ages, counters, FIFO counts and SPI state. Every next-state property is a one-clock relation, so a bounded pass of depth 2 or more already checks each relation from every state (reachable or not); the extra depth covers the multi-clock checks (DELAY timing observer, the pin synchroniser, the two-clock latch write). The k-induction results in this table are for the small builds only; the other rows are bounded. The shipped core has its own unbounded proof ("The shipped size, unbounded" below), which also corrects this paragraph: 18 of the 45 properties need an invariant.
 
 The same RTL generator builds every size and the properties are written for any size, so the small proofs are evidence for the logic of the big builds, not a proof of them.
 
@@ -27,8 +28,8 @@ The same RTL generator builds every size and the properties are written for any 
 ## What was wrong in CI run 51229004673, and the fixes
 
 1. **Rate limit, not the design.** `check (selftest)` and the `mutant` jobs `fire_lost tiny`, `mark_stuck full` and `ovf_not_sticky tiny` failed in `YosysHQ/setup-oss-cad-suite@v3` ("API rate limit exceeded") before any check ran. Fix: the action now gets `github-token`. There is no pass/fail inversion in the mutant jobs: a job passes when its mutant is killed.
-2. **Asynchronous reset.** State flops now clear asynchronously from the synchronised reset, so on a clock where `rst_s2` is low the registers already show their reset values. The next-state properties assumed a synchronous clear and compared them with a normal step: the small counterexample is a trace where the reset goes low at its last clock, and full, mid and big failed the same next-state properties. Fix: next-state checks need this clock out of reset too, and a new `p_areset` checks that every state register (and the pin synchroniser) is at its reset value while the reset is held. The self-test core keeps a synchronous clear (`-DPETRI_SYNC_RESET`, set by run.sh for tiny).
-3. **Latch config.** A ROW_DATA write now lands one clock later: the word, row and word index are captured at the write edge (`cfg_wdata`, `cfg_trow`, `cfg_tword`), `cfg_arm` then `cfg_pulse` opens the target latches for one clock. The latches are modelled by yosys `async2sync` at clock granularity (Q = G ? D : held), which is exact when G and D settle within a clock. run.sh detects a latch core from its wires (`-DPETRI_LATCH_CFG`); then `p_cfg_pipe` checks the capture pipeline and `p_row_land` checks that the captured word lands on the pulse clock and nothing else changes. One assumption is added: no ROW_DATA write while a write is armed or pulsing. The RTL relies on this (writes are a full 16-bit SPI word apart); the SPI decoder is proved to space writes at least 32 clocks apart, `p_wr_space` below).
+2. **Asynchronous reset.** State flops now clear asynchronously from the synchronised reset, so on a clock where `rst_s2` is low the registers already show their reset values. The next-state properties assumed a synchronous clear and compared them with a normal step: the small counterexample is a trace where the reset goes low at its last clock, and full, mid and big failed the same next-state properties. Fix: next-state checks need this clock out of reset too, and a new `p_areset` checks reset values while the reset is held. Its first list left out the channel configs and shift registers, the config-write pipeline and the read latch; they were added on 24 Dec ("What reset is proved to do" below). The self-test core keeps a synchronous clear (`-DPETRI_SYNC_RESET`, set by run.sh for tiny).
+3. **Latch config.** A ROW_DATA write now lands one clock later: the word, row and word index are captured at the write edge (`cfg_wdata`, `cfg_trow`, `cfg_tword`), `cfg_arm` then `cfg_pulse` opens the target latches for one clock. The latches are modelled by yosys `async2sync` at clock granularity (Q = G ? D : held), which is exact when G and D settle within a clock and no reset falls inside it ("Not covered" below). run.sh detects a latch core from its wires (`-DPETRI_LATCH_CFG`); then `p_cfg_pipe` checks the capture pipeline and `p_row_land` checks that the captured word lands on the pulse clock and nothing else changes. One assumption is added: no ROW_DATA write while a write is armed or pulsing. The RTL relies on this (writes are a full 16-bit SPI word apart); the SPI decoder is proved to space writes at least 32 clocks apart, `p_wr_space` below).
 4. **Lean pins (SPEC 1.3b).** Both candidates are lean. The properties now follow `model.py` for lean cores: a pin takes the OR of the 3-bit codes of every slot acting on it, and two firing rows producing into one place do not raise OVERFLOW (a token landing on a held place still does).
 5. **SPEC 1.5 features.** Added to the properties, each only when the preset has it:
    - INC: counter action mode 3 adds one.
@@ -39,7 +40,7 @@ The same RTL generator builds every size and the properties are written for any 
 
 New mutant controls: `formal/mutants_feat.tsv` (breakpoint flag and mask, FAULT_INFO valid and where, the bridge bit, a lean pin output) on small-feat-lean, and `formal/mutants_latch.tsv` (pulse lost, captured data bit, word index) on small-lean-latch. Each must be killed by the property it names. These sit on probe registers, so they show the new properties are not vacuous; a mutant inside the breakpoint-to-RUN path was not possible (yosys `mutate` sees only a generated name, `petrichip_debug._55`, there).
 
-## FIFO order, host reads and SPI framing (lane formal2, 23 Dec)
+## FIFO order, host reads and SPI framing (23 Dec)
 
 Two kinds of check close these three gaps.
 
@@ -124,11 +125,111 @@ The self-test core keeps its identity names in `formal/probes_ref.map`.
 
 `p_start`, `p_start_quiet`, `p_pins` and `p_pin_port` check it; controls `start_stuck` and `start_pad` are killed. The first version assumed that every bounded run starts just out of reset, which made the full-size runs weaker than the rest of this note says. An independent review found it. Now a run may start on any clock. Control: `DEPTH=3 DEFS=-DPETRI_START_CTRL formal/run.sh preset small-feat-lean` must FAIL on `p_start_ctrl` (it does; with the old assumption it passes).
 
+## The shipped size, unbounded (24 Dec)
+
+> On the shipped core (32 places, 40 rows), all 45 assertions of `formal/petri_props.sv` are proved for every clock from the first reset on, for any stored net and any signal on the host and protocol pins. The proof is on the Verilog, with every input, reset included, sampled once per clock. It covers the engine and its registers; the host decoder's framing and the FIFO order are separate proofs.
+
+That is the sentence to quote. The core is `src/petrichip_core.v`, preset feat-safe with start-high, SHA-256 `6251701c...`; two of the 45 are true by construction (below). An independent review on 24 Dec 2026 tried to break the first version (43 assertions, never published). It found the induction sound and no fault in the chip, but gaps in what the properties said. This section includes the repairs.
+
+`python3 -I formal/full.py prove` takes about 2 minutes on the Mac (bitwuzla, one process). `full.py all`, with every control, takes about an hour (24 Dec: run mode by mode, with a second solver job beside it).
+
+**Is every property a one-clock relation?** As written, yes, but 18 of the 45 fail one clock after an arbitrary state, because that state may be impossible: five bytes in a four-byte FIFO, or a row pointer past the last word. `full.py classify` tests this and also drops each invariant in turn to show it is needed.
+
+| Class | Count | Properties |
+|---|---|---|
+| Holds one clock after any register values | 27 | `p_bus_onehot` `p_engine` `p_imm_nodelay` `p_fifo_head` `p_spi_wires` `p_stream` `p_rd_data` `p_enabled` `p_ready` `p_fire` `p_mark` `p_age` `p_flt` `p_ctrl` `p_cnt` `p_rld` `p_ch_sr` `p_ch_cfg` `p_rd_latch` `p_fired` `p_cfg_pipe` `p_bp` `p_row_land` `p_areset` `p_sync_rst` `p_rst_rows` `p_reset` |
+| Is its own invariant, or needs others | 18 | see below |
+| Truly bounded | 0 | |
+
+| Invariant (proved, never assumed) | Needed by |
+|---|---|
+| `p_fifo_bound`: a FIFO count is at most 4 | itself, `p_ch_fifo` `p_ch_ovr` `p_finfo` `p_tx_data` `p_rx_data` `p_rx_open` `p_rx_read` |
+| `p_fifo_ptr`: write pointer = read pointer + count | itself, `p_tx_data` `p_rx_data` `p_rx_open` `p_rx_read` |
+| `p_rx_open`: the byte being read is still the head | itself, `p_rx_read` |
+| `p_ptr_bound`: the row word pointer is in range | itself, `p_row_ptr` |
+| `p_obs_age`: the checker's own clock count equals the row's age | itself, `p_timing` |
+| `p_start`, `p_start_quiet`: the start-up flops and no host write that early | `p_start`: itself, `p_pin_port`; both: `p_pins` |
+| `J_up`: the checker's start-up counter is 0, 1 or 2 | `p_start` `p_start_quiet` `p_pin_port` |
+| `J_sync`: the first two synchroniser flops match the pin history | itself, `p_sync` |
+| `J_wr`: while a config write is armed or pulsing, the SPI decoder is at bit 0 of a new word | itself, `A_wr_space` |
+
+**The two parts.** Base: on a clock with the `rst_n` pin low and everything else arbitrary, every invariant and property holds. Step: from any register values where the listed invariants hold, one clock later the property holds. Together they cover every clock from the first reset on, for every net, every host behaviour and every pin input. A later reset is included, sampled like any other input.
+
+**The assumptions of `petri_props.sv`.** Neither is used here.
+
+- `init_ok` (a tidy starting state, for the bounded runs) is replaced by the base.
+- The latch-config assumption, "no ROW_DATA write while one is armed or pulsing", is a goal here (`A_wr_space`). The real SPI decoder is part of the model, so it is proved inside the core.
+
+The checker's starting values are `f_past`, `f_go`, `f_sync` and `obs_ok`, all 0. `f_up` has none: the base covers 0, 1 and 2. All other checker registers (`e_*`, `l_*`, `d1`-`d3`, `obs`, `dly_prev`) start free and are written before they are used.
+
+**True by construction.** Two of the 45 cannot be false in the solver's model, whatever the chip's logic does.
+
+- `p_imm_nodelay`: the probe map gives zeros for rows 24-39. `full.py` checks by name instead that those rows have no DELAY store.
+- `p_spi_wires`: after flattening, the decoder's pins and the core's pins are the same nets. It fails only if the core's text is wired differently, which is its control (`spi_swap`).
+
+**What reset is proved to do.**
+
+- `p_areset`: while the reset is held, these are at their reset values: CTRL, marking, faults, ages, counters, reloads, FIRED, the pin registers, both pin samples, FIFO counts, overrun flags, channel configs and shift registers, ROW_SEL and its word pointer, the config-write pipeline, the read latch, and the breakpoint and FAULT_INFO registers. `p_sync_rst` adds the pin synchroniser's first flop.
+- `p_rst_rows`: a clock in reset leaves every stored row as it was. It makes no claim for the one clock in which a config write was about to open its latches when the reset fell ("Not covered" below).
+- Not in either list: the SPI decoder's own registers (`unit.sh spi` starts from reset), the start-up flops (`p_start`), and the FIFO memories and pointers (only the count matters, `p_fifo_ptr`).
+
+**What still has to be taken on trust.**
+
+- The chip is reset once after power-up. Nothing is claimed before that.
+- One clock is one step. SPI, pins and `rst_n` are values sampled once per clock, and a config latch passes or holds for a whole clock.
+- The Verilog is checked, not the gates. The probe map, yosys and the solvers are trusted.
+- The proof is of the core. The pad wrapper `src/tt_um_petrichip.v` is wiring only and is not in it.
+- `p_timing` says nothing about a row whose DELAY was rewritten since its count began.
+
+**What no property covers.**
+
+- Host commands. The 45 take the decoder's outputs as given; that it reads SCK, CS_N and MOSI correctly and drives MISO is the separate proof `unit.sh spi`.
+- The reset synchroniser. Cut to one flop, it still passes everything (`h03`).
+- Progress. Every property says what must not go wrong. None says that the chip leaves reset, or that a write ever lands.
+
+**The recipe.**
+
+- One query per property, so the pieces are the file's own assertions. `full.py` gives the solver only the logic one property reaches, over two clocks. The slowest (`p_finfo`) takes 42 s.
+- The list of 45 names is fixed in the script. A missing or extra one stops the run, and all pieces together must imply yosys' own conjunction of every assertion in the file.
+- Each property's `if` condition can be true one clock after some state that satisfies the invariants, so no proof is empty. This does not show that the condition occurs after a reset.
+- yosys writes an unknown (`x`) as 0. `full.py` first makes each of the 5,880 unknowns, all in the checker, a free value on every clock, so no proof leans on that 0.
+- Nothing else is free except the chip's pins.
+- A solver answer counts only if it is `sat` or `unsat`, with exit code 0 and nothing on stderr.
+
+**Controls.**
+
+| Control | Caught |
+|---|---|
+| The existing faults (`mutants.tsv`, `mutants_feat.tsv`, `mutants_latch.tsv`, `mutants_host.tsv`, the SPI pin swap), in the shipped core | 43/43 |
+| `mutants_full.tsv`: last row, place, pin, counter, channel and FIFO entry, and properties that had no control | 19/19 |
+| `faults_full.tsv`: the review's faults in the core's logic, not on the signal a property compares | 16/16 |
+| The same list: faults in the SPI decoder, by the unit proof | 5/5 |
+| `full.py selfcheck`: sabotage of the proof itself | 15/15 |
+
+- The first two rows mostly break the very signal a property compares, so they show that no property is empty. The third row shows that faults in the logic are caught: 11 in the engine and 5 in reset values. Before the repairs, four of those five (`h01` `h02` `h07` `h19`) passed all 43 properties, and only a lemma caught the fifth (`h20`).
+- Only the unit proof sees these: `h04` (write data bytes swapped), `h05` (address steps by 2), `h06` (MISO inverted), `s18` (a read bit corrupted), `s19` (an address bit flips on auto-increment). `full.py survey` checks that all 45 still pass with each, so the list stays true. `s18` and `s19` were random netlist faults; the file holds source-level versions of them.
+- `h03`, the one-flop reset synchroniser, is caught by nothing.
+- Every goal has a fault that makes it fail, except `p_imm_nodelay` (constant) and `J_up` (the checker's own counter, broken in `selfcheck`).
+- A fault counts as caught when the base or the step gives a counterexample. A step counterexample starts from a state that satisfies the invariants, which need not be reachable.
+
+**Cross-checks (optional).**
+
+- `formal/second.py` proves all 49 goals (45 properties, 4 lemmas) again without bitwuzla: yices turns each query into CNF and z3's SAT core decides it. Plain yices and plain z3 time out on 11 of them, so those are cut into slices, with design signals freed where that is sound; the script's header says why this cannot turn a failure into a pass. Result on 24 Dec: 49/49 proved and 18/18 planted faults seen, in 40 minutes.
+- `formal/crosscheck.py` runs base and step, all goals at once, through yosys-smtbmc, which does not use `full.py`'s own unrolling. Result on 24 Dec: both pass, in about 5 minutes, and the base fails when it does not start in reset.
+- What all of these share is yosys' reading of the Verilog.
+
+**The other cores, after this change to `petri_props.sv`** (local, 24 Dec; no CI run yet).
+
+- `selftest`, `small`, `small-lean-latch` and `small-feat-lean` with all their mutants, and `unit.sh all`: pass, every mutant killed. The `PETRI_START_CTRL` control still fails, as it must.
+- The three reset properties, `p_reset` and `p_row_land` also hold, base and step, on all 11 full-size presets of `ci/configs` other than feat-safe. The other properties did not change.
+- On a Mac, yosys crashes on the mid and big cores unless the stack is raised first (`ulimit -s 65520`). The old file crashes the same way.
+- The bounded job of the public workflow, `run.sh preset feat-safe` (depth 5), passes in 28 minutes. The unbounded proof does not rest on it.
 ## Not covered (honest list)
 
 - **One end-to-end SPI-to-register proof.** Framing is proved on the decoder and register effects on the core with the decoder's state free. The two meet at the decoder's ports (`p_spi_wires`, `p_stream`); no single run goes from SCK edges to a register.
 - **SPI electrical timing.** SCK, CS_N and MOSI are values sampled once per clock. Metastability, and MISO delay through the pad, are not modelled.
+- **A reset during a config write.** `rst_n` acts at once, inside the clock, and it clears the latch pulse, the row and word select and the data together. If it falls in the one clock a config pulse is open, the model shows a clean hold, but in the chip the word being written, and word 0 of row 0, could end up wrong. No property covers this. What to do: after any reset during loading, load the whole net again. The manual's load sequence does that anyway: it writes every row, and a reset does not clear the rows.
 - **Latch timing.** The latch model is at clock granularity. Glitches on G and setup/hold around the pulse are not covered here, and the layout tool's timing run skips them too ("unclocked register/latch pins"). `ci/latch_timing.py` checks them on the finished layout's delays. feat-safe (run 51422966735, without the start-high option): all 5,264 latches pass at all three corners. Worst margins, slow corner: decode 14.8 ns before the pulse, pulse width 18.3 ns over the minimum, data 34.5 ns before the close. Controls fail: `--lead 0`, `--period 4`, a data input wired to a gate net.
-- **The fit-stretch, fit-safe and feat presets** are not run at full size. They are the same generator with different sizes or the full pin rule, all covered by the small proofs above. feat-safe passed the depth-5 bounded check on 24 Dec 2026, start-high option included.
-- **The reset synchroniser.** The properties see `rst_s2`. The pin synchroniser is checked (`p_sync`, `p_areset`).
-- **Unbounded proofs at full size.** The candidates, spec, mid and big are bounded (depth 5).
+- **The fit-stretch, fit-safe and feat presets** are not run at full size. They are the same generator with different sizes or the full pin rule, all covered by the small proofs above. feat-safe, the shipped one, is proved at full size ("The shipped size, unbounded" above).
+- **The reset synchroniser.** The properties see `rst_s2`. The pin synchroniser is checked (`p_sync` from the fourth clock out of reset, `p_areset` and `p_sync_rst` in reset). In between, only the lemma `J_sync` covers its first two flops. The engine is stopped in those clocks: reset clears CTRL, and starting it takes a host write of at least 16 SCK bits.
+- **Unbounded proofs of the other full-size builds.** Only the shipped core (feat-safe) is proved without a depth limit. fit-default, feat-lean, spec, mid and big are bounded (depth 5).

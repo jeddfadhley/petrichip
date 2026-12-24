@@ -17,6 +17,7 @@ fire          R             fire
 fired         R             fired
 pin_s         16            pin_s
 pin_p         16            pin_p
+pin_m         16            s1
 pin_out       16            pin_out
 pin_oe        16            pin_oe
 cnt_val       NC*CW         cnt_val

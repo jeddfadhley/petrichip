@@ -9,13 +9,15 @@
 #   formal/unit.sh chan-mutants CORE  mutants_chan.tsv
 #   formal/unit.sh same             every core in src/ and ci/configs/ holds exactly
 #                                   the modules proved by "all"; exit 4 if not
+#   formal/unit.sh fault spi|chan CORE "PROPS"   CORE has a planted fault: a trace from
+#                                   reset must break one of PROPS (full.py faults)
 #   formal/unit.sh all              the lot (no OCaml needed)
 #
 # CORE: a core file (default src/petrichip_core.v). Env: SOLVER (bitwuzla),
 # K_IND (k-induction depth, 5), MUT_DEPTH_SPI (90), MUT_DEPTH_CHAN (16).
 # A wire the properties name but the module lacks is an elaboration error: exit 3.
 set -e
-case $2 in ""|/*) ;; *) [ -f "$2" ] && set -- "$1" "$(pwd)/$2" ;; esac
+case $2 in ""|/*|spi|chan) ;; *) [ -f "$2" ] && set -- "$1" "$(pwd)/$2" ;; esac
 cd "$(dirname "$0")"
 F=$(pwd)
 SOLVER=${SOLVER:-bitwuzla}
@@ -130,10 +132,19 @@ case $mode in
   spi-mutants) setup spi $SRC; mutants ${MUT_DEPTH_SPI:-90} ;;
   chan-mutants) setup chan $core; mutants ${MUT_DEPTH_CHAN:-16} ;;
   same) same ;;
+  fault)
+    [ $# = 4 ] && [ -f "$3" ] || { sed -n 2,22p "$0"; exit 2; }
+    d=${MUT_DEPTH_SPI:-90}; [ $2 = spi ] || d=${MUT_DEPTH_CHAN:-16}
+    setup $2 "$3"
+    # lemmas out, only the named properties in: none other can take the credit
+    smt $B/fault -DNO_LEMMAS "" "$4"
+    if solve $B/fault bmc -t $d; then echo "  NOT CAUGHT by $4 in $d steps"; RC=1
+    elif [ -s $B/fault.fail ]; then echo "  caught by $(tr '\n' ' ' < $B/fault.fail)"
+    else echo "  no property named, see $B/fault.bmc.log"; RC=1; fi ;;
   all)
     same
     setup spi $SRC; prove 110; mutants ${MUT_DEPTH_SPI:-90}
     for c in $SRC $BRC $PLN; do setup chan $c; prove 24; mutants ${MUT_DEPTH_CHAN:-16}; done ;;
-  *) sed -n 2,20p "$0"; exit 2 ;;
+  *) sed -n 2,22p "$0"; exit 2 ;;
 esac
 exit $RC
