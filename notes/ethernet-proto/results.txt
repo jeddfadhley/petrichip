@@ -1,0 +1,4 @@
+crc32_dibit                 151 cells       2720 um2
+crc32_bit                   145 cells       2611 um2
+framebuf_64                1435 cells      41863 um2
+framebuf_16                 323 cells      10349 um2

@@ -1,0 +1,79 @@
+# MODEL-ONLY experiment (notes/ETHERNET.md). Not a library net, not run on RTL.
+# RMII transmit at 10 Mbit/s: one minimum-size broadcast Ethernet frame.
+# The chip clock must be the PHY's 50 MHz REF_CLK. A di-bit lasts DB = 10 clocks.
+#
+# Wire frame (72 bytes, 2880 clocks):
+#   preamble 7 x 55 + SFD D5      made by the net (TXD0 high 310 clocks, then TXD1 high)
+#   destination ff:ff:ff:ff:ff:ff made by the net (both lines high, 240 clocks)
+#   8 bytes  source + EtherType   channels A0/A1 (4 FIFO bytes each)
+#   4 bytes  payload              channels B0/B1 (first 2 FIFO bytes each)
+#   42 bytes zero padding         made by the net (both lines low, 1680 clocks)
+#   4 bytes  FCS (host CRC-32)    channels B0/B1 (last 2 FIFO bytes each)
+#
+# Two lanes run in lockstep: lane x drives TXDx from its own channel. Lane 0
+# carries the even bits of each wire byte, lane 1 the odd bits, so one 8-bit
+# FIFO byte per lane holds two wire bytes. The host fills all four FIFOs (16
+# bytes), then injects a token into GO with TOKEN_SET. Nothing is refilled
+# during the frame.
+const DB = 10
+const PRE = 31*DB          # 31 di-bits "01" before the last SFD di-bit "11"
+const HDR = 56*DB          # preamble + SFD + six ff bytes: first data di-bit
+const PAD = 42*4*DB        # 42 zero bytes
+net rmii_tx
+place GO PREA S1 Q0 Q1 R0 R1 L0 L1 WA0 WA1 SA0 SA1 WB0 WB1 SB0 SB1 M0 M1 J0 J1 PH* X0 X1 Y0 Y1
+terminal {PH}
+pin TXD0 = 8 low
+pin TXD1 = 9 low
+pin TXEN = 10 low
+pin NC = 15
+chan A0 = 0 in NC lsb
+chan A1 = 1 in NC lsb
+chan B0 = 2 in NC lsb
+chan B1 = 3 in NC lsb
+counter na0 = 0 reload 8
+counter na1 = 1 reload 8
+counter nb0 = 2 reload 8
+counter nb1 = 3 reload 8
+
+# start: TX_EN and the preamble; fork one token per lane. Each lane preloads
+# both of its shift registers, then waits out the preamble and destination.
+# The lanes stay in lockstep because they count the same clocks. Lane 1 also
+# waits for S1 (the row that raised TXD1 for the SFD), so the checker can see
+# that the two rows never drive TXD1 on the same clock.
+GO   -> PREA Q0 Q1 do TXEN high, TXD0 high
+PREA -> S1         after PRE-1 do TXD1 high
+Q0 -> R0 do load A0, reload na0
+Q1 -> R1 do load A1, reload na1
+R0 -> L0 do load B0, reload nb0
+R1 -> L1 do load B1, reload nb1
+L0 -> SA0 after HDR-3 do TXD0 data A0, shift A0, dec na0
+L1 S1 -> SA1 after HDR-PRE-1 do TXD1 data A1, shift A1, dec na1
+
+# segment A, lane 0 and lane 1: a di-bit every DB clocks until the FIFO is empty
+WA0 -> SA0    after DB-2 do TXD0 data A0, shift A0, dec na0
+SA0 -> WA0    when na0 != 0
+SA0 -> WA0    when na0 == 0 do load A0, reload na0
+SA0 -> WB0 M0 when na0 == 0, A0 empty
+WA1 -> SA1    after DB-2 do TXD1 data A1, shift A1, dec na1
+SA1 -> WA1    when na1 != 0
+SA1 -> WA1    when na1 == 0 do load A1, reload na1
+SA1 -> WB1 M1 when na1 == 0, A1 empty
+
+# segment B: exactly two FIFO bytes per lane per visit (M = "one more byte")
+WB0 -> SB0    after DB-2 do TXD0 data B0, shift B0, dec nb0
+SB0 -> WB0    when nb0 != 0
+SB0 M0 -> WB0 when nb0 == 0 do load B0, reload nb0
+SB0 -> J0     when nb0 == 0, not M0
+WB1 -> SB1    after DB-2 do TXD1 data B1, shift B1, dec nb1
+SB1 -> WB1    when nb1 != 0
+SB1 M1 -> WB1 when nb1 == 0 do load B1, reload nb1
+SB1 -> J1     when nb1 == 0, not M1
+
+# join after the payload: padding, then segment B again for the FCS
+J0 J1 PH -> X0 X1 after DB-2 do TXD0 low, TXD1 low
+X0 -> Y0 M0 do load B0, reload nb0
+X1 -> Y1 M1 do load B1, reload nb1
+Y0 -> SB0 after PAD-2 do TXD0 data B0, shift B0, dec nb0
+Y1 -> SB1 after PAD-2 do TXD1 data B1, shift B1, dec nb1
+# join after the FCS: end of frame
+J0 J1 -> PH when not PH after DB-2 do TXEN low, TXD1 low
