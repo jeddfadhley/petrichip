@@ -5,8 +5,10 @@ counters C0 to C7, overwrites the reload value, and says 1-safety PASS for a net
 that overflows on the chip model within ten clocks. The nets of
 the head to head were checked again with the fix (HEAD-TO-HEAD.md).
 
+In this folder:
+
     python3 pncheck_false_pass.py             # the checker here: not reproduced
-    mkdir old && git archive d4ece4a sw | tar -x -C old
+    mkdir old && git -C ../.. archive d4ece4a sw | tar -x -C old
     python3 pncheck_false_pass.py old         # the first one: reproduced"""
 import os
 import sys

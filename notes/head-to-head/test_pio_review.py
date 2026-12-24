@@ -25,7 +25,7 @@ def trace(pio, n, raw=lambda t: 0, block=0):
 # ------------------------------------------------------------ machine code
 
 def test_published_machine_code_with_optional_side_set():
-    # pico-examples uart_tx.pio.h and spi.pio.h (cpha0), blink.pio.h
+    # pico-examples uart_tx.pio.h and spi.pio.h (cpha0), blink.pio.h: LICENSE-pico-examples.txt
     uart = assemble(".side_set 1 opt\n pull side 1 [7]\n set x, 7 side 0 [7]\nb:\n out pins, 1\n jmp x-- b [6]")
     assert uart.words == [0x9FA0, 0xF727, 0x6001, 0x0642]
     spi = assemble(".side_set 1\n out pins, 1 side 0 [1]\n in pins, 1 side 1 [1]")

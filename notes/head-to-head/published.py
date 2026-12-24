@@ -1,8 +1,9 @@
 """Program text published by Raspberry Pi, used to check pio.py.
 
 From pico-examples (Copyright (c) 2020 Raspberry Pi (Trading) Ltd.,
-SPDX-License-Identifier: BSD-3-Clause), comments removed. The same programs are
-in the RP2350 datasheet, section 11.6."""
+SPDX-License-Identifier: BSD-3-Clause), comments removed. The licence text is in
+LICENSE-pico-examples.txt, a copy of that repository's LICENSE.TXT. The same
+programs are in the RP2350 datasheet, section 11.6."""
 
 SQUAREWAVE_WRAP = """
     set pindirs, 1
