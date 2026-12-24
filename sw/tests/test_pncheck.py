@@ -235,7 +235,7 @@ def test_over_budget_rejected():
         check(Net(["A"], [Row("t", inp=("Z",))], initial=["A"]))
 
 
-def test_sizes_follow_lane_a_config():
+def test_sizes_follow_the_config():
     from petri.config import TT4X2
     places = [f"P{i}" for i in range(17)]
     with pytest.raises(NetError):

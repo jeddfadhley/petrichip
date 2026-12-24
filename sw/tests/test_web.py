@@ -1,4 +1,4 @@
-"""Lane I: the browser viewer (web/) against the Python reference.
+"""The browser viewer (web/) against the Python reference.
 
 * web/samples/*.trace.json are up to date with sw/petri/model.py and nets/;
 * `node web/check.js`: the JS port (pn.js + model.js) reproduces every

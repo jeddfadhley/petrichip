@@ -1,4 +1,4 @@
-// PetriChip sizing prototype (lane G, 23 Dec 2026). NOT the real RTL.
+// PetriChip sizing prototype (23 Dec 2026). NOT the real RTL.
 //
 // Plain Verilog, parameterised, structurally faithful to SPEC.md section 1:
 // row config in storage cells written as 16-bit words (ROW_SEL/ROW_DATA),

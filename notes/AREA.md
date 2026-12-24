@@ -1,4 +1,4 @@
-# PetriChip area (lane G, 23 Dec 2026)
+# PetriChip area (by an AI agent, 23 Dec 2026)
 
 Yosys synthesis against the IHP SG13CMOS5L typical Liberty (`sg13cmos5l_stdcell_typ_1p20V_25C.lib`,
 IHP-Open-PDK `e73adb40`, SHA256 checked). Areas are

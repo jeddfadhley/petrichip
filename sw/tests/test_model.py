@@ -1,4 +1,4 @@
-"""Lane A: one test per SPEC 1.3 rule, plus host registers and UART TX."""
+"""One test per SPEC 1.3 rule, plus host registers and UART TX."""
 import json
 import sys
 from pathlib import Path

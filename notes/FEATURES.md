@@ -1,13 +1,13 @@
-# SPEC 1.5 features: sizes, predicted area, status (lane O, 23 Dec 2026)
+# SPEC 1.5 features: sizes, predicted area, status (by an AI agent, 23 Dec 2026)
 
 Rules: SPEC.md 1.5. Model, assembler and tests: `sw/petri/`, `sw/tests/test_features.py`.
-Presets `feat` and `feat-lean`: P 32, R 44, T 28 (lane G's default, notes/AREA.md 3), C 8, K 4,
-FIFO depth 4, every switch on. `feat-lean` is the one to harden (lean is G's recommendation).
+Presets `feat` and `feat-lean`: P 32, R 44, T 28 (the default of notes/AREA.md 3), C 8, K 4,
+FIFO depth 4, every switch on. `feat-lean` is the one to harden (notes/AREA.md recommends lean).
 
-## Predicted area (lane G's model, latch config, lean pins)
+## Predicted area (the model of notes/AREA.md, latch config, lean pins)
 
-Base: G's measured default P32 R44 T28 C4 K2 D8, latch + lean, **586,221 um2 = 48.5%** of the
-1.208 mm2 core. Increments are from lane L's IHP prototypes (notes/IDEAS.md) or arithmetic
+Base: the measured default P32 R44 T28 C4 K2 D8, latch + lean, **586,221 um2 = 48.5%** of the
+1.208 mm2 core. Increments are from the IHP prototypes (notes/IDEAS.md) or arithmetic
 (marked est.). Not synthesised yet: the RTL is parked (below).
 
 | Item | um2 | Source |
@@ -23,14 +23,14 @@ Base: G's measured default P32 R44 T28 C4 K2 D8, latch + lean, **586,221 um2 = 4
 | first-fault capture, place/pin/channel form | +2,000 | IDEAS 3 (1.5k) + priority encoders (est.) |
 | **feat-lean total** | **611,700** | **50.6%** of the core |
 
-For scale: G's budget is 41-46% of synthesised cells (section 2), and the default alone is 48.5%,
+For scale: the budget of notes/AREA.md is 41-46% of synthesised cells (section 2), and the default alone is 48.5%,
 so features add 2.1 points to a design that already needs the LibreLane netlist fixes in
-AREA.md 2. If the default does not route, the same features on G's **Safe** step (P32 R40 T24,
+AREA.md 2. If the default does not route, the same features on its **Safe** step (P32 R40 T24,
 533,519 um2 measured) give about **559,000 um2 = 46.3%**.
 
-## Decided for you (overnight rule: take the recommended option)
+## Decided by the AI agents, under the owner's rule to take the recommended option
 
-1. **Sizes**: feat on G's default P32 R44 T28, not SPEC's R48 T32 (coordinator, 23 Dec; R48 is G's
+1. **Sizes**: feat on the AREA.md default P32 R44 T28, not SPEC's R48 T32 (chosen by the coordinating AI agent, 23 Dec; R48 is its
    "stretch" at 52.9% before features).
 2. **FIFO depth 4** (IDEAS open point): WS2812 refill window 40 us instead of 80 us.
 3. **FAULT_INFO names a place, pin or channel, not a row.** A row index needs per-row detection:
@@ -47,7 +47,7 @@ AREA.md 2. If the default does not route, the same features on G's **Safe** step
 ## Measured area (RTL, 23 Dec)
 
 `sizing/synth_rtl.sh NAME` (yosys, IHP cmos5l typ, PDK latch map, hilomap; cell area before
-placement repair, TT wrapper included), on lane Q's latch-config RTL. fit-* numbers from notes/FIT.md.
+placement repair, TT wrapper included), on the latch-config RTL. fit-* numbers from notes/FIT.md.
 
 | Preset | P | R | T | C | K | D | features | flops | latches | cell area um2 | % of core |
 |---|---|---|---|---|---|---|---|---|---|---:|---:|
@@ -59,17 +59,17 @@ placement repair, TT wrapper included), on lane Q's latch-config RTL. fit-* numb
 | fit-stretch (for scale) | 32 | 48 | 32 | 4 | 2 | 8 | none | 1,173 | 6,224 | 614,092 | 50.8 |
 
 The features plus the C 8 / K 4 sizes cost **+40.7k um2 (+3.4 points)** over fit-default,
-against the +25.5k predicted above from lane L's prototypes. The prediction is too low by about 60%.
-The base came in 18k under G's model (FIT.md: async reset), so the total (608.8k) is close to
+against the +25.5k predicted above from the prototypes. The prediction is too low by about 60%.
+The base came in 18k under the AREA.md model (FIT.md: async reset), so the total (608.8k) is close to
 the prediction (611.7k) for that reason only. In flops and latches: +198 flops (breakpoint
 masks 76, 4 more counters and reloads 64, FAULT_INFO 16, FIFO and channel state), +132 config
 latches (3 more index bits per row). The rest is logic: wider counter and channel selects in
 every row, 2 more channels' guards and FIFO pointers, the bridge muxes. Flop-config runs
-before lane Q's change gave the same picture (base R44 lean 767.1k, feat-lean 815.9k: +48.8k).
+before the latch-config change gave the same picture (base R44 lean 767.1k, feat-lean 815.9k: +48.8k).
 Without lean, feat is 55.0%: harden the lean one.
 
-**Fit.** feat-lean is about the size of fit-stretch, which FIT.md puts just above G's 0.50-0.55
-mm2 routing budget. *Decided for you*: also built **feat-safe** (feat-lean on fit-safe's sizes
+**Fit.** feat-lean is about the size of fit-stretch, which FIT.md puts just above the 0.50-0.55
+mm2 routing budget. The AI agents also decided to build **feat-safe** (feat-lean on fit-safe's sizes
 R40 T24) as the fallback: 557.1k um2, 46.1%, inside the budget. Suggested matrix: feat-lean and feat-safe next to the fit
 presets; keep feat-lean only if fit-stretch routes.
 
@@ -78,7 +78,7 @@ presets; keep feat-lean only if fit-stretch routes.
 - Done: SPEC.md 1.5, netfmt.md 9, model, assembler (`bridge`, `inc`, `breakpoint_writes`),
   disassembler, pncheck INC, JS parser (bridge/inc parse only; the JS model has no features),
   `nets/bridge_uart_spi.pn`, `sw/tests/test_features.py` (44 tests).
-- RTL (commit 1706af9, on lane Q's latch config): `hw/src/channel_br.ml` (bridge channel),
+- RTL (on the latch config): `hw/src/channel_br.ml` (bridge channel),
   `hw/src/debug.ml` (FAULT_INFO, BP masks), `Step.Fc` and `Pins.Fc` (overflow places, clash pins),
   INC in the counter update. These are built only when a switch is on. Every existing preset's
   Verilog is byte-identical (checked on all ci/configs and src/).
@@ -90,4 +90,4 @@ presets; keep feat-lean only if fit-stretch routes.
   (12 to 37 of 200 cases). `cosim.py --nets`: all 10 nets give identical traces on base,
   base-lean, feat and feat-lean, RTL and model (bridge_uart_spi on feat and feat-lean only).
 - ci/configs/feat, feat-lean, feat-safe committed (feat-safe: RTL = model on bridge_uart_spi, four and i2c_ctrl, every column, 1,509 clocks each). Not yet in the gds-matrix default list.
-- Not done: formal properties for the features (lane E), the JS viewer model.
+- Not done: formal properties for the features (added later, notes/FORMAL.md), the JS viewer model.

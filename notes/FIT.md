@@ -1,6 +1,6 @@
-# PetriChip fit (lane Q, 23 Dec 2026)
+# PetriChip fit (by an AI agent, 23 Dec 2026)
 
-Goal: get the core to place and route in the 8x4 core (1.208 mm2). Lane G found the problems
+Goal: get the core to place and route in the 8x4 core (1.208 mm2). The area study found the problems
 (notes/AREA.md); this note covers the fixes and the fit presets.
 
 ## 1. Why the spec-lean harden reached 138% (run 51216238778)
@@ -8,8 +8,8 @@ Goal: get the core to place and route in the 8x4 core (1.208 mm2). Lane G found 
 | Cause | Evidence | Fix |
 |---|---|---|
 | ~56,500 buffers (554k um2) | LibreLane's default `SYNTH_STRATEGY` is `DELAY 4` (`06-yosys-synthesis/DELAY_4.abc`), and ABC buffers every high-fanout net for delay. An earlier design on this PDK had the same problem (~4,000 extra buffers), and `AREA 0` fixed it. | `src/config.json`: `"SYNTH_STRATEGY": "AREA 0"` |
-| 7,367 tiehi (53.5k um2) | The IHP cmos5l library has **only reset flops** (`dfrbpq`, `dfrbp`; no plain DFF). A flop with no reset net gets RESET_B tied to 1, and LibreLane's `hilomap` (no `-singleton`) makes one tie cell per constant pin. The RTL used a *synchronous* clear for state and no reset for config, so all 7,367 flops got a tie. | State flops: async reset from the synchronised rst_n (commit 0c04c763). Config: latches (`dlhq` has no reset pin). Now **1 tiehi** in the whole chip. |
-| flop config (36 um2/bit more than a latch) | AREA.md | Latch config (`Config.latch_cfg`, commit 03af5cc7) |
+| 7,367 tiehi (53.5k um2) | The IHP cmos5l library has **only reset flops** (`dfrbpq`, `dfrbp`; no plain DFF). A flop with no reset net gets RESET_B tied to 1, and LibreLane's `hilomap` (no `-singleton`) makes one tie cell per constant pin. The RTL used a *synchronous* clear for state and no reset for config, so all 7,367 flops got a tie. | State flops: async reset from the synchronised rst_n. Config: latches (`dlhq` has no reset pin). Now **1 tiehi** in the whole chip. |
+| flop config (36 um2/bit more than a latch) | AREA.md | Latch config (`Config.latch_cfg`) |
 | 8 IOPad cells in the stat | listed under ABC's output in the DELAY run | expected to go with AREA 0 (to check in the trial, section 4) |
 
 ## 2. Latch config
@@ -38,16 +38,16 @@ Goal: get the core to place and route in the 8x4 core (1.208 mm2). Lane G found 
 Local yosys with the IHP typ Liberty, PDK latch map and hilomap (`sizing/synth_rtl.sh NAME`). This is cell area
 before placement repair buffers.
 
-| Preset | P | R | T | flops | latches | tiehi | cell area um2 | % of core | G's model (AREA.md) |
+| Preset | P | R | T | flops | latches | tiehi | cell area um2 | % of core | AREA.md model |
 |---|---|---|---|---|---|---|---|---|---|
 | fit-stretch | 32 | 48 | 32 | 1,173 | 6,224 | 1 | 614,092 | 50.8 | 639,523 (52.9) |
 | **fit-default** | 32 | 44 | 28 | 1,105 | 5,684 | 1 | **568,164** | **47.0** | 586,221 (48.5) |
 | fit-safe | 32 | 40 | 24 | 1,037 | 5,144 | 1 | 513,454 | 42.5 | 533,519 (44.2) |
 | spec-lean (flops, after the reset fix) | 32 | 48 | 32 | 7,367 | 0 | 6,225 | 876,823 | 72.6 | |
 
-The fit presets come in 3-4% under G's model, mainly because the async reset removes the clear gating
+The fit presets come in 3-4% under the AREA.md model, mainly because the async reset removes the clear gating
 from every state flop and the write scheme has no enable flop per word.
-fit-default and fit-safe sit inside G's 0.50-0.55 mm2 routing budget. fit-stretch is just above it.
+fit-default and fit-safe sit inside the 0.50-0.55 mm2 routing budget. fit-stretch is just above it.
 
 Fan-out: the config bits each drive only their own row, so they are not a fan-out problem. The
 wide nets are the marking bits (each feeds every row's IN mask and test muxes), the pin levels
@@ -57,7 +57,7 @@ shows those nets in the timing or congestion reports.
 
 ## 4. Local LibreLane trial (fit-default, Docker, LibreLane 3.1.0rc1, to GPL)
 
-`sizing/runs/pnr/projq/run_trial.sh` (PDK_ROOT=~/.volare, ciel layout). Lint step passed: 0 errors,
+The trial script is not in this repository. Lint step passed: 0 errors,
 0 inferred-latch errors with the latch module. Then the synthesis ABC pass (AREA 0) ran for 33 minutes
 at 100% of one core in Docker and did not finish, so it was stopped. CI runners got
 spec-lean through synthesis in about 20 minutes, so CI is the quicker place to check placement.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Synthesise each prototype in proto.v alone against the IHP SG13CMOS5L
-# typical Liberty that lane G keeps in sizing/pdk. Writes results.txt.
+# typical Liberty that sizing/synth.sh fetches into sizing/pdk. Writes results.txt.
 # Usage: notes/ideas-proto/synth.sh
 set -euo pipefail
 cd "$(dirname "$0")"

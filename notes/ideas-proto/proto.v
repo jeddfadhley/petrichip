@@ -1,4 +1,4 @@
-// Lane L area prototypes. Not chip RTL: each module is the smallest circuit
+// Area prototypes. Not chip RTL: each module is the smallest circuit
 // that would implement one candidate in notes/IDEAS.md, synthesised alone
 // (synth.sh) against the IHP SG13CMOS5L typical library to get a cost.
 // Inputs/outputs are left as ports so nothing is optimised away.

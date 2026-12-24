@@ -1,4 +1,4 @@
-"""Soundness cross-check: every (marking, counters) the lane A model reaches
+"""Soundness cross-check: every (marking, counters) the model reaches
 under random pins and host FIFO pushes is in pncheck's reachable set, and
 every fault the model raises is a pncheck FAIL."""
 

@@ -2,7 +2,7 @@
 # names. A control that passes is FAILED-CONTROL: the properties would not
 # catch that bug. Each is a yosys `mutate` fault at the driver of one design
 # wire bit (the signal behind a probe, via probes.map), so they carry over to
-# lane D's core unchanged. Each property recomputes its signal from OTHER
+# the Hardcaml core unchanged. Each property recomputes its signal from OTHER
 # signals (config, marking, pins), so the named property is the one that
 # must notice. `run.sh sample N` adds random faults anywhere in the core.
 # name          | probe     | bit         | mode   | expected property (any of)

@@ -1,4 +1,4 @@
-"""Lane A: assembler round-trip, placement, linking and error checks."""
+"""Assembler round-trip, placement, linking and error checks."""
 import random
 import sys
 from pathlib import Path

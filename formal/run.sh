@@ -9,14 +9,14 @@
 #                              (tiny preset: BMC + k-induction; mutants must FAIL)
 #   formal/run.sh list-mutants [--json]    control ids (and expected properties)
 #   formal/run.sh mutant ID [tiny|small|full]   one control (tiny = self-test core)
-#   formal/run.sh small        lane D's core at the small preset: BMC + k-induction
-#   formal/run.sh full         lane D's core at the default preset: BMC
+#   formal/run.sh small        the Hardcaml core at the small preset: BMC + k-induction
+#   formal/run.sh full         the Hardcaml core at the default preset: BMC
 #   formal/run.sh mid|big      ci/configs/{mid,big} cores: BMC (FULL_DEPTH)
 #   formal/run.sh preset NAME  any hw preset: ci/configs/NAME (fit-default, feat-lean,
 #                              ...) BMC at FULL_DEPTH; small-* (build/core_NAME.v from
 #                              generate.exe -config NAME) BMC DEPTH + k-induction
-#   formal/run.sh mutants [small|full]   mutants on lane D's core; each must FAIL
-#   formal/run.sh sample [N]   N random yosys mutations of lane D's small core
+#   formal/run.sh mutants [small|full]   mutants on the Hardcaml core; each must FAIL
+#   formal/run.sh sample [N]   N random yosys mutations of the Hardcaml small core
 #   formal/run.sh feat-mutants [PRESET]  mutants_feat.tsv on small-feat-lean
 #   formal/run.sh latch-mutants [PRESET] mutants_latch.tsv on small-lean-latch
 #   formal/run.sh host-mutants [PRESET]  mutants_host.tsv

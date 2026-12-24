@@ -1,4 +1,4 @@
-"""Lane I: assembler fixes (constant names sharing a prefix, hex literals)
+"""Assembler fixes (constant names sharing a prefix, hex literals)
 and the `home` / `terminal` statements used by pncheck."""
 import sys
 from pathlib import Path

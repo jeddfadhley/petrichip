@@ -1,4 +1,4 @@
-# Lane L sketch, not part of the net library (lane C owns nets/).
+# A sketch, not part of the net library in nets/.
 # two_senders.pn with round-robin fairness built from places, no new hardware:
 # +1 place (LAST_A), +2 rows. A may not start twice in a row while B has data.
 # Checked 23 Dec on the Python model (B = 16, both FIFOs fed): frames go

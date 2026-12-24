@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ci/gds_summary.py RUN_DIR NAME OUT_DIR: pull the numbers the overnight notes need
+"""ci/gds_summary.py RUN_DIR NAME OUT_DIR: pull the layout numbers
 (utilisation, timing, DRC, LVS, antenna, runtime) out of a LibreLane run directory
 into OUT_DIR/NAME.json and OUT_DIR/NAME.md. Missing values are reported as '-'."""
 import glob, json, os, sys

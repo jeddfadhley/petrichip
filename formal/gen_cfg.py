@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the formal size/layout header from lane A's sw/petri/config.py, so
+"""Write the formal size/layout header from sw/petri/config.py, so
 the properties use exactly the row layout and register map that the
 assembler, the model and the cocotb tests use (one source of truth).
 
@@ -12,13 +12,13 @@ sys.path.insert(0, os.path.join(HERE, "..", "sw"))
 from petri import config as C   # noqa: E402
 
 # Formal presets. "full" = the shipping default (config.DEFAULT). "small" =
-# hw Config.Small (`generate.exe -small`), for k-induction on lane D's core.
+# hw Config.Small (`generate.exe -small`), for k-induction on the Hardcaml core.
 # "tiny" is the self-test core's size (formal/selftest), the fastest to prove.
 SMALL = C.Config(places=16, rows=8, timed=4, counters=2, channels=1, fifo_depth=4,
                  name="small")
 TINY = C.Config(places=8, rows=8, timed=4, counters=2, channels=2, fifo_depth=4,
                 delay_bits=4, counter_bits=4, chan_bits=8, name="tiny")
-# lane Q's fit presets (hw/src/config.ml Fit_default): latch config, which
+# the fit presets (hw/src/config.ml Fit_default): latch config, which
 # does not change behaviour, and the lean pin rule (SPEC 1.3b)
 FIT_DEFAULT = C.Config(places=32, rows=44, timed=28, counters=4, channels=2, fifo_depth=8,
                        lean=True, name="fit-default")

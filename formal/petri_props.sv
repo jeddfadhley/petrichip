@@ -1,5 +1,5 @@
-// PetriChip formal properties (lane E). SPEC.md 1.3/1.4, with the choices
-// SPEC leaves open taken from lane A's executable model (sw/petri/model.py,
+// PetriChip formal properties. SPEC.md 1.3/1.4, with the choices
+// SPEC leaves open taken from the executable model (sw/petri/model.py,
 // netfmt.md section 5 "Timing"); differences are questions in
 // notes/QUESTIONS-E.md.
 //
@@ -20,7 +20,7 @@
 // computed from the probes before edge n (exp_*), and uses the design's own
 // enabled/ready/fire, so a bug in one stage fails that stage's property.
 //
-// Probe semantics (contract for lane D; QUESTIONS-E.md Q2):
+// Probe semantics (contract with the RTL; QUESTIONS-E.md Q2):
 //   run_en        the engine steps at this edge (RUN or a pending STEP)
 //   ctrl_run, step_pending, hof   CTRL state (RUN, STEP pending, HALT_ON_FAULT)
 //   mark[P]       marking; cfg_row[R*RB]  stored row words, netfmt.md 3 layout

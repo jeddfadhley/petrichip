@@ -40,7 +40,7 @@ def test_presets():
         for name in ("spec", "mid", "big", "4x2", "spec-lean", "mid-lean", "big-lean"):
             assert getattr(PRESETS[name], f) is False
         assert getattr(FEAT, f) and getattr(FEAT_LEAN, f) and getattr(SMALL_FEAT, f)
-    assert (FEAT.places, FEAT.rows, FEAT.timed) == (32, 44, 28)    # lane G default (AREA.md)
+    assert (FEAT.places, FEAT.rows, FEAT.timed) == (32, 44, 28)    # the default of notes/AREA.md
     assert (FEAT.counters, FEAT.channels, FEAT.fifo_depth) == (8, 4, 4)
     assert FEAT_LEAN.name == "feat-lean" and FEAT_LEAN.lean and not FEAT.lean
     assert FEAT.row_words == SPEC.row_words == 9

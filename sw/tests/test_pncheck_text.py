@@ -1,4 +1,4 @@
-"""pncheck on .pn text through lane A's assembler (netfmt.md section 2)."""
+"""pncheck on .pn text through the assembler (netfmt.md section 2)."""
 
 import os
 import sys

@@ -1,6 +1,6 @@
-# Lane D (Hardcaml RTL): decisions where SPEC.md is silent
+# Hardcaml RTL: decisions where SPEC.md is silent (made by an AI agent)
 
-The RTL follows lane A's model (sw/petri/model.py, notes/QUESTIONS-A.md) bit
+The RTL follows the Python model (sw/petri/model.py, notes/QUESTIONS-A.md) bit
 for bit. A lockstep co-simulation checks this clock by clock on random
 programs (`python3 hw/test/cosim.py N SEED`, small build). The row layout and
 register map are the same as sw/petri/config.py. `generate.exe -layout`
@@ -29,8 +29,8 @@ prints them as JSON from hw/src/layout.ml.
 ## Open
 - Default sizes are SPEC 1.1 (hw/src/config.ml `Default`) until
   notes/AREA.md sets them. The change is one edit there plus `make verilog`.
-- Area hotspots for lane G: pin actions (16 pins x 2R priority slots) and the
+- Area hotspots: pin actions (16 pins x 2R priority slots) and the
   step matrix (R x P, with the two-producer OVERFLOW check) are most of the
   logic. Dropping the two-producer check, or treating PINCLASH as "undefined
   result" instead of "lowest wins", would make both cheaper. Both are
-  semantic changes for lane A and the owner.
+  semantic changes, for the owner and the model's AI agent to decide.

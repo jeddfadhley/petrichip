@@ -1,8 +1,8 @@
-# Lane A questions (model + assembler)
+# Model and assembler: choices where SPEC.md was open
 
 SPEC.md v0.1 ambiguities. Each picks the simplest reading; the model
-(`sw/petri/model.py`) implements exactly this. Lanes B/D/E: follow these or
-raise them with the owner.
+(`sw/petri/model.py`) implements exactly this. An AI agent made these choices. The agents for the
+checker, the RTL and the formal properties follow them or raise them with the owner.
 
 1. **Data guard channel.** DG is 2 bits with no channel index; it uses the
    row's DA channel field. DATA/OD_DATA pin actions also use that field. One

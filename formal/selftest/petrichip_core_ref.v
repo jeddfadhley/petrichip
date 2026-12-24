@@ -2,7 +2,7 @@
 // per-place (generate blocks, real FIFO memories) so it is structured
 // differently from formal/petri_props.sv. It exists so the properties,
 // the probe/expose flow and the mutants can be shown to PASS on a correct
-// design and FAIL on broken ones before lane D's Hardcaml core exists.
+// design and FAIL on broken ones apart from the Hardcaml core.
 // It is not the chip: MISO and register reads are not implemented, and only
 // the register side effects the properties need are decoded.
 // Internal names equal the probe names (formal/probes.map identity entries).

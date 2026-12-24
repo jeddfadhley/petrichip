@@ -1,4 +1,4 @@
-# Lane C drafts: protocol nets (pre-netfmt)
+# First drafts of the protocol nets (pre-netfmt, by an AI agent)
 
 Superseded by nets/*.pn and nets/README.md (UART RX 5/8, I2C 13/16 with an ERR drain row, WS2812 constants renamed).
 
