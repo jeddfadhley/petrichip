@@ -1,0 +1,47 @@
+# I2C controller (write only) with a stuck-bus timeout. nets/i2c_ctrl.pn plus
+# one place, TOUT, and five rows. It uses channel 1 and counter 1, so it links
+# after uart_tx.pn on one chip.
+#
+# The timeout idiom: from each place that waits for the bus, two rows race for
+# one token. RISE, for example:
+#     RISE -> LO         when SCL high after 2Q-1    the bus moved on
+#     RISE -> IDLE TOUT  when SCL low  after TO-1    it did not for TO clocks
+# At most one is ever counting. SCL going high clears the timeout's age, so
+# legal clock stretching up to TO clocks costs nothing.
+#
+# On a timeout both lines are released, the token returns to IDLE and TOUT is
+# marked. TOUT blocks the START row and drains the FIFO until the host clears it
+# (TOKEN_CLR); while ERR is marked too, only the ERR row drains. The IDLE row catches a target that holds SDA low.
+# TO = 50000 is 1 ms at 50 MHz; one row can wait at most 65536 clocks (1.31 ms).
+const Q = 125
+const TO = 50000
+net i2c_timeout
+place IDLE* S1 LO SET RISE ASET ARISE ACKED NSTOP P1 P2 P3 ERR TOUT
+pin SCL = 0 z
+pin SDA = 1 z
+chan D1 = 1 in SDA msb
+counter n = 1 reload 8
+mutex {TOUT} {S1 LO SET RISE ASET ARISE ACKED NSTOP P1 P2 P3}
+
+IDLE  -> S1    when SCL high, SDA high, not ERR, not TOUT do load D1, SDA low, reload n
+S1    -> LO    after 2Q-1 do SCL low
+LO    -> SET   when n != 0 after Q-1 do SDA od D1
+SET   -> RISE  after Q-1 do SCL release
+RISE  -> LO    when SCL high after 2Q-1 do SCL low, shift D1, dec n
+LO    -> ASET  when n == 0 after Q-1 do SDA release
+ASET  -> ARISE after Q-1 do SCL release
+ARISE -> ACKED when SCL high, SDA low after 2Q-1 do SCL low
+ARISE -> NSTOP ERR when SCL high, SDA high after 2Q-1 do SCL low
+ERR   -> ERR   do load D1
+ACKED -> LO    do load D1, reload n
+ACKED -> P1    when D1 empty after Q-1 do SDA low
+NSTOP -> P1    after Q-1 do SDA low
+P1    -> P2    after Q-1 do SCL release
+P2    -> P3    when SCL high after 2Q-1 do SDA release
+P3    -> IDLE  after 2Q-1
+
+RISE  -> IDLE TOUT when SCL low after TO-1 do SDA release
+ARISE -> IDLE TOUT when SCL low after TO-1
+P2    -> IDLE TOUT when SCL low after TO-1 do SDA release
+IDLE  -> IDLE TOUT when SDA low, not TOUT after TO-1
+TOUT  -> TOUT  when not ERR do load D1

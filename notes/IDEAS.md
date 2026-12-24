@@ -54,7 +54,7 @@ Rule needed: a host write to that TX FIFO on the same clock loses. Risk is in FI
 
 **7. Live load.** A row whose IN places hold no token cannot fire, and A's rule 5 makes an all-zero row inert. So the host can write a second protocol into free rows while the first keeps running, then start it with `TOKEN_SET`. No new hardware. What is needed: a loader rule (write a row's IN words last; clear them first when reusing a slot), a test that a running UART keeps exact bit timing during the load, and E's properties run with config writes free (already E's default, question 9). Demo: "add I2C to a chip that is mid-transfer". B's question 8 applies: pncheck's result covers the new image only if the combined net is checked.
 
-**8. Wait timeouts.** These need no new hardware: from one place, a guarded row races a plain timed row; whichever is ready first takes the token. Zero area. Worth one named example each in the net library: I2C stuck-bus timeout and the Modbus 3.5-character gap.
+**8. Wait timeouts.** These need no new hardware: from one place, a guarded row races a plain timed row; whichever is ready first takes the token. Zero area. Worth one named example each in the net library: I2C stuck-bus timeout and the Modbus 3.5-character gap. **Built 23 Dec:** `nets/i2c_timeout.pn`, `nets/modbus_rx.pn`, `sw/tests/test_timeouts.py`.
 
 ## LATER
 

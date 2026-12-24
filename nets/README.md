@@ -22,6 +22,8 @@ counters, 1 channel).
 | `onewire_reset.pn` | 8 | 6 | 3 | 0 | 0 | DQ 3 | yes |
 | `two_senders.pn` | 7 | 8 | 6 | 2 | 2 | UTX 8 | no (2 channels) |
 | `four.pn` (UART TX+RX, SPI, I2C) | 26 | 35 | 22 | 4 | 4 | all of the above | no |
+| `i2c_timeout.pn` (I2C + stuck-bus timeout) | 14 | 21 | 17 | 1 (n = 1) | 1 (D1) | SCL 0, SDA 1 | no (21 rows, channel 1) |
+| `modbus_rx.pn` (Modbus RTU receive, 3.5-character gap) | 8 | 14 | 6 | 1 | 1 | URX 9, EOF 8 | yes |
 | `bridge_uart_spi.pn` (`feat` preset: channel bridge) | 10 | 15 | 6 | 2 | 2 | URX 9, SCK 10, MOSI 11, CS_N 12 | no (bridge) |
 
 `bridge_uart_spi.pn` needs the SPEC 1.5 channel bridge (`feat` preset); tests in
@@ -29,8 +31,8 @@ counters, 1 channel).
 
 `four.pn` on SPEC sizes: 26/32 places, 35/48 rows, 22/32 timed, 4/4
 counters, but **4 channels** (SPEC has 2). Tested on SPEC + 4 channels and
-on the `BIG` preset. Final sizes come from lane G (`notes/AREA.md`, not yet
-written); the net needs only `channels >= 4`.
+on the `BIG` preset. The finished chip (`feat-safe`) has
+4 channels, and the net fits it.
 
 Differences from SPEC section 2: UART RX is 5/8 (spec 4/6): the stop check
 needs its own place, since a timed row with an "RX high" guard would need
@@ -50,9 +52,11 @@ the FIFO after a NACK so the next transaction starts clean.
 | ws2812 | 43 | PASS | PASS | PASS | PASS | PASS | |
 | onewire_reset | 8 | PASS | PASS | PASS | FAIL, intended | FAIL, intended | |
 | two_senders | 21 | PASS | PASS | PASS | PASS | PASS | PASS |
+| i2c_timeout | 48 | PASS | PASS | PASS | PASS | FAIL, intended | PASS |
+| modbus_rx | 30 | PASS | PASS | PASS | PASS | FAIL, intended | PASS |
 | four (4 ch) | 190,608 | PASS | PASS | PASS | PASS | FAIL, intended | |
 
-Intended FAILs: `FRAME_ERR` (UART RX) and `ERR` (I2C) are sticky tokens the
+Intended FAILs: `FRAME_ERR` (UART RX, Modbus), `ERR` and `TOUT` (I2C) are sticky tokens the
 host clears, so the initial marking is not a home state; 1-Wire is single
 shot and ends in DONE + PRESENT/ABSENT (dead by design; the host re-arms
 it). `test_pncheck` pins these verdicts.
@@ -91,12 +95,38 @@ guards read the input of two edges earlier (synchroniser). Constants at
   full, A sends everything first (lower row wins ties: no fairness, B can
   starve while A always has data).
 
+## Wait timeouts
+
+One token, two rows. From the place that waits, a guarded row takes the token
+if the world moves and a timed row takes it if it does not:
+
+    RISE -> LO         when SCL high after 2Q-1    # the target let go
+    RISE -> IDLE TOUT  when SCL low  after TO-1    # it did not, for TO clocks
+
+No timer block is used: the delay is the row's own age counter. One row waits
+at most 65,536 clocks (1.31 ms at 50 MHz); chain places for longer.
+Tests: `sw/tests/test_timeouts.py`, on the Python model.
+
+- **I2C stuck bus** (`i2c_timeout.pn`, TO = 50,000 = 1 ms): TOUT is marked
+  exactly TO clocks after the controller releases SCL, if SCL stays low. SCL
+  may be held TO - 3 clocks past the release (legal stretching); TO - 2 is a
+  timeout. SDA held low on an idle bus: TOUT TO + 1 clocks after it falls.
+  Both lines are released and the queue is drained until the host clears TOUT.
+  pncheck shows that TOUT is never marked while the controller drives the bus.
+  Limits: SMBus's 25 ms needs a slower clock or a counter; the net reports a
+  stuck bus but does not send the nine recovery clocks, so if a target still
+  holds SDA after TOUT is cleared, TOUT comes back.
+- **Modbus RTU gap** (`modbus_rx.pn`, 8N2, 11-bit characters): EOF toggles 3.5
+  characters + 4 clocks after the last character ends. A silence up to
+  GAP + 1 clocks joins two characters into one frame, GAP + 2 splits them. A
+  glitch inside the gap restarts the count. Two places share the wait, so
+  19200 baud fits at 50 MHz (2 x 52,080 clocks); 9600 needs a third.
+  Limits: no parity bit (8E1), no 1.5-character check, no CRC (the host does it).
+
 ## Limits
 
-- No I2C reads, repeated START or multi-controller arbitration yet (spec:
-  reads add about 3 places and 5 rows).
+- The I2C nets here only write. `demos/i2c_ctrl_rw.pn` adds reads and repeated
+  START. No net shares the bus with a second controller.
 - The host must keep FIFOs fed: WS2812 needs one byte per ~10 us; SPI
   holds CS_N low only while bytes are queued; I2C sends one transaction
   per run of queued bytes, so the host queues the next only after STOP.
-- Assembler quirk seen: a constant named like `T0H` failed to parse
-  (`unknown constant 'T0'`), so WS2812 uses `HIGH0` etc. Reported to lane A.

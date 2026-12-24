@@ -1,0 +1,41 @@
+# Modbus RTU receiver: 8N2 characters (11 bits), frames ended by 3.5 characters
+# of silence. The bytes go to D0; EOF toggles at the end of each frame, so the
+# host knows which bytes belong together without timing anything itself.
+#
+# The timeout idiom: after a character the token waits in GAP1, then GAP2. A
+# falling edge takes it to START (the frame goes on); a plain timed row takes it
+# onwards when the line stays quiet (the frame is over). Two places in a row
+# because one delay is at most 65536 clocks and 3.5 characters can be longer.
+#
+# OPEN is marked while a frame is open. A bad stop bit drops the byte and marks
+# FRAME_ERR, which stays until the host clears it.
+# GAP: 3.5 characters x 11 bits. Above 19200 baud the standard recommends a
+# fixed 1750 us: then use GAP = 87500 (50 MHz). WAIT adds the 1.5 bits from the
+# middle of the first stop bit, where it is sampled, to the character's end.
+const B = 434
+const GAP = 77*B/2
+const WAIT = GAP + B + B/2
+net modbus_rx
+place IDLE* START BITS STOPW GAP1 GAP2 OPEN FRAME_ERR
+pin URX = 9
+pin EOF = 8 low
+chan D0 = 0 in URX lsb
+counter n = 0 reload 8
+mutex {IDLE} {OPEN}
+mutex {IDLE} {START} {BITS} {STOPW} {GAP1} {GAP2}
+
+IDLE  -> START      when URX fall
+START -> BITS OPEN  when URX low, not OPEN after B/2-1 do reload n
+START -> BITS       when URX low, OPEN after B/2-1 do reload n
+START -> IDLE       when URX high, not OPEN
+START -> GAP1       when URX high, OPEN
+BITS  -> BITS       when n != 0 after B-1 do shift D0, dec n
+BITS  -> STOPW      when n == 0 after B-1
+STOPW -> GAP1       when URX high do push D0
+STOPW -> GAP1 FRAME_ERR when URX low, not FRAME_ERR
+STOPW -> GAP1       when URX low, FRAME_ERR
+
+GAP1  -> START      when URX fall
+GAP1  -> GAP2       when URX high after WAIT/2-1
+GAP2  -> START      when URX fall
+GAP2 OPEN -> IDLE   when URX high after WAIT-WAIT/2-1 do EOF toggle
