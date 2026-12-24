@@ -4,18 +4,16 @@
 #   make smoke     iverilog + yosys check of src/ (scripts/smoke.sh)
 #   make test      cocotb smoke tests (test/)
 #
-# Until `make verilog` has produced src/petrichip_core.v, src/petrichip_core_stub.v
-# stands in for the core (test/Makefile and scripts/smoke.sh pick whichever exists;
-# info.yaml must be switched by hand).
+# src/petrichip_core.v is committed, so only `make verilog` and `make hwtest` need OCaml.
 
 OPAM_SWITCH ?= petrichip
 # Runs a command inside the opam switch, or fails with a clear message if OCaml/opam
-# is not installed yet (see hc-install.sh).
+# is not installed (README.md, "Regenerate the Verilog").
 OPAM_EXEC = if command -v opam >/dev/null 2>&1 && opam env --switch=$(OPAM_SWITCH) >/dev/null 2>&1; then \
 	  eval "$$(opam env --switch=$(OPAM_SWITCH))" && cd hw && $(1); \
 	else \
-	  echo "make: opam switch '$(OPAM_SWITCH)' not available yet (Hardcaml not installed; see hc-install.sh)."; \
-	  echo "      src/petrichip_core_stub.v stays in use."; exit 1; \
+	  echo "make: opam switch '$(OPAM_SWITCH)' not found. README.md, 'Regenerate the Verilog', has the install commands."; \
+	  echo "      The committed src/petrichip_core.v is unchanged."; exit 1; \
 	fi
 
 .PHONY: verilog hwtest smoke test clean

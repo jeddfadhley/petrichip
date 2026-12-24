@@ -134,18 +134,18 @@ About 7,600 flops and 23,000 gates: roughly 0.55 mm2 of cells in 1.0 mm2, +/-30%
 ## 3. Tooling
 
 - **Net format** (`.pn`, text): `place`, `pin`, `chan`, `counter` declarations, then rows such as `RISE -> LO when SCL high after 2Q do SCL low, shift D0, dec C0`. `mutex {A.DATA A.STOP} {B.DATA B.STOP}` states properties. Several nets link into one image.
-- **Assembler** `pnasm`: emits the row words and register writes and a Graphviz picture. Rejects edge guards with a delay and over-budget nets.
-- **Model** `petrichip.model`: Python, one call per clock, the executable form of section 1.3.
-- **Checker** `pncheck`: explicit breadth-first reachability over (marking, counters), with pins, data bits and FIFO state left free. Timing and priority only remove behaviour, so safety results are sound for the chip: 1-safety (no `OVERFLOW`), no `PINCLASH`, no two rows acting on one counter or one channel at one edge, declared mutexes. It also reports dead markings. **Limits:** the abstraction can raise false alarms; "waits forever on a pin" depends on the outside world and is reported as a wait, not a deadlock; timing properties are not checked here; the search stops at 10^7 states and then says "unknown". The four-protocol image should be near 10^6.
+- **Assembler** (`sw/petri/asm.py`): emits the row words and register writes and a Graphviz picture. Rejects edge guards with a delay and over-budget nets.
+- **Model** (`sw/petri/model.py`): Python, one call per clock, the executable form of section 1.3.
+- **Checker** (`sw/petri/pncheck.py`): explicit breadth-first reachability over (marking, counters), with pins, data bits and FIFO state left free. Timing and priority only remove behaviour, so safety results are sound for the chip: 1-safety (no `OVERFLOW`), no `PINCLASH`, no two rows acting on one counter or one channel at one edge, declared mutexes. It also reports dead markings. **Limits:** the abstraction can raise false alarms; "waits forever on a pin" depends on the outside world and is reported as a wait, not a deadlock; timing properties are not checked here; the search stops at 10^7 states and then says `INCOMPLETE`. The four-protocol image should be near 10^6.
 - **Viewer**: STEP mode plus MARK reads give a token-by-token animation beside the pin waveform, exact in clocks.
 
 ## 4. RTL in Hardcaml, and verification
 
-**Language.** Owner decision: RTL is written in Hardcaml (OCaml), generating Verilog. The Mac has no OCaml yet; see gate G0.
+**Language.** Owner decision: RTL is written in Hardcaml (OCaml), generating Verilog.
 
 **Modules** (`hw/`, `I`/`O` interfaces via `ppx_hardcaml`): `Config` (functor over places, rows, timed rows; the 4x2 is the same code), `Row` (enable, age, ready; `Signal` combinators), `Step` (conflict and marking update over a list of rows), `Pins`, `Channel`, `Spi_host` and `Regs` (`Always` state machines), `Top`.
 
-**Verilog.** `dune build @rtl` runs `Rtl.print` and writes `src/petrichip.v`; a hand-written `src/project.v` holds the `tt_um_*` wrapper. The generated file is committed, so the Tiny Tapeout flow needs no OCaml. CI regenerates it and fails on any diff.
+**Verilog.** `make verilog` runs `Rtl.print` and writes `src/petrichip_core.v`; a hand-written `src/tt_um_petrichip.v` holds the `tt_um_*` wrapper. The generated file is committed, so the Tiny Tapeout flow needs no OCaml. CI regenerates it and fails on any diff.
 
 **Tests.**
 1. Hardcaml `Cyclesim` expect tests, one per semantic rule.

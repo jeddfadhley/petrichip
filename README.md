@@ -6,7 +6,7 @@ All results so far come from simulation, formal proof and layout. No chip has be
 
 ## Run the checks
 
-You need Python 3.11 or newer, make, [Icarus Verilog](https://github.com/steveicarus/iverilog) and [Yosys](https://github.com/YosysHQ/yosys). Clone into a path without spaces, because the test Makefile cannot handle them. From the root of the clone:
+You need Python 3.11 or newer, make, [Icarus Verilog](https://github.com/steveicarus/iverilog) and [Yosys](https://github.com/YosysHQ/yosys). On a Mac with Homebrew, `brew install python icarus-verilog yosys` installs all but make, which comes with the Xcode command line tools. Clone into a path without spaces, because the test Makefile cannot handle them. From the root of the clone:
 
 ```sh
 python3 -m venv .venv
@@ -37,7 +37,9 @@ git diff --exit-code src/        # no output: the file matches
 | `src/` | Verilog for the chip, and the layout settings |
 | `hw/` | Hardcaml source |
 | `sw/petri/` | assembler, model and net checker; `netfmt.md` describes the net format |
-| `nets/` | example nets |
+| `nets/` | example nets; `nets/README.md` lists what each one does and its tests |
+| `web/` | net viewer: open `web/index.html` in a browser |
 | `test/`, `sw/tests/`, `hw/test/` | tests |
 | `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
 | `notes/TIMING.md` | layout results |
+| `blind/` | rules of a blind programming test, fixed before it began |

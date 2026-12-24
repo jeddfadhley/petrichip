@@ -15,6 +15,5 @@ __pycache__/
 .pytest_cache/
 hw/_build/
 build/
-# toolchain install (another agent owns these)
-hc-install.log
+.venv/
 spike/
