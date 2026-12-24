@@ -13,6 +13,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, Timer
 
+from petri import asm
 from petri.config import PRESETS
 from petri.config import regmap, row_fields
 from petri_host import CS_BIT, CocotbSpi
@@ -113,3 +114,34 @@ async def test_start_high(dut):
         assert await spi.read(REGS["PIN_OUT"]) == want << 8
         await spi.write(REGS["PIN_OUT"], 0x1500)
         assert int(dut.uo_out.value) & 0x7F == 0x15
+
+
+@cocotb.test()
+async def test_uart_bits(dut):
+    """The library's nets/uart_tx.pn, loaded whole over SPI, sends four bytes.
+    The pin is compared on every clock with a line drawn by hand here: each bit
+    is exactly B clocks and the frames touch."""
+    spi = await start(dut)
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nets", "uart_tx.pn")
+    with open(path) as fh:
+        text = fh.read()
+    bit = int(text.split("const B =")[1].split()[0])
+    for addr, values in asm.image_writes(asm.assemble(text, SPEC), SPEC):
+        await spi.write(addr, *values)
+    assert int(dut.uo_out.value) & 1 == 1          # the line rests high
+    await spi.write(REGS["CTRL"], 1)
+    data = [0x55, 0x00, 0xFF, 0xA3]
+    line = []
+    for byte in data:
+        line += [0] + [byte >> i & 1 for i in range(8)] + [1]
+    want = [v for v in line for _ in range(bit)]
+    cocotb.start_soon(spi.write(REGS["CHAN"] + 1, *data))
+    got = []
+    while len(got) < len(want) + 2 * bit:           # and two bits of rest
+        await FallingEdge(dut.clk)
+        v = int(dut.uo_out.value) & 1
+        if got or v == 0:
+            got.append(v)
+    wrong = [i for i, (a, b) in enumerate(zip(got, want + [1] * (2 * bit))) if a != b]
+    assert not wrong, f"{len(wrong)} clocks differ, first at clock {wrong[0]}"
+    dut._log.info(f"UART: {len(got)} clocks compared, {len(line)} bits of {bit} clocks, 0 differ")

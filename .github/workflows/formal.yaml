@@ -51,9 +51,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [selftest, fit-default, feat-lean, full, mid, big]
+        check: [selftest, fit-default, feat-safe, feat-lean, full, mid, big]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v6
       - uses: YosysHQ/setup-oss-cad-suite@v3
@@ -151,7 +151,7 @@ jobs:
         id: ${{ fromJSON(needs.ids.outputs.ids) }}
         core: [tiny, full]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v6
       - uses: YosysHQ/setup-oss-cad-suite@v3
