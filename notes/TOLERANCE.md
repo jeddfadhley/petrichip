@@ -2,7 +2,7 @@
 
 Net versions: the nets measured are the first published versions, those of commit d4ece4a. Shortfalls 1 to 3 below, and the NDAC spike, are fixed in the later versions of `modbus_rx` and `gpib_talker` now in `nets/`. `spi_dev` also changed later, to store a last byte that ends with the clock high. Its speed limit is the same.
 
-Measured on 24 Dec 2026 by an AI agent, on the model of the shipped chip (`feat-safe`). All of it is simulation. The standards and the predictions were written and committed before any run: `evidence/tolerance/PREDICTIONS.md`. It defines each disturbance and quotes the clauses. One clock is 20 ns.
+Measured on 24 Dec 2026 by an AI agent, on the model of the shipped chip (`feat-safe`). All of it is simulation. The standards and the predictions were written and committed before any run: `evidence/tolerance/PREDICTIONS.md`. The commits that show this order are in the development history, not in this repository. It defines each disturbance and quotes the clauses. One clock is 20 ns.
 
 ## Shortfalls
 

@@ -1,0 +1,650 @@
+section,net,host,sck_khz,constant,clocks_per_byte,wire_rate,unit,bytes,seed,pass,bytes_per_s,why
+control,UartTx,"one burst, no polling",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,"UART out: 63 of 2000 bytes, first difference at byte 5"
+control,UartRx,library,6250,12,120,4.167,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+control,UartTx,one bit wrong,6250,60,600,0.8333,Mbaud,2000,1,FAIL,,"UART out: 2000 of 2000 bytes, first difference at byte 1000"
+raw,in,"one burst, no polling",6250,,128.0,,,2000,1,pass,390625,
+raw,in,library,6250,,198.1,,,2000,1,pass,252424,
+raw,out,"one burst, no polling",6250,,128,,,2000,1,pass,390625,
+raw,out,"one burst, no polling",6250,,127,,,2000,1,FAIL,,"host received: 2000 of 2000 bytes, first difference at byte 191"
+raw,out,library,6250,,480,,,2000,1,pass,104167,
+raw,out,library,6250,,480,,,2000,2,pass,104167,
+raw,out,library,6250,,480,,,2000,3,pass,104167,
+raw,out,library,6250,,476,,,2000,1,pass,105042,
+raw,out,library,6250,,476,,,2000,2,pass,105042,
+raw,out,library,6250,,476,,,2000,3,pass,105042,
+raw,out,library,6250,,472,,,2000,1,pass,105932,
+raw,out,library,6250,,472,,,2000,2,pass,105932,
+raw,out,library,6250,,472,,,2000,3,pass,105932,
+raw,out,library,6250,,468,,,2000,1,pass,106838,
+raw,out,library,6250,,468,,,2000,2,pass,106838,
+raw,out,library,6250,,468,,,2000,3,pass,106838,
+raw,out,library,6250,,464,,,2000,1,pass,107759,
+raw,out,library,6250,,464,,,2000,2,pass,107759,
+raw,out,library,6250,,464,,,2000,3,pass,107759,
+raw,out,library,6250,,460,,,2000,1,pass,108696,
+raw,out,library,6250,,460,,,2000,2,pass,108696,
+raw,out,library,6250,,460,,,2000,3,pass,108696,
+raw,out,library,6250,,456,,,2000,1,pass,109649,
+raw,out,library,6250,,456,,,2000,2,pass,109649,
+raw,out,library,6250,,456,,,2000,3,pass,109649,
+raw,out,library,6250,,452,,,2000,1,pass,110619,
+raw,out,library,6250,,452,,,2000,2,pass,110619,
+raw,out,library,6250,,452,,,2000,3,pass,110619,
+raw,out,library,6250,,448,,,2000,1,pass,111607,
+raw,out,library,6250,,448,,,2000,2,pass,111607,
+raw,out,library,6250,,448,,,2000,3,pass,111607,
+raw,out,library,6250,,444,,,2000,1,pass,112613,
+raw,out,library,6250,,444,,,2000,2,pass,112613,
+raw,out,library,6250,,444,,,2000,3,pass,112613,
+raw,out,library,6250,,440,,,2000,1,pass,113636,
+raw,out,library,6250,,440,,,2000,2,pass,113636,
+raw,out,library,6250,,440,,,2000,3,pass,113636,
+raw,out,library,6250,,436,,,2000,1,pass,114679,
+raw,out,library,6250,,436,,,2000,2,pass,114679,
+raw,out,library,6250,,436,,,2000,3,pass,114679,
+raw,out,library,6250,,432,,,2000,1,pass,115741,
+raw,out,library,6250,,432,,,2000,2,pass,115741,
+raw,out,library,6250,,432,,,2000,3,pass,115741,
+raw,out,library,6250,,428,,,2000,1,pass,116822,
+raw,out,library,6250,,428,,,2000,2,pass,116822,
+raw,out,library,6250,,428,,,2000,3,pass,116822,
+raw,out,library,6250,,424,,,2000,1,pass,117925,
+raw,out,library,6250,,424,,,2000,2,pass,117925,
+raw,out,library,6250,,424,,,2000,3,pass,117925,
+raw,out,library,6250,,420,,,2000,1,pass,119048,
+raw,out,library,6250,,420,,,2000,2,pass,119048,
+raw,out,library,6250,,420,,,2000,3,pass,119048,
+raw,out,library,6250,,416,,,2000,1,pass,120192,
+raw,out,library,6250,,416,,,2000,2,pass,120192,
+raw,out,library,6250,,416,,,2000,3,pass,120192,
+raw,out,library,6250,,412,,,2000,1,pass,121359,
+raw,out,library,6250,,412,,,2000,2,pass,121359,
+raw,out,library,6250,,412,,,2000,3,pass,121359,
+raw,out,library,6250,,408,,,2000,1,pass,122549,
+raw,out,library,6250,,408,,,2000,2,pass,122549,
+raw,out,library,6250,,408,,,2000,3,pass,122549,
+raw,out,library,6250,,404,,,2000,1,pass,123762,
+raw,out,library,6250,,404,,,2000,2,pass,123762,
+raw,out,library,6250,,404,,,2000,3,pass,123762,
+raw,out,library,6250,,400,,,2000,1,pass,125000,
+raw,out,library,6250,,400,,,2000,2,pass,125000,
+raw,out,library,6250,,400,,,2000,3,pass,125000,
+raw,out,library,6250,,396,,,2000,1,pass,126263,
+raw,out,library,6250,,396,,,2000,2,pass,126263,
+raw,out,library,6250,,396,,,2000,3,pass,126263,
+raw,out,library,6250,,392,,,2000,1,pass,127551,
+raw,out,library,6250,,392,,,2000,2,pass,127551,
+raw,out,library,6250,,392,,,2000,3,pass,127551,
+raw,out,library,6250,,388,,,2000,1,pass,128866,
+raw,out,library,6250,,388,,,2000,2,pass,128866,
+raw,out,library,6250,,388,,,2000,3,pass,128866,
+raw,out,library,6250,,384,,,2000,1,pass,130208,
+raw,out,library,6250,,384,,,2000,2,pass,130208,
+raw,out,library,6250,,384,,,2000,3,pass,130208,
+raw,out,library,6250,,380,,,2000,1,pass,131579,
+raw,out,library,6250,,380,,,2000,2,pass,131579,
+raw,out,library,6250,,380,,,2000,3,pass,131579,
+raw,out,library,6250,,376,,,2000,1,pass,132979,
+raw,out,library,6250,,376,,,2000,2,pass,132979,
+raw,out,library,6250,,376,,,2000,3,pass,132979,
+raw,out,library,6250,,372,,,2000,1,FAIL,,channel 0 lost received bytes
+raw,both ways,library,6250,,396.0,,,2000,1,pass,126263,
+raw,in,"one burst, no polling",250,,3200.0,,,2000,1,pass,15625,
+raw,in,library,250,,4952.0,,,2000,1,pass,10097,
+raw,out,"one burst, no polling",250,,3200,,,2000,1,pass,15625,
+raw,out,"one burst, no polling",250,,3175,,,2000,1,FAIL,,"host received: 2000 of 2000 bytes, first difference at byte 194"
+raw,both ways,library,250,,9900.0,,,2000,1,pass,5051,
+raw,both ways,"bursts of 4, no polling",6250,,293.8,,,2000,1,pass,170212,
+raw,both ways,"bursts of 4, no polling",250,,7343.8,,,2000,1,pass,6808,
+nets,UartTx,library,6250,36,360,1.389,Mbaud,2000,1,FAIL,,gap on the wire
+nets,UartTx,library,6250,37,370,1.351,Mbaud,2000,1,FAIL,,gap on the wire
+nets,UartTx,library,6250,38,380,1.316,Mbaud,2000,1,pass,131579,
+nets,UartTx,library,6250,38,380,1.316,Mbaud,2000,2,pass,131579,
+nets,UartTx,library,6250,38,380,1.316,Mbaud,2000,3,pass,131579,
+nets,UartTx,library,6250,39,390,1.282,Mbaud,2000,1,pass,128205,
+nets,UartTx,library,6250,39,390,1.282,Mbaud,2000,2,pass,128205,
+nets,UartTx,library,6250,39,390,1.282,Mbaud,2000,3,pass,128205,
+nets,UartTx,library,6250,40,400,1.25,Mbaud,2000,1,pass,125000,
+nets,UartTx,library,6250,40,400,1.25,Mbaud,2000,2,pass,125000,
+nets,UartTx,library,6250,40,400,1.25,Mbaud,2000,3,pass,125000,
+nets,UartTx,library,6250,35,350,1.429,Mbaud,2000,1,FAIL,,gap on the wire
+nets,UartTx,library,6250,34,340,1.471,Mbaud,2000,1,FAIL,,gap on the wire
+nets,UartTx,library,6250,128,1280,0.3906,Mbaud,2000,1,pass,39062,
+nets,UartTx,library,6250,64,640,0.7812,Mbaud,2000,1,pass,78125,
+nets,UartTx,"timed, bursts of 7",6250,14,140,3.571,Mbaud,2000,1,pass,357143,
+nets,UartTx,"timed, bursts of 4",6250,15,150,3.333,Mbaud,2000,1,pass,333333,
+nets,UartTx,"timed, bursts of 4",6250,16,160,3.125,Mbaud,2000,1,pass,312500,
+nets,UartTx,"timed, bursts of 64",6250,13,130,3.846,Mbaud,2000,1,pass,384615,
+nets,UartTx,timed,6250,12,120,4.167,Mbaud,0,0,FAIL,,no schedule fits the link
+nets,UartTx,timed,6250,11,110,4.545,Mbaud,0,0,FAIL,,no schedule fits the link
+nets,UartTx,timed,6250,10,100,5,Mbaud,0,0,FAIL,,no schedule fits the link
+nets,UartTx,timed,6250,9,90,5.556,Mbaud,0,0,FAIL,,no schedule fits the link
+nets,UartRx,library,6250,42,420,1.19,Mbaud,2000,1,pass,119048,
+nets,UartRx,library,6250,42,420,1.19,Mbaud,2000,2,pass,119048,
+nets,UartRx,library,6250,42,420,1.19,Mbaud,2000,3,pass,119048,
+nets,UartRx,library,6250,43,430,1.163,Mbaud,2000,1,pass,116279,
+nets,UartRx,library,6250,43,430,1.163,Mbaud,2000,2,pass,116279,
+nets,UartRx,library,6250,43,430,1.163,Mbaud,2000,3,pass,116279,
+nets,UartRx,library,6250,44,440,1.136,Mbaud,2000,1,pass,113636,
+nets,UartRx,library,6250,44,440,1.136,Mbaud,2000,2,pass,113636,
+nets,UartRx,library,6250,44,440,1.136,Mbaud,2000,3,pass,113636,
+nets,UartRx,library,6250,41,410,1.22,Mbaud,2000,1,pass,121951,
+nets,UartRx,library,6250,41,410,1.22,Mbaud,2000,2,pass,121951,
+nets,UartRx,library,6250,41,410,1.22,Mbaud,2000,3,pass,121951,
+nets,UartRx,library,6250,40,400,1.25,Mbaud,2000,1,pass,125000,
+nets,UartRx,library,6250,40,400,1.25,Mbaud,2000,2,pass,125000,
+nets,UartRx,library,6250,40,400,1.25,Mbaud,2000,3,pass,125000,
+nets,UartRx,library,6250,39,390,1.282,Mbaud,2000,1,pass,128205,
+nets,UartRx,library,6250,39,390,1.282,Mbaud,2000,2,pass,128205,
+nets,UartRx,library,6250,39,390,1.282,Mbaud,2000,3,pass,128205,
+nets,UartRx,library,6250,38,380,1.316,Mbaud,2000,1,pass,131579,
+nets,UartRx,library,6250,38,380,1.316,Mbaud,2000,2,pass,131579,
+nets,UartRx,library,6250,38,380,1.316,Mbaud,2000,3,pass,131579,
+nets,UartRx,library,6250,37,370,1.351,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,UartRx,library,6250,36,360,1.389,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,UartRx,library,6250,35,350,1.429,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,UartRx,library,6250,34,340,1.471,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,UartRx,library,6250,128,1280,0.3906,Mbaud,2000,1,pass,39062,
+nets,UartRx,library,6250,64,640,0.7812,Mbaud,2000,1,pass,78125,
+nets,UartRx,joined,6250,36,360,1.389,Mbaud,2000,1,pass,138889,
+nets,UartRx,joined,6250,36,360,1.389,Mbaud,2000,2,pass,138889,
+nets,UartRx,joined,6250,36,360,1.389,Mbaud,2000,3,pass,138889,
+nets,UartRx,joined,6250,37,370,1.351,Mbaud,2000,1,pass,135135,
+nets,UartRx,joined,6250,37,370,1.351,Mbaud,2000,2,pass,135135,
+nets,UartRx,joined,6250,37,370,1.351,Mbaud,2000,3,pass,135135,
+nets,UartRx,joined,6250,38,380,1.316,Mbaud,2000,1,pass,131579,
+nets,UartRx,joined,6250,38,380,1.316,Mbaud,2000,2,pass,131579,
+nets,UartRx,joined,6250,38,380,1.316,Mbaud,2000,3,pass,131579,
+nets,UartRx,joined,6250,35,350,1.429,Mbaud,2000,1,pass,142857,
+nets,UartRx,joined,6250,35,350,1.429,Mbaud,2000,2,pass,142857,
+nets,UartRx,joined,6250,35,350,1.429,Mbaud,2000,3,pass,142857,
+nets,UartRx,joined,6250,34,340,1.471,Mbaud,2000,1,pass,147059,
+nets,UartRx,joined,6250,34,340,1.471,Mbaud,2000,2,pass,147059,
+nets,UartRx,joined,6250,34,340,1.471,Mbaud,2000,3,pass,147059,
+nets,UartRx,joined,6250,33,330,1.515,Mbaud,2000,1,pass,151515,
+nets,UartRx,joined,6250,33,330,1.515,Mbaud,2000,2,pass,151515,
+nets,UartRx,joined,6250,33,330,1.515,Mbaud,2000,3,pass,151515,
+nets,UartRx,joined,6250,32,320,1.562,Mbaud,2000,1,pass,156250,
+nets,UartRx,joined,6250,32,320,1.562,Mbaud,2000,2,pass,156250,
+nets,UartRx,joined,6250,32,320,1.562,Mbaud,2000,3,pass,156250,
+nets,UartRx,joined,6250,31,310,1.613,Mbaud,2000,1,pass,161290,
+nets,UartRx,joined,6250,31,310,1.613,Mbaud,2000,2,pass,161290,
+nets,UartRx,joined,6250,31,310,1.613,Mbaud,2000,3,pass,161290,
+nets,UartRx,joined,6250,30,300,1.667,Mbaud,2000,1,pass,166667,
+nets,UartRx,joined,6250,30,300,1.667,Mbaud,2000,2,pass,166667,
+nets,UartRx,joined,6250,30,300,1.667,Mbaud,2000,3,pass,166667,
+nets,UartRx,joined,6250,29,290,1.724,Mbaud,2000,1,FAIL,,overrun after 96 bytes
+nets,UartRx,joined,6250,28,280,1.786,Mbaud,2000,1,FAIL,,overrun after 19 bytes
+nets,UartRx,joined,6250,27,270,1.852,Mbaud,2000,1,FAIL,,overrun after 16 bytes
+nets,UartRx,joined,6250,26,260,1.923,Mbaud,2000,1,FAIL,,overrun after 14 bytes
+nets,ModbusRx,library,6250,38,418,1.316,Mbaud,2000,1,pass,119617,
+nets,ModbusRx,library,6250,38,418,1.316,Mbaud,2000,2,pass,119617,
+nets,ModbusRx,library,6250,38,418,1.316,Mbaud,2000,3,pass,119617,
+nets,ModbusRx,library,6250,39,429,1.282,Mbaud,2000,1,pass,116550,
+nets,ModbusRx,library,6250,39,429,1.282,Mbaud,2000,2,pass,116550,
+nets,ModbusRx,library,6250,39,429,1.282,Mbaud,2000,3,pass,116550,
+nets,ModbusRx,library,6250,40,440,1.25,Mbaud,2000,1,pass,113636,
+nets,ModbusRx,library,6250,40,440,1.25,Mbaud,2000,2,pass,113636,
+nets,ModbusRx,library,6250,40,440,1.25,Mbaud,2000,3,pass,113636,
+nets,ModbusRx,library,6250,37,407,1.351,Mbaud,2000,1,pass,122850,
+nets,ModbusRx,library,6250,37,407,1.351,Mbaud,2000,2,pass,122850,
+nets,ModbusRx,library,6250,37,407,1.351,Mbaud,2000,3,pass,122850,
+nets,ModbusRx,library,6250,36,396,1.389,Mbaud,2000,1,pass,126263,
+nets,ModbusRx,library,6250,36,396,1.389,Mbaud,2000,2,pass,126263,
+nets,ModbusRx,library,6250,36,396,1.389,Mbaud,2000,3,pass,126263,
+nets,ModbusRx,library,6250,35,385,1.429,Mbaud,2000,1,pass,129870,
+nets,ModbusRx,library,6250,35,385,1.429,Mbaud,2000,2,pass,129870,
+nets,ModbusRx,library,6250,35,385,1.429,Mbaud,2000,3,pass,129870,
+nets,ModbusRx,library,6250,34,374,1.471,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,ModbusRx,library,6250,33,363,1.515,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,ModbusRx,library,6250,32,352,1.562,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,ModbusRx,library,6250,31,341,1.613,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+nets,ModbusRx,library,6250,64,704,0.7812,Mbaud,2000,1,pass,71023,
+nets,ModbusRx,joined,6250,32,352,1.562,Mbaud,2000,1,pass,142045,
+nets,ModbusRx,joined,6250,32,352,1.562,Mbaud,2000,2,pass,142045,
+nets,ModbusRx,joined,6250,32,352,1.562,Mbaud,2000,3,pass,142045,
+nets,ModbusRx,joined,6250,33,363,1.515,Mbaud,2000,1,pass,137741,
+nets,ModbusRx,joined,6250,33,363,1.515,Mbaud,2000,2,pass,137741,
+nets,ModbusRx,joined,6250,33,363,1.515,Mbaud,2000,3,pass,137741,
+nets,ModbusRx,joined,6250,34,374,1.471,Mbaud,2000,1,pass,133690,
+nets,ModbusRx,joined,6250,34,374,1.471,Mbaud,2000,2,pass,133690,
+nets,ModbusRx,joined,6250,34,374,1.471,Mbaud,2000,3,pass,133690,
+nets,ModbusRx,joined,6250,31,341,1.613,Mbaud,2000,1,pass,146628,
+nets,ModbusRx,joined,6250,31,341,1.613,Mbaud,2000,2,pass,146628,
+nets,ModbusRx,joined,6250,31,341,1.613,Mbaud,2000,3,pass,146628,
+nets,ModbusRx,joined,6250,30,330,1.667,Mbaud,2000,1,pass,151515,
+nets,ModbusRx,joined,6250,30,330,1.667,Mbaud,2000,2,pass,151515,
+nets,ModbusRx,joined,6250,30,330,1.667,Mbaud,2000,3,pass,151515,
+nets,ModbusRx,joined,6250,29,319,1.724,Mbaud,2000,1,pass,156740,
+nets,ModbusRx,joined,6250,29,319,1.724,Mbaud,2000,2,pass,156740,
+nets,ModbusRx,joined,6250,29,319,1.724,Mbaud,2000,3,pass,156740,
+nets,ModbusRx,joined,6250,28,308,1.786,Mbaud,2000,1,pass,162338,
+nets,ModbusRx,joined,6250,28,308,1.786,Mbaud,2000,2,pass,162338,
+nets,ModbusRx,joined,6250,28,308,1.786,Mbaud,2000,3,pass,162338,
+nets,ModbusRx,joined,6250,27,297,1.852,Mbaud,2000,1,FAIL,,overrun after 1579 bytes
+nets,ModbusRx,joined,6250,26,286,1.923,Mbaud,2000,1,FAIL,,overrun after 20 bytes
+nets,ModbusRx,joined,6250,25,275,2,Mbaud,2000,1,FAIL,,overrun after 16 bytes
+nets,ModbusRx,joined,6250,24,264,2.083,Mbaud,2000,1,FAIL,,overrun after 76 bytes
+nets,SpiCtrl,library,6250,54,866,0.463,MHz,2000,1,pass,57737,
+nets,SpiCtrl,library,6250,54,866,0.463,MHz,2000,2,pass,57737,
+nets,SpiCtrl,library,6250,54,866,0.463,MHz,2000,3,pass,57737,
+nets,SpiCtrl,library,6250,55,882,0.4545,MHz,2000,1,pass,56689,
+nets,SpiCtrl,library,6250,55,882,0.4545,MHz,2000,2,pass,56689,
+nets,SpiCtrl,library,6250,55,882,0.4545,MHz,2000,3,pass,56689,
+nets,SpiCtrl,library,6250,56,898,0.4464,MHz,2000,1,pass,55679,
+nets,SpiCtrl,library,6250,56,898,0.4464,MHz,2000,2,pass,55679,
+nets,SpiCtrl,library,6250,56,898,0.4464,MHz,2000,3,pass,55679,
+nets,SpiCtrl,library,6250,53,850,0.4717,MHz,2000,1,pass,58824,
+nets,SpiCtrl,library,6250,53,850,0.4717,MHz,2000,2,pass,58824,
+nets,SpiCtrl,library,6250,53,850,0.4717,MHz,2000,3,pass,58824,
+nets,SpiCtrl,library,6250,52,834,0.4808,MHz,2000,1,pass,59952,
+nets,SpiCtrl,library,6250,52,834,0.4808,MHz,2000,2,pass,59952,
+nets,SpiCtrl,library,6250,52,834,0.4808,MHz,2000,3,pass,59952,
+nets,SpiCtrl,library,6250,51,818,0.4902,MHz,2000,1,pass,61125,
+nets,SpiCtrl,library,6250,51,818,0.4902,MHz,2000,2,pass,61125,
+nets,SpiCtrl,library,6250,51,818,0.4902,MHz,2000,3,pass,61125,
+nets,SpiCtrl,library,6250,50,802,0.5,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,library,6250,49,786,0.5102,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,library,6250,48,770,0.5208,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,library,6250,47,754,0.5319,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,library,6250,160,2562,0.1562,MHz,2000,1,pass,19516,
+nets,SpiCtrl,library,6250,80,1282,0.3125,MHz,2000,1,pass,39002,
+nets,SpiCtrl,joined,6250,40,642,0.625,MHz,2000,1,pass,77882,
+nets,SpiCtrl,joined,6250,40,642,0.625,MHz,2000,2,pass,77882,
+nets,SpiCtrl,joined,6250,40,642,0.625,MHz,2000,3,pass,77882,
+nets,SpiCtrl,joined,6250,41,658,0.6098,MHz,2000,1,pass,75988,
+nets,SpiCtrl,joined,6250,41,658,0.6098,MHz,2000,2,pass,75988,
+nets,SpiCtrl,joined,6250,41,658,0.6098,MHz,2000,3,pass,75988,
+nets,SpiCtrl,joined,6250,42,674,0.5952,MHz,2000,1,pass,74184,
+nets,SpiCtrl,joined,6250,42,674,0.5952,MHz,2000,2,pass,74184,
+nets,SpiCtrl,joined,6250,42,674,0.5952,MHz,2000,3,pass,74184,
+nets,SpiCtrl,joined,6250,39,626,0.641,MHz,2000,1,pass,79872,
+nets,SpiCtrl,joined,6250,39,626,0.641,MHz,2000,2,pass,79872,
+nets,SpiCtrl,joined,6250,39,626,0.641,MHz,2000,3,pass,79872,
+nets,SpiCtrl,joined,6250,38,610,0.6579,MHz,2000,1,pass,81967,
+nets,SpiCtrl,joined,6250,38,610,0.6579,MHz,2000,2,pass,81967,
+nets,SpiCtrl,joined,6250,38,610,0.6579,MHz,2000,3,pass,81967,
+nets,SpiCtrl,joined,6250,37,594,0.6757,MHz,2000,1,pass,84175,
+nets,SpiCtrl,joined,6250,37,594,0.6757,MHz,2000,2,pass,84175,
+nets,SpiCtrl,joined,6250,37,594,0.6757,MHz,2000,3,pass,84175,
+nets,SpiCtrl,joined,6250,36,578,0.6944,MHz,2000,1,pass,86505,
+nets,SpiCtrl,joined,6250,36,578,0.6944,MHz,2000,2,pass,86505,
+nets,SpiCtrl,joined,6250,36,578,0.6944,MHz,2000,3,pass,86505,
+nets,SpiCtrl,joined,6250,35,562,0.7143,MHz,2000,1,pass,88968,
+nets,SpiCtrl,joined,6250,35,562,0.7143,MHz,2000,2,pass,88968,
+nets,SpiCtrl,joined,6250,35,562,0.7143,MHz,2000,3,pass,88968,
+nets,SpiCtrl,joined,6250,34,546,0.7353,MHz,2000,1,pass,91575,
+nets,SpiCtrl,joined,6250,34,546,0.7353,MHz,2000,2,pass,91575,
+nets,SpiCtrl,joined,6250,34,546,0.7353,MHz,2000,3,pass,91575,
+nets,SpiCtrl,joined,6250,33,530,0.7576,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,joined,6250,32,514,0.7812,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,joined,6250,31,498,0.8065,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,joined,6250,30,482,0.8333,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrl,"timed, bursts of 4",6250,19,306,1.316,MHz,2000,1,pass,163399,
+nets,SpiCtrl,"timed, bursts of 4",6250,20,322,1.25,MHz,2000,1,pass,155280,
+nets,SpiCtrl,"timed, bursts of 4",6250,21,338,1.19,MHz,2000,1,pass,147929,
+nets,SpiCtrl,"timed, bursts of 5",6250,18,290,1.389,MHz,2000,1,pass,172414,
+nets,SpiCtrl,timed,6250,17,274,1.471,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrl,timed,6250,16,258,1.562,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrl,timed,6250,15,242,1.667,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrl,timed,6250,14,226,1.786,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrlSend,library,6250,22,354,1.136,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrlSend,library,6250,23,370,1.087,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrlSend,library,6250,24,386,1.042,MHz,2000,1,pass,129534,
+nets,SpiCtrlSend,library,6250,24,386,1.042,MHz,2000,2,pass,129534,
+nets,SpiCtrlSend,library,6250,24,386,1.042,MHz,2000,3,pass,129534,
+nets,SpiCtrlSend,library,6250,25,402,1,MHz,2000,1,pass,124378,
+nets,SpiCtrlSend,library,6250,25,402,1,MHz,2000,2,pass,124378,
+nets,SpiCtrlSend,library,6250,25,402,1,MHz,2000,3,pass,124378,
+nets,SpiCtrlSend,library,6250,26,418,0.9615,MHz,2000,1,pass,119617,
+nets,SpiCtrlSend,library,6250,26,418,0.9615,MHz,2000,2,pass,119617,
+nets,SpiCtrlSend,library,6250,26,418,0.9615,MHz,2000,3,pass,119617,
+nets,SpiCtrlSend,library,6250,21,338,1.19,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrlSend,library,6250,20,322,1.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+nets,SpiCtrlSend,library,6250,80,1282,0.3125,MHz,2000,1,pass,39002,
+nets,SpiCtrlSend,library,6250,40,642,0.625,MHz,2000,1,pass,77882,
+nets,SpiCtrlSend,"timed, bursts of 5",6250,9,146,2.778,MHz,2000,1,pass,342466,
+nets,SpiCtrlSend,"timed, bursts of 4",6250,10,162,2.5,MHz,2000,1,pass,308642,
+nets,SpiCtrlSend,"timed, bursts of 4",6250,11,178,2.273,MHz,2000,1,pass,280899,
+nets,SpiCtrlSend,"timed, bursts of 64",6250,8,130,3.125,MHz,2000,1,pass,384615,
+nets,SpiCtrlSend,timed,6250,7,114,3.571,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrlSend,timed,6250,6,98,4.167,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrlSend,timed,6250,5,82,5,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiCtrlSend,timed,6250,4,66,6.25,MHz,0,0,FAIL,,no schedule fits the link
+nets,SpiDev,library,6250,896,896,0.4464,MHz,2000,1,pass,55804,
+nets,SpiDev,library,6250,896,896,0.4464,MHz,2000,2,pass,55804,
+nets,SpiDev,library,6250,896,896,0.4464,MHz,2000,3,pass,55804,
+nets,SpiDev,library,6250,912,912,0.4386,MHz,2000,1,pass,54825,
+nets,SpiDev,library,6250,912,912,0.4386,MHz,2000,2,pass,54825,
+nets,SpiDev,library,6250,912,912,0.4386,MHz,2000,3,pass,54825,
+nets,SpiDev,library,6250,928,928,0.431,MHz,2000,1,pass,53879,
+nets,SpiDev,library,6250,928,928,0.431,MHz,2000,2,pass,53879,
+nets,SpiDev,library,6250,928,928,0.431,MHz,2000,3,pass,53879,
+nets,SpiDev,library,6250,880,880,0.4545,MHz,2000,1,pass,56818,
+nets,SpiDev,library,6250,880,880,0.4545,MHz,2000,2,pass,56818,
+nets,SpiDev,library,6250,880,880,0.4545,MHz,2000,3,pass,56818,
+nets,SpiDev,library,6250,864,864,0.463,MHz,2000,1,pass,57870,
+nets,SpiDev,library,6250,864,864,0.463,MHz,2000,2,pass,57870,
+nets,SpiDev,library,6250,864,864,0.463,MHz,2000,3,pass,57870,
+nets,SpiDev,library,6250,848,848,0.4717,MHz,2000,1,pass,58962,
+nets,SpiDev,library,6250,848,848,0.4717,MHz,2000,2,pass,58962,
+nets,SpiDev,library,6250,848,848,0.4717,MHz,2000,3,pass,58962,
+nets,SpiDev,library,6250,832,832,0.4808,MHz,2000,1,pass,60096,
+nets,SpiDev,library,6250,832,832,0.4808,MHz,2000,2,pass,60096,
+nets,SpiDev,library,6250,832,832,0.4808,MHz,2000,3,pass,60096,
+nets,SpiDev,library,6250,816,816,0.4902,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 961"
+nets,SpiDev,library,6250,800,800,0.5,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 92"
+nets,SpiDev,library,6250,784,784,0.5102,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 49"
+nets,SpiDev,library,6250,768,768,0.5208,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 33"
+nets,SpiDev,library,6250,2400,2400,0.1667,MHz,2000,1,pass,20833,
+nets,SpiDev,library,6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+nets,SpiDev,joined,6250,640,640,0.625,MHz,2000,1,pass,78125,
+nets,SpiDev,joined,6250,640,640,0.625,MHz,2000,2,pass,78125,
+nets,SpiDev,joined,6250,640,640,0.625,MHz,2000,3,pass,78125,
+nets,SpiDev,joined,6250,656,656,0.6098,MHz,2000,1,pass,76220,
+nets,SpiDev,joined,6250,656,656,0.6098,MHz,2000,2,pass,76220,
+nets,SpiDev,joined,6250,656,656,0.6098,MHz,2000,3,pass,76220,
+nets,SpiDev,joined,6250,672,672,0.5952,MHz,2000,1,pass,74405,
+nets,SpiDev,joined,6250,672,672,0.5952,MHz,2000,2,pass,74405,
+nets,SpiDev,joined,6250,672,672,0.5952,MHz,2000,3,pass,74405,
+nets,SpiDev,joined,6250,624,624,0.641,MHz,2000,1,pass,80128,
+nets,SpiDev,joined,6250,624,624,0.641,MHz,2000,2,pass,80128,
+nets,SpiDev,joined,6250,624,624,0.641,MHz,2000,3,pass,80128,
+nets,SpiDev,joined,6250,608,608,0.6579,MHz,2000,1,pass,82237,
+nets,SpiDev,joined,6250,608,608,0.6579,MHz,2000,2,pass,82237,
+nets,SpiDev,joined,6250,608,608,0.6579,MHz,2000,3,pass,82237,
+nets,SpiDev,joined,6250,592,592,0.6757,MHz,2000,1,pass,84459,
+nets,SpiDev,joined,6250,592,592,0.6757,MHz,2000,2,pass,84459,
+nets,SpiDev,joined,6250,592,592,0.6757,MHz,2000,3,pass,84459,
+nets,SpiDev,joined,6250,576,576,0.6944,MHz,2000,1,pass,86806,
+nets,SpiDev,joined,6250,576,576,0.6944,MHz,2000,2,pass,86806,
+nets,SpiDev,joined,6250,576,576,0.6944,MHz,2000,3,pass,86806,
+nets,SpiDev,joined,6250,560,560,0.7143,MHz,2000,1,pass,89286,
+nets,SpiDev,joined,6250,560,560,0.7143,MHz,2000,2,pass,89286,
+nets,SpiDev,joined,6250,560,560,0.7143,MHz,2000,3,pass,89286,
+nets,SpiDev,joined,6250,544,544,0.7353,MHz,2000,1,pass,91912,
+nets,SpiDev,joined,6250,544,544,0.7353,MHz,2000,2,pass,91912,
+nets,SpiDev,joined,6250,544,544,0.7353,MHz,2000,3,pass,91912,
+nets,SpiDev,joined,6250,528,528,0.7576,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 130"
+nets,SpiDev,joined,6250,512,512,0.7812,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 46"
+nets,SpiDev,joined,6250,496,496,0.8065,MHz,2000,1,FAIL,,nothing moved any more
+nets,SpiDev,joined,6250,480,480,0.8333,MHz,2000,1,FAIL,,nothing moved any more
+nets,SpiDevReceive,library,6250,424,424,0.9434,MHz,2000,1,pass,117925,
+nets,SpiDevReceive,library,6250,424,424,0.9434,MHz,2000,2,pass,117925,
+nets,SpiDevReceive,library,6250,424,424,0.9434,MHz,2000,3,pass,117925,
+nets,SpiDevReceive,library,6250,432,432,0.9259,MHz,2000,1,pass,115741,
+nets,SpiDevReceive,library,6250,432,432,0.9259,MHz,2000,2,pass,115741,
+nets,SpiDevReceive,library,6250,432,432,0.9259,MHz,2000,3,pass,115741,
+nets,SpiDevReceive,library,6250,440,440,0.9091,MHz,2000,1,pass,113636,
+nets,SpiDevReceive,library,6250,440,440,0.9091,MHz,2000,2,pass,113636,
+nets,SpiDevReceive,library,6250,440,440,0.9091,MHz,2000,3,pass,113636,
+nets,SpiDevReceive,library,6250,416,416,0.9615,MHz,2000,1,pass,120192,
+nets,SpiDevReceive,library,6250,416,416,0.9615,MHz,2000,2,pass,120192,
+nets,SpiDevReceive,library,6250,416,416,0.9615,MHz,2000,3,pass,120192,
+nets,SpiDevReceive,library,6250,408,408,0.9804,MHz,2000,1,pass,122549,
+nets,SpiDevReceive,library,6250,408,408,0.9804,MHz,2000,2,pass,122549,
+nets,SpiDevReceive,library,6250,408,408,0.9804,MHz,2000,3,pass,122549,
+nets,SpiDevReceive,library,6250,400,400,1,MHz,2000,1,pass,125000,
+nets,SpiDevReceive,library,6250,400,400,1,MHz,2000,2,pass,125000,
+nets,SpiDevReceive,library,6250,400,400,1,MHz,2000,3,pass,125000,
+nets,SpiDevReceive,library,6250,392,392,1.02,MHz,2000,1,pass,127551,
+nets,SpiDevReceive,library,6250,392,392,1.02,MHz,2000,2,pass,127551,
+nets,SpiDevReceive,library,6250,392,392,1.02,MHz,2000,3,pass,127551,
+nets,SpiDevReceive,library,6250,384,384,1.042,MHz,2000,1,pass,130208,
+nets,SpiDevReceive,library,6250,384,384,1.042,MHz,2000,2,pass,130208,
+nets,SpiDevReceive,library,6250,384,384,1.042,MHz,2000,3,pass,130208,
+nets,SpiDevReceive,library,6250,376,376,1.064,MHz,2000,1,pass,132979,
+nets,SpiDevReceive,library,6250,376,376,1.064,MHz,2000,2,FAIL,,channel 0 lost received bytes
+nets,SpiDevReceive,library,6250,368,368,1.087,MHz,2000,1,FAIL,,channel 0 lost received bytes
+nets,SpiDevReceive,library,6250,360,360,1.111,MHz,2000,1,FAIL,,channel 0 lost received bytes
+nets,SpiDevReceive,library,6250,352,352,1.136,MHz,2000,1,FAIL,,channel 0 lost received bytes
+nets,SpiDevReceive,library,6250,1280,1280,0.3125,MHz,2000,1,pass,39062,
+nets,SpiDevReceive,library,6250,640,640,0.625,MHz,2000,1,pass,78125,
+nets,SpiDevReceive,joined,6250,344,344,1.163,MHz,2000,1,pass,145349,
+nets,SpiDevReceive,joined,6250,344,344,1.163,MHz,2000,2,pass,145349,
+nets,SpiDevReceive,joined,6250,344,344,1.163,MHz,2000,3,pass,145349,
+nets,SpiDevReceive,joined,6250,352,352,1.136,MHz,2000,1,pass,142045,
+nets,SpiDevReceive,joined,6250,352,352,1.136,MHz,2000,2,pass,142045,
+nets,SpiDevReceive,joined,6250,352,352,1.136,MHz,2000,3,pass,142045,
+nets,SpiDevReceive,joined,6250,360,360,1.111,MHz,2000,1,pass,138889,
+nets,SpiDevReceive,joined,6250,360,360,1.111,MHz,2000,2,pass,138889,
+nets,SpiDevReceive,joined,6250,360,360,1.111,MHz,2000,3,pass,138889,
+nets,SpiDevReceive,joined,6250,336,336,1.19,MHz,2000,1,pass,148810,
+nets,SpiDevReceive,joined,6250,336,336,1.19,MHz,2000,2,pass,148810,
+nets,SpiDevReceive,joined,6250,336,336,1.19,MHz,2000,3,pass,148810,
+nets,SpiDevReceive,joined,6250,328,328,1.22,MHz,2000,1,pass,152439,
+nets,SpiDevReceive,joined,6250,328,328,1.22,MHz,2000,2,pass,152439,
+nets,SpiDevReceive,joined,6250,328,328,1.22,MHz,2000,3,pass,152439,
+nets,SpiDevReceive,joined,6250,320,320,1.25,MHz,2000,1,pass,156250,
+nets,SpiDevReceive,joined,6250,320,320,1.25,MHz,2000,2,pass,156250,
+nets,SpiDevReceive,joined,6250,320,320,1.25,MHz,2000,3,pass,156250,
+nets,SpiDevReceive,joined,6250,312,312,1.282,MHz,2000,1,pass,160256,
+nets,SpiDevReceive,joined,6250,312,312,1.282,MHz,2000,2,pass,160256,
+nets,SpiDevReceive,joined,6250,312,312,1.282,MHz,2000,3,pass,160256,
+nets,SpiDevReceive,joined,6250,304,304,1.316,MHz,2000,1,pass,164474,
+nets,SpiDevReceive,joined,6250,304,304,1.316,MHz,2000,2,pass,164474,
+nets,SpiDevReceive,joined,6250,304,304,1.316,MHz,2000,3,pass,164474,
+nets,SpiDevReceive,joined,6250,296,296,1.351,MHz,2000,1,FAIL,,overrun after 93 bytes
+nets,SpiDevReceive,joined,6250,288,288,1.389,MHz,2000,1,FAIL,,overrun after 21 bytes
+nets,SpiDevReceive,joined,6250,280,280,1.429,MHz,2000,1,FAIL,,overrun after 41 bytes
+nets,SpiDevReceive,joined,6250,272,272,1.471,MHz,2000,1,FAIL,,overrun after 15 bytes
+nets,I2cCtrl,library,6250,11,415,1.087,MHz,2000,1,pass,120482,
+nets,I2cCtrl,library,6250,11,415,1.087,MHz,2000,2,pass,120482,
+nets,I2cCtrl,library,6250,11,415,1.087,MHz,2000,3,pass,120482,
+nets,I2cCtrl,library,6250,12,451,1,MHz,2000,1,pass,110865,
+nets,I2cCtrl,library,6250,12,451,1,MHz,2000,2,pass,110865,
+nets,I2cCtrl,library,6250,12,451,1,MHz,2000,3,pass,110865,
+nets,I2cCtrl,library,6250,13,487,0.9259,MHz,2000,1,pass,102669,
+nets,I2cCtrl,library,6250,13,487,0.9259,MHz,2000,2,pass,102669,
+nets,I2cCtrl,library,6250,13,487,0.9259,MHz,2000,3,pass,102669,
+nets,I2cCtrl,library,6250,10,379,1.19,MHz,2000,1,pass,131926,
+nets,I2cCtrl,library,6250,10,379,1.19,MHz,2000,2,pass,131926,
+nets,I2cCtrl,library,6250,10,379,1.19,MHz,2000,3,pass,131926,
+nets,I2cCtrl,library,6250,9,343,1.316,MHz,2000,1,FAIL,,I2C stop inside the transfer
+nets,I2cCtrl,library,6250,8,307,1.471,MHz,2000,1,FAIL,,I2C stop inside the transfer
+nets,I2cCtrl,library,6250,7,271,1.667,MHz,2000,1,FAIL,,I2C stop inside the transfer
+nets,I2cCtrl,library,6250,6,235,1.923,MHz,2000,1,FAIL,,I2C stop inside the transfer
+nets,I2cCtrl,library,6250,40,1459,0.3086,MHz,2000,1,pass,34270,
+nets,I2cCtrl,library,6250,20,739,0.6098,MHz,2000,1,pass,67659,
+nets,I2cCtrl,"timed, bursts of 4",6250,5,199,2.273,MHz,2000,1,pass,251256,
+nets,I2cCtrl,"timed, bursts of 4",6250,6,235,1.923,MHz,2000,1,pass,212766,
+nets,I2cCtrl,"timed, bursts of 4",6250,7,271,1.667,MHz,2000,1,pass,184502,
+nets,I2cCtrl,"timed, bursts of 4",6250,4,163,2.778,MHz,2000,1,pass,306748,
+nets,I2cCtrl,timed,6250,3,127,3.571,MHz,0,0,FAIL,,no schedule fits the link
+nets,I2cCtrl,timed,6250,2,91,5,MHz,0,0,FAIL,,no schedule fits the link
+nets,I2cCtrl,timed,6250,1,55,8.333,MHz,0,0,FAIL,,no schedule fits the link
+nets,Ws2812,library,6250,46,369,1.087,MHz,2000,1,FAIL,,gap on the wire
+nets,Ws2812,library,6250,47,377,1.064,MHz,2000,1,pass,132626,
+nets,Ws2812,library,6250,47,377,1.064,MHz,2000,2,pass,132626,
+nets,Ws2812,library,6250,47,377,1.064,MHz,2000,3,pass,132626,
+nets,Ws2812,library,6250,48,385,1.042,MHz,2000,1,pass,129870,
+nets,Ws2812,library,6250,48,385,1.042,MHz,2000,2,pass,129870,
+nets,Ws2812,library,6250,48,385,1.042,MHz,2000,3,pass,129870,
+nets,Ws2812,library,6250,49,393,1.02,MHz,2000,1,pass,127226,
+nets,Ws2812,library,6250,49,393,1.02,MHz,2000,2,pass,127226,
+nets,Ws2812,library,6250,49,393,1.02,MHz,2000,3,pass,127226,
+nets,Ws2812,library,6250,45,361,1.111,MHz,2000,1,FAIL,,gap on the wire
+nets,Ws2812,library,6250,44,353,1.136,MHz,2000,1,FAIL,,gap on the wire
+nets,Ws2812,library,6250,43,345,1.163,MHz,2000,1,FAIL,,gap on the wire
+nets,Ws2812,library,6250,126,1009,0.3968,MHz,2000,1,pass,49554,
+nets,Ws2812,library,6250,63,505,0.7937,MHz,2000,1,pass,99010,
+nets,Ws2812,"timed, bursts of 5",6250,18,145,2.778,MHz,2000,1,pass,344828,
+nets,Ws2812,"timed, bursts of 4",6250,19,153,2.632,MHz,2000,1,pass,326797,
+nets,Ws2812,"timed, bursts of 4",6250,20,161,2.5,MHz,2000,1,pass,310559,
+nets,Ws2812,"timed, bursts of 16",6250,17,137,2.941,MHz,2000,1,pass,364964,
+nets,Ws2812,timed,6250,16,129,3.125,MHz,0,0,FAIL,,no schedule fits the link
+nets,Ws2812,timed,6250,15,121,3.333,MHz,0,0,FAIL,,no schedule fits the link
+nets,Ws2812,timed,6250,14,113,3.571,MHz,0,0,FAIL,,no schedule fits the link
+nets,Ws2812,timed,6250,13,105,3.846,MHz,0,0,FAIL,,no schedule fits the link
+nets,Gpib,library,6250,100,211,0.237,MB/s,2000,1,pass,208114,
+nets,Gpib,library,6250,100,211,0.237,MB/s,2000,2,pass,208015,
+nets,Gpib,library,6250,100,211,0.237,MB/s,2000,3,pass,208094,
+nets,Gpib,library,6250,50,111,0.4505,MB/s,2000,1,pass,252424,
+nets,Gpib,library,6250,50,111,0.4505,MB/s,2000,2,pass,252330,
+nets,Gpib,library,6250,50,111,0.4505,MB/s,2000,3,pass,252396,
+nets,Gpib,library,6250,20,51,0.9804,MB/s,2000,1,pass,252424,
+nets,Gpib,library,6250,20,51,0.9804,MB/s,2000,2,pass,252330,
+nets,Gpib,library,6250,20,51,0.9804,MB/s,2000,3,pass,252396,
+nets,Gpib,"timed, bursts of 4",6250,100,211,0.237,MB/s,2000,1,pass,236967,
+slow,UartTx,library,250,434,4340,0.1152,Mbaud,2000,1,FAIL,,gap on the wire
+slow,UartRx,library,250,434,4340,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+slow,ModbusRx,library,250,434,4774,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+slow,I2cCtrl,library,250,125,4519,0.0996,MHz,2000,1,FAIL,,I2C stop inside the transfer
+slow,Ws2812,library,250,63,505,0.7937,MHz,2000,1,FAIL,,gap on the wire
+slow,SpiCtrl,library,250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+slow,SpiDev,library,250,1600,1600,0.25,MHz,2000,1,FAIL,,channel 0 lost received bytes
+slow,UartTx,library,250,950,9500,0.05263,Mbaud,2000,1,pass,5263,
+slow,UartTx,library,250,950,9500,0.05263,Mbaud,2000,2,pass,5263,
+slow,UartTx,library,250,940,9400,0.05319,Mbaud,2000,1,pass,5319,
+slow,UartTx,library,250,940,9400,0.05319,Mbaud,2000,2,pass,5319,
+slow,UartTx,library,250,930,9300,0.05376,Mbaud,2000,1,FAIL,,gap on the wire
+slow,UartRx,library,250,950,9500,0.05263,Mbaud,2000,1,pass,5263,
+slow,UartRx,library,250,950,9500,0.05263,Mbaud,2000,2,pass,5263,
+slow,UartRx,library,250,940,9400,0.05319,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+slow,ModbusRx,library,250,875,9625,0.05714,Mbaud,2000,1,pass,5195,
+slow,ModbusRx,library,250,875,9625,0.05714,Mbaud,2000,2,pass,5195,
+slow,ModbusRx,library,250,865,9515,0.0578,Mbaud,2000,1,pass,5255,
+slow,ModbusRx,library,250,865,9515,0.0578,Mbaud,2000,2,pass,5255,
+slow,ModbusRx,library,250,855,9405,0.05848,Mbaud,2000,1,pass,5316,
+slow,ModbusRx,library,250,855,9405,0.05848,Mbaud,2000,2,pass,5316,
+slow,ModbusRx,library,250,845,9295,0.05917,Mbaud,2000,1,pass,5379,
+slow,ModbusRx,library,250,845,9295,0.05917,Mbaud,2000,2,FAIL,,channel 0 lost received bytes
+slow,I2cCtrl,library,250,262,9451,0.04762,MHz,2000,1,pass,5290,
+slow,I2cCtrl,library,250,262,9451,0.04762,MHz,2000,2,pass,5290,
+slow,I2cCtrl,library,250,258,9307,0.04836,MHz,2000,1,pass,5372,
+slow,I2cCtrl,library,250,258,9307,0.04836,MHz,2000,2,pass,5372,
+slow,I2cCtrl,library,250,254,9163,0.04912,MHz,2000,1,FAIL,,I2C stop inside the transfer
+slow,SpiCtrl,library,250,1275,20402,0.01961,MHz,2000,1,FAIL,,chip select rose inside the transfer
+slow,SpiCtrl,library,250,1300,20802,0.01923,MHz,2000,1,pass,2404,
+slow,SpiCtrl,library,250,1300,20802,0.01923,MHz,2000,2,pass,2404,
+slow,SpiDev,library,250,20800,20800,0.01923,MHz,2000,1,pass,2404,
+slow,SpiDev,library,250,20800,20800,0.01923,MHz,2000,2,pass,2404,
+slow,SpiDev,library,250,20400,20400,0.01961,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 961"
+slow,Gpib,library,250,100,211,0.237,MB/s,2000,1,pass,10097,
+four,equal,status,6250,B=240 H=150 Q=66,uart 2400 spi 2402 i2c 2395,,,2000,1,pass,104175,"UART out 20833 UART in 20833 SPI 20816 I2C 20877 bytes/s, 1 chip selects"
+four,equal,status,6250,B=240 H=150 Q=66,uart 2400 spi 2402 i2c 2395,,,2000,2,pass,104175,"UART out 20833 UART in 20833 SPI 20816 I2C 20877 bytes/s, 1 chip selects"
+four,equal,status,6250,B=152 H=95 Q=42,uart 1520 spi 1522 i2c 1531,,,2000,1,pass,164151,"UART out 32895 UART in 32895 SPI 32852 I2C 32658 bytes/s, 1 chip selects"
+four,equal,status,6250,B=152 H=95 Q=42,uart 1520 spi 1522 i2c 1531,,,2000,2,pass,164151,"UART out 32895 UART in 32895 SPI 32852 I2C 32658 bytes/s, 1 chip selects"
+four,equal,status,6250,B=148 H=92 Q=41,uart 1480 spi 1474 i2c 1495,,,2000,1,pass,168855,"UART out 33784 UART in 33784 SPI 33921 I2C 33445 bytes/s, 1 chip selects"
+four,equal,status,6250,B=148 H=92 Q=41,uart 1480 spi 1474 i2c 1495,,,2000,2,pass,168855,"UART out 33784 UART in 33784 SPI 33921 I2C 33445 bytes/s, 1 chip selects"
+four,equal,status,6250,B=144 H=90 Q=39,uart 1440 spi 1442 i2c 1423,,,2000,1,pass,173930,"UART out 34722 UART in 34722 SPI 34674 I2C 35137 bytes/s, 1 chip selects"
+four,equal,status,6250,B=144 H=90 Q=39,uart 1440 spi 1442 i2c 1423,,,2000,2,pass,173930,"UART out 34722 UART in 34722 SPI 34674 I2C 35137 bytes/s, 1 chip selects"
+four,equal,status,6250,B=140 H=87 Q=38,uart 1400 spi 1394 i2c 1387,,,2000,1,pass,179214,"UART out 35714 UART in 35714 SPI 35868 I2C 36049 bytes/s, 1 chip selects"
+four,equal,status,6250,B=140 H=87 Q=38,uart 1400 spi 1394 i2c 1387,,,2000,2,pass,179214,"UART out 35714 UART in 35714 SPI 35868 I2C 36049 bytes/s, 1 chip selects"
+four,equal,status,6250,B=136 H=85 Q=37,uart 1360 spi 1362 i2c 1351,,,2000,1,pass,183960,"UART out 36765 UART in 36765 SPI 36711 I2C 37010 bytes/s, 1 chip selects"
+four,equal,status,6250,B=136 H=85 Q=37,uart 1360 spi 1362 i2c 1351,,,2000,2,pass,183960,"UART out 36765 UART in 36765 SPI 36711 I2C 37010 bytes/s, 1 chip selects"
+four,equal,status,6250,B=132 H=82 Q=36,uart 1320 spi 1314 i2c 1315,,,2000,1,pass,189884,"UART out 37879 UART in 37879 SPI 38052 I2C 38023 bytes/s, 1 chip selects"
+four,equal,status,6250,B=132 H=82 Q=36,uart 1320 spi 1314 i2c 1315,,,2000,2,pass,189884,"UART out 37879 UART in 37879 SPI 38052 I2C 38023 bytes/s, 1 chip selects"
+four,equal,status,6250,B=128 H=80 Q=35,uart 1280 spi 1282 i2c 1279,,,2000,1,pass,195221,"UART out 39062 UART in 39062 SPI 39002 I2C 39093 bytes/s, 1 chip selects"
+four,equal,status,6250,B=128 H=80 Q=35,uart 1280 spi 1282 i2c 1279,,,2000,2,pass,195221,"UART out 39062 UART in 39062 SPI 39002 I2C 39093 bytes/s, 1 chip selects"
+four,equal,status,6250,B=124 H=77 Q=34,uart 1240 spi 1234 i2c 1243,,,2000,1,pass,201908,"UART out 40323 UART in 40323 SPI 40519 I2C 40225 bytes/s, 1 chip selects"
+four,equal,status,6250,B=124 H=77 Q=34,uart 1240 spi 1234 i2c 1243,,,2000,2,pass,201908,"UART out 40323 UART in 40323 SPI 40519 I2C 40225 bytes/s, 1 chip selects"
+four,equal,status,6250,B=120 H=75 Q=33,uart 1200 spi 1202 i2c 1207,,,2000,1,FAIL,,chip select rose inside the transfer
+four,equal,status,6250,B=116 H=72 Q=32,uart 1160 spi 1154 i2c 1171,,,2000,1,FAIL,,chip select rose inside the transfer
+four,equal,status,6250,B=112 H=70 Q=31,uart 1120 spi 1122 i2c 1135,,,2000,1,FAIL,,chip select rose inside the transfer
+four,equal,status,6250,B=108 H=67 Q=29,uart 1080 spi 1074 i2c 1063,,,2000,1,FAIL,,chip select rose inside the transfer
+four,shipped,status,6250,B=434 H=8 Q=125,uart 4340 spi 130 i2c 4519,,,2000,1,pass,175013,"UART out 11521 UART in 11521 SPI 70454 I2C 11064 bytes/s, 12703 chip selects"
+four,shipped,status,250,B=434 H=8 Q=125,uart 4340 spi 130 i2c 4519,,,2000,1,FAIL,,I2C stop inside the transfer
+four,usual,status,6250,B=434 H=76 Q=125,uart 4340 spi 1218 i2c 4519,,,2000,1,pass,116208,"UART out 11521 UART in 11521 SPI 41051 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=76 Q=125,uart 4340 spi 1218 i2c 4519,,,2000,2,pass,116208,"UART out 11521 UART in 11521 SPI 41051 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=52 Q=125,uart 4340 spi 834 i2c 4519,,,2000,1,pass,154010,"UART out 11521 UART in 11521 SPI 59952 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=52 Q=125,uart 4340 spi 834 i2c 4519,,,2000,2,pass,154010,"UART out 11521 UART in 11521 SPI 59952 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=48 Q=125,uart 4340 spi 770 i2c 4519,,,2000,1,pass,163976,"UART out 11521 UART in 11521 SPI 64935 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=48 Q=125,uart 4340 spi 770 i2c 4519,,,2000,2,pass,163976,"UART out 11521 UART in 11521 SPI 64935 I2C 11064 bytes/s, 1 chip selects"
+four,usual,status,6250,B=434 H=44 Q=125,uart 4340 spi 706 i2c 4519,,,2000,1,FAIL,,chip select rose inside the transfer
+four,usual,status,6250,B=434 H=40 Q=125,uart 4340 spi 642 i2c 4519,,,2000,1,FAIL,,chip select rose inside the transfer
+busy,UartTx,"library, pauses of 0",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartTx,"library, pauses of 16492",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartTx,"library, pauses of 17360",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,gap on the wire
+busy,UartTx,"library, pauses of 16926",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,gap on the wire
+busy,UartTx,"library, pauses of 16709",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartTx,"library, pauses of 16795",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartTx,"library, pauses of 16839",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartTx,"library, pauses of 16882",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,gap on the wire
+busy,UartTx,"library, pauses of 16839",6250,434,4340,0.1152,Mbaud,2000,2,pass,11521,
+busy,UartTx,"library, pauses of 16839",6250,434,4340,0.1152,Mbaud,2000,3,pass,11521,
+busy,UartRx,"library, pauses of 0",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartRx,"library, pauses of 16492",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartRx,"library, pauses of 17360",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,UartRx,"library, pauses of 16926",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,UartRx,"library, pauses of 16709",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartRx,"library, pauses of 16795",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartRx,"library, pauses of 16839",6250,434,4340,0.1152,Mbaud,2000,1,pass,11521,
+busy,UartRx,"library, pauses of 16882",6250,434,4340,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,UartRx,"library, pauses of 16839",6250,434,4340,0.1152,Mbaud,2000,2,FAIL,,channel 0 lost received bytes
+busy,UartRx,"library, pauses of 16795",6250,434,4340,0.1152,Mbaud,2000,2,pass,11521,
+busy,UartRx,"library, pauses of 16795",6250,434,4340,0.1152,Mbaud,2000,3,pass,11521,
+busy,ModbusRx,"library, pauses of 0",6250,434,4774,0.1152,Mbaud,2000,1,pass,10473,
+busy,ModbusRx,"library, pauses of 18141",6250,434,4774,0.1152,Mbaud,2000,1,pass,10473,
+busy,ModbusRx,"library, pauses of 19096",6250,434,4774,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,ModbusRx,"library, pauses of 18618",6250,434,4774,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,ModbusRx,"library, pauses of 18379",6250,434,4774,0.1152,Mbaud,2000,1,pass,10473,
+busy,ModbusRx,"library, pauses of 18475",6250,434,4774,0.1152,Mbaud,2000,1,pass,10473,
+busy,ModbusRx,"library, pauses of 18523",6250,434,4774,0.1152,Mbaud,2000,1,pass,10473,
+busy,ModbusRx,"library, pauses of 18570",6250,434,4774,0.1152,Mbaud,2000,1,FAIL,,channel 0 lost received bytes
+busy,ModbusRx,"library, pauses of 18523",6250,434,4774,0.1152,Mbaud,2000,2,pass,10473,
+busy,ModbusRx,"library, pauses of 18523",6250,434,4774,0.1152,Mbaud,2000,3,pass,10473,
+busy,I2cCtrl,"library, pauses of 0",6250,125,4519,0.0996,MHz,2000,1,pass,11064,
+busy,I2cCtrl,"library, pauses of 17172",6250,125,4519,0.0996,MHz,2000,1,pass,11064,
+busy,I2cCtrl,"library, pauses of 18076",6250,125,4519,0.0996,MHz,2000,1,FAIL,,I2C stop inside the transfer
+busy,I2cCtrl,"library, pauses of 17624",6250,125,4519,0.0996,MHz,2000,1,pass,11064,
+busy,I2cCtrl,"library, pauses of 17850",6250,125,4519,0.0996,MHz,2000,1,FAIL,,I2C stop inside the transfer
+busy,I2cCtrl,"library, pauses of 17714",6250,125,4519,0.0996,MHz,2000,1,FAIL,,I2C stop inside the transfer
+busy,I2cCtrl,"library, pauses of 17669",6250,125,4519,0.0996,MHz,2000,1,pass,11064,
+busy,I2cCtrl,"library, pauses of 17669",6250,125,4519,0.0996,MHz,2000,2,FAIL,,I2C stop inside the transfer
+busy,I2cCtrl,"library, pauses of 17624",6250,125,4519,0.0996,MHz,2000,2,pass,11064,
+busy,I2cCtrl,"library, pauses of 17624",6250,125,4519,0.0996,MHz,2000,3,pass,11064,
+busy,Ws2812,"library, pauses of 0",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1919",6250,63,505,0.7937,MHz,2000,1,FAIL,,gap on the wire
+busy,Ws2812,"library, pauses of 959",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1439",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1676",6250,63,505,0.7937,MHz,2000,1,FAIL,,gap on the wire
+busy,Ws2812,"library, pauses of 1555",6250,63,505,0.7937,MHz,2000,1,FAIL,,gap on the wire
+busy,Ws2812,"library, pauses of 1494",6250,63,505,0.7937,MHz,2000,1,FAIL,,gap on the wire
+busy,Ws2812,"library, pauses of 1464",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1479",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1484",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1489",6250,63,505,0.7937,MHz,2000,1,pass,99010,
+busy,Ws2812,"library, pauses of 1489",6250,63,505,0.7937,MHz,2000,2,FAIL,,gap on the wire
+busy,Ws2812,"library, pauses of 1484",6250,63,505,0.7937,MHz,2000,2,pass,99010,
+busy,Ws2812,"library, pauses of 1484",6250,63,505,0.7937,MHz,2000,3,pass,99010,
+busy,SpiDevReceive,"library, pauses of 0",6250,800,800,0.5,MHz,2000,1,pass,62500,
+busy,SpiDevReceive,"library, pauses of 3040",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 1520",6250,800,800,0.5,MHz,2000,1,pass,62500,
+busy,SpiDevReceive,"library, pauses of 2280",6250,800,800,0.5,MHz,2000,1,pass,62500,
+busy,SpiDevReceive,"library, pauses of 2656",6250,800,800,0.5,MHz,2000,1,pass,62500,
+busy,SpiDevReceive,"library, pauses of 2848",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2752",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2704",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2680",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2664",6250,800,800,0.5,MHz,2000,1,pass,62500,
+busy,SpiDevReceive,"library, pauses of 2672",6250,800,800,0.5,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2664",6250,800,800,0.5,MHz,2000,2,FAIL,,channel 0 lost received bytes
+busy,SpiDevReceive,"library, pauses of 2656",6250,800,800,0.5,MHz,2000,2,pass,62500,
+busy,SpiDevReceive,"library, pauses of 2656",6250,800,800,0.5,MHz,2000,3,pass,62500,
+busy,SpiCtrl,"library, pauses of 0",6250,8,130,3.125,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 0",6250,100,1602,0.25,MHz,2000,1,pass,31211,
+busy,SpiCtrl,"library, pauses of 6087",6250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 3043",6250,100,1602,0.25,MHz,2000,1,pass,31211,
+busy,SpiCtrl,"library, pauses of 4565",6250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 3796",6250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 3412",6250,100,1602,0.25,MHz,2000,1,pass,31211,
+busy,SpiCtrl,"library, pauses of 3604",6250,100,1602,0.25,MHz,2000,1,pass,31211,
+busy,SpiCtrl,"library, pauses of 3700",6250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 3652",6250,100,1602,0.25,MHz,2000,1,pass,31211,
+busy,SpiCtrl,"library, pauses of 3668",6250,100,1602,0.25,MHz,2000,1,FAIL,,chip select rose inside the transfer
+busy,SpiCtrl,"library, pauses of 3652",6250,100,1602,0.25,MHz,2000,2,pass,31211,
+busy,SpiCtrl,"library, pauses of 3652",6250,100,1602,0.25,MHz,2000,3,pass,31211,
+busy,SpiDev,"library, pauses of 0",6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+busy,SpiDev,"library, pauses of 6080",6250,1600,1600,0.25,MHz,2000,1,FAIL,,channel 0 lost received bytes
+busy,SpiDev,"library, pauses of 3040",6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+busy,SpiDev,"library, pauses of 4560",6250,1600,1600,0.25,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 24"
+busy,SpiDev,"library, pauses of 3792",6250,1600,1600,0.25,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 248"
+busy,SpiDev,"library, pauses of 3408",6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+busy,SpiDev,"library, pauses of 3600",6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+busy,SpiDev,"library, pauses of 3696",6250,1600,1600,0.25,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 266"
+busy,SpiDev,"library, pauses of 3648",6250,1600,1600,0.25,MHz,2000,1,pass,31250,
+busy,SpiDev,"library, pauses of 3664",6250,1600,1600,0.25,MHz,2000,1,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 266"
+busy,SpiDev,"library, pauses of 3648",6250,1600,1600,0.25,MHz,2000,2,FAIL,,"MISO: 2000 of 2000 bytes, first difference at byte 883"
+busy,SpiDev,"library, pauses of 3632",6250,1600,1600,0.25,MHz,2000,2,pass,31250,
+busy,SpiDev,"library, pauses of 3632",6250,1600,1600,0.25,MHz,2000,3,pass,31250,

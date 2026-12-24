@@ -50,7 +50,7 @@ Can the chip meet it?
 - **Transmit setup and hold: only after a measurement on silicon.** The chip's outputs change some delay after the board clock: clock insertion (up to 10 ns) plus flop, mux and pad (the TT page measured 20 ns for a full round trip). That is 10 to 25 ns, so about one clock period, and it is not known to better than several ns. The PHY forbids changes from 4 ns before to 1.5 ns after each rising edge: 5.5 ns of every 20 ns, 28% of the possible phases. If the chip lands there, the fix is a delayed or inverted REF_CLK to the PHY (inverting moves the phase by 10 ns). Nothing in the chip can adjust it.
 - **Receive sampling: yes.** A di-bit is stable for 200 ns and the net can sample 5 clocks after an edge, so there is about +/-80 ns of margin. Setup and hold at the pad do not matter at 10 Mbit.
 - **3-clock latency: not relevant.** RMII transmit does not react to an input.
-- **Clock source: a board problem.** The demo board's RP2040 makes the clock with PWM or PIO. Its jitter is not specified and the LAN8720A allows 150 ps. The safer wiring is a PHY module's 50 MHz oscillator driving both the PHY and the chip's clock pin.
+- **Clock source: a board problem.** The demo board's microcontroller makes the clock with PWM or PIO. Its jitter is not specified and the LAN8720A allows 150 ps. The safer wiring is a PHY module's 50 MHz oscillator driving both the PHY and the chip's clock pin.
 - **100 Mbit: no.** A di-bit per clock leaves no clock for a byte reload, and the host link is 32 times too slow.
 
 ### MII at 10 Mbit

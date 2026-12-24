@@ -1,6 +1,6 @@
 # Plan: why not a small FPGA?
 
-Written before any FPGA build. Question from a judge: a small FPGA would hold all four protocols of
+Written before any FPGA build. The commits that show this order are in the development history, not in this repository. The question: a small FPGA would hold all four protocols of
 `nets/four.pn`, with checksums. How long does its build take, and how long do PetriChip's tools take per change?
 There is no FPGA board. Everything here is build and simulation.
 

@@ -83,7 +83,7 @@ Rule needed: a host write to that TX FIFO on the same clock loses. Risk is in FI
 
 If more is needed, SPEC 1.6's own order applies: 40 rows, then 24 timed rows.
 
-## Open points for the owner
+## Open points
 
 - Item 1's FIFO depth (4 or 8) waits on `notes/AREA.md`.
 - Item 2 pairs channels 0-1 and 2-3. A free partner index costs 2 more config bits per channel.
