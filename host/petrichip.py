@@ -18,8 +18,8 @@ import time
 
 # Register addresses of the shipped chip (SPEC.md 1.4)
 CTRL, STATUS, MARK, TOKEN_SET, TOKEN_CLR = 0x01, 0x02, 0x03, 0x05, 0x07
-PIN_OUT, COUNTER, CHAN = 0x09, 0x0C, 0x14
-ROW_SEL, ROW_DATA, FAULT_INFO, SIZES = 0x20, 0x21, 0x25, 0x79
+PIN_OUT, PIN_IN, COUNTER, CHAN = 0x09, 0x0B, 0x0C, 0x14
+ROW_SEL, ROW_DATA, FAULT_INFO, BP_ROW, SIZES = 0x20, 0x21, 0x25, 0x28, 0x79
 RUN, HALT, CLEAR = 1, 4, 8                              # CTRL bits
 TX_EMPTY, TX_FULL, RX_EMPTY, RX_FULL, OVERRUN = 0x100, 0x200, 0x400, 0x800, 0x1000
 ID = 0x5043
@@ -89,45 +89,133 @@ class Chip:
                              "then call load(image, reset=False)")
         self.spi.reset()
 
-    def load(self, image, reset=True):
-        """Load an image (bytes from make_image.py, or a list of words) and
-        leave the net stopped. With reset=False, old counter values, waits and
-        FIFO bytes stay in the chip.
+    def load(self, image, reset=True, test=None, unchecked=None):
+        """Load an image and leave the net stopped. Returns a text that says
+        what is known about the net, and no more than that.
 
-        Then read back what the chip lets us read: places, channel settings,
-        pins, and that every row word was counted. Row contents and counter
-        reloads cannot be read on this chip, so an error there goes unseen."""
+        An image from make_image.py carries the checker's result. One that is
+        damaged is refused. One written by force, without a PASS, is refused
+        unless you name its net: unchecked="my.pn". If the net stops on purpose
+        until the host clears a place, the text says which place. A plain image
+        (376 words, as bytes or a list) loads as before: nothing is known
+        about its net.
+
+        With reset=False, old counter values, waits and FIFO bytes stay in the
+        chip.
+
+        test="quiet" steps the loaded rows through prepared states and compares
+        with the model's answers. The outputs of a good load do not move, but
+        for one more reset. test="pins" adds steps that do move them, and finds
+        more: first disconnect what must not see that. Inputs must hold still.
+        A failure leaves the chip reset, without tokens.
+
+        The chip lets us read back places, channel settings, pins, and that
+        every row word was counted. Row contents and counter reloads cannot be
+        read, so without the test an error there goes unseen."""
+        if test not in (None, "quiet", "pins"):
+            raise PetriError('test must be "quiet" or "pins"')
+        known, tests = "Plain image: it does not say whether a checker has passed this net.", None
+        if isinstance(image, (bytes, bytearray)) and image[:4] == MAGIC:
+            passed, known, image, tests = unpack(image)
+            name = known.split(": ")[0]
+            if not passed and unchecked != name:
+                raise PetriError('refused: %s load(image, unchecked="%s") loads it anyway' % (
+                    known.split("\n")[0], name))
+        if test and not tests:
+            raise PetriError("this image has no self-test. Make it with make_image.py")
+        if test and not hasattr(self.spi, "reset"):
+            raise PetriError("the self-test needs a transport that can reset the chip")
         if reset:
             self.reset()
         rows = self.check()
         if isinstance(image, (bytes, bytearray)):
             if len(image) % 2:
                 raise PetriError("the image has an odd number of bytes: the file is cut short")
-            image = [image[i] << 8 | image[i + 1] for i in range(0, len(image), 2)]
+            image = _words(image)
         r = rows * ROW_WORDS
         size = r + 2 + COUNTERS + CHANNELS + 2
         if len(image) != size:
             raise PetriError("the image is %d words, but this chip has %d rows and needs %d. "
                              "Make it again for this chip" % (len(image), rows, size))
-        mark, reloads = image[r:r + 2], image[r + 2:r + 2 + COUNTERS]
-        chans, pins = image[size - 2 - CHANNELS:size - 2], image[size - 2:]
         self.write_reg(CTRL, CLEAR)                     # stop, forget old faults
-        self.write_reg(PIN_OUT, *pins)                  # early: outputs reach their idle level
+        self.write_reg(PIN_OUT, *image[size - 2:])      # early: outputs reach their idle level
         self.write_reg(ROW_SEL, 0)
         self.write_reg(ROW_DATA, *image[:r])            # every row: unused ones hold junk
+        self._compare("row count", self.read_reg(ROW_SEL), [rows])
+        self._settings(image[r:])
+        if test:
+            known += " " + self._self_test(image[r:], tests, test)
+        return known
+
+    def _settings(self, s):
+        """Write everything but the rows, and read back what can be read."""
+        mark, reloads, chans, pins = s[:2], s[2:2 + COUNTERS], s[-2 - CHANNELS:-2], s[-2:]
+        self.write_reg(PIN_OUT, *pins)
         self.write_reg(MARK, *mark)
         self.write_reg(COUNTER, *reloads)
         for k in range(CHANNELS):
             self.write_reg(CHAN + 2 * k, chans[k])
-        for what, got, want in (
-                ("row count", self.read_reg(ROW_SEL), [rows]),
-                ("places", self.read_reg(MARK, 2), mark),
-                ("pins", self.read_reg(PIN_OUT, 2), pins),
-                ("channel settings", [self.read_reg(CHAN + 2 * k)[0] & 0x3F
-                                      for k in range(CHANNELS)], chans)):
-            if list(got) != list(want):
-                raise PetriError("load failed: %s read back as %s, not %s. Try a slower SPI "
-                                 "clock" % (what, _hex(got), _hex(want)))
+        self._compare("places", self.read_reg(MARK, 2), mark)
+        self._compare("pins", self.read_reg(PIN_OUT, 2), pins)
+        self._compare("channel settings",
+                      [self.read_reg(CHAN + 2 * k)[0] & 0x3F for k in range(CHANNELS)], chans)
+
+    def _compare(self, what, got, want):
+        if list(got) != list(want):
+            raise PetriError("load failed: %s read back as %s, not %s. Try a slower SPI "
+                             "clock" % (what, _hex(got), _hex(want)))
+
+    def _self_test(self, settings, tests, which):
+        """Play the scripts, each on a chip that was just reset (that keeps the
+        rows), then reset it again and put the net's own settings back."""
+        ran = skipped = 0
+        try:
+            for script in tests[:2 if which == "pins" else 1]:
+                self.reset()
+                quiet = [0, 0] + [0x91 + k for k in range(COUNTERS)] + \
+                    [c & 0x1F for c in settings[-2 - CHANNELS:-2]] + settings[-2:]
+                self._settings(quiet)                   # no tokens, no bridges
+                self.write_reg(BP_ROW, 0xFFFF, 0xFFFF, 0xFFFF)      # a run ends when any row fires
+                a, b = self._play(script)
+                ran, skipped = ran + a, skipped + b
+        finally:
+            self.reset()
+        self._settings(settings)
+        return "Self-test (%s): %d steps as the model says%s." % (
+            which, ran, ", %d skipped because inputs are at other levels" % skipped if skipped else "")
+
+    def _play(self, script):
+        """Script items are [op, n, n words]: see selftest.py. Returns the
+        number of steps taken and skipped."""
+        levels, i, ran, skipped = self.read_reg(PIN_IN)[0], 0, 0, 0
+        while i < len(script):
+            op, end = script[i], i + 2 + 2 * script[i + 1]
+            ws, i = _words(script[i + 2:end]), end
+            if op == 0x7F:                              # only at these input levels
+                if levels & ws[0] != ws[1]:
+                    i += ws[2]
+                    skipped += ws[3]
+            elif op & 0x80:
+                got = self.read_reg(op & 0x7F, len(ws))
+                if got != ws:
+                    raise PetriError(
+                        "self-test failed: after step %d, register 0x%02X reads %s, not %s. A row was "
+                        "loaded wrongly, an input moved during the test, or SPI reads are bad. The "
+                        "chip is reset and holds no tokens" % (ran, op & 0x7F, _hex(got), _hex(ws)))
+            elif op:
+                self.write_reg(op, *ws)
+                ran += op == CTRL and ws[0] != 0
+            elif ws:                                    # nothing may fire: let it run a while
+                for _ in range(ws[0]):
+                    self.read_reg(0x7F)
+            else:                                       # a row will fire and stop the net
+                since = self._ticks()
+                while self.read_reg(CTRL)[0] & RUN:
+                    if (self._ticks() - since) & 0x3FFFFFFF > 1000:
+                        raise PetriError("self-test failed: after step %d no row fired. A row was loaded "
+                                         "wrongly or an input moved during the test. The chip is reset "
+                                         "and holds no tokens" % ran)
+        return ran, skipped
 
     def start(self, halt_on_fault=False):
         """Run the net. Clears old faults first: with halt_on_fault, one left
@@ -268,6 +356,28 @@ class Chip:
     def clear_faults(self):
         """Forget all faults. A running net keeps running."""
         self.write_reg(CTRL, self._get(CTRL)[0] & (RUN | HALT) | CLEAR)
+
+
+MAGIC = b"PNI1"
+
+
+def unpack(image):
+    """(passed, text, words as bytes, [quiet script, pins script]) of an image
+    from make_image.py: MAGIC, result (0 PASS, 4 PASS but it stops), 4 lengths, 4 parts, and the
+    SHA-256 of all that. The hash finds damage. It is not a signature."""
+    from hashlib import sha256
+    image = bytes(image)
+    if len(image) < 45 or sha256(image[:-32]).digest() != image[-32:]:
+        raise PetriError("the image is damaged: its checksum is wrong. Copy it again")
+    parts, at = [], 13
+    for n in _words(image[5:13]):
+        parts.append(image[at:at + n])
+        at += n
+    return image[4] in (0, 4), str(parts[0], "utf-8"), parts[1], parts[2:]
+
+
+def _words(b):
+    return [b[i] << 8 | b[i + 1] for i in range(0, len(b), 2)]
 
 
 def _index(v, limit, what):

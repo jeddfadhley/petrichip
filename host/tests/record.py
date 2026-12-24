@@ -9,7 +9,9 @@ import shutil
 import sys
 
 import common
+import make_image
 import scenarios
+import selftest
 from common import ModelTransport, image, wires
 
 NETS = {"echo": common.ECHO, "spam": common.SPAM, "sink": common.SINK,
@@ -50,6 +52,16 @@ class Recorder:
         return self.t.ticks_ms()
 
 
+def checked():
+    """A net with a PASS, one without, and one with a row that differs from
+    what its self-test expects."""
+    good = make_image.build(common.ECHO, "echo.pn", second=None)[0]
+    words = common.asm.assemble(common.ECHO)
+    words[24 * 9 + 2] ^= 2
+    return {"checked": good, "failed": make_image.build(common.OVERFLOW, "x.pn", True, None)[0],
+            "wrong row": make_image.seal(0, "wrong row", words, selftest.make(common.asm.assemble(common.ECHO))[0])}
+
+
 class Tools:
     def __init__(self, out, folder):
         self.out, self.folder = out, folder
@@ -78,6 +90,9 @@ def main(folder):
     for name, net in NETS.items():
         with open(os.path.join(folder, name + ".bin"), "wb") as f:
             f.write(image(net))
+    for name, data in checked().items():
+        with open(os.path.join(folder, name + ".bin"), "wb") as f:
+            f.write(data)
     with open(os.path.join(folder, "trace.txt"), "w") as out:
         for s in scenarios.ALL:
             out.write("S %s\n" % s.__name__)

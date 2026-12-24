@@ -14,6 +14,13 @@ MUTANTS = [
     ("clearing faults stops the net", "& (RUN | HALT) | CLEAR", "& HALT | CLEAR"),
     ("believes a dead MISO line", "if max(words) == 0 or min(words) == 0xFFFF:", "if False:"),
     ("skips the load check", "if list(got) != list(want):", "if False:"),
+    ("takes a damaged image", "if len(image) < 45 or sha256(image[:-32]).digest() != image[-32:]:", "if False:"),
+    ("takes a net without a PASS", "if not passed and unchecked != name:", "if False:"),
+    ("ignores the self-test's answers", "if got != ws:", "if False:"),
+    ("ignores input levels", "if levels & ws[0] != ws[1]:", "if False:"),
+    ("leaves the test's settings", "        self._settings(settings)\n", ""),
+    ("leaves breakpoints and waits", "        finally:\n            self.reset()\n        self._s",
+     "        finally:\n            pass\n        self._s"),
     ("loses the credit limit", "room = min(room, FIFO - (sent - len(got)))", "pass"),
     ("wrong token word", "self.write_reg(reg + k, mask[k])", "self.write_reg(reg, mask[k])"),
 ]
@@ -24,7 +31,7 @@ def run(source):
         with open(os.path.join(d, "petrichip.py"), "w") as f:
             f.write(source)
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
-                            os.path.join(HERE, "test_petrichip.py")],
+                            os.path.join(HERE, "test_petrichip.py"), os.path.join(HERE, "test_safe_load.py")],
                            env=dict(os.environ, PETRICHIP_LIB=d), capture_output=True, text=True)
         assert r.returncode in (0, 1), r.stdout + r.stderr
         failed = [x.split(" - ")[0].split("::")[-1] for x in r.stdout.splitlines()

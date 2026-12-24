@@ -76,6 +76,22 @@ def no_reset_line(t):
     t.log(c.running())
 
 
+def checked_images(t):
+    c = t.open_chip()
+    good = t.image("checked")
+    for test in (None, "quiet", "pins"):
+        t.log(c.load(good, test=test).replace("\n", " | "))
+    c.start()
+    c.write(0, b"ok")
+    t.log(c.read(0, 2))
+    attempt(t.log, c.load, good[:200] + b"?" + good[201:])
+    attempt(t.log, c.load, good[:-1])
+    attempt(t.log, c.load, t.image("failed"))
+    t.log(c.load(t.image("failed"), unchecked="x.pn").replace("\n", " | "))
+    attempt(t.log, c.load, t.image("wrong row"), test="quiet")
+    attempt(t.log, c.load, t.image("echo"), test="quiet")
+
+
 def full_and_late(t):
     c = t.open_chip()
     c.load(t.image("sink"))
@@ -145,7 +161,7 @@ def no_chip(t):
                 attempt(t.log, f, *args)
 
 
-ALL = (uart, four, bytes_and_control, wrong_images, damaged_loads, no_reset_line, full_and_late,
+ALL = (uart, four, bytes_and_control, wrong_images, damaged_loads, no_reset_line, checked_images, full_and_late,
        overrun, faults, bad_numbers, no_chip)
 
 

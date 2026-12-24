@@ -1,0 +1,12 @@
+{
+  "bridge_uart_spi": {"fails": ["home-state reachability"], "allow": ["rx.FRAME_ERR"]},
+  "demos/i2c_ctrl_rw": {"fails": ["home-state reachability"], "allow": ["i2c.ERR"]},
+  "demos/i2c_referee": {"fails": ["home-state reachability"], "allow": ["ref.ERR"]},
+  "demos/i2c_referee_36": {"fails": ["home-state reachability"], "allow": ["ref.ERR"]},
+  "four": {"fails": ["home-state reachability"], "allow": ["uart_rx.FRAME_ERR", "i2c_ctrl.ERR"]},
+  "i2c_ctrl": {"fails": ["home-state reachability"], "allow": ["i2c_ctrl.ERR"]},
+  "i2c_timeout": {"fails": ["home-state reachability"], "allow": ["i2c_timeout.ERR", "i2c_timeout.TOUT"]},
+  "modbus_rx": {"fails": ["home-state reachability"], "allow": ["modbus_rx.FRAME_ERR"]},
+  "onewire_reset": {"fails": ["deadlock freedom", "home-state reachability"], "allow": ["onewire.DONE", "onewire.PRESENT", "onewire.ABSENT"]},
+  "uart_rx": {"fails": ["home-state reachability"], "allow": ["uart_rx.FRAME_ERR"]}
+}
