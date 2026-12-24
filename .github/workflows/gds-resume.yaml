@@ -68,7 +68,7 @@ jobs:
           FROM: ${{ inputs.from }}
         run: |
           # the last finished step's state, by step number: unzipping loses the file times
-          S=$(ls -d runs/wokwi/[0-9]*/ | sort -t/ -k3 -V | while read -r d; do [ -f "$d/state_out.json" ] && echo "$d"; done | tail -1)
+          S=$(ls -d runs/wokwi/[0-9]*/ | sort -t/ -k3 -V | while read -r d; do if [ -f "$d/state_out.json" ]; then echo "$d"; fi; done | tail -1)
           echo "last finished step: $S"
           python -m librelane --docker-no-tty --dockerized --pdk $PDK --run-tag wokwi --force-run-dir runs/wokwi \
             --hide-progress-bar --from "$FROM" --with-initial-state "${S}state_out.json" src/config_merged.json
