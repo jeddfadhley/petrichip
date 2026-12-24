@@ -21,7 +21,7 @@ The other violating endpoint groups follow the same pattern: counters (`count*`,
 Two causes stack:
 
 1. **Linear chains in the RTL.** Hardcaml's `reduce` and `List.fold` build left-fold chains, and SYNTH_STRATEGY "AREA 0" keeps them. These are the conflict prefix OR (40 deep), consumed/produced (40-deep OR), `Util.first_hit` (a 40- or 80-deep mux chain, used for counters, channels, pins and FAULT_INFO) and the PINCLASH fold.
-2. **Repair too weak for routed wires at the slow corner.** The post-CTS resizer reached -0.31 ns on its own wire estimates. After routing the same netlist was -9.8 ns: weak cells (nand4_1, nor4_2) drove long wires with 1.9-4.5 ns slews. The resolved config had PNR_CORNERS unset, no LAYERS_RC, no MAX_TRANSITION, MAX_FANOUT 10, no post-GRT timing repair and no timing-driven placement. This is the same failure Chronium hit (score src/config.json "v5-speed": -1.99 ns on estimates, -6.78 ns routed).
+2. **Repair too weak for routed wires at the slow corner.** The post-CTS resizer reached -0.31 ns on its own wire estimates. After routing the same netlist was -9.8 ns: weak cells (nand4_1, nor4_2) drove long wires with 1.9-4.5 ns slews. The resolved config had PNR_CORNERS unset, no LAYERS_RC, no MAX_TRANSITION, MAX_FANOUT 10, no post-GRT timing repair and no timing-driven placement. An earlier design on this PDK failed the same way: -1.99 ns on estimates, -6.78 ns routed.
 
 ## 2. Fix (semantics unchanged)
 
@@ -34,7 +34,7 @@ RTL (hw/src). Every change computes the same function with log depth instead of 
 
 The probe names that formal and cosim use (`petrichip_step.ready`, `fire`, `row*.age`, `pin_out_q`) are unchanged.
 
-LibreLane (src/config.json, shared by every ci config): Chronium's v5-speed repair recipe. That means PNR_CORNERS [nom_slow], LAYERS_RC (1.7-2.3x the tech LEF caps), MAX_TRANSITION 0.75, MAX_FANOUT 8, wire-length repeaters at 500 um, slew margin 30%, post-GRT design repair and timing repair, timing-driven placement, setup margin 1.0 / 0.5 ns, hold margin 0.20 / 0.10 ns (covers the fast corner) and TIMING_VIOLATION_CORNERS "*". CLOCK_PERIOD stays 20.
+LibreLane (src/config.json, shared by every ci config): a stronger repair recipe, which that earlier design also used. It sets PNR_CORNERS [nom_slow], LAYERS_RC (1.7-2.3x the tech LEF caps), MAX_TRANSITION 0.75, MAX_FANOUT 8, wire-length repeaters at 500 um, slew margin 30%, post-GRT design repair and timing repair, timing-driven placement, setup margin 1.0 / 0.5 ns, hold margin 0.20 / 0.10 ns (covers the fast corner) and TIMING_VIOLATION_CORNERS "*". CLOCK_PERIOD stays 20.
 
 ## 3. Pre-layout measurement (local)
 

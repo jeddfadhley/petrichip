@@ -18,7 +18,7 @@ The program is a net: **places** hold tokens, **transitions** (rows) move them. 
 | Transitions | 40 | rows 0-23 timed (16-bit delay), rows 24-39 immediate |
 | Counters | 8 x 8 bit | each has a reload register |
 | Data channels | 4 | 8-bit shift register, 4-deep TX FIFO, 4-deep RX FIFO |
-| Pins | 16 | same mapping as Chronium |
+| Pins | 16 | mapping in 1.4 |
 
 ### 1.2 Transition row (nine 16-bit words)
 
@@ -58,7 +58,7 @@ pncheck proves no `PINCLASH` and no `OVERFLOW` (1-safety, which covers both prod
 
 ### 1.4 Pins and host
 
-Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8-15 read `ui_in`. Host SPI is Chronium's: `ui_in[4]` CS_N, `ui_in[5]` SCK, `ui_in[6]` MOSI, `uo_out[7]` MISO; mode 0, command byte `{R/W, addr[6:0]}`, then 16-bit words with auto-increment, SCK at most clk/8.
+Engine pins 0-7 are `uio` (with output enable), 8-14 are `uo_out[6:0]`; inputs 8-15 read `ui_in`. Host SPI: `ui_in[4]` CS_N, `ui_in[5]` SCK, `ui_in[6]` MOSI, `uo_out[7]` MISO; mode 0, command byte `{R/W, addr[6:0]}`, then 16-bit words with auto-increment, SCK at most clk/8.
 
 | Addr | Register |
 |---|---|

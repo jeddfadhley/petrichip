@@ -1,6 +1,5 @@
 #!/bin/sh
-# PetriChip formal checks (lane E). Yosys + yosys-smtbmc, the owner's
-# Chronium pattern (formal/run.sh there); .sby files beside this one do the
+# PetriChip formal checks with Yosys + yosys-smtbmc; .sby files beside this one do the
 # same for SymbiYosys once it is installed.
 #
 #   formal/run.sh dry          tools, probe report against the core in src/

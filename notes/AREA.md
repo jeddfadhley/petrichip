@@ -1,7 +1,7 @@
 # PetriChip area (lane G, 23 Dec 2026)
 
 Yosys synthesis against the IHP SG13CMOS5L typical Liberty (`sg13cmos5l_stdcell_typ_1p20V_25C.lib`,
-IHP-Open-PDK `e73adb40`, the same PDK revision as Chronium's sign-off; SHA256 checked). Areas are
+IHP-Open-PDK `e73adb40`, SHA256 checked). Areas are
 mapped cell area **before** placement repair buffers. The 8x4 core is 1718.4 x 703.1 um = **1.208 mm2**
 (die 1724.16 x 710.64 minus Tiny Tapeout margins).
 
@@ -44,15 +44,15 @@ So at P = 32 a row costs about 10.8k um2 (half of it its 120 config bits), a tim
 
 There is no PetriChip place-and-route result yet. The local LibreLane trial (Docker, LibreLane
 3.1.0rc1 image, PDK fetched by ciel into `~/.volare/ciel`) ran through synthesis and was stopped
-on the coordinator's instruction in favour of the CI matrix (gds-matrix on the public repo). The
+in favour of the CI matrix (gds-matrix). The
 first matrix run was cancelled before placement; the lean-variant run (51216238778) failed placement
 (below); its `spec` job was still running when this was written. Nothing was missing locally: the flow works on this Mac when needed.
 
-The budget is therefore taken from Chronium's hardened layouts in this same 8x4 core:
+The budget is therefore taken from three earlier layouts of another design in this same 8x4 core:
 
-- v3: 476k um2 of synthesised cells routed, but only just (Metal3 85%, 5 h 22 min of detailed routing).
-- v4: 0.46 mm2 placed (38%) routed cleanly in 2 h 25 min.
-- v5 lock: standard cells at 53% of the area the macros leave (61.4% with macros); placement density 60 and 65 did not route. Repair buffers were 30% of cell area there (66 MHz, hold); at 50 MHz expect 10-20%.
+- Layout 1: 476k um2 of synthesised cells routed, but only just (Metal3 85%, 5 h 22 min of detailed routing).
+- Layout 2: 0.46 mm2 placed (38%) routed cleanly in 2 h 25 min.
+- Layout 3: standard cells at 53% of the area the macros leave (61.4% with macros); placement density 60 and 65 did not route. Repair buffers were 30% of cell area there (66 MHz, hold); at 50 MHz expect 10-20%.
 
 **Budget: about 0.50-0.55 mm2 of synthesised cells (41-46% of the core), which places at roughly
 55-62%.** Config latches have little wiring per cell, which helps; the IN/OUT matrix and the pin
@@ -81,8 +81,8 @@ config removes most of the tiehi, since dlhq has no reset pin). Without that fix
 
 ## 3. Recommendation
 
-1. **Config in latches** (dlhq, 30.8 um2), written a word at a time with a glitch-free enable (Chronium's
-   `pe_ram` scheme). Hardcaml has no latch primitive: instantiate a small hand-written Verilog latch
+1. **Config in latches** (dlhq, 30.8 um2), written a word at a time with a glitch-free
+   enable. Hardcaml has no latch primitive: instantiate a small hand-written Verilog latch
    module (or the cell) as a black box from the generated code.
 2. **Lean pin rule** (SPEC 1.3b, already in the RTL as `lean`): saves 6% (41k um2) at the SPEC sizes.
 3. **Default: P 32, R 44, T 28, C 4, K 2, D 8** - 586k um2 measured (48.5%; model 587k). Uses the area; one step under

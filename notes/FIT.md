@@ -7,7 +7,7 @@ Goal: get the core to place and route in the 8x4 core (1.208 mm2). Lane G found 
 
 | Cause | Evidence | Fix |
 |---|---|---|
-| ~56,500 buffers (554k um2) | LibreLane's default `SYNTH_STRATEGY` is `DELAY 4` (`06-yosys-synthesis/DELAY_4.abc`), and ABC buffers every high-fanout net for delay. Chronium found the same (~4,000 extra buffers) and uses `AREA 0`. | `src/config.json`: `"SYNTH_STRATEGY": "AREA 0"` |
+| ~56,500 buffers (554k um2) | LibreLane's default `SYNTH_STRATEGY` is `DELAY 4` (`06-yosys-synthesis/DELAY_4.abc`), and ABC buffers every high-fanout net for delay. An earlier design on this PDK had the same problem (~4,000 extra buffers), and `AREA 0` fixed it. | `src/config.json`: `"SYNTH_STRATEGY": "AREA 0"` |
 | 7,367 tiehi (53.5k um2) | The IHP cmos5l library has **only reset flops** (`dfrbpq`, `dfrbp`; no plain DFF). A flop with no reset net gets RESET_B tied to 1, and LibreLane's `hilomap` (no `-singleton`) makes one tie cell per constant pin. The RTL used a *synchronous* clear for state and no reset for config, so all 7,367 flops got a tie. | State flops: async reset from the synchronised rst_n (commit 0c04c763). Config: latches (`dlhq` has no reset pin). Now **1 tiehi** in the whole chip. |
 | flop config (36 um2/bit more than a latch) | AREA.md | Latch config (`Config.latch_cfg`, commit 03af5cc7) |
 | 8 IOPad cells in the stat | listed under ABC's output in the DELAY run | expected to go with AREA 0 (to check in the trial, section 4) |
@@ -59,14 +59,14 @@ shows those nets in the timing or congestion reports.
 
 `sizing/runs/pnr/projq/run_trial.sh` (PDK_ROOT=~/.volare, ciel layout). Lint step passed: 0 errors,
 0 inferred-latch errors with the latch module. Then the synthesis ABC pass (AREA 0) ran for 33 minutes
-at 100% of one core in Docker and did not finish, so I stopped it to keep the Mac free. CI runners got
+at 100% of one core in Docker and did not finish, so it was stopped. CI runners got
 spec-lean through synthesis in about 20 minutes, so CI is the quicker place to check placement.
 The section 3 numbers come from the same Liberty and latch map, so the CI synthesis area should be
 close to them unless repair adds a lot.
 
 ## 5. CI
 
-Run gds-matrix with `["fit-default","fit-stretch","fit-safe"]`. `src/config.json` (AREA 0, Chronium's
+Run gds-matrix with `["fit-default","fit-stretch","fit-safe"]`. `src/config.json` (AREA 0, the
 GRT layer adjustments, density 60) applies to all of them. Keep the largest one that routes with
 zero DRC and closes 50 MHz. If GPL reports GPL-0302, raise density to 65. If global routing
 overflows, lower it to 55 first.

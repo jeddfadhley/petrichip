@@ -1,6 +1,5 @@
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
-# (Chronium's test/Makefile, cut down.)
 
 # defaults
 SIM ?= icarus
@@ -48,7 +47,7 @@ COCOTB_TEST_MODULES = test
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
-# Gate level simulation helper (as Chronium): a functional copy of the PDK's
+# Gate level simulation helper: a functional copy of the PDK's
 # stdcell models with the specify blocks removed, which Icarus 12 and 13 both run.
 $(PWD)/sg13cmos5l_stdcell_func.v: $(PDK_ROOT)/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/sg13cmos5l_stdcell.v
 	perl -0pe 's/\bspecify\b.*?\bendspecify\b//gs; s/\bdelayed_(\w+)/$$1/g' $< > $@
