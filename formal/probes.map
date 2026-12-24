@@ -60,3 +60,23 @@ bp_place      P             petrichip_debug.bp_place@BRK
 bp_row        R             petrichip_debug.bp_row@BRK
 bp_flag       1             petrichip_debug.bp_flag@BRK
 fault_info    16            petrichip_debug.fault_info@FIC
+start_up      2             start_up1:1@SHI,start_up2:1@SHI
+# FIFO contents (p_tx_data, p_rx_data): the ring memories, entry j of channel i,
+# and their pointers
+ch_tx_mem     K*D*W         chan%d.tx_mem%e*K*D
+ch_rx_mem     K*D*W         chan%d.rx_mem%e*K*D
+ch_tx_rp      K*AB          chan%d.tx_rp*K
+ch_tx_wp      K*AB          chan%d.tx_wp*K
+ch_rx_rp      K*AB          chan%d.rx_rp*K
+ch_rx_wp      K*AB          chan%d.rx_wp*K
+ch_rx_head    K*W           chan%d.rx_head*K
+# host reads (p_rd_data, p_rd_latch, p_rx_read): the read multiplexer, the
+# clock its word is latched, and the SPI decoder state that says a read is open
+rd_data       16            petrichip_spi.rd_data
+rd_load       1             petrichip_spi.rd_load
+spi_rw        1             petrichip_spi.rw
+spi_dp        1             petrichip_spi.data_phase
+spi_bit       4             petrichip_spi.bitcnt
+spi_no_inc    1             petrichip_spi.no_inc
+spi_core      4             petrichip_spi.sck:1,petrichip_spi.cs_n:1,petrichip_spi.mosi:1,petrichip_spi.miso:1
+spi_port      4             spi_sck:1,spi_cs_n:1,spi_mosi:1,spi_miso:1

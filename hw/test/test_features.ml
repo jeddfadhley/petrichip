@@ -166,7 +166,24 @@ let test_breakpoint () =
   eq "bp: TOKEN_SET does not break" (read t A.status land 0xC) 4
 ;;
 
+(* start-high option: pins_in[15] through reset sets where pins 8-14 start *)
+let test_start_high () =
+  List.iter [ 0x8000, 0x7f00; 0xffff, 0x7f00; 0, 0; 0x7fff, 0 ] ~f:(fun (pins, want) ->
+    let n s = Printf.sprintf "start %04x: %s" pins s in
+    let t = create ~pins () in
+    (* every clock from the first one in reset: no dip, no glitch *)
+    eq (n "same level on every clock") (Bool.to_int (List.for_all t.log ~f:(Int.equal want))) 1;
+    set_pins t (pins lxor 0x8000);
+    wait t 20;
+    eq (n "input 15 no longer matters") (pins_out t) want;
+    eq (n "PIN_OUT") (read t A.pin_out) want;
+    eq (n "PIN_OE") (read t A.pin_oe) 0;
+    write t A.pin_out [ 0x2a00 ];
+    eq (n "host write replaces it") (pins_out t) 0x2a00)
+;;
+
 let () =
+  test_start_high ();
   test_map ();
   test_inc ();
   test_bridge ();

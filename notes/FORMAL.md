@@ -27,7 +27,7 @@ The same RTL generator builds every size and the properties are written for any 
 
 1. **Rate limit, not the design.** `check (selftest)` and the `mutant` jobs `fire_lost tiny`, `mark_stuck full` and `ovf_not_sticky tiny` failed in `YosysHQ/setup-oss-cad-suite@v3` ("API rate limit exceeded") before any check ran. Fix: the action now gets `github-token`. There is no pass/fail inversion in the mutant jobs: a job passes when its mutant is killed.
 2. **Asynchronous reset (lane Q).** State flops now clear asynchronously from the synchronised reset, so on a clock where `rst_s2` is low the registers already show their reset values. The next-state properties assumed a synchronous clear and compared them with a normal step: the small counterexample is a trace where the reset goes low at its last clock, and full, mid and big failed the same next-state properties. Fix: next-state checks need this clock out of reset too, and a new `p_areset` checks that every state register (and the pin synchroniser) is at its reset value while the reset is held. The self-test core keeps a synchronous clear (`-DPETRI_SYNC_RESET`, set by run.sh for tiny).
-3. **Latch config (lane Q).** A ROW_DATA write now lands one clock later: the word, row and word index are captured at the write edge (`cfg_wdata`, `cfg_trow`, `cfg_tword`), `cfg_arm` then `cfg_pulse` opens the target latches for one clock. The latches are modelled by yosys `async2sync` at clock granularity (Q = G ? D : held), which is exact when G and D settle within a clock. run.sh detects a latch core from its wires (`-DPETRI_LATCH_CFG`); then `p_cfg_pipe` checks the capture pipeline and `p_row_land` checks that the captured word lands on the pulse clock and nothing else changes. One assumption is added: no ROW_DATA write while a write is armed or pulsing. The RTL relies on this (writes are a full 16-bit SPI word apart); the SPI framing that guarantees it is not checked (see below).
+3. **Latch config (lane Q).** A ROW_DATA write now lands one clock later: the word, row and word index are captured at the write edge (`cfg_wdata`, `cfg_trow`, `cfg_tword`), `cfg_arm` then `cfg_pulse` opens the target latches for one clock. The latches are modelled by yosys `async2sync` at clock granularity (Q = G ? D : held), which is exact when G and D settle within a clock. run.sh detects a latch core from its wires (`-DPETRI_LATCH_CFG`); then `p_cfg_pipe` checks the capture pipeline and `p_row_land` checks that the captured word lands on the pulse clock and nothing else changes. One assumption is added: no ROW_DATA write while a write is armed or pulsing. The RTL relies on this (writes are a full 16-bit SPI word apart); the SPI decoder is proved to space writes at least 32 clocks apart, `p_wr_space` below).
 4. **Lean pins (SPEC 1.3b).** Both candidates are lean. The properties now follow `model.py` for lean cores: a pin takes the OR of the 3-bit codes of every slot acting on it, and two firing rows producing into one place do not raise OVERFLOW (a token landing on a held place still does).
 5. **SPEC 1.5 features (lane O).** Added to the properties, each only when the preset has it:
    - INC: counter action mode 3 adds one.
@@ -37,6 +37,45 @@ The same RTL generator builds every size and the properties are written for any 
 6. **Probe names.** With fault capture the step and pin modules are `petrichip_step_fc` and `petrichip_pins_fc`; `probes.map` now allows alternatives (`A|B`, first that exists) and zeros for a feature the core lacks.
 
 New mutant controls: `formal/mutants_feat.tsv` (breakpoint flag and mask, FAULT_INFO valid and where, the bridge bit, a lean pin output) on small-feat-lean, and `formal/mutants_latch.tsv` (pulse lost, captured data bit, word index) on small-lean-latch. Each must be killed by the property it names. These sit on probe registers, so they show the new properties are not vacuous; a mutant inside the breakpoint-to-RUN path was not possible (yosys `mutate` sees only a generated name, `petrichip_debug._55`, there).
+
+## FIFO order, host reads and SPI framing (lane formal2, 23 Dec)
+
+Two kinds of check close these three gaps.
+
+**1. The two blocks on their own: `formal/unit.sh`.** The SPI decoder (`petrichip_spi`) and the data channel are cut out of the generated core and checked alone, every input free, starting in reset. The base case plus k-induction (depth 5) is an unbounded proof. `unit.sh same` compares the module text: all 13 generated cores (`src/` and every `ci/configs/`) hold exactly the modules proved here, so these results are not limited to the small sizes.
+
+| Block | Build it comes from | Result (local) | Controls |
+|---|---|---|---|
+| `petrichip_spi` | every build | PROVED | 13/13 killed |
+| `petrichip_channel`, FIFO depth 8 | spec, mid, big, the fit presets | PROVED | 11/11 killed |
+| `petrichip_channel_br`, FIFO depth 4 | feat, feat-lean, feat-safe | PROVED | 14/14 killed |
+
+- **SPI framing (`spi_props.sv`).** The reference counts SCK rising edges after CS_N falls. Proved for any behaviour of SCK, CS_N and MOSI, at any speed:
+  - A word completes exactly on rising edge 24, 40, 56... of a frame, as a write or a read by the command bit, and never otherwise (`p_frame`).
+  - The address is the command's 7 bits plus one per word, and stays put at a stream port (`p_addr`, `p_addr_inc`). The written word is that word's 16 MOSI bits, MSB first (`p_wdata`).
+  - A frame cut by CS_N at any bit completes nothing, and the next frame decodes from its first bit (`p_abort`, `p_frame`).
+  - A read word is latched once, before its first bit (`p_load`). MISO shows bit 15-i when the host raises SCK for bit i and holds it three more clocks, provided SCK was sampled low for the three clocks before (`p_miso`, `p_miso_hold`). At the limit of clk/8 the low phase is four clocks, so there is one clock to spare for sampling jitter.
+  - Two writes are at least 32 clocks apart (`p_wr_space`). This discharges the write-spacing assumption the latch-config checks make.
+- **FIFO order (`chan_props.sv`).** Tag any one accepted byte and count the bytes ahead of it: that byte, unchanged, is what LOAD puts in the shift register (`p_tx_order`) or what the host reads (`p_rx_order`) when its turn comes. The whole channel also equals a plain queue model: flags, overrun, shift register, end bit, and on the bridge build the byte sent to the partner, accept and drop.
+
+**2. New properties in the whole core: `petri_props.sv`** (real cores only, `PETRI_HOST`; they are one-clock relations like the others).
+
+- `p_tx_data`, `p_rx_data`: the FIFO contents, read as a queue, change only by losing the oldest entry on a pop and gaining the right byte on a push: the host's, the channel's own shift register, or the partner's for a bridged PUSH.
+- `p_fifo_ptr`, `p_fifo_head`: the pointers agree with the count, and the head that LOAD and the host see is the oldest entry.
+- `p_rd_data`: the read multiplexer returns the addressed register for all 128 addresses: CTRL, STATUS (every flag, with the breakpoint bit), MARK, PIN_*, COUNTER, D_CFG with its status bits, D_FIFO, ROW_SEL, ROW_DATA, FIRED, FAULT_INFO, BP_*, ID and sizes, and 0 elsewhere. The expected values follow `model.reg_read`.
+- `p_rd_latch`: the word is captured at `rd_load` and held. `p_rx_open`, `p_rx_read`: while a FIFO byte is being clocked out it stays the head, so the byte popped at the end is the byte the host got.
+- `p_spi_wires`, `p_stream`: the proved decoder sits on the core's SPI pins, and the stream ports are exactly ROW_DATA and the FIFOs.
+
+| Core | Check with the new properties | Result (local) |
+|---|---|---|
+| small, small-lean-latch, small-feat-lean | BMC 6 + k-induction 4 | PASS, PROVED |
+| fit-default (candidate) | BMC 5 | PASS (14 min) |
+| feat-lean (candidate) | BMC 5 | PASS (20 min) |
+| spec, mid, big | BMC 5 | not run since these properties were added (CI) |
+
+Controls: `formal/mutants_host.tsv` and one swap of MOSI and SCK in the core text (`run.sh host-mutants`), 13/13 killed by the named property on small-feat-lean at `MUT_DEPTH=3`. In the unit controls only the named property is left in, so nothing else can take the credit.
+
+**ROW_DATA reads.** `row_readback` is on only in the small builds. On every other build, both candidates included, a ROW_DATA read returns 0 and still advances the pointer. `model.py` returns the stored word, so the model and those builds differ there. This is a known build option (notes/QUESTIONS-D.md), not a new bug.
 
 ## Mutants on the real core
 
@@ -80,12 +119,15 @@ The self-test core keeps its identity names in `formal/probes_ref.map`.
 4. **The reset is the synchronised one.** The properties see `rst_s2`, so the two-flop reset synchroniser itself is not checked.
 5. `RPB` is now clog2(RW), the width of the hardware word pointer.
 
+## Start-high option (SPEC 1.5 item 6)
+
+`p_start`, `p_start_quiet`, `p_pins` and `p_pin_port` check it; controls `start_stuck` and `start_pad` are killed. The first version assumed that every bounded run starts just out of reset, which made the full-size runs weaker than the rest of this note says. An independent review found it. Now a run may start on any clock. Control: `DEPTH=3 DEFS=-DPETRI_START_CTRL formal/run.sh preset small-feat-lean` must FAIL on `p_start_ctrl` (it does; with the old assumption it passes).
+
 ## Not covered (honest list)
 
-- **FIFO data order.** Only the counts, overrun, and the TX head on LOAD are checked. Which byte comes out of RX, or which byte comes after the head in TX, is not checked; nor which byte a bridged PUSH writes. That needs a FIFO scoreboard.
-- **MISO read data and STATUS.** `rd_word` is used but not checked against the register it came from. So the read multiplexer, STATUS (including the breakpoint bit as read), the CHAN status bits, the ID and SIZE registers, FAULT_INFO / BP_* readback and ROW_DATA readback are unchecked.
-- **SPI framing.** The bit-level SPI decoder (`petrichip_spi`: CS, SCK edges, bit counter, auto-increment) is free. The properties start from its decoded strobes. A deep BMC from reset (about 200 clocks) would be needed. On latch cores the write-spacing assumption above rests on it.
-- **Latch timing.** The latch model is at clock granularity. Glitches on G and setup/hold around the pulse are a timing (STA) question, not covered here.
-- **The fit-stretch, fit-safe, feat and feat-safe presets** are not run. They are the same generator with different sizes or the full pin rule, all covered by the small proofs above; only fit-default and feat-lean are CI targets.
+- **One end-to-end SPI-to-register proof.** Framing is proved on the decoder and register effects on the core with the decoder's state free. The two meet at the decoder's ports (`p_spi_wires`, `p_stream`); no single run goes from SCK edges to a register.
+- **SPI electrical timing.** SCK, CS_N and MOSI are values sampled once per clock. Metastability, and MISO delay through the pad, are not modelled.
+- **Latch timing.** The latch model is at clock granularity. Glitches on G and setup/hold around the pulse are not covered here, and the layout tool's timing run skips them too ("unclocked register/latch pins"). `ci/latch_timing.py` checks them on the finished layout's delays. feat-safe (run 51422966735, without the start-high option): all 5,264 latches pass at all three corners. Worst margins, slow corner: decode 14.8 ns before the pulse, pulse width 18.3 ns over the minimum, data 34.5 ns before the close. Controls fail: `--lead 0`, `--period 4`, a data input wired to a gate net.
+- **The fit-stretch, fit-safe and feat presets** are not run at full size. They are the same generator with different sizes or the full pin rule, all covered by the small proofs above. feat-safe passed the depth-5 bounded check on 24 Dec 2026, start-high option included.
 - **The reset synchroniser.** The properties see `rst_s2`. The pin synchroniser is checked (`p_sync`, `p_areset`).
 - **Unbounded proofs at full size.** The candidates, spec, mid and big are bounded (depth 5).

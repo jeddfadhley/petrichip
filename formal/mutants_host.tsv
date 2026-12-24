@@ -1,0 +1,17 @@
+# FIFO-content and host read-back controls (formal/run.sh host-mutants): run on
+# small-feat-lean, which has two bridged channels and every register.
+# MUT_DEPTH=3 is enough (one-clock relations from a free state) and much faster than 6.
+# id | probe | bit | mode | expected property (any of)
+host_tx_mem     | ch_tx_mem  | 0           | inv    | p_tx_data
+host_rx_mem     | ch_rx_mem  | W+1         | const1 | p_rx_data
+host_tx_rp      | ch_tx_rp   | 0           | inv    | p_fifo_ptr
+host_rx_wp      | ch_rx_wp   | 0           | const0 | p_fifo_ptr
+host_rx_head    | ch_rx_head | 0           | inv    | p_fifo_head
+host_rd_data    | rd_data    | 0           | inv    | p_rd_data
+host_rd_status  | rd_data    | 12          | const0 | p_rd_data
+host_rd_word    | rd_word    | 3           | inv    | p_rd_latch
+host_rd_valid   | rd_valid   | 0           | const1 | p_rd_latch
+host_rx_open    | rd_word    | 0           | const0 | p_rx_open
+host_rx_read    | ch_rx_rp   | 0           | inv    | p_rx_read
+host_stream     | spi_no_inc | 0           | inv    | p_stream
+# p_spi_wires: run.sh wire_mutant swaps two pins in the core text (also run by host-mutants)

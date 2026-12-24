@@ -41,7 +41,7 @@ module Make (Cfg : Config.S) = struct
   let pins_out t = Bits.to_int !(t.o.pins_out)
   let pins_oe t = Bits.to_int !(t.o.pins_oe)
 
-  let create ?config () =
+  let create ?config ?(pins = 0) () =
     (* Cyclesim cannot run the config latch instances: use their model *)
     Cfg_latch.model := true;
     let scope = Scope.create ~flatten_design:true () in
@@ -51,7 +51,7 @@ module Make (Cfg : Config.S) = struct
     set1 t.i.spi_cs_n 1;
     set1 t.i.spi_sck 0;
     set1 t.i.spi_mosi 0;
-    set_pins t 0;
+    set_pins t pins;
     wait t 4;
     set1 t.i.rst_n 1;
     wait t 4;

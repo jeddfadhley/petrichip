@@ -66,6 +66,13 @@ jobs:
           path: |
             src/*
             runs/wokwi/*
+      - name: Config latch timing (the tool's timing run skips it)
+        run: |
+          n=$(cat runs/wokwi/final/nl/*.nl.v | grep -c 'sg13cmos5l_dl[hl]' || true)
+          if [ "$n" -gt 0 ]; then
+            for f in runs/wokwi/final/sdf/*/*.sdf; do python3 ci/latch_timing.py "$f" --latches "$n" | tee -a latch.txt; done
+            { echo '```'; cat latch.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+          fi
       - name: Prepare tt_submission
         run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
       - uses: actions/upload-artifact@v7

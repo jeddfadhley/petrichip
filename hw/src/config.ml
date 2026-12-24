@@ -28,6 +28,7 @@ module type S = sig
   val fault_capture : bool (* FAULT_INFO: kind and place / pin / channel of the first fault *)
   val breakpoint : bool (* BP_PLACE / BP_ROW: RUN clears on a hit, STATUS bit 3 *)
   val ctr_inc : bool (* CA mode 3 = INC (else no action) *)
+  val start_high : bool (* pins_in[15] high through reset: pins 8-14 start high *)
 end
 
 module No_features = struct
@@ -35,6 +36,7 @@ module No_features = struct
   let fault_capture = false
   let breakpoint = false
   let ctr_inc = false
+  let start_high = false
 end
 
 (* The build that `make verilog` emits. SPEC.md 1.1 sizes until lane G
@@ -154,6 +156,7 @@ module Feat : S = struct
   let fault_capture = true
   let breakpoint = true
   let ctr_inc = true
+  let start_high = true
 end
 
 (* Small build with every feature (sw/petri/config.py SMALL_FEAT), for the
@@ -167,6 +170,7 @@ module Small_feat : S = struct
   let fault_capture = true
   let breakpoint = true
   let ctr_inc = true
+  let start_high = true
 end
 
 module Spec_lean = Lean (Spec)

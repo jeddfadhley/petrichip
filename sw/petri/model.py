@@ -127,7 +127,8 @@ class Model:
         self.reset()
 
     # ---------------------------------------------------------------- state
-    def reset(self):
+    def reset(self, start_high=False):
+        """start_high: ui_in[7] held high through reset (Config.start_high)."""
         cfg = self.cfg
         self.t = 0
         self.row_words = [[0] * cfg.row_words for _ in range(cfg.rows)]
@@ -137,7 +138,7 @@ class Model:
         self.counters = [0] * cfg.counters
         self.reloads = [0] * cfg.counters
         self.chans = [Channel() for _ in range(cfg.channels)]
-        self.pin_out = 0
+        self.pin_out = 0x7F00 if start_high and self.cfg.start_high else 0
         self.pin_oe = 0
         self.s1 = self.s2 = self.s3 = 0      # synchroniser and edge flop
         self.faults = 0

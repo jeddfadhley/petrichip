@@ -18,7 +18,7 @@ from petri.config import SPEC, MID, FEAT, FEAT_LEAN, SMALL_FEAT, PRESETS, regmap
 from petri.pncheck import check_text  # noqa: E402
 from test_nets import Bench, UartSender, net_text  # noqa: E402
 
-FEATS = ("bridge", "fault_capture", "breakpoint", "ctr_inc")
+FEATS = ("bridge", "fault_capture", "breakpoint", "ctr_inc", "start_high")
 
 
 def mk(text, cfg=FEAT):

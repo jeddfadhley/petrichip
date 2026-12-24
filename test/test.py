@@ -11,7 +11,7 @@ import os
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, FallingEdge, Timer
 
 from petri.config import PRESETS
 from petri.config import regmap, row_fields
@@ -77,3 +77,39 @@ async def test_row_program(dut):
     await spi.write(REGS["CTRL"], 0)
     assert await spi.read(REGS["MARK"]) == 4
     assert await spi.read(REGS["FIRED"]) & 3 == 3
+
+
+async def _through_reset(dut, level, release_clocks):
+    """Reset with ui_in[7] = level; return uo_out[6:0] on every clock from the
+    third one in reset, turning ui_in[7] over release_clocks after it."""
+    dut.ena.value = 1
+    dut.uio_in.value = 0
+    dut.ui_in.value = 1 << CS_BIT | level << 7
+    dut.rst_n.value = 0
+    await ClockCycles(dut.clk, 3)
+    seen = set()
+    for clock in range(40):
+        if clock == 10:
+            await Timer(CLK_NS // 4, unit="ns")     # away from the clock edge
+            dut.rst_n.value = 1
+        if clock == 10 + release_clocks:
+            dut.ui_in.value = 1 << CS_BIT | (1 - level) << 7
+        await FallingEdge(dut.clk)
+        seen.add(int(dut.uo_out.value) & 0x7F)
+    return seen
+
+
+@cocotb.test()
+async def test_start_high(dut):
+    """Start-high option (feature presets): ui_in[7] high through reset and 5
+    clocks after it starts uo_out[6:0] high, with no dip; low starts them low.
+    Other presets ignore it."""
+    cocotb.start_soon(Clock(dut.clk, CLK_NS, unit="ns").start())
+    for level in (1, 0, 1):
+        want = 0x7F if level and SPEC.start_high else 0
+        assert await _through_reset(dut, level, 5) == {want}
+        assert int(dut.uio_oe.value) == 0
+        spi = CocotbSpi(dut)
+        assert await spi.read(REGS["PIN_OUT"]) == want << 8
+        await spi.write(REGS["PIN_OUT"], 0x1500)
+        assert int(dut.uo_out.value) & 0x7F == 0x15

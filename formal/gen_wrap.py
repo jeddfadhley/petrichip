@@ -30,7 +30,9 @@ def load_map(path, env, have=None):
     (WIRE 0 = constant zero; COND false, e.g. @i<T, also gives zeros). A
     single part without :WIDTH takes the whole (or WIDTH/N) width. WIRE may
     be A|B|...: the first that exists in HAVE (0 always does) (the core's wires; the first
-    when HAVE is None), for submodules whose name depends on the preset."""
+    when HAVE is None), for submodules whose name depends on the preset.
+    PARTS*N*M with %e repeats j = 0..M-1 inside each i (e.g. the FIFO memories
+    chan%d.tx_mem%e*K*D: channel i, entry j)."""
     probes = []
     for ln in open(path):
         ln = ln.split("#", 1)[0].strip()
@@ -39,13 +41,17 @@ def load_map(path, env, have=None):
         name, width, spec = ln.split()
         w = ev(width, env)
         n, body = 1, spec
+        ne = 1
+        if "%e" in spec:                       # inner repeat
+            body, inner = spec.rsplit("*", 1)
+            ne, spec = ev(inner, env), body
         m = re.fullmatch(r"(.*)\*(\w+)", spec)
         if m and "%d" in m.group(1):
             n, body = ev(m.group(2), env), m.group(1)
-        assert w % n == 0, f"{name}: width {w} not a multiple of {n}"
+        assert w % (n * ne) == 0, f"{name}: width {w} not a multiple of {n * ne}"
         parts = []
-        for i in range(n):
-            env_i = dict(env, i=i)
+        for i, j in ((i, j) for i in range(n) for j in range(ne)):
+            env_i = dict(env, i=i, j=j)
             items = body.split(",")
             for it in items:
                 cond = True
@@ -57,8 +63,8 @@ def load_map(path, env, have=None):
                     pw = ev(pw, env_i)
                 else:
                     assert len(items) == 1, f"{name}: give :WIDTH for each of several parts"
-                    wire, pw = it, w // n
-                wire = wire.replace("%d", str(i))
+                    wire, pw = it, w // (n * ne)
+                wire = wire.replace("%d", str(i)).replace("%e", str(j))
                 alts = wire.split("|")
                 wire = next((a for a in alts if have is None or a == "0" or a in have), alts[0])
                 if pw > 0:

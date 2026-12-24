@@ -45,3 +45,20 @@ bp_place      P             0
 bp_row        R             0
 bp_flag       1             0
 fault_info    16            0
+start_up      2             0
+# FIFO contents and host reads: real cores only (PETRI_HOST)
+ch_tx_mem     K*D*W         0
+ch_rx_mem     K*D*W         0
+ch_tx_rp      K*AB          0
+ch_tx_wp      K*AB          0
+ch_rx_rp      K*AB          0
+ch_rx_wp      K*AB          0
+ch_rx_head    K*W           0
+rd_data       16            0
+rd_load       1             0
+spi_rw        1             0
+spi_dp        1             0
+spi_bit       4             0
+spi_no_inc    1             0
+spi_core      4             0
+spi_port      4             0

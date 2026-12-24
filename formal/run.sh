@@ -20,6 +20,9 @@
 #   formal/run.sh sample [N]   N random yosys mutations of lane D's small core
 #   formal/run.sh feat-mutants [PRESET]  mutants_feat.tsv on small-feat-lean
 #   formal/run.sh latch-mutants [PRESET] mutants_latch.tsv on small-lean-latch
+#   formal/run.sh host-mutants [PRESET]  mutants_host.tsv
+#                              (FIFO contents and host reads; default small-feat-lean)
+#   formal/unit.sh ...         the SPI decoder and the channel alone (unbounded, every build)
 #   formal/run.sh selftest-mutants | selftest-sample [N]   the same on the self-test core
 #
 # Env: SOLVER (bitwuzla; yices is 30x slower here), DEPTH (small BMC, 12),
@@ -72,8 +75,9 @@ prep_core() {
 
 # the self-test core (tiny) clears synchronously; the Hardcaml core resets
 # its state flops asynchronously from the synchronised reset
-sync_def() { [ "$1" = tiny ] && echo -DPETRI_SYNC_RESET
-  grep -q 'petrichip_regs\.cfg_pulse$' build/$1/wires.txt 2>/dev/null && echo -DPETRI_LATCH_CFG; true; }
+# PETRI_HOST: FIFO contents and host read-back, every real core
+sync_def() { if [ "$1" = tiny ]; then printf -- '-DPETRI_SYNC_RESET '; else printf -- '-DPETRI_HOST '; fi
+  grep -q 'petrichip_regs\.cfg_pulse$' build/$1/wires.txt 2>/dev/null && printf -- '-DPETRI_LATCH_CFG '; true; }
 
 # (latch config, Config.latch_cfg, is detected from the core's wires)
 # smt NAME CORE OUT [mutate-script]: build OUT.smt2
@@ -150,6 +154,20 @@ mutants() {
   [ $killed = $total ] || RC=1
 }
 
+# wire_mutant NAME CORE: MOSI and SCK swapped at the SPI decoder's instance (a
+# wiring fault, which yosys mutate cannot make) must be caught by p_spi_wires
+wire_mutant() {
+  B=build/$1
+  awk '/^ *petrichip_spi$/ {i=1} i && /\.mosi\(/ {sub(/\.mosi\(/, ".SWAP("); }
+       i && /\.sck\(/ {sub(/\.sck\(/, ".mosi(")} i && /\.SWAP\(/ {sub(/\.SWAP\(/, ".sck(")}
+       i && /;/ {i=0} {print}' $2 > $B/m_spi_swap.v
+  if cmp -s $2 $B/m_spi_swap.v; then echo "  spi_swap: NO-CANDIDATE"; return 1; fi
+  smt $1 $B/m_spi_swap.v $B/m_spi_swap
+  if KEEP=--keep-going bmc $B/m_spi_swap ${MUT_DEPTH:-6}; then echo "  spi_swap: FAILED-CONTROL"; return 1; fi
+  if grep -qx p_spi_wires $B/m_spi_swap.fail; then echo "  spi_swap: killed by p_spi_wires (all: $(tr '\n' ' ' < $B/m_spi_swap.fail))"; return 0; fi
+  echo "  spi_swap: WRONG-PROPERTY (got $(tr '\n' ' ' < $B/m_spi_swap.fail))"; return 1
+}
+
 # need_probes NAME CORE: every probe wire must exist in CORE, else FAIL (exit 4)
 need_probes() {
   if ! out=$(prep_core $1 $2); then
@@ -214,6 +232,11 @@ case $mode in
     c=${2:-small-lean-latch}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
     cfgh $c; need_probes $c $core
     MUTS=mutants_latch.tsv mutants $c $core ;;
+  host-mutants)      # mutants_host.tsv: FIFO contents and host read-back
+    c=${2:-small-feat-lean}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
+    cfgh $c; need_probes $c $core
+    MUTS=mutants_host.tsv mutants $c $core
+    wire_mutant $c $core || RC=1 ;;
   selftest-sample) sample tiny $REF ${2:-8} ;;
   list-mutants)
     if [ "$2" = --json ]; then
@@ -234,6 +257,7 @@ case $mode in
   mutants) c=${2:-small}; core=$(core_for $c); [ -f "$core" ] || { echo "no $core"; exit 2; }
     cfgh $c; need_probes $c $core
     mutants $c $core ;;
-  *) sed -n 2,20p "$0"; exit 2 ;;
+  wire-mutant) c=${2:-small-feat-lean}; cfgh $c; need_probes $c $(core_for $c); wire_mutant $c $(core_for $c) || RC=1 ;;
+  *) sed -n 2,30p "$0"; exit 2 ;;
 esac
 exit $RC

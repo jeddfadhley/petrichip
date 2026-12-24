@@ -1,0 +1,17 @@
+# Channel controls (formal/unit.sh chan-mutants CORE), on the channel module
+# alone, lemmas left out. "br:" controls need the bridge module.
+# id | wire | bit | mode | expected property (any of)
+fifo_tx_wp      | tx_wp   | 0 | inv    | p_tx_order
+fifo_tx_rp      | tx_rp   | 0 | const0 | p_tx_order
+fifo_tx_mem     | tx_mem1 | 3 | const0 | p_tx_order
+fifo_rx_wp      | rx_wp   | 0 | const0 | p_rx_order
+fifo_rx_rp      | rx_rp   | 1 | inv    | p_rx_order
+fifo_rx_mem     | rx_mem1 | 7 | const1 | p_rx_order
+fifo_rx_head    | rx_mem0 | 2 | inv    | p_rx_head
+fifo_tx_flag    | tx_empty | 0 | const0 | p_flags
+fifo_ovr_lost   | overrun | 0 | const0 | p_ovr
+fifo_end_bit    | endbit  | 0 | inv    | p_end
+br:fifo_br_data | br_out_data | 4 | inv | p_bridge
+br:fifo_br_drop | drop    | 0 | const0 | p_ovr p_bridge
+fifo_cfg_bit    | cfg     | 2 | inv    | p_cfg
+br:fifo_br_count | tx_n   | 0 | inv    | p_counts

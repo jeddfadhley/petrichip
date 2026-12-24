@@ -46,8 +46,11 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     enabled, ready, fire, fired, pin_s, pin_p, pin_out, pin_oe,
     cnt_val, cnt_rld, ch_sr, ch_tx_head, ch_cfg, ch_tx_n, ch_rx_n, ch_ovr, faults,
     reg_we, reg_re, reg_addr, reg_wdata, rd_word, rd_valid, row_sel, row_ptr,
-    bp_place, bp_row, bp_flag, fault_info,
-    cfg_wdata, cfg_trow, cfg_tword, cfg_arm, cfg_pulse);
+    bp_place, bp_row, bp_flag, fault_info, start_up,
+    cfg_wdata, cfg_trow, cfg_tword, cfg_arm, cfg_pulse,
+    ch_tx_mem, ch_rx_mem, ch_tx_rp, ch_tx_wp, ch_rx_rp, ch_rx_wp, ch_rx_head,
+    rd_data, rd_load, spi_rw, spi_dp, spi_bit,
+    spi_no_inc, spi_core, spi_port);
 `include "petri_cfg.vh"
   input wire clk, rst_n;
   input wire [15:0] pins_in, pins_out, pins_oe;
@@ -74,10 +77,19 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   input wire [R-1:0] bp_row;
   input wire bp_flag;
   input wire [15:0] fault_info;
+  input wire [1:0] start_up;           // start-high option: {second, first} clock out of reset seen
   input wire [15:0] cfg_wdata;         // latch config only (PETRI_LATCH_CFG), else zeros
   input wire [7:0] cfg_trow;
   input wire [RPB-1:0] cfg_tword;
   input wire cfg_arm, cfg_pulse;
+  input wire [K*D*W-1:0] ch_tx_mem, ch_rx_mem;   // PETRI_HOST (every real core), else zeros
+  input wire [K*AB-1:0] ch_tx_rp, ch_tx_wp, ch_rx_rp, ch_rx_wp;
+  input wire [K*W-1:0] ch_rx_head;
+  input wire [15:0] rd_data;                     // the read multiplexer's output at reg_addr
+  input wire rd_load, spi_rw, spi_dp;            // read word latched now; SPI decoder: R/W, in data words
+  input wire spi_no_inc;                         // the address does not auto-increment
+  input wire [3:0] spi_core, spi_port;           // {MISO, MOSI, CS_N, SCK} at the decoder and at the core's ports
+  input wire [3:0] spi_bit;                      // bit counter within the word
 
   localparam integer MB = 16 * MW;             // marking as whole words
   localparam integer FB = 16 * FW;
@@ -116,6 +128,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     end
   endfunction
 
+  reg [1:0] f_up;                    // clocks out of reset, up to 2 (start-high option); free at the start
   // ------------------------------------------- the reference step (pre-edge)
   reg [R-1:0] en_ref, rdy_ref, blk_ref, fire_ref;
   reg [P-1:0] cons, cons_all, prod, seen;
@@ -155,6 +168,19 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   reg [P-1:0] mx;
   reg [RB-1:0] roww;
   integer r, u, s, c, k, idx, ch;
+  // FIFO contents as queues: entry 0 is next out, entries past the count are 0
+  reg [K*D*W-1:0] tq, rq, tq_n, rq_n;
+  integer q1, q2;
+  always @* begin
+    tq = 0; rq = 0;
+    for (q1 = 0; q1 < K; q1 = q1 + 1)
+      for (q2 = 0; q2 < D; q2 = q2 + 1) begin
+        if (q2 < ch_tx_n[q1*NB +: NB])
+          tq[(q1*D + q2)*W +: W] = ch_tx_mem[(q1*D + ((ch_tx_rp[q1*AB +: AB] + q2) & (D-1)))*W +: W];
+        if (q2 < ch_rx_n[q1*NB +: NB])
+          rq[(q1*D + q2)*W +: W] = ch_rx_mem[(q1*D + ((ch_rx_rp[q1*AB +: AB] + q2) & (D-1)))*W +: W];
+      end
+  end
 
   always @* begin
     ok = 0; b = 0; pin = 0; mode = 0; push_full = 0; roww = 0; c = 0; ch = 0;
@@ -212,7 +238,8 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     // 4. step, from the design's fire
     cons = 0; prod = 0; ovf_ev = 0; pc_ev = 0; claimed = 0; cclaim = 0; kclaim = 0;
     kmode = 0;
-    po_n = (reg_we && reg_addr == A_PIN_OUT) ? reg_wdata : pin_out;
+    po_n = (SHI && f_up == 0) ? {1'b0, {7{pins_in[15]}}, 8'h00}   // first clock out of reset
+         : (reg_we && reg_addr == A_PIN_OUT) ? reg_wdata : pin_out;
     poe_n = (reg_we && reg_addr == A_PIN_OE) ? reg_wdata : pin_oe;
     cnt_n = cnt_val; lacc = 0; ovf_pl = 0; clash_pl = 0;
     cons_all = 0;
@@ -281,12 +308,13 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     // engine LOAD / SHIFT / PUSH first (a bridged PUSH after the partner's
     // LOAD pop, model.step), then host FIFO ops (netfmt.md 5)
     sr_n = ch_sr; cfgc_n = ch_cfg; ovr_n = ch_ovr; tx_nn = ch_tx_n; rx_nn = ch_rx_n;
-    pfull = 0; bridged = 0;
+    pfull = 0; bridged = 0; tq_n = tq; rq_n = rq;
     for (k = 0; k < K; k = k + 1)
       case (kmode[k*2 +: 2])
         1: if (ch_tx_n[k*NB +: NB] != 0) begin
              sr_n[k*W +: W] = ch_tx_head[k*W +: W];
              tx_nn[k*NB +: NB] = ch_tx_n[k*NB +: NB] - 1'b1;
+             tq_n[k*D*W +: D*W] = tq[k*D*W +: D*W] >> W;
            end
         2: begin
              b = pin_s[ch_cfg[k*CHW +: 4]];
@@ -294,26 +322,34 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
                                                 : {b, ch_sr[k*W + 1 +: W-1]};
            end
         3: if (!(BRIDGE && ch_cfg[k*CHW + CHW - 1] && (k ^ 1) < K)) begin
-             if (ch_rx_n[k*NB +: NB] < D) rx_nn[k*NB +: NB] = ch_rx_n[k*NB +: NB] + 1'b1;
-             else pfull[k] = 1;
+             if (ch_rx_n[k*NB +: NB] < D) begin
+               rx_nn[k*NB +: NB] = ch_rx_n[k*NB +: NB] + 1'b1;
+               rq_n[(k*D + ch_rx_n[k*NB +: NB])*W +: W] = ch_sr[k*W +: W];
+             end else pfull[k] = 1;
            end
         default: ;
       endcase
     for (k = 0; k < K; k = k + 1)                    // SPEC 1.5 bridge: into k^1's TX FIFO
       if (kmode[k*2 +: 2] == 3 && BRIDGE && ch_cfg[k*CHW + CHW - 1] && (k ^ 1) < K) begin
         bridged[k ^ 1] = 1;
-        if (tx_nn[(k ^ 1)*NB +: NB] < D) tx_nn[(k ^ 1)*NB +: NB] = tx_nn[(k ^ 1)*NB +: NB] + 1'b1;
-        else pfull[k] = 1;
+        if (tx_nn[(k ^ 1)*NB +: NB] < D) begin
+          tq_n[((k ^ 1)*D + tx_nn[(k ^ 1)*NB +: NB])*W +: W] = ch_sr[k*W +: W];
+          tx_nn[(k ^ 1)*NB +: NB] = tx_nn[(k ^ 1)*NB +: NB] + 1'b1;
+        end else pfull[k] = 1;
       end
     for (k = 0; k < K; k = k + 1) begin
       if (reg_we && reg_addr == A_CHAN + 2*k) cfgc_n[k*CHW +: CHW] = reg_wdata[CHW-1:0];
       // host push; a bridge's push into the same FIFO wins
-      if (reg_we && reg_addr == A_CHAN + 2*k + 1 && !bridged[k] && tx_nn[k*NB +: NB] < D)
+      if (reg_we && reg_addr == A_CHAN + 2*k + 1 && !bridged[k] && tx_nn[k*NB +: NB] < D) begin
+        tq_n[(k*D + tx_nn[k*NB +: NB])*W +: W] = reg_wdata[W-1:0];
         tx_nn[k*NB +: NB] = tx_nn[k*NB +: NB] + 1'b1;
+      end
       // pop: the head was valid when read (rd_valid) and the FIFO held data
       // before this edge (an entry pushed at this edge is not the one read)
-      if (reg_re && reg_addr == A_CHAN + 2*k + 1 && rd_valid && ch_rx_n[k*NB +: NB] != 0)
+      if (reg_re && reg_addr == A_CHAN + 2*k + 1 && rd_valid && ch_rx_n[k*NB +: NB] != 0) begin
         rx_nn[k*NB +: NB] = rx_nn[k*NB +: NB] - 1'b1;
+        rq_n[k*D*W +: D*W] = rq_n[k*D*W +: D*W] >> W;
+      end
       ovr_n[k] = clr ? 1'b0 : (ch_ovr[k] | pfull[k]);
     end
     // faults and CTRL (halt uses the pre-write HALT_ON_FAULT)
@@ -377,6 +413,78 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
         else age_n[r*DW +: DW] = age[r*DW +: DW] + 1'b1;
   end
 
+  // ---------------------------------------- host reads (model.reg_read)
+  // what a read at reg_addr returns, for all 128 addresses (0 if unused)
+  reg [15:0] rd_ref;
+  reg rdv_ref;                         // a FIFO read finds a byte
+  reg strm_ref;                        // a stream port: ROW_DATA or a D_FIFO
+  reg ok_ptr, ok_head, ok_open;        // per-channel conditions, one bit each
+  integer h1, h2;
+  always @* begin
+    strm_ref = reg_addr == A_ROW_DATA;
+    rd_ref = 0; rdv_ref = 0; ok_ptr = 1; ok_head = 1; ok_open = 1; h2 = 0;
+    if (reg_addr == A_CTRL) rd_ref = {hof, 1'b0, ctrl_run};
+    if (reg_addr == A_STATUS) begin
+      rd_ref[3:0] = {bp_flag, ctrl_run, faults};
+      for (h1 = 0; h1 < K; h1 = h1 + 1) begin
+        rd_ref[4 + h1] = ch_ovr[h1];
+        rd_ref[8 + h1] = ch_rx_n[h1*NB +: NB] != 0;
+        rd_ref[12 + h1] = ch_tx_n[h1*NB +: NB] == D;
+      end
+    end
+    for (h1 = 0; h1 < P; h1 = h1 + 1)
+      if (reg_addr == A_MARK + h1 / 16) rd_ref[h1 % 16] = mark[h1];
+    for (h1 = 0; h1 < R; h1 = h1 + 1)
+      if (reg_addr == A_FIRED + h1 / 16) rd_ref[h1 % 16] = fired[h1];
+    if (reg_addr == A_PIN_OUT) rd_ref = pin_out;
+    if (reg_addr == A_PIN_OE) rd_ref = pin_oe;
+    if (reg_addr == A_PIN_IN) rd_ref = pin_s;
+    for (h1 = 0; h1 < NC; h1 = h1 + 1)
+      if (reg_addr == A_COUNTER + h1) rd_ref = cnt_val[h1*CW +: CW];
+    for (h1 = 0; h1 < K; h1 = h1 + 1) begin
+      if (reg_addr == A_CHAN + 2*h1) begin
+        rd_ref = ch_cfg[h1*CHW +: CHW];
+        rd_ref[12:8] = {ch_ovr[h1], ch_rx_n[h1*NB +: NB] == D, ch_rx_n[h1*NB +: NB] == 0,
+                        ch_tx_n[h1*NB +: NB] == D, ch_tx_n[h1*NB +: NB] == 0};
+      end
+      if (reg_addr == A_CHAN + 2*h1 + 1) begin
+        rd_ref = rq[h1*D*W +: W];                      // oldest RX byte, 0 when empty
+        strm_ref = 1;
+        rdv_ref = ch_rx_n[h1*NB +: NB] != 0;
+      end
+      if (ch_tx_wp[h1*AB +: AB] != ((ch_tx_rp[h1*AB +: AB] + ch_tx_n[h1*NB +: NB]) & (D-1)) ||
+          ch_rx_wp[h1*AB +: AB] != ((ch_rx_rp[h1*AB +: AB] + ch_rx_n[h1*NB +: NB]) & (D-1))) ok_ptr = 0;
+      if (ch_tx_head[h1*W +: W] != tq[h1*D*W +: W] ||
+          ch_rx_head[h1*W +: W] != rq[h1*D*W +: W]) ok_head = 0;
+    end
+    if (reg_addr == A_ROW_SEL) rd_ref = row_sel;
+    if (reg_addr == A_ROW_DATA && RDBK)
+      for (h1 = 0; h1 < R; h1 = h1 + 1)
+        for (h2 = 0; h2 < RW; h2 = h2 + 1)
+          if (row_sel == h1 && row_ptr == h2)
+            rd_ref = cfg_row[h1*RB + h2*16 +: 16] & FMASK[h2*16 +: 16];
+    if (FIC && reg_addr == A_FAULT_INFO) rd_ref = fault_info;
+    if (BRK) begin
+      for (h1 = 0; h1 < P; h1 = h1 + 1)
+        if (reg_addr == A_BP_PLACE + h1 / 16) rd_ref[h1 % 16] = bp_place[h1];
+      for (h1 = 0; h1 < R; h1 = h1 + 1)
+        if (reg_addr == A_BP_ROW + h1 / 16) rd_ref[h1 % 16] = bp_row[h1];
+    end
+    case (reg_addr)                                    // ID and sizes (hw layout.ml)
+      7'h7F: rd_ref = 16'h5043;
+      7'h7E: rd_ref = RW;
+      7'h7D: rd_ref = D;
+      7'h7C: rd_ref = P;
+      7'h7B: rd_ref = R;
+      7'h7A: rd_ref = T;
+      7'h79: rd_ref = NC * 256 + K;
+      default: ;
+    endcase
+    // an open read that found a FIFO byte: that byte is still the head
+    if (spi_dp && spi_rw && !rd_load && rd_valid && !(rdv_ref && rd_word == rd_ref)) ok_open = 0;
+    if (rd_load && spi_bit != 0) ok_open = 0;          // a word is latched before its first bit
+  end
+
   // --------------------------------------------------------- the checks
   reg f_past = 0;                    // one clock since the start
   reg f_go = 0;                      // previous clock was out of reset
@@ -390,6 +498,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   reg [P-1:0] e_bpp; reg [R-1:0] e_bpr; reg e_flag; reg [15:0] e_fi; reg [K*NB-1:0] e_tx, e_rx; reg [K-1:0] e_ovr;
   reg [R*RB-1:0] e_cfg; reg [SELB-1:0] e_sel; reg [RPB-1:0] e_ptr;
   reg [T*DW-1:0] e_age;
+  reg [K*D*W-1:0] e_tq, e_rq; reg [15:0] e_rdw; reg e_rdv;
   // (DELAY+1)th-enabled-clock observer, per timed row, independent of age
   reg [T*(DW+1)-1:0] obs;
   reg [T-1:0] obs_ok = 0;
@@ -402,6 +511,7 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   always @(posedge clk) begin
     f_past <= 1;
     f_go <= rst_n;
+    f_up <= !rst_n ? 2'd0 : (f_up == 2'd2 ? 2'd2 : f_up + 1'b1);
     f_sync <= !rst_n ? 2'd0 : (f_sync == 2'd3 ? 2'd3 : f_sync + 1'b1);
     d1 <= pins_in; d2 <= d1; d3 <= d2;
     e_mark <= mark_n; e_fired <= fired_n; e_faults <= faults_n;
@@ -410,6 +520,8 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     e_sr <= sr_n; e_cfgc <= cfgc_n; e_tx <= tx_nn; e_rx <= rx_nn; e_ovr <= ovr_n;
     e_cfg <= cfg_n; e_sel <= sel_n; e_ptr <= ptr_n; e_age <= age_n;
     e_bpp <= bpp_n; e_bpr <= bpr_n; e_flag <= flag_n; e_fi <= fi_n;
+    e_tq <= tq_n; e_rq <= rq_n;
+    e_rdw <= rd_load ? rd_ref : rd_word; e_rdv <= rd_load ? rdv_ref : rd_valid;
     dly_prev <= 0;
     for (i2 = 0; i2 < T; i2 = i2 + 1) begin
       dly_prev[i2*DW +: DW] <= `FLD(i2, DELAY);
@@ -428,12 +540,19 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   reg init_ok;
   always @* begin
     init_ok = 1;
+`ifdef PETRI_HOST
+    if (!ok_ptr || !ok_open) init_ok = 0;              // asserted: p_fifo_ptr, p_rx_open
+`endif
     for (i5 = 0; i5 < K; i5 = i5 + 1)
       if (ch_tx_n[i5*NB +: NB] > D || ch_rx_n[i5*NB +: NB] > D) init_ok = 0;
     for (i5 = T; i5 < R; i5 = i5 + 1)
       if (cfg_row[i5*RB + O_DELAY +: W_DELAY] != 0) init_ok = 0;
     if (reg_we && reg_re) init_ok = 0;
     if (row_ptr >= RW) init_ok = 0;
+    // start-high option: the start may be any clock, in or out of reset; only
+    // the design's two start-up flops must agree with f_up (asserted: p_start)
+    if (SHI && (f_up == 2'd3 || start_up != (!rst_n ? 2'b00 : {f_up == 2'd2, f_up != 2'd0}))) init_ok = 0;
+    if (SHI && f_up == 0 && reg_we) init_ok = 0;         // asserted: p_start_quiet
     if (!f_past) assume (init_ok);
   end
 `ifdef PETRI_LATCH_CFG
@@ -442,7 +561,8 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
   // clock later opens the target word's latches for one clock. The design
   // relies on ROW_DATA writes being at least 16 SPI clocks apart (one SPI
   // word), so D is stable around the pulse: assumed here as "no ROW_DATA
-  // write while a write is armed or pulsing". The latches are modelled at
+  // write while a write is armed or pulsing", and proved of the SPI decoder
+  // for every host (32 clocks: p_wr_space in spi_props.sv, formal/unit.sh). The latches are modelled at
   // clock granularity (yosys async2sync: Q = G ? D : held), exact when G and
   // D settle within a clock, which the flop-driven G and that spacing give.
   always @* assume (!(reg_we && reg_addr == A_ROW_DATA && (cfg_arm || cfg_pulse)));
@@ -495,9 +615,33 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
     p_bus_onehot: assert (!(reg_we && reg_re));
     p_ptr_bound: assert (row_ptr < RW);
     p_engine: assert (run_en == (ctrl_run || step_pending));
-    p_pin_port: assert (pins_out == pin_out && pins_oe == pin_oe);
+    // start-high option: the pads also show ui_in[7] in reset and for the
+    // first two clocks out of it
+    p_pin_port: assert (pins_out == (pin_out | ((SHI && !(rst_n && f_up == 2'd2)) ?
+                                     {1'b0, {7{pins_in[15]}}, 8'h00} : 16'h0)) && pins_oe == pin_oe);
+`ifdef PETRI_START_CTRL
+    // control, must FAIL: a run can start with the engine already going and a
+    // host write landing, long after reset
+    if (!f_past) p_start_ctrl: assert (!(rst_n && f_up == 2'd2 && run_en && reg_we));
+`endif
+    if (SHI) p_start: assert (start_up == (!rst_n ? 2'b00 : {f_up == 2'd2, f_up != 2'd0}));
+    if (SHI && f_up == 0) p_start_quiet: assert (!reg_we);   // no host write that early
     p_fifo_bound: assert (ok_fifo);
     p_imm_nodelay: assert (ok_imm);
+`ifdef PETRI_HOST
+    p_fifo_ptr: assert (ok_ptr);           // write pointer = read pointer + count
+    p_fifo_head: assert (ok_head);         // the head LOAD and the host see is the oldest entry
+    // the decoder proved in spi_props.sv sits on the core's SPI pins, and the
+    // stream ports are exactly ROW_DATA and the FIFOs
+    p_spi_wires: assert (spi_core == spi_port);
+    p_stream: assert (spi_no_inc == strm_ref);
+    // host reads: the multiplexer shows the addressed register, every address
+    p_rd_data: assert (rd_data == rd_ref);
+    // while a FIFO read is being clocked out, its byte stays the head, so the
+    // byte popped at the end is the byte the host got (none lost or doubled)
+    p_rx_open: assert (ok_open);
+    if (reg_re && rd_valid) p_rx_read: assert (rd_word == rd_ref && rdv_ref);
+`endif
     if (rst_n) begin
       if (run_en) begin
         p_enabled: assert (enabled == en_ref);
@@ -524,6 +668,13 @@ module petri_props (clk, rst_n, pins_in, pins_out, pins_oe,
       p_ch_cfg: assert (ch_cfg == e_cfgc);
       p_ch_fifo: assert (ch_tx_n == e_tx && ch_rx_n == e_rx);
       p_ch_ovr: assert (ch_ovr == e_ovr);
+`ifdef PETRI_HOST
+      // FIFO order: pop removes the oldest entry, a push appends the right byte
+      // (host data, own or bridged shift register), nothing else changes
+      p_tx_data: assert (tq == e_tq);
+      p_rx_data: assert (rq == e_rq);
+      p_rd_latch: assert (rd_word == e_rdw && rd_valid == e_rdv);   // latched at rd_load, then held
+`endif
       p_fired: assert (fired == e_fired);
 `ifndef PETRI_LATCH_CFG
       p_row_land: assert ((cfg_row & {R{FMASK}}) == (e_cfg & {R{FMASK}}));   // write lands; nothing else changes (field bits)

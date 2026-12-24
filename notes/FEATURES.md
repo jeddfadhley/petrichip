@@ -2,7 +2,7 @@
 
 Rules: SPEC.md 1.5. Model, assembler and tests: `sw/petri/`, `sw/tests/test_features.py`.
 Presets `feat` and `feat-lean`: P 32, R 44, T 28 (lane G's default, notes/AREA.md 3), C 8, K 4,
-FIFO depth 4, all four switches on. `feat-lean` is the one to harden (lean is G's recommendation).
+FIFO depth 4, every switch on. `feat-lean` is the one to harden (lean is G's recommendation).
 
 ## Predicted area (lane G's model, latch config, lean pins)
 

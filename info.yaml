@@ -28,7 +28,7 @@ pinout:
   ui[4]: "HOST_CS_N"
   ui[5]: "HOST_SCK"
   ui[6]: "HOST_MOSI"
-  ui[7]: "IN15 (protocol input)"
+  ui[7]: "IN15 (input; start level in reset)"
 
   # Outputs
   uo[0]: "OUT8 (protocol output)"

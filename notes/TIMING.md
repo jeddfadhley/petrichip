@@ -82,3 +82,17 @@ Step block alone (fit-safe, slow liberty, no wire load), with the yosys 0.71 of 
 | abc_speed | 15 | 7.60 ns | 69,194 |
 
 With local yosys 0.69 and `buffer -p; upsize; dnsize` after mapping: 6.72 ns -> 3.87 ns. Whole fit-safe chip, same method: 7.17 ns with abc_speed; the AREA 0 whole-chip figure is not measured yet. Whether this closes 50 MHz after routing is for the layout to show.
+
+## 7. Layouts that meet 50 MHz (24 Dec)
+
+The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more wire than AREA 0 on fit-safe and could not be routed in 6 h (comment in `src/config.json`). With AREA 0 and the section 2 RTL and repair settings, public repo commit 5decd5f, CLOCK_PERIOD 20:
+
+| Config | Run | Setup slack, nom_slow_1p08V_125C | Cell utilisation | Antenna violations | DRC, LVS, precheck, gate-level test |
+|---|---|---|---|---|---|
+| fit-safe (40 rows) | 51422928787 | +0.655 ns | 53.9% | 1 | pass |
+| fit-default (44 rows) | 51422946391 | +0.736 ns | 58.7% | 0 | pass |
+| feat-safe (40 rows), without start-high | 51422966735, finished by 51486234932 | +0.534 ns | 58.0% | 0 | pass |
+
+The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1.5 features. feat-safe has 8 counters, 4 channels, FIFO depth 4 and the SPEC 1.5 features. GitHub's 6 h limit stopped its first run after routing, in Magic DRC; `gds-resume.yaml` carried on from the saved files without routing again. Four pins on two nets are over the 0.75 ns slew limit at the slow corner, by 0.13 ns at most.
+
+The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing").

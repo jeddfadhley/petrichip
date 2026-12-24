@@ -58,6 +58,7 @@ class Config:
     fault_capture: bool = False  # FAULT_INFO register: first fault's kind and row
     breakpoint: bool = False     # BP_PLACE / BP_ROW masks: RUN clears on a hit
     ctr_inc: bool = False        # CA mode 3 = INC (else no action)
+    start_high: bool = False     # ui_in[7] high through reset: pins 8-14 start high
     name: str = field(default="custom", compare=False)
 
     def __post_init__(self):
@@ -189,7 +190,8 @@ SPEC_LEAN, MID_LEAN, BIG_LEAN = lean_of(SPEC), lean_of(MID), lean_of(BIG)
 # 4 channels with 4-deep FIFOs, every feature on. Must equal hw/src/config.ml
 # Feat. Predicted area: notes/FEATURES.md.
 FEAT = Config(places=32, rows=44, timed=28, counters=8, channels=4, fifo_depth=4,
-              bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True, name="feat")
+              bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True,
+              start_high=True, name="feat")
 FEAT_LEAN = lean_of(FEAT)
 # the fit presets without SPEC 1.5 features (hw/src/config.ml Fit_default, Fit_safe)
 FIT_DEFAULT = Config(places=32, rows=44, timed=28, lean=True, name="fit-default")
@@ -200,7 +202,7 @@ FEAT_SAFE = replace(FEAT_LEAN, rows=40, timed=24, name="feat-safe")
 # small build with every feature (hw/src/config.ml Small_feat), for cosim
 SMALL_FEAT = Config(places=16, rows=8, timed=4, counters=4, channels=2, fifo_depth=4,
                     bridge=True, fault_capture=True, breakpoint=True, ctr_inc=True,
-                    name="small-feat")
+                    start_high=True, name="small-feat")
 PRESETS = {c.name: c for c in (SPEC, TT4X2, MID, BIG, SPEC_LEAN, MID_LEAN, BIG_LEAN,
                                FEAT, FEAT_LEAN, FEAT_SAFE,
                                FIT_DEFAULT, FIT_SAFE, FIT_STRETCH)}

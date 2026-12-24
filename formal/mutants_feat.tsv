@@ -7,3 +7,5 @@ finfo_lost      | fault_info | 15          | const0 | p_finfo
 finfo_where     | fault_info | 0           | inv    | p_finfo
 bridge_bit      | ch_cfg     | 5           | const0 | p_ch_cfg
 lean_pin        | =pins_out  | 1           | inv    | p_pins p_pin_port
+start_stuck     | start_up   | 0           | const0 | p_start
+start_pad       | =pins_out  | 9           | inv    | p_pins p_pin_port

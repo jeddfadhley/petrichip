@@ -54,8 +54,12 @@ def main():
     p("RPB", clog2(cfg.row_words))                   # ROW_DATA word pointer width
     # SPEC 1.3b / 1.5 switches (0/1), and the channel config width
     p("LEAN", int(cfg.lean)); p("BRIDGE", int(cfg.bridge)); p("FIC", int(cfg.fault_capture))
-    p("BRK", int(cfg.breakpoint)); p("CINC", int(cfg.ctr_inc))
+    p("BRK", int(cfg.breakpoint)); p("CINC", int(cfg.ctr_inc)); p("SHI", int(cfg.start_high))
     p("CHW", 6 if cfg.bridge else 5)                 # D_CFG bits stored (bit 5: bridge)
+    p("AB", clog2(cfg.fifo_depth))                   # FIFO pointer width
+    # hw Config.row_readback: only the small builds can read ROW_DATA back; on
+    # every other build a ROW_DATA read returns 0 (it still advances)
+    p("RDBK", int(name.startswith("small")))
     p("SELB", 8)                                     # ROW_SEL register width (hw regs.ml)
     p("CFGB", max(o + w for k, (o, w) in f.items() if k != "DELAY"))   # stored non-DELAY bits
     for k, (o, w) in f.items():

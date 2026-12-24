@@ -8,6 +8,8 @@
 #                      small (Config.Small), small-lean-latch (lean + latch config) and
 #                      small-feat-lean (lean + every SPEC 1.5 feature), with the
 #                      latch / SPEC 1.5 mutant controls on the last two
+#   unit               formal/unit.sh all: the SPI decoder and the channel (FIFO order)
+#                      alone, unbounded, with their controls
 #   mutant             one job per control in formal/mutants.tsv x {tiny self-test core, full = the real
 #                      Hardcaml core src/petrichip_core.v}
 # Full-size BMC depth: FULL_DEPTH (default below); each step costs much more than the one
@@ -75,6 +77,28 @@ jobs:
             formal/build/**/*.fail
           if-no-files-found: warn
 
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # unauthenticated API calls hit the rate limit
+      - name: formal/unit.sh all
+        run: |
+          set -o pipefail
+          formal/unit.sh all 2>&1 | tee formal-unit.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: formal-unit
+          path: |
+            formal-unit.log
+            formal/build/**/*.log
+            formal/build/**/*.fail
+          if-no-files-found: warn
+
   small:
     strategy:
       fail-fast: false
@@ -107,7 +131,7 @@ jobs:
           case $p in
             small) formal/run.sh small ;;
             small-lean-latch) DEPTH=8 formal/run.sh preset $p && formal/run.sh latch-mutants $p ;;
-            small-feat-lean) DEPTH=8 formal/run.sh preset $p && formal/run.sh feat-mutants $p ;;
+            small-feat-lean) DEPTH=8 formal/run.sh preset $p && formal/run.sh feat-mutants $p && MUT_DEPTH=3 formal/run.sh host-mutants $p ;;
           esac 2>&1 | tee formal-$p.log
       - uses: actions/upload-artifact@v7
         if: always()

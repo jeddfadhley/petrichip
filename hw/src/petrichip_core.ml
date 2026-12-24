@@ -228,6 +228,22 @@ module Make (C : Config.S) = struct
       else Step.hierarchical scope step_i, gnd
     in
     let fires = Util.bits_lsb step.fire in
+    (* SPEC 1.5 start-high option: with pins_in[15] high through reset, pins
+       8-14 start high. Two flops count the first clocks out of reset. The
+       first clock writes PIN_OUT as the host would (0x7F00 or 0); the pads
+       are held at the option's level through reset and one clock past that
+       write, so they do not dip in between. The host cannot write this
+       early: an SPI word takes over a hundred clocks. *)
+    let start_load, start_hold =
+      if C.start_high
+      then (
+        let up1 = r "start_up1" vdd in
+        let up2 = r "start_up2" up1 in
+        ~:up1, ~:up2)
+      else gnd, gnd
+    in
+    let start_pins v = concat_msb [ gnd; Util.rep v 7; zero 8 ] in
+    let start_level = i.pins_in.:(15) in
     (* data bit for pin DATA / OD_DATA: end bit of the row's DA channel *)
     let da = fld L.f_da in
     let dbit =
@@ -241,9 +257,11 @@ module Make (C : Config.S) = struct
       ; fire = step.fire
       ; pa = List.map2_exn (fld L.f_pa0) (fld L.f_pa1) ~f:(fun a b -> concat_msb [ b; a ])
       ; dbit
-      ; host_we_out = wr_at A.pin_out
+      ; host_we_out =
+          (if C.start_high then wr_at A.pin_out |: start_load else wr_at A.pin_out)
       ; host_we_oe = wr_at A.pin_oe
-      ; host_data = data
+      ; host_data =
+          (if C.start_high then mux2 start_load (start_pins start_level) data else data)
       }
     in
     let pins, clash_pins =
@@ -413,7 +431,12 @@ module Make (C : Config.S) = struct
           ~f:( |: )
           ((addr ==:. A.row_data)
            :: List.init C.channels ~f:(fun k -> addr ==:. A.chan_fifo k));
-    { O.spi_miso = spi.miso; pins_out = pins.pins_out; pins_oe = pins.pins_oe }
+    let pads_out =
+      if C.start_high
+      then pins.pins_out |: start_pins (start_hold &: start_level)
+      else pins.pins_out
+    in
+    { O.spi_miso = spi.miso; pins_out = pads_out; pins_oe = pins.pins_oe }
   ;;
 end
 

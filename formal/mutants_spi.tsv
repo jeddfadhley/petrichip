@@ -1,0 +1,17 @@
+# Host SPI controls (formal/unit.sh spi-mutants), on module petrichip_spi alone.
+# Lemmas (h_*) are left out, so the named p_* property itself must fail, on a
+# trace from reset.
+# id | wire | bit | mode | expected property (any of)
+spi_cs_ignored  | cs_s2       | 0  | const1 | p_abort
+spi_bit_early   | bitcnt      | 1  | const1 | p_frame
+spi_rw_swapped  | rw          | 0  | inv    | p_frame
+spi_addr_bit    | addr        | 0  | inv    | p_addr
+spi_addr_stuck  | addr        | 3  | const0 | p_addr_inc
+spi_data_bit    | wr_data     | 5  | inv    | p_wdata
+spi_load_lost   | rd_load     | 0  | const0 | p_load
+spi_miso_bit    | miso        | 0  | inv    | p_miso
+spi_shift_lost  | tx          | 6  | const0 | p_miso
+spi_wr_stuck    | wr          | 0  | const1 | p_wr_space
+spi_edge_lost   | sck_s3      | 0  | const0 | p_wr_space
+spi_miso_early  | sck_s2      | 0  | inv    | p_miso_hold
+spi_both        | wr          | 0  | const1 | p_onehot
