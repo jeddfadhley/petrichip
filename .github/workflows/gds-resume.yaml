@@ -28,7 +28,7 @@ permissions:
 env:
   PDK: ihp-sg13cmos5l
   TT_ARGS: --pdk ihp-sg13cmos5l
-  LIBRELANE_VERSION: 3.1.0rc1
+  LIBRELANE_VERSION: 3.1.0
 defaults:
   run:
     shell: bash
