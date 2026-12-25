@@ -45,7 +45,9 @@
   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
   "RUN_POST_GRT_DESIGN_REPAIR": 1,
   "PL_TIMING_DRIVEN": true,
-  "PL_RESIZER_SETUP_SLACK_MARGIN": 1.0,
+  "//": "3.0, not 1.0: global routing makes the slow-corner paths up to 4.6 ns worse than this step",
+  "//": "sees, and the repair after it stalls before its own target.",
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 3.0,
   "RUN_POST_GRT_RESIZER_TIMING": true,
   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.5,
   "TIMING_VIOLATION_CORNERS": ["*"],
@@ -60,6 +62,10 @@
 
   "//": "Use all 4 cores of the GitHub runner (Chronium: unset, OpenROAD fell back to one thread).",
   "OPENROAD_THREADS": 4,
+
+  "//": "Skip LibreLane's own Magic DRC (58-89 min on GitHub). It only reads the layout, so the layout is",
+  "//": "the same with it off. Tiny Tapeout's precheck runs the KLayout SG13CMOS5L DRC, not Magic, on it.",
+  "RUN_MAGIC_DRC": 0,
 
   "//": "!!! DO NOT CHANGE ANYTHING BELOW THIS POINT !!!",
 
