@@ -68,4 +68,4 @@ git diff --exit-code src/        # no output: the file matches
 | [`notes/THROUGHPUT.md`](notes/THROUGHPUT.md) | how many bytes a second the host link sustains |
 | `evidence/`, `scripts/` | logs, data and scripts behind these notes |
 | `gates/`, `notes/GATES.md` | tests on the layout's netlist, and how to repeat them |
-| `blind/` | rules of a blind programming test, fixed before it began |
+| `blind/` | a blind programming test, in simulation: AI agents wrote nets from the manual. 56 of 68 protocols passed, and 6 of 10 invented ones. Rules, [results](blind/RESULTS.md) and [deviations](blind/DEVIATIONS.md); start with [this guide](blind/RESULTS-README.md) |
