@@ -48,7 +48,10 @@ Engine inputs 12, 13 and 14 are the pads of the host SPI (CS_N, SCK, MOSI), so
 a net that reads them sees host traffic. The GPIB, I2C referee and railway nets
 read only free inputs: 0-7, 8-11 and 15. Outputs 8-14 have their own pads.
 `token_ring.pn` (TIN) and both `uart_spi_bridge` nets (URX) read pin 12. On the
-chip they work only while the host leaves SPI alone.
+chip they work only while the host leaves SPI alone. The token ring needs more:
+pin 12 is the host's chip select, and an ordinary SPI frame ends with it high,
+which a waiting chip takes for a token. So the ring needs a switch on that pad,
+and the host library alone cannot start it ([ALL-NETS.md](../../notes/ALL-NETS.md)).
 
 ## Through the chip's pins
 
@@ -213,7 +216,8 @@ token is never duplicated**); deadlock free, home state. Starting it with
 two tokens makes the talk mutex FAIL (a test). The chip net alone: 1-safe,
 no PINCLASH, deadlock free, home state (14 states). The system net
 abstracts each pulse to one place; the pulse protocol itself (re-arm,
-filter, W vs W/2) is what the three-model test checks.
+filter, W vs W/2) is what the three-model test checks. The models' hosts do not
+use the SPI pads; the limit at the top of this page applies on the chip.
 
 ## 5. Fair two-sender arbitration
 
