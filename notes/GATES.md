@@ -1,16 +1,16 @@
 # Tests on the shipped layout's own netlist
 
-24 December 2026. Everything here is simulation or proof on files. No chip exists, and none of this is a hardware result.
+25 December 2026. Everything here is simulation or proof on files. No chip exists, and none of this is a hardware result.
 
 ## The files
 
-All but the last two come from layout run 51513358370 of this repository, config `feat-safe`, artifact `GDS_logs-feat-safe`, folder `runs/wokwi/final`. The netlist is also here, compressed: `gates/netlist/tt_um_petrichip.nl.v.gz` (8.5 MB unpacked). The two SDF files are not: they are 32 MB each. GitHub deletes the artifact on 24 March 2027.
+All but the last two come from layout run 51771551868 of this repository, config `feat-safe`, artifact `GDS_logs-feat-safe`, folder `runs/wokwi/final`. The netlist is also here, compressed: `gates/netlist/tt_um_petrichip.nl.v.gz` (8.5 MB unpacked). The two SDF files are not: they are 32 MB each. GitHub deletes the artifact 90 days after the run, on 25 March 2027.
 
 | File | SHA-256 |
 |---|---|
-| `nl/tt_um_petrichip.nl.v`: the netlist as laid out, and the one in the Tiny Tapeout submission | `d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d` |
-| `sdf/nom_slow_1p08V_125C/...sdf` | `508727f832693de3c6ef7311debdf17892ed73a713da23ab22570b8fd25d3596` |
-| `sdf/nom_fast_1p32V_m40C/...sdf` | `9f65be473fb4af9f8c2619e60d57dcd4c317f8549a46f85456761faeca959991` |
+| `nl/tt_um_petrichip.nl.v`: the netlist as laid out, and the one in the Tiny Tapeout submission | `12e4f2cd36b06a27a0d216e7ba607aca297ee60fc4a4380848ebaeb821eb373f` |
+| `sdf/nom_slow_1p08V_125C/...sdf` | `31609bd4708e76ef4641341f39138fd47ad8518450b2f9abeb9ed371354542a9` |
+| `sdf/nom_fast_1p32V_m40C/...sdf` | `a6197ec3818a2a0a4fc0c182dbf8061f770a813444143031d69f63965624d3c3` |
 | `src/petrichip_core.v`: the RTL | `6251701ca0c71de97fd7619b80dbd3a01dd7a35b7ec6cd73a3b4e95b41807b6a` |
 | PDK `sg13cmos5l_stdcell.v`, commit `e73adb40` | `485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735` |
 
@@ -23,15 +23,16 @@ The netlist has 1,233 flops and 5,264 latches. `gates/env.sh` stops a run if the
 | 1 | Fuzz against a separate reference model, `ref.h`, every pad, every clock, no delays | 0 of 460 random runs differ, 49,975,776 clocks compared (400 random nets, 60 echo nets with a fast host) | `fuzz.log` |
 | 1 | Planted faults, one at a time, same fuzz | 17 of 30 caught within 60 runs | `faults.log` |
 | 2 | UART bit on the gates, no delays | all 28 edges of four back-to-back frames fall on whole multiples of 434 clocks, and 23 gaps are exactly 434. Bytes 0x55 0x55 0x00 0xA6 read back | `uart.log` |
-| 2 | Eight nets, 40,000 clocks each, gates against RTL, no delays. First versions of the nets | 0 clocks differ in any net. A host and partner one clock late change every trace | `nets.log` |
-| 2 | The same eight nets after `gpib_talker` and `spi_dev` were corrected | 0 clocks differ in any net. The same control changes every trace | `nets-corrected.log` |
+| 2 | Eight nets, 40,000 clocks each, gates against RTL, no delays | 0 clocks differ in any net. A host and partner one clock late change every trace | `nets-corrected.log` |
 | 3 | The layout's SDF at 20 ns, slow and fast corner: `uart_tx.pn` (69,031 clocks) and `four.pn` (80,379 clocks), both loaded over SPI | 0 clocks differ from the RTL; 0 setup, hold, recovery or pulse-width messages from the first clock edge on | `timing.log` |
 | 4 | Equivalence of the RTL and the netlist, stored bit by stored bit | proved equal; nothing unmatched except seven RTL flops proved to stay 0 | `equiv.log` |
 | 4 | The same planted faults through the equivalence check | 30 of 30 caught | `faults-equiv.log` |
 
-The second run of the eight nets does not exercise the correction of `spi_dev`. The net gets random levels there, not whole SPI bytes, and 7 of its 10 rows fire. Three never do: the row that the correction added, which stores a last byte that ends with the clock high; the row that stores every other byte; and the row that releases DMISO in IDLE. We ran the same test on the RTL to see which rows these are. The correction is tested on the RTL by the replay in [OUTSIDE-DECODERS.md](OUTSIDE-DECODERS.md) and on the model by `sw/tests`.
+Every run here is on the shipped layout. `nets.log` is the one exception: it is kept from an earlier layout of the same RTL, with the first versions of `gpib_talker` and `spi_dev`.
 
-Part 2's first run of the eight nets and all of part 3 were made on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.
+The run of the eight nets does not exercise the correction of `spi_dev`. The net gets random levels there, not whole SPI bytes, and 7 of its 10 rows fire. Three never do: the row that the correction added, which stores a last byte that ends with the clock high; the row that stores every other byte; and the row that releases DMISO in IDLE. We ran the same test on the RTL to see which rows these are. The correction is tested on the RTL by the replay in [OUTSIDE-DECODERS.md](OUTSIDE-DECODERS.md) and on the model by `sw/tests`.
+
+Part 2's eight nets and all of part 3 were run on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.
 
 `ref.h` was written from a draft of the chip's manual that is not in this repository. Its comments give that draft's section numbers.
 
@@ -48,7 +49,7 @@ Inputs change 4 ns after the clock pad rises and outputs are read 4 ns before th
 Three changes were needed. They are in `gates/timed_cells.py` and `gates/timed_sdf.py`.
 
 - **The flop and latch models.** CVC ignores the `delayed_*` outputs of `$setuphold` and `$recrem`, so the PDK's models get no input. `$setuphold` became `$setup` and `$hold`, `$recrem` became `$recovery` and `$removal`, and the cell reads its pins directly.
-- **Negative hold numbers.** CVC turns -0.1 into +0.1. The script does so openly. The run is stricter than the library there. In the fast corner all 12,994 hold numbers are zero or negative, in the slow corner 12,861.
+- **Negative hold numbers.** CVC turns -0.1 into +0.1. The script does so openly. The run is stricter than the library there. Of the 12,994 hold numbers, 12,992 are zero or negative in the fast corner and 12,862 in the slow one.
 - **Removal is not checked.** All 1,233 removal numbers are zero or negative, and CVC looks in the wrong direction for this check. They are set to 0.
 
 Controls:
@@ -56,19 +57,19 @@ Controls:
 | Control | What happened |
 |---|---|
 | `check_cells.v`, one flop and one latch with known numbers | path delay, wire delay, setup, hold and recovery each act as they should; removal does not |
-| Slow corner at 12 ns | 17 setup and hold messages after reset, 12,604 clocks with a wrong pad |
-| Slow corner at 10 ns | 6 messages, 30,366 clocks with a wrong pad |
-| Slow corner at 6 ns, first 3,000 clocks | 30 messages |
+| Slow corner at 12 ns | 37 setup and hold messages after reset, 12,540 clocks with a wrong pad |
+| Slow corner at 10 ns | 6 messages, 30,298 clocks with a wrong pad |
+| Slow corner at 6 ns, first 3,000 clocks | 35 messages |
 | Slow corner at 16 and 14 ns | messages only at the very first clock edge, while reset is still settling; no wrong pad |
 | Fast corner, clock buffer `clkbuf_leaf_50_clk` 0.6 ns late | 52 hold and 10 setup messages, 2 clocks with a wrong pad |
-| The same buffer 1.5 ns late | 7 messages, 161 clocks with a wrong pad |
+| The same buffer 1.5 ns late | 8 messages, 217 clocks with a wrong pad |
 | The same buffer 0.3 ns late | nothing: within the margin |
 
 A message appears only when data moves inside a cell's window of about 0.2 ns. Data that comes much later is simply wrong data, so a clean run needs both: no message, and no wrong pad.
 
 CVC can also lose the unknown value a violation should cause if the output was already changing (`timing-cells.log`, D and F). The verdict therefore counts the messages.
 
-Before the first clock edge there are 173 messages at the slow corner and 148 at the fast one. They come from the unknown power-up state settling under reset.
+Before the first clock edge there are 187 messages at the slow corner and 145 at the fast one. They come from the unknown power-up state settling under reset.
 
 One run on the way was thrown away. The SDF step had crashed, the simulator went on without delays, and even 10 ns looked clean. The script now stops a build whose SDF step fails and marks such a run as not valid.
 
@@ -83,7 +84,7 @@ If both start in the same state, they stay the same for ever, with no limit on c
 ## What this does not show
 
 - Hardware. These are the PDK's models, not silicon.
-- Timing of all paths. The SDF runs use two nets. The slowest path they use is well short of the worst one: static timing leaves 0.19 ns at 20 ns, while `four.pn` still ran at 14 ns. Static timing covers the rest.
+- Timing of all paths. The SDF runs use two nets. The slowest path they use is well short of the worst one: static timing leaves 0.62 ns at 20 ns, while `four.pn` still ran at 14 ns. Static timing covers the rest.
 - Other wiring corners, supply drop, noise, crosstalk or clock jitter. The SDFs are the nominal wiring only. Static timing with other wires is in [WIRE-CORNERS.md](WIRE-CORNERS.md).
 - Asynchronous inputs. The timing runs change the pads at a safe moment.
 - Long pauses in the fuzz. Its rows almost always wait under 360 clocks, so the upper bits of the wait counters are hardly used. The equivalence check covers their logic.
@@ -121,4 +122,4 @@ make -C gates -f vectors.mk           # records the RTL's pads again; needs test
 
 The recorded pads are already in `gates/vec`. The scripts write new logs over the ones in `gates/logs`, except the equivalence check, which prints.
 
-**Part 2's eight nets and part 3** need a fresh Ubuntu 24.04 machine, and the GitHub command line tool, signed in. `gates/ci/setup.sh` builds the simulator in a folder next to the clone and downloads the layout artifact (557 MB). Then `gates/ci/nets` runs the eight nets and `gates/ci/go` the timing. The download works until 24 March 2027.
+**Part 2's eight nets and part 3** need a fresh Ubuntu 24.04 machine, and the GitHub command line tool, signed in. `gates/ci/setup.sh` builds the simulator in a folder next to the clone and downloads the layout artifact of run 51771551868 (the earlier one was 557 MB). Then `gates/ci/nets` runs the eight nets and `gates/ci/go` the timing. The download works until 25 March 2027.

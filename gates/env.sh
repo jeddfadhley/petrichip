@@ -3,7 +3,7 @@
 # to use an installed PDK, set PDK_CELLS to its libs.ref/sg13cmos5l_stdcell/verilog.
 PDK_CELLS=${PDK_CELLS:-build/pdk}
 NL=build/tt_um_petrichip.nl.v
-NL_SHA=d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d
+NL_SHA=12e4f2cd36b06a27a0d216e7ba607aca297ee60fc4a4380848ebaeb821eb373f
 CORE_SHA=6251701ca0c71de97fd7619b80dbd3a01dd7a35b7ec6cd73a3b4e95b41807b6a
 CELLS_SHA=485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }

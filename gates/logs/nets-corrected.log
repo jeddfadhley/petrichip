@@ -1,9 +1,9 @@
-Run on 24 Dec 2026 on a Mac, with the corrected nets of this repository. nets.log is the earlier run, with the first versions.
-Only gpib_talker and spi_dev changed in these eight: gpib_talker has S = 100 and waits for a steady NDAC, spi_dev has 10 rows.
-Result lines only. Simulator: Icarus Verilog version 12.0 (stable)
+Run on 25 Dec 2026 on GitHub's Ubuntu 24.04, by gates/ci/nets, with the netlist of the shipped layout and the corrected nets.
+nets.log is an older run: an earlier layout of the same RTL (netlist d3e2a218...), and the first versions of gpib_talker and spi_dev.
+Icarus Verilog version 12.0 (stable) ()
 6251701ca0c71de97fd7619b80dbd3a01dd7a35b7ec6cd73a3b4e95b41807b6a  src/petrichip_core.v
 b7526fed65901eb7d7cb2774b97676e2163c04a005889b6689818044c19a77da  src/tt_um_petrichip.v
-d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d  test/gate_level_netlist.v
+12e4f2cd36b06a27a0d216e7ba607aca297ee60fc4a4380848ebaeb821eb373f  test/gate_level_netlist.v
 e17ac80eafebe916bad6bba4b0fe19aafb82301e5ed1d1bdc322fce4a4c6390c  test/test_nets.py
 2ca97db577593e95a5b7a459aac03ea28e260f9e050cabdb2f3cb1d6afc58472  test/nets_gl.py
 four           clocks 40000 changes 220 fired 29 of 35: gates differ on 0 lines; control differs on 222
@@ -15,3 +15,11 @@ spi_ctrl       clocks 40000 changes 153 fired 7 of 7: gates differ on 0 lines; c
 spi_dev        clocks 40000 changes 210 fired 7 of 10: gates differ on 0 lines; control differs on 210
 ws2812         clocks 40000 changes 144 fired 10 of 10: gates differ on 0 lines; control differs on 144
 PASS: gates and RTL agree on every pin, every clock
+gates: net nets/four.pn clocks 40000 changes 220 fired 29 of 35
+gates: net nets/demos/gpib_talker.pn clocks 40000 changes 44 fired 11 of 11
+gates: net nets/i2c_ctrl.pn clocks 40000 changes 48 fired 15 of 16
+gates: net nets/demos/i2c_referee.pn clocks 40000 changes 30 fired 33 of 38
+gates: net nets/demos/railway.pn clocks 40000 changes 312 fired 14 of 14
+gates: net nets/spi_ctrl.pn clocks 40000 changes 153 fired 7 of 7
+gates: net nets/spi_dev.pn clocks 40000 changes 210 fired 7 of 10
+gates: net nets/ws2812.pn clocks 40000 changes 144 fired 10 of 10

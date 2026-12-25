@@ -2,7 +2,7 @@
 
 A chip that does one protocol is far smaller than PetriChip. This note says by how much.
 
-We wrote a plain UART (send and receive), an SPI controller and an I2C controller: `notes/fixed-circuits/fixed.v`. Each does what the matching library net does, with 4-byte FIFOs like PetriChip's. All went through the same LibreLane version, library and `src/config.json` as the shipped chip, as far as synthesis and the timing step before layout. PetriChip's row comes from those same two steps of the shipped run (51513358370), not from its layout.
+We wrote a plain UART (send and receive), an SPI controller and an I2C controller: `notes/fixed-circuits/fixed.v`. Each does what the matching library net does, with 4-byte FIFOs like PetriChip's. All went through LibreLane 3.1.0rc1 with the chip's library and synthesis settings, as far as synthesis and the timing step before layout. PetriChip's row comes from those same two steps of run 51513358370, an earlier layout of the same RTL. The shipped layout was made with LibreLane 3.1.0, and its synthesis gives the same cells and area.
 
 | Circuit | Cells | Area, um2 | PetriChip is | Top clock, slow corner | Typical corner |
 |---|---|---|---|---|---|
@@ -34,4 +34,4 @@ All 13 runs, 1,696,169 clocks: no difference. As a control, each run is repeated
     python3 notes/fixed-circuits/compare.py            # needs iverilog; log in compare.log
     bash notes/fixed-circuits/synth.sh WORK_DIR        # needs Docker and the PDK
 
-`table.log` has the output. `synth.sh` prints its first six rows, the fixed circuits. The last row, `wokwi`, is PetriChip. It comes from the shipped run's own reports: `python3 notes/fixed-circuits/table.py WORK_DIR SHIPPED_RUN_DIR`, with the `runs/wokwi` folder of run 51513358370.
+`table.log` has the output. `synth.sh` prints its first six rows, the fixed circuits. The last row, `wokwi`, is PetriChip. It comes from that run's own reports: `python3 notes/fixed-circuits/table.py WORK_DIR RUN_DIR`, with the `runs/wokwi` folder of run 51513358370.

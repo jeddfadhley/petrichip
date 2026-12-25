@@ -83,57 +83,62 @@ Step block alone (fit-safe, slow liberty, no wire load), with the yosys 0.71 of 
 
 With local yosys 0.69 and `buffer -p; upsize; dnsize` after mapping: 6.72 ns -> 3.87 ns. Whole fit-safe chip, same method: 7.17 ns with abc_speed; the AREA 0 whole-chip figure is not measured yet. Whether this closes 50 MHz after routing is for the layout to show.
 
-## 7. Layouts that meet 50 MHz with nominal wiring (24 Dec)
+## 7. Layouts that meet 50 MHz with nominal wiring (24 and 25 Dec)
 
-With our own maximum-wire models, built from PDK data, the shipped layout misses 50 MHz by 0.049 ns, or by 0.122 ns if the wire resistance is also taken at 125 °C: [WIRE-CORNERS.md](WIRE-CORNERS.md).
+With our own maximum-wire models, built from PDK data, the shipped layout still meets 50 MHz, with 0.429 ns to spare, or 0.339 ns if the wire resistance is also taken at 125 °C. With every wire 10% worse than nominal it misses by 0.323 ns: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
-The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more wire than AREA 0 on fit-safe and could not be routed in 6 h (comment in `src/config.json`). With AREA 0 and the section 2 RTL and repair settings, public repo commit 5decd5f, CLOCK_PERIOD 20:
+An earlier layout of the same RTL, run 51513358370 in the table, missed 50 MHz with maximum wires by 0.049 ns, or by 0.122 ns with the resistance at 125 °C. For the shipped one we raised `PL_RESIZER_SETUP_SLACK_MARGIN` from 1 to 3 ns, and LibreLane went from 3.1.0rc1 to 3.1.0. The repair before routing now aims for more room, because routing makes these paths slower than that step expects.
+
+The delay-aware recipe of section 6 was dropped: run 51314152391 needed 71% more wire than AREA 0 on fit-safe and could not be routed in 6 h (comment in `src/config.json`). With AREA 0 and the section 2 RTL and repair settings, CLOCK_PERIOD 20 (the first three from public repo commit 5decd5f):
 
 | Config | Run | Setup slack, nom_slow_1p08V_125C | Cell utilisation | Antenna violations | DRC, LVS, precheck, gate-level test |
 |---|---|---|---|---|---|
 | fit-safe (40 rows) | 51422928787 | +0.655 ns | 53.9% | 1 | pass |
 | fit-default (44 rows) | 51422946391 | +0.736 ns | 58.7% | 0 | pass |
 | feat-safe (40 rows), without start-high | 51422966735, finished by 51486234932 | +0.534 ns | 58.0% | 0 | pass |
-| **feat-safe (40 rows), shipped: with start-high** | 51513358370 | +0.194 ns | 58.7% | 0 | pass |
+| feat-safe (40 rows), with start-high, setup margin 1 ns | 51513358370 | +0.194 ns | 58.7% | 0 | pass |
+| **feat-safe (40 rows), shipped: with start-high, setup margin 3 ns** | 51771551868 | +0.617 ns | 58.7% | 0 | pass; see below for Magic |
 
-The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1.5 features. feat-safe has 8 counters, 4 channels, FIFO depth 4 and the SPEC 1.5 features. GitHub's 6 h limit stopped its first run after routing, in Magic DRC; `gds-resume.yaml` carried on from the saved files without routing again. On that layout four pins on two nets are over the 0.75 ns slew limit at the slow corner, by 0.13 ns at most.
+The fit presets have 4 counters, 2 channels, FIFO depth 8 and none of the SPEC 1.5 features. feat-safe has 8 counters, 4 channels, FIFO depth 4 and the SPEC 1.5 features. GitHub's 6 h limit stopped the first run of the third layout after routing, in Magic DRC; `gds-resume.yaml` carried on from the saved files without routing again. On that layout four pins on two nets are over the 0.75 ns slew limit at the slow corner, by 0.13 ns at most.
 
-The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing"). On the shipped layout all 5,264 pass at the three corners. At the slow corner the smallest margins are 13.9 ns (row address before the write pulse), 18.3 ns (pulse width) and 33.1 ns (data before the latch closes). Four pins there are over the 0.75 ns slew limit, by 0.06 ns at most.
+LibreLane's own Magic DRC is now off in `src/config.json`, because it takes about an hour and only reads the layout. Tiny Tapeout's precheck runs the KLayout rules. We ran the Magic step apart on the finished GDS: 0 errors (`gates/logs/magic-drc.log`).
 
-**Never write rows while the engine runs.** At the slow corner a newly written row bit takes up to 25.8 ns from the write pulse to a flop with maximum wires, and 25.1 ns with minimum wires ([latches.log](wire-corners/latches.log)). The clock is 20 ns, and `ci/latch_timing.py` only asks for 16 clocks.
+The timing run does not check the latches that hold the rows. `ci/latch_timing.py` does (notes/FORMAL.md, "Latch timing"). On the shipped layout all 5,264 pass at the three corners. At the slow corner the smallest margins are 14.0 ns (row address before the write pulse), 18.3 ns (pulse width) and 33.0 ns (data before the latch closes). Eight pins there are over the 0.75 ns slew limit, by 0.044 ns at most. The earlier layout had four, by 0.061 ns at most.
+
+**Never write rows while the engine runs.** At the slow corner a newly written row bit takes up to 25.6 ns from the write pulse to a flop with maximum wires, and 24.9 ns with minimum wires ([latches.log](wire-corners/latches.log)). The clock is 20 ns, and `ci/latch_timing.py` only asks for 16 clocks.
 
 Simulation of the shipped netlist with its delays, and a proof that it matches the RTL, are in [GATES.md](GATES.md).
 
-## 8. Questions about timing (24 Dec)
+## 8. Questions about timing (25 Dec)
 
-All answers are for the shipped layout, run 51513358370, read from its own reports. Paths start at the run folder, `runs/wokwi/`; the timing reports are in `57-openroad-stapostpnr/<corner>/`. These are calculated figures. No chip has been measured.
+All answers are for the shipped layout, run 51771551868. The timing figures come from OpenSTA on that run's own files ([results.log](wire-corners/results.log), [paths.log](wire-corners/paths.log)), and agree with the run's summary. Other paths start at the run folder, `runs/wokwi/`. These are calculated figures. No chip has been measured.
 
-**What is the worst slack at each corner?** In ns, with the line that holds the number:
+**What is the worst slack at each corner?** In ns:
 
 | Corner | Setup | Hold | Recovery | Removal |
 |---|---|---|---|---|
-| nom_slow_1p08V_125C | 0.194 (max.rpt:256) | 0.834 (min.rpt:76) | 10.322 (max.rpt:132385) | 0.960 (min.rpt:10291) |
-| nom_typ_1p20V_25C | 7.518 (max.rpt:256) | 0.433 (min.rpt:82) | 13.634 (max.rpt:133856) | 0.494 (min.rpt:7834) |
-| nom_fast_1p32V_m40C | 11.336 (max.rpt:41) | 0.188 (min.rpt:82) | 15.694 (max.rpt:136322) | 0.236 (min.rpt:5719) |
+| nom_slow_1p08V_125C | 0.617 | 0.817 | 10.506 | 0.984 |
+| nom_typ_1p20V_25C | 7.694 | 0.429 | 13.760 | 0.507 |
+| nom_fast_1p32V_m40C | 11.318 | 0.197 | 15.783 | 0.243 |
 
-The fast setup figure is a path from pad to pad (`ui_in[7]` to `uo_out[3]`). The worst flop-to-flop path there has 11.615 ns (max.rpt:554). These three corners, all with nominal wiring, are all that the layout run checked (`resolved.json:12`). The latches are outside this table: section 7 covers them.
+The fast setup figure is a path from pad to pad (`ui_in[7]` to `uo_out[6]`). The worst flop-to-flop path there has 11.757 ns. These three corners, all with nominal wiring, are all that the layout run checked (`resolved.json:12`). The latches are outside this table: section 7 covers them.
 
 **What margin is already inside those numbers?**
 
-- Clock uncertainty 0.25 ns, for setup and hold alike (`resolved.sdc:11`; subtracted at slow max.rpt:248).
-- Derating 5% each way: early paths x0.95, late paths x1.05 (`resolved.sdc:101-102`, the same at all three corners). It acts: the same clock buffer counts as 0.252 ns on the launch side and 0.225 ns on the capture side (slow max.rpt:19 and 233). 0.052 ns is given back for the shared part of the clock path (max.rpt:249).
+- Clock uncertainty 0.25 ns, for setup and hold alike (`final/sdc/tt_um_petrichip.sdc:10`).
+- Derating 5% each way: early paths x0.95, late paths x1.05 (lines 100 and 101 of the same file, used at all three corners). It acts: in the worst setup path the same clock buffer, `clkbuf_0_clk`, counts as 0.259 ns on the launch side and 0.232 ns on the capture side. 0.076 ns is given back for the shared part of the clock path.
 - Pads: 4 ns allowed outside the chip on each input and output.
 
-So the 0.194 ns is what is left after 0.25 ns and the 5%. It is still small.
+So the 0.617 ns is what is left after 0.25 ns and the 5%. It is 3% of the clock period.
 
-**Which violations stop the flow?** Setup and hold, at every corner: `TIMING_VIOLATION_CORNERS` is `*` (`resolved.json:553`), setup falls back to it (556), and hold is `*` (557). Both passed (`flow.log:2253` and `2255`). Slew and capacitance do **not** stop it: their corner lists are empty (560 and 563), so a violation is only a warning. That is how the four slew violations below got through. The fan-out limit has no checker; two buffers are over it, 10 and 9 loads against 8 (slow checks.rpt:407-408).
+**Which violations stop the flow?** Setup and hold, at every corner: `TIMING_VIOLATION_CORNERS` is `*` (`resolved.json:554`), setup falls back to it (557), and hold is `*` (558). Both passed. Slew and capacitance do **not** stop it: their corner lists are empty (561 and 564), so a violation is only a warning. That is how the eight slew violations below got through. The fan-out limit has no checker; three buffers are over it, with 9 loads against 8.
 
-**Which wiring corners were used?** The layout run used one, nominal. The wires were extracted once (`resolved.json:488`, `flow.log:2171`, `56-openroad-rcx/nom`), and all three corners use that result. A later study timed the same layout with our own minimum, typical and maximum wire models, built from the PDK's process files. **With maximum wires, setup at the slow corner misses 50 MHz by 0.049 ns, on 2 flops. It passes at 20.05 ns (49.87 MHz). If the wire resistance is also taken at 125 °C, it misses by 0.122 ns and passes at 20.13 ns.** So the 0.194 ns does not cover the wiring spread. Hold, recovery and removal pass with every set of wires. Method and limits: [WIRE-CORNERS.md](WIRE-CORNERS.md).
+**Which wiring corners were used?** The layout run used one, nominal. The wires were extracted once (`resolved.json:489`), and all three corners use that result. A later study timed the same layout with our own minimum, typical and maximum wire models, built from the PDK's process files. **With maximum wires, setup at the slow corner still passes, with 0.429 ns to spare. If the wire resistance is also taken at 125 °C, 0.339 ns is left. With every wire 10% worse than nominal, 21 flops miss, by 0.323 ns at most.** So the 0.617 ns covers our maximum-wire models, but not every spread the process spec allows. Hold, recovery and removal pass with all three wire models. Method and limits: [WIRE-CORNERS.md](WIRE-CORNERS.md).
 
-**Is the slew 0.06 ns or 0.13 ns over the limit?** 0.06 ns for the shipped layout: `_58295_/B2` has 0.811 ns against 0.75 ns (slow checks.rpt:398; four pins, count at line 429; none at the other corners). The 0.13 ns in section 7 belongs to the earlier layout without start-high, run 51422966735. Its reports are no longer at hand, so that figure was not checked again. The 0.75 ns limit is our setting; the slow library's own default is 2.51 ns.
+**How far is the slew over the limit?** By 0.044 ns: `_60530_/A1` has 0.794 ns against 0.75 ns. Eight pins on two nets are over, all at the slow corner. The 0.13 ns in section 7 belongs to the layout without start-high, run 51422966735. Its reports are no longer at hand, so that figure was not checked again. The 0.75 ns limit is our setting; the slow library's own default is 2.51 ns.
 
 **What is the mean time between failures of the input synchronisers?** We cannot give one. The usual formula is MTBF = e^(t/tau) / (T0 x clock rate x input edge rate). tau (how fast an undecided flop settles) and T0 (how wide its window is) are not in the library: its files have delays, setup, hold and pulse widths only. Getting them means a SPICE characterisation of `sg13cmos5l_dfrbpq_1`, which has not been done. The rate of input edges depends on the use.
 
-What the layout does give is t. Each of the 17 synchronised inputs (16 pins, and the SPI select's own pair) goes through two ordinary `dfrbpq_1` flops, and the first drives only the second. At the slow corner the first flop has at least 17.48 ns of its 20 ns clock to settle, after its normal delay, the setup time, the uncertainty and the derating (`notes/fixed-circuits/sync_slack.tcl`, which also reproduces the 0.194 ns). As a sense of scale only, with assumed numbers: if T0 were 1 ns and all 17 inputs had 25 million edges a second, 1,000 years would need tau below about 0.43 ns.
+What the layout does give is t. Each of the 17 synchronised inputs (16 pins, and the SPI select's own pair) goes through two ordinary `dfrbpq_1` flops, and the first drives only the second. At the slow corner the first flop has at least 17.42 ns of its 20 ns clock to settle, after its normal delay, the setup time, the uncertainty and the derating (`notes/fixed-circuits/sync_slack.tcl`, which also reproduces the 0.617 ns). As a sense of scale only, with assumed numbers: if T0 were 1 ns and all 17 inputs had 25 million edges a second, 1,000 years would need tau below about 0.43 ns.
 
 One input has a second use that is not synchronised. `ui_in[7]` sets the start-high level during reset and reaches 14 flops directly. SPEC.md asks for it to be steady until 5 clocks after reset for this reason.

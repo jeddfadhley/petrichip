@@ -1,4 +1,4 @@
-netlist d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d, core 6251701ca0c71de97fd7619b80dbd3a01dd7a35b7ec6cd73a3b4e95b41807b6a
+netlist 12e4f2cd36b06a27a0d216e7ba607aca297ee60fc4a4380848ebaeb821eb373f, core 6251701ca0c71de97fd7619b80dbd3a01dd7a35b7ec6cd73a3b4e95b41807b6a
 Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 16.0.0.16000026)
 RTL stored bits 6504, netlist stored bits 6497, pairs 6497, netlist bits with two candidates 0
 RTL bits with no partner 7, netlist bits with no partner 0
@@ -13,5 +13,5 @@ pairs: latches 5264, flops 1233, flop with latch 0
 RTL bits held twice in the netlist 0
 compared: 14234 pins of stored bits, 7 of them RTL flops that must stay 0
 build/equiv/rtl : i/o =   6516/  14258  and =   77262  lev =   73 (4.66)  mem = 1.36 MB
-build/equiv/gates : i/o =   6516/  14258  and =   64433  lev =  102 (5.78)  mem = 1.21 MB
-Networks are equivalent.  Time =   122.02 sec
+build/equiv/gates : i/o =   6516/  14258  and =   64405  lev =  103 (5.76)  mem = 1.21 MB
+Networks are equivalent.  Time =   112.62 sec

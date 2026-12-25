@@ -14,10 +14,10 @@ typ: C x 1.0000, R from the typ ITF
 max: C x 1.0244, R from the max ITF
 # control extraction against the shipped SPEF, differing lines, date aside: 0
 # totals.py
-control.spef   R   10.146 Mohm (x1.000)   C   576.42 pF (x1.0000)
-min.spef       R    3.270 Mohm (x0.322)   C   562.36 pF (x0.9756)
-typ.spef       R    5.212 Mohm (x0.514)   C   576.42 pF (x1.0000)
-max.spef       R   10.146 Mohm (x1.000)   C   590.48 pF (x1.0244)
+control.spef   R   10.121 Mohm (x1.000)   C   574.66 pF (x1.0000)
+min.spef       R    3.262 Mohm (x0.322)   C   560.64 pF (x0.9756)
+typ.spef       R    5.199 Mohm (x0.514)   C   574.66 pF (x1.0000)
+max.spef       R   10.121 Mohm (x1.000)   C   588.67 pF (x1.0244)
 # field.py
 wire       neighbours      typ C fF/um   min/typ   max/typ
 Metal1     min spacing       0.2220      0.9758    1.0242

@@ -1,149 +1,149 @@
-d3e2a2189c76faf624d0a6fb25b2bf391282bc64b95f8156310e4241a1f3b87d  tt_um_petrichip.nl.v
-508727f832693de3c6ef7311debdf17892ed73a713da23ab22570b8fd25d3596  tt_um_petrichip__nom_slow_1p08V_125C.sdf
-9f65be473fb4af9f8c2619e60d57dcd4c317f8549a46f85456761faeca959991  tt_um_petrichip__nom_fast_1p32V_m40C.sdf
+12e4f2cd36b06a27a0d216e7ba607aca297ee60fc4a4380848ebaeb821eb373f  tt_um_petrichip.nl.v
+782d63380dbc5969b5c5b30072fab9c657b027d1ab109de375131474fa501d1c  tt_um_petrichip__nom_slow_1p08V_125C.sdf
+33f7320bcbd7a4b873701ce2a266bede43884fbd62d0077ce9ea9361150bfc4a  tt_um_petrichip__nom_fast_1p32V_m40C.sdf
 485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735  sg13cmos5l_stdcell.v
 5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055  sg13cmos5l_udp.v
 OSS_CVC_7.00b-x86_64-rhel6x of 07/07/14 (Linux-elf).
 
 == 20 ns, slow corner (1.08 V, 125 C, largest of each min:typ:max)
 REMOVAL: 1233 numbers, 1233 of them zero or negative
-HOLD: 12994 numbers, 12861 of them zero or negative
+HOLD: 12994 numbers, 12862 of them zero or negative
 slow, uart_tx, 20 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
   timing violations in the rest of the run: 0 {} in 0 cells
   uart_tx.vec: 69031 clocks of 20.00 ns, 0 with a pad different from the RTL
-  uart_tx.vec: latest pad change 1.967 ns after the clock pad rises
+  uart_tx.vec: latest pad change 2.022 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 191 warning(s), and 314 inform(s).
+  There were 0 error(s), 205 warning(s), and 315 inform(s).
   UART line, clocks between edges: 1 +3906 23 +434 1 +49018 3 +868 1 +921
 slow, four, 20 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
   timing violations in the rest of the run: 0 {} in 0 cells
   four.vec: 80379 clocks of 20.00 ns, 0 with a pad different from the RTL
-  four.vec: latest pad change 2.289 ns after the clock pad rises
+  four.vec: latest pad change 2.344 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 191 warning(s), and 314 inform(s).
+  There were 0 error(s), 205 warning(s), and 315 inform(s).
 
 == 20 ns, fast corner (1.32 V, -40 C, smallest of each min:typ:max)
 REMOVAL: 1233 numbers, 1233 of them zero or negative
-HOLD: 12994 numbers, 12994 of them zero or negative
+HOLD: 12994 numbers, 12992 of them zero or negative
 fast, uart_tx, 20 ns:
-  timing violations before the first clock edge (power-up): 148 {'setup': 84, 'hold': 64}
+  timing violations before the first clock edge (power-up): 145 {'setup': 78, 'hold': 67}
   timing violations in the rest of the run: 0 {} in 0 cells
   uart_tx.vec: 69031 clocks of 20.00 ns, 0 with a pad different from the RTL
-  uart_tx.vec: latest pad change 0.895 ns after the clock pad rises
+  uart_tx.vec: latest pad change 0.913 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 166 warning(s), and 314 inform(s).
+  There were 0 error(s), 163 warning(s), and 315 inform(s).
   UART line, clocks between edges: 1 +3906 23 +434 1 +49018 3 +868 1 +921
 fast, four, 20 ns:
-  timing violations before the first clock edge (power-up): 148 {'setup': 84, 'hold': 64}
+  timing violations before the first clock edge (power-up): 145 {'setup': 78, 'hold': 67}
   timing violations in the rest of the run: 0 {} in 0 cells
   four.vec: 80379 clocks of 20.00 ns, 0 with a pad different from the RTL
-  four.vec: latest pad change 1.006 ns after the clock pad rises
+  four.vec: latest pad change 1.029 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 166 warning(s), and 314 inform(s).
+  There were 0 error(s), 163 warning(s), and 315 inform(s).
 
 == Control for setup: the same slow corner, shorter periods
 slow, four, 16 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
-  timing violations at the first clock edge, reset not yet settled: 9 {'hold': 4, 'setup': 5}
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
+  timing violations at the first clock edge, reset not yet settled: 8 {'setup': 5, 'hold': 3}
   timing violations in the rest of the run: 0 {} in 0 cells
   four.vec: 80379 clocks of 16.00 ns, 0 with a pad different from the RTL
-  four.vec: latest pad change 2.289 ns after the clock pad rises
+  four.vec: latest pad change 2.344 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 200 warning(s), and 314 inform(s).
+  There were 0 error(s), 213 warning(s), and 315 inform(s).
 slow, four, 14 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
-  timing violations at the first clock edge, reset not yet settled: 4 {'setup': 3, 'hold': 1}
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
+  timing violations at the first clock edge, reset not yet settled: 7 {'setup': 5, 'hold': 2}
   timing violations in the rest of the run: 0 {} in 0 cells
   four.vec: 80379 clocks of 14.00 ns, 0 with a pad different from the RTL
-  four.vec: latest pad change 2.289 ns after the clock pad rises
+  four.vec: latest pad change 2.344 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 195 warning(s), and 314 inform(s).
+  There were 0 error(s), 212 warning(s), and 315 inform(s).
 slow, four, 12 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
-  timing violations at the first clock edge, reset not yet settled: 8 {'setup': 6, 'hold': 2}
-  timing violations in the rest of the run: 17 {'setup': 13, 'hold': 4} in 8 cells
-    599881161 ps replay.dut._73931_ $setup((negedge D):599881159 ps, (posedge CLK):599881161 ps, 188 ps)
-    599881167 ps replay.dut._73932_ $hold((posedge CLK):599881159 ps, (negedge D):599881167 ps, 66 ps)
-    600181194 ps replay.dut._73587_ $setup((posedge D):600181058 ps, (posedge CLK):600181194 ps, 223 ps)
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
+  timing violations at the first clock edge, reset not yet settled: 11 {'setup': 11}
+  timing violations in the rest of the run: 37 {'setup': 36, 'hold': 1} in 7 cells
+    599881153 ps replay.dut._72816_ $setup((negedge D):599881026 ps, (posedge CLK):599881153 ps, 195 ps)
+    599881162 ps replay.dut._73938_ $setup((negedge D):599881116 ps, (posedge CLK):599881162 ps, 199 ps)
+    600181189 ps replay.dut._73592_ $setup((posedge D):600181170 ps, (posedge CLK):600181189 ps, 206 ps)
   clock 50031: pads 0X0000, RTL 080000
   clock 50032: pads 0X0000, RTL 080000
   clock 50033: pads 0X0000, RTL 080000
   clock 50034: pads 0X0000, RTL 080000
   clock 50035: pads 0X0000, RTL 080000
-  four.vec: 80379 clocks of 12.00 ns, 12604 with a pad different from the RTL
-  four.vec: latest pad change 2.289 ns after the clock pad rises
+  four.vec: 80379 clocks of 12.00 ns, 12540 with a pad different from the RTL
+  four.vec: latest pad change 2.344 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 216 warning(s), and 314 inform(s).
+  There were 0 error(s), 253 warning(s), and 315 inform(s).
 slow, four, 10 ns:
-  timing violations before the first clock edge (power-up): 173 {'setup': 91, 'hold': 82}
+  timing violations before the first clock edge (power-up): 187 {'setup': 108, 'hold': 79}
   timing violations in the rest of the run: 6 {'setup': 5, 'hold': 1} in 6 cells
-    495561154 ps replay.dut._73776_ $setup((negedge D):495561091 ps, (posedge CLK):495561154 ps, 194 ps)
-    497761258 ps replay.dut._73828_ $hold((posedge CLK):497761199 ps, (posedge D):497761258 ps, 60 ps)
-    500151219 ps replay.dut._72790_ $setup((negedge D):500151055 ps, (posedge CLK):500151219 ps, 226 ps)
-  clock 49554: pads 110000, RTL 100000
+    495561284 ps replay.dut._73777_ $setup((posedge D):495561247 ps, (posedge CLK):495561284 ps, 186 ps)
+    495561284 ps replay.dut._73771_ $setup((posedge D):495561239 ps, (posedge CLK):495561284 ps, 185 ps)
+    497761182 ps replay.dut._73828_ $setup((posedge D):497761136 ps, (posedge CLK):497761182 ps, 194 ps)
   clock 50014: pads 100000, RTL 000000
   clock 50015: pads 000000, RTL 080000
   clock 50016: pads 000000, RTL 080000
-  clock 50017: pads 0X0000, RTL 080000
-  four.vec: 80379 clocks of 10.00 ns, 30366 with a pad different from the RTL
-  four.vec: latest pad change 2.289 ns after the clock pad rises
+  clock 50017: pads 000000, RTL 080000
+  clock 50018: pads 000000, RTL 080000
+  four.vec: 80379 clocks of 10.00 ns, 30298 with a pad different from the RTL
+  four.vec: latest pad change 2.344 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 197 warning(s), and 314 inform(s).
+  There were 0 error(s), 211 warning(s), and 315 inform(s).
 slow, uart_tx, 6 ns:
-  timing violations before the first clock edge (power-up): 156 {'setup': 84, 'hold': 72}
-  timing violations at the first clock edge, reset not yet settled: 38 {'setup': 19, 'hold': 19}
-  timing violations in the rest of the run: 30 {'setup': 17, 'hold': 2, 'recovery': 11} in 23 cells
-    13145 ps replay.dut._73860_ $setup((negedge D):13028 ps, (posedge CLK):13145 ps, 187 ps)
-    13147 ps replay.dut._73859_ $setup((negedge D):13136 ps, (posedge CLK):13147 ps, 187 ps)
-    13148 ps replay.dut._73864_ $setup((negedge D):13015 ps, (posedge CLK):13148 ps, 188 ps)
+  timing violations before the first clock edge (power-up): 167 {'setup': 97, 'hold': 70}
+  timing violations at the first clock edge, reset not yet settled: 41 {'setup': 29, 'hold': 12}
+  timing violations in the rest of the run: 35 {'setup': 15, 'recovery': 18, 'hold': 2} in 32 cells
+    13153 ps replay.dut._73860_ $setup((negedge D):12970 ps, (posedge CLK):13153 ps, 185 ps)
+    13153 ps replay.dut._73859_ $setup((negedge D):13032 ps, (posedge CLK):13153 ps, 187 ps)
+    13153 ps replay.dut._73857_ $setup((negedge D):13138 ps, (posedge CLK):13153 ps, 185 ps)
   uart_tx.vec: 3000 clocks of 6.00 ns, 0 with a pad different from the RTL
   uart_tx.vec: latest pad change 0.000 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 242 warning(s), and 314 inform(s).
+  There were 0 error(s), 261 warning(s), and 315 inform(s).
 
 == Control for hold: fast corner, 20 ns, one clock buffer late
 REMOVAL: 1233 numbers, 1233 of them zero or negative
-HOLD: 12994 numbers, 12994 of them zero or negative
+HOLD: 12994 numbers, 12992 of them zero or negative
 clkbuf_leaf_50_clk slowed by 0.3 ns
 late, four, 20 ns:
-  timing violations before the first clock edge (power-up): 148 {'setup': 84, 'hold': 64}
+  timing violations before the first clock edge (power-up): 145 {'setup': 78, 'hold': 67}
   timing violations in the rest of the run: 0 {} in 0 cells
   four.vec: 80379 clocks of 20.00 ns, 0 with a pad different from the RTL
-  four.vec: latest pad change 1.006 ns after the clock pad rises
+  four.vec: latest pad change 1.029 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 166 warning(s), and 314 inform(s).
+  There were 0 error(s), 163 warning(s), and 315 inform(s).
 REMOVAL: 1233 numbers, 1233 of them zero or negative
-HOLD: 12994 numbers, 12994 of them zero or negative
+HOLD: 12994 numbers, 12992 of them zero or negative
 clkbuf_leaf_50_clk slowed by 0.6 ns
 late, four, 20 ns:
-  timing violations before the first clock edge (power-up): 148 {'setup': 84, 'hold': 64}
+  timing violations before the first clock edge (power-up): 145 {'setup': 78, 'hold': 67}
   timing violations in the rest of the run: 62 {'hold': 52, 'setup': 10} in 2 cells
-    261152 ps replay.dut._73939_ $hold((posedge CLK):261144 ps, (posedge D):261152 ps, 23 ps)
-    4241160 ps replay.dut._73939_ $hold((posedge CLK):4241144 ps, (negedge D):4241160 ps, 23 ps)
-    4321152 ps replay.dut._73939_ $hold((posedge CLK):4321144 ps, (posedge D):4321152 ps, 23 ps)
+    261157 ps replay.dut._73939_ $hold((posedge CLK):261149 ps, (posedge D):261157 ps, 23 ps)
+    4241165 ps replay.dut._73939_ $hold((posedge CLK):4241149 ps, (negedge D):4241165 ps, 23 ps)
+    4321157 ps replay.dut._73939_ $hold((posedge CLK):4321149 ps, (posedge D):4321157 ps, 23 ps)
   clock 79968: pads X80000, RTL 980000
   clock 80376: pads X80000, RTL 980000
   four.vec: 80379 clocks of 20.00 ns, 2 with a pad different from the RTL
-  four.vec: latest pad change 1.006 ns after the clock pad rises
+  four.vec: latest pad change 1.029 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 228 warning(s), and 314 inform(s).
+  There were 0 error(s), 225 warning(s), and 315 inform(s).
 REMOVAL: 1233 numbers, 1233 of them zero or negative
-HOLD: 12994 numbers, 12994 of them zero or negative
+HOLD: 12994 numbers, 12992 of them zero or negative
 clkbuf_leaf_50_clk slowed by 1.5 ns
 late, four, 20 ns:
-  timing violations before the first clock edge (power-up): 148 {'setup': 84, 'hold': 64}
-  timing violations in the rest of the run: 7 {'recovery': 2, 'setup': 5} in 3 cells
-    242043 ps replay.dut._73272_ $recovery((posedge RESET_B):241957 ps, (posedge CLK):242043 ps, 96 ps)
-    242044 ps replay.dut._73939_ $recovery((posedge RESET_B):241957 ps, (posedge CLK):242044 ps, 96 ps)
-    1782043 ps replay.dut._73272_ $setup((negedge D):1782038 ps, (posedge CLK):1782043 ps, 66 ps)
-  clock 185: pads X00000, RTL 000000
-  clock 186: pads X00000, RTL 000000
-  clock 187: pads X00000, RTL 000000
-  clock 188: pads X00000, RTL 000000
-  clock 189: pads X00000, RTL 000000
-  four.vec: 80379 clocks of 20.00 ns, 161 with a pad different from the RTL
-  four.vec: latest pad change 1.006 ns after the clock pad rises
+  timing violations before the first clock edge (power-up): 145 {'setup': 78, 'hold': 67}
+  timing violations in the rest of the run: 8 {'setup': 7, 'hold': 1} in 3 cells
+    1592822048 ps replay.dut._73282_ $setup((posedge D):1592822005 ps, (posedge CLK):1592822048 ps, 71 ps)
+    1592982048 ps replay.dut._73284_ $setup((posedge D):1592982008 ps, (posedge CLK):1592982048 ps, 71 ps)
+    1596902048 ps replay.dut._73282_ $setup((posedge D):1596902005 ps, (posedge CLK):1596902048 ps, 71 ps)
+  clock 79469: pads 980000, RTL 180000
+  clock 79470: pads 980000, RTL 180000
+  clock 79471: pads 980000, RTL 180000
+  clock 79472: pads 980000, RTL 180000
+  clock 79473: pads 980000, RTL 180000
+  four.vec: 80379 clocks of 20.00 ns, 217 with a pad different from the RTL
+  four.vec: latest pad change 1.029 ns after the clock pad rises
   other simulator messages by number: {'3106': 18}
-  There were 0 error(s), 173 warning(s), and 314 inform(s).
+  There were 0 error(s), 171 warning(s), and 315 inform(s).

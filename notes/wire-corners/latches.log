@@ -1,99 +1,99 @@
 == latches, min wires, slow
 min.slow.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   14.049 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.409 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   33.224 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  276.738 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  277.552 ns  (_75001_)  failing 0
-  stored bit to any flop, longest                         19.289 ns  (_73421_); from the pulse: 25.1 ns
+  row and word decode settled before the pulse   worst margin   14.155 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.354 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   33.065 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  276.691 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  277.520 ns  (_75001_)  failing 0
+  stored bit to any flop, longest                         19.135 ns  (_73930_); from the pulse: 24.9 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, min wires, typ
 min.typ.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   16.250 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.926 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   35.689 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  277.950 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  278.453 ns  (_75001_)  failing 0
-  stored bit to any flop, longest                         12.076 ns  (_73421_); from the pulse: 15.8 ns
+  row and word decode settled before the pulse   worst margin   16.316 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.915 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   35.586 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  277.924 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  278.437 ns  (_75001_)  failing 0
+  stored bit to any flop, longest                         11.907 ns  (_73930_); from the pulse: 15.5 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, min wires, fast
 min.fast.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   17.561 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   19.305 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   37.245 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  278.693 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  279.014 ns  (_75001_)  failing 0
-  stored bit to any flop, longest                          7.883 ns  (_73421_); from the pulse: 10.3 ns
+  row and word decode settled before the pulse   worst margin   17.599 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   19.283 ns  (_76633_)  failing 0
+  data settled before the latch closes           worst margin   37.178 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  278.673 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  279.005 ns  (_75001_)  failing 0
+  stored bit to any flop, longest                          7.825 ns  (_73930_); from the pulse: 10.2 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, typ wires, slow
 typ.slow.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   13.972 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.383 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   33.139 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  276.695 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  277.508 ns  (_75008_)  failing 0
-  stored bit to any flop, longest                         19.477 ns  (_73421_); from the pulse: 25.4 ns
+  row and word decode settled before the pulse   worst margin   14.068 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.328 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   32.975 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  276.646 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  277.480 ns  (_75010_)  failing 0
+  stored bit to any flop, longest                         19.347 ns  (_73930_); from the pulse: 25.2 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, typ wires, typ
 typ.typ.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   16.204 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.913 ns  (_77976_)  failing 0
-  data settled before the latch closes           worst margin   35.635 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  277.931 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  278.431 ns  (_75012_)  failing 0
-  stored bit to any flop, longest                         12.204 ns  (_73421_); from the pulse: 16.0 ns
+  row and word decode settled before the pulse   worst margin   16.259 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.900 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   35.533 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  277.899 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  278.411 ns  (_75012_)  failing 0
+  stored bit to any flop, longest                         12.051 ns  (_73930_); from the pulse: 15.8 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, typ wires, fast
 typ.fast.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   17.520 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   19.289 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   37.204 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  278.679 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  278.993 ns  (_75012_)  failing 0
-  stored bit to any flop, longest                          7.972 ns  (_73421_); from the pulse: 10.4 ns
+  row and word decode settled before the pulse   worst margin   17.552 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   19.271 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   37.137 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  278.658 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  278.985 ns  (_75012_)  failing 0
+  stored bit to any flop, longest                          7.921 ns  (_73930_); from the pulse: 10.4 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, max wires, slow
 max.slow.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   13.893 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.361 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   33.054 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  276.663 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  277.462 ns  (_75008_)  failing 0
-  stored bit to any flop, longest                         19.696 ns  (_73421_); from the pulse: 25.8 ns
+  row and word decode settled before the pulse   worst margin   13.970 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.307 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   32.877 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  276.604 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  277.437 ns  (_75008_)  failing 0
+  stored bit to any flop, longest                         19.586 ns  (_73930_); from the pulse: 25.6 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, max wires, typ
 max.typ.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   16.144 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   18.891 ns  (_77968_)  failing 0
-  data settled before the latch closes           worst margin   35.578 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  277.909 ns  (_75024_)  failing 0
-  decode held after the latch closes             worst margin  278.394 ns  (_75001_)  failing 0
-  stored bit to any flop, longest                         12.355 ns  (_73421_); from the pulse: 16.2 ns
+  row and word decode settled before the pulse   worst margin   16.179 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   18.877 ns  (_76626_)  failing 0
+  data settled before the latch closes           worst margin   35.464 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  277.869 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  278.380 ns  (_75002_)  failing 0
+  stored bit to any flop, longest                         12.212 ns  (_73930_); from the pulse: 16.0 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS
 == latches, max wires, fast
 max.fast.sdf: 5264 latches; flops behind the gates 13, data flops 16
   of these, rising with every gate (the pulse): 1
-  row and word decode settled before the pulse   worst margin   17.477 ns  (_76960_)  failing 0
-  pulse width over the cell's minimum            worst margin   19.275 ns  (_77976_)  failing 0
-  data settled before the latch closes           worst margin   37.169 ns  (_73960_)  failing 0
-  data held after the latch closes               worst margin  278.655 ns  (_75025_)  failing 0
-  decode held after the latch closes             worst margin  278.965 ns  (_75001_)  failing 0
-  stored bit to any flop, longest                          8.074 ns  (_73421_); from the pulse: 10.6 ns
+  row and word decode settled before the pulse   worst margin   17.482 ns  (_77075_)  failing 0
+  pulse width over the cell's minimum            worst margin   19.251 ns  (_76627_)  failing 0
+  data settled before the latch closes           worst margin   37.079 ns  (_74120_)  failing 0
+  data held after the latch closes               worst margin  278.633 ns  (_75024_)  failing 0
+  decode held after the latch closes             worst margin  278.960 ns  (_75001_)  failing 0
+  stored bit to any flop, longest                          8.041 ns  (_73930_); from the pulse: 10.6 ns
   pulse reaches every gate with one polarity: no glitch from it
 PASS

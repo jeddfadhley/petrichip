@@ -58,7 +58,7 @@ git diff --exit-code src/        # no output: the file matches
 | `test/`, `sw/tests/`, `hw/test/` | tests |
 | `formal/`, `notes/FORMAL.md` | formal checks, and what they cover |
 | `notes/TIMING.md` | layout results, with nominal wiring |
-| [`notes/WIRE-CORNERS.md`](notes/WIRE-CORNERS.md) | the same layout with worse wires, from our own maximum-wire models: it misses 50 MHz by 0.049 ns, or by 0.122 ns if the wire resistance is also taken at 125 °C |
+| [`notes/WIRE-CORNERS.md`](notes/WIRE-CORNERS.md) | the same layout with worse wires: it meets 50 MHz with our own maximum-wire models, by 0.429 ns, and misses by 0.323 ns with every wire 10% worse |
 | `checker2/`, [`notes/SECOND-CHECKER.md`](notes/SECOND-CHECKER.md) | a second net checker, and where the two disagreed |
 | [`notes/HEAD-TO-HEAD.md`](notes/HEAD-TO-HEAD.md) | seven jobs against an RP2350 microcontroller, in simulation: the RP2350 wins six, one is a tie, PetriChip wins none |
 | [`notes/SMALL-FPGA.md`](notes/SMALL-FPGA.md), [`notes/FIXED-CIRCUITS.md`](notes/FIXED-CIRCUITS.md) | the same protocols on a small FPGA, and as fixed circuits |

@@ -1,7 +1,7 @@
 #!/bin/bash
 # LibreLane's synthesis and pre-layout timing steps on the fixed circuits, with the
-# shipped src/config.json and the image that made the shipped layout. synth.sh WORK_DIR [DESIGN...]
-# The core itself (add tt_um_petrichip; about 42 minutes) is not rerun: its figures come from the shipped run's own reports.
+# chip's src/config.json and the image of LibreLane 3.1.0rc1. synth.sh WORK_DIR [DESIGN...]
+# The core itself (add tt_um_petrichip; about 42 minutes) is not rerun: its figures come from the reports of run 51513358370.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$HERE/../..; W=$1; shift; mkdir -p "$W"
 cp "$HERE/fixed.v" "$ROOT/src/petrichip_core.v" "$ROOT/src/tt_um_petrichip.v" "$W/"

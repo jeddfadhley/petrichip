@@ -1,0 +1,9 @@
+LibreLane's Magic DRC step alone (Magic 8.3.706, image of LibreLane 3.1.0rc1, drc.tcl, style drc(full)), on the shipped layout's GDS. 25 Dec 2026, on a Mac. End of the log.
+2143b62af69ae66509f4034ca241dfd09cd5c7da00aaca079e70bd2a8bffe974  tt_um_petrichip.gds
+[INFO] Loading tt_um_petrichip
+
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+No errors found.
+[INFO] COUNT: 0
+[INFO] Should be divided by 3 or 4

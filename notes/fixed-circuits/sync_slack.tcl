@@ -3,7 +3,7 @@
 read_liberty $::env(LIB)
 read_verilog $::env(FINAL)/final/nl/tt_um_petrichip.nl.v
 link_design tt_um_petrichip
-read_sdc [glob $::env(FINAL)/57-openroad-stapostpnr/nom_slow_1p08V_125C/resolved.sdc]
+read_sdc $::env(FINAL)/final/sdc/tt_um_petrichip.sdc
 read_spef $::env(FINAL)/final/spef/nom/tt_um_petrichip.nom.spef
 puts "check: worst setup slack [worst_slack -max], worst hold slack [worst_slack -min]"
 set seen {}

@@ -1,6 +1,6 @@
 # Shared by the run scripts: paths and the two container calls. One heavy job at a time.
 # Set RUN and PDK first, both as absolute paths:
-#   RUN  the folder runs/wokwi of the layout artifact GDS_logs-feat-safe, run 51513358370
+#   RUN  the folder runs/wokwi of the layout artifact GDS_logs-feat-safe, run 51771551868
 #   PDK  the folder ihp-sg13cmos5l of IHP-Open-PDK at e73adb4045731ddec21634146d536380057f6a26
 HERE=$(cd "$(dirname "$0")" && pwd); TREE=$(cd "$HERE/../.." && pwd); B=$TREE/build
 : "${RUN:?set RUN to the layout run folder, runs/wokwi}" "${PDK:?set PDK to the ihp-sg13cmos5l folder}"

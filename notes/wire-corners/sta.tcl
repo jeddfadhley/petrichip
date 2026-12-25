@@ -28,12 +28,14 @@ puts "RESULT $::env(TAG) setup [format %.4f [worst_slack -max]] tns [format %.3f
 report_clock_min_period
 report_check_types -min_pulse_width -digits 4
 if {[info exists ::env(PATHS)]} {
-  puts "== worst setup paths"
+  puts "== worst setup paths; flops and pads that miss setup: [llength [find_timing_paths -path_delay max -group_path_count 100000 -slack_max 0]]"
   report_checks -path_delay max -group_path_count 5 -format end -digits 4
   report_checks -path_delay max -format full_clock_expanded -digits 4
   puts "== worst hold paths"
   report_checks -path_delay min -group_path_count 5 -format end -digits 4
   report_checks -path_delay min -format full_clock_expanded -digits 4
+  puts "== over our slew and fan-out limits"
+  report_check_types -max_slew -max_fanout -violators -digits 4
   report_parasitic_annotation
 }
 if {[info exists ::env(SDF)]} { write_sdf -include_typ -divider . $::env(SDF) }
