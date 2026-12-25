@@ -4,7 +4,7 @@ name: tests
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'hw/**', 'sw/**', 'host/**', 'checker2/**', 'test/**', 'nets/**', 'notes/head-to-head/**', 'ci/**', '.github/workflows/tests.yaml']
+    paths: ['src/**', 'hw/**', 'sw/**', 'host/**', 'checker2/**', 'test/**', 'nets/**', 'notes/head-to-head/**', 'scripts/all-nets/**', 'ci/**', '.github/workflows/tests.yaml']
   workflow_dispatch:
     inputs:
       cosim_cases:
@@ -49,6 +49,21 @@ jobs:
             pytest-host.log
             pytest-head-to-head.log
             checker2.log
+
+  all-nets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends verilator && pip install pytest==8.4.2
+      - name: every library net on the shipped Verilog, beside the model (notes/ALL-NETS.md)
+        run: python scripts/all-nets/run.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: all-nets-log, path: evidence/all-nets/run.txt}
 
   cocotb:
     runs-on: ubuntu-latest
