@@ -1,0 +1,88 @@
+# 32 bytes on a UART, then their CRC-16/CCITT. The host pushes the 32 data bytes
+# into A and nothing else; then the next frame's bytes may follow.
+#
+# UART 8N1, LSB first, B clocks a bit. CRC as job12.py has it for the RP2350:
+# polynomial 0x1021, start 0xFFFF, each byte MSB first (not reflected), nothing
+# inverted at the end, high byte sent first.
+#
+# Two nets. `tx` is nets/uart_tx.pn on channel S. `crc` loads a byte into A, copies
+# it to S over the bridge, and runs it through the CRC while S sends it. The two
+# CRC bytes are collected in A and take the same way to S.
+#
+# The CRC. Let f be the bit fed back at each step. For x^16 + x^12 + x^5 + 1,
+#     f(n) = d(n) ^ f(n-4) ^ f(n-11) ^ f(n-16),
+# so the register is the last 16 values of f. H holds the last 8. What leaves H goes
+# to L through pin X, and picks up f(n-11) on the way. H turns once per step,
+# through pin R, because f(n-4) and f(n-11) are in its middle. An XOR is a pin that
+# is toggled and read back. To send the CRC, d(n) is chosen so that f(n) = 0; what is
+# left on R is the CRC bit. After 16 of these H and L are 0, ready for the next frame.
+# Starting at 0xFFFF is the same as starting at 0 with the first 16 data bits inverted.
+#
+# The idea (a CRC register in channels, with a feedback bit on a pin) is from
+# a program from the blind round that sends USB packets.
+#
+# Pins R, X and T carry CRC bits. Leave their pads open.
+
+const B = 50                # clocks per UART bit: 1 Mbaud at 50 MHz. Below 26 there are pauses
+const W = 2                 # wait for a pin to be read back; 2 is the least
+
+pin R = 0 low
+pin X = 1 low
+pin T = 2 low
+pin UTX = 8 high
+
+chan A = 0 in R msb bridge  # from the host; push A copies it to S
+chan S = 1 in UTX lsb
+chan H = 2 in R lsb
+chan L = 3 in X lsb
+
+net tx
+place IDLE* DATA STOP
+counter n reload 8
+IDLE -> DATA  do load S, UTX low, reload n
+DATA -> DATA  when n != 0 after B-1 do UTX data S, shift S, dec n
+DATA -> STOP  when n == 0 after B-1 do UTX high
+STOP -> IDLE  after B-2
+
+net crc
+place F0* F1 NEXT GET COPY  C0 C1 C2 C3 C4 C5 C6 C7 C8 END
+place DAT                   # marked: data bytes. Not marked: the CRC bytes
+place HI                    # marked: the first CRC byte
+counter bytes reload 31
+counter first reload 16     # data bits still to invert
+counter bits reload 7
+counter j reload 2
+counter k reload 3
+
+# ---- a frame and its bytes
+F0 -> F1            do reload bytes
+F1 -> NEXT DAT      do reload first
+NEXT -> GET         when S empty do reload bits        # S has room, and a byte to send meanwhile
+GET -> COPY         do load A
+COPY -> C0          do push A
+END -> NEXT         when DAT, bytes != 0 do dec bytes
+END DAT -> C0 HI    when bytes == 0 do reload bits
+END HI -> C0        do push A, reload bits
+END -> F0           when not DAT, not HI do push A
+
+# ---- one CRC step. H turns: every bit that leaves it comes back in through R
+C0 -> C1            do X data H, shift H, reload j                  # f(n-8), leaves for good
+C1 -> C2            do R data H, shift H                            # f(n-7)
+C2 -> C2            when j != 0 after W do R data H, shift H, dec j # f(n-6), f(n-5)
+C2 -> C3            when j == 0 after W do R data H, T data H, shift H, reload k      # f(n-4)
+C3 -> C4            when H bit1 after W do R data H, X toggle, shift H                # f(n-3)
+C3 -> C4            when H bit0 after W do R data H, shift H
+C4 -> C4            when k != 0 after W do R data H, shift H, dec k # f(n-2), f(n-1), last one in
+C4 -> C5            when k == 0 do R data L, shift L                # f(n-16) ^ f(n-11)
+C5 -> C6            when T high do R toggle                         # ^ f(n-4)
+C5 -> C6            when T low
+C6 -> C7            when DAT, A bit1 do R toggle, shift A           # ^ d(n)
+C6 -> C7            when DAT, A bit0 do shift A
+C6 -> C7            when not DAT after W do shift A, R low          # a CRC bit goes into A
+C7 -> C8            when first != 0 do R toggle, dec first
+C7 -> C8            when first == 0
+C8 -> C0            when bits != 0 after W do shift H, dec bits     # f(n)
+C8 -> END           when bits == 0 after W do shift H
+
+mutex {tx.IDLE} {tx.DATA} {tx.STOP}
+mutex {crc.DAT} {crc.HI}
