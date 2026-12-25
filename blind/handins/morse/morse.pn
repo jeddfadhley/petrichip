@@ -1,0 +1,37 @@
+# Morse keyer, 20 WPM at a 10 kHz chip clock (U = 60 ms = 600 clocks).
+#
+# Each TX byte on D0 is one character, sentinel coded: value = 1 followed by
+# the elements, first element most significant (dot 0, dash 1), e.g.
+# a .-  -> 0b101 = 0x05.  The byte 0x00 is a word space.
+# D0 is msb-first: the end bit tested by bit0/bit1 is bit 7.
+#
+# The net does all signalling: it strips the leading zeros and the sentinel
+# (counting them gives the element count), keys each element for 1 or 3
+# units, keys up 1 unit between elements, 3 units between characters and
+# 7 units between words.
+
+const U  = 600              # one unit in clocks (10 kHz clock, 20 WPM)
+const G  = 3U - 7           # letter-space wait, minus the hops to the next key-down
+const S  = 4U - 10          # extra wait for a word space, minus its hops
+
+pin KEY  = 8 low            # uo_out[0]: high = key down
+pin ZIN  = 9                # shift fill pin (undriven: 0)
+chan D0  = 0 in ZIN msb
+counter c = 0 reload 7
+
+place IDLE* SCAN NEXT ON UP SPC
+home {IDLE}
+
+# timed rows
+ON   -> UP    when D0 bit0 after U-1   do KEY low, shift D0, dec c    # dot
+ON   -> UP    when D0 bit1 after 3U-1  do KEY low, shift D0, dec c    # dash
+UP   -> NEXT  when c != 0 after U-2                                    # element space
+UP   -> IDLE  when c == 0 after G                                      # letter space
+SPC  -> IDLE  after S                                                  # word space
+
+# immediate rows
+IDLE -> SCAN  do load D0, reload c
+SCAN -> SCAN  when D0 bit0, c != 0 do shift D0, dec c    # leading zero
+SCAN -> NEXT  when D0 bit1, c != 0 do shift D0           # the sentinel: c = element count
+SCAN -> SPC   when D0 bit0, c == 0                       # 0x00: word space
+NEXT -> ON    do KEY high

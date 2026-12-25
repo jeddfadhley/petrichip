@@ -1,0 +1,130 @@
+{
+ "protocol": "sda2506",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "sda2506-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 14,
+ "clocks": 7881528,
+ "start_high": false,
+ "run_s": 6.5,
+ "judge_s": 2.4,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 14,
+ "texts_expected": 14,
+ "texts_decoded": 14,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Write to 69: DE",
+  "Write to 55: AA",
+  "Erase: 11",
+  "Erase: 67",
+  "Write to 6C: 70",
+  "Erase: 7F",
+  "Write to 45: C6",
+  "Erase: 6A",
+  "Write to 7F: FF",
+  "Write to 00: 00",
+  "Write to 40: 80",
+  "Write to 2C: 19",
+  "Erase: 00",
+  "Write to 33: 45"
+ ],
+ "got": [
+  "Write to 69: DE",
+  "Write to 55: AA",
+  "Erase: 11",
+  "Erase: 67",
+  "Write to 6C: 70",
+  "Erase: 7F",
+  "Write to 45: C6",
+  "Erase: 6A",
+  "Write to 7F: FF",
+  "Write to 00: 00",
+  "Write to 40: 80",
+  "Write to 2C: 19",
+  "Erase: 00",
+  "Write to 33: 45"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo1 inverted on clocks 3960194-3961092 (around the uo0 edges at 3960493 and 3960793)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo1 edge at clock 3400587 moved 601 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 3959893 to the end (184 edges removed or merged)"
+  ]
+ ]
+}

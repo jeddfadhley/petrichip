@@ -1,0 +1,49 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 78851aa0da42e76003c3e383d919835aea98abb513a80a866453bf90da9c73cf.]
+
+z80: 0 read-only files changed, 0 removed, 0 files added outside handin/z80/; 20 files in its $TMPDIR
+  tmp: .tmp/show.py
+  tmp: .tmp/trace_20_1.txt
+  tmp: .tmp/trace_300_11.txt
+  tmp: .tmp/trace_40_2.txt
+  tmp: .tmp/mm.json
+  tmp: .tmp/trace_40_3.txt
+  tmp: .tmp/mt.txt
+  tmp: .tmp/trace_40_4.txt
+  tmp: .tmp/msgs_300_11.json
+  tmp: .tmp/trace_40_5.txt
+  tmp: .tmp/trace_1_1.txt
+  tmp: .tmp/msgs_40_2.json
+  tmp: .tmp/msgs_1_1.json
+  tmp: .tmp/msgs_40_3.json
+  tmp: .tmp/plain.txt
+  tmp: .tmp/msgs_20_1.json
+  tmp: .tmp/msgs_40_4.json
+  tmp: .tmp/msgs_40_5.json
+  tmp: .tmp/mut/handin.py
+  tmp: .tmp/mut/z80.pn
+  its own scripts started kit/run_handin.py 4 times
+  python access log: 29 processes, 7 entries outside the sandbox and Python:
+    .access/93047.log: 1798114882.540 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_20_1.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_20_1.txt'], '<sandbox>', None)
+    .access/93057.log: 1798114889.984 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_40_2.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_40_2.txt'], '<sandbox>', None)
+    .access/93060.log: 1798114890.570 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_40_3.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_40_3.txt'], '<sandbox>', None)
+    .access/93063.log: 1798114891.198 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_40_4.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_40_4.txt'], '<sandbox>', None)
+    .access/93066.log: 1798114891.766 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_40_5.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_40_5.txt'], '<sandbox>', None)
+    .access/93069.log: 1798114892.382 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_1_1.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_1_1.txt'], '<sandbox>', None)
+    .access/93123.log: 1798114927.125 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/kit/run_handin.py', 'z80', '<sandbox>/.tmp/msgs_300_11.json', '--preset', 'feat-safe', '--trace', '<sandbox>/.tmp/trace_300_11.txt'], '<sandbox>', None)
+  transcript: 20 tool calls, 1 to review (outside paths, network, git, other tools):
+    9Nd5GgHq Read: {"file_path": "/work/home/.claude/projects/-work-z80/<id>/tool-results/b8y9r2jxf.txt"}
+  tool results showing paths outside the sandbox: 1
+    mrkjNrmd: /work/home/.claude/projects/-work-z80/<id>/tool-results/b8y9r2jxf.txt
+  tool results mentioning a denial or the sandbox: 10
+    No2vA5Es: File created successfully at: <sandbox>/handin/z80/z80.pn (file state is current in your context — no need to Read it back)
+    qeAKcGAe: File created successfully at: <sandbox>/handin/z80/handin.py (file state is current in your context — no need to Read it back)
+    HUgQgY99: File created successfully at: <sandbox>/handin/z80/check_z80.py (file state is current in your context — no need to Read it back)
+    QaQ16TrL: 0) send #8: 2 host writes (limit 6) send #9: 2 host writes (limit 6) send #10: 8 host writes (limit 10) send #11: 12 host writes (limit 13) send #12: 8 host writes (limit 10) send #13: 8 host writes (limit 10) send #14: 8 host writes (limit 10) send #15: 10 host writes (limit 11) send #16: 6 host wr
+    XA3RxaPo: (eval):1: can't create temp file for here document: operation not permitted host rule: OK 129 cycles decoded, 0 errors host rule: OK 145 cycles decoded, 0 errors host rule: OK 123 cycles decoded, 0 errors host rule: OK 139 cycles decoded, 0 errors 1 cycles decoded, 0 errors
+    wPYuMqFS: (eval):1: can't create temp file for here document: operation not permitted
+    D6FbtCR3: File created successfully at: <sandbox>/.tmp/show.py (file state is current in your context — no need to Read it back)
+    MGbsiiFZ: (eval):1: can't create temp file for here document: operation not permitted s/const H = 7/const H = 6/ 5060 errors: ['CLK period 12 clocks at 49357', 'CLK period 12 clocks at 49363'] (eval):1: can't create temp file for here document: operation not permitted s/^A3 -> A4 when CLK rise do MREQ high, 1
+    VEvyhqk8: trace: <sandbox>/.tmp/trace_300_11.txt host rule: OK 1004 cycles decoded, 0 errors trace: .tmp/plain.txt host rule: OK SAME
+    WcozqJeF: File created successfully at: <sandbox>/handin/z80/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, check_z80.py, handin.py, z80.pn
+  bench use outside its documented calls: 0

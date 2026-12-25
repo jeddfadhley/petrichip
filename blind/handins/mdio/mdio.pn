@@ -1,0 +1,79 @@
+# MDIO / MDC station management (STA), IEEE 802.3 Clause 22, on PetriChip.
+# 50 MHz chip clock: MDC period 2H = 20 clocks = 400 ns (2.5 MHz), 10 high, 10 low.
+#
+# Host bytes per message (one field per byte, as given):
+#   COP (ch 0): 1 = write, 0 = read          -- pushed LAST, it starts the frame
+#   CA  (ch 1): PHYAD (0..31), then REGAD (0..31)
+#   CD  (ch 2): write only: DATA[15:8], then DATA[7:0]
+#
+# Two nets: "clk" makes MDC while RUN is marked and puts a TICK token at
+# every falling edge; "seq" consumes one TICK per bit and sets MDIO for the
+# next rising edge, one clock after MDC falls (setup 9 clocks, hold 11).
+
+const H = 10                    # MDC half period in clocks
+const GAPCLK = 40               # idle clocks between frames (MDIO released, MDC low)
+
+pin MDC  = 8 low                # uo_out[0]
+pin MDIO = 0 z                  # uio[0], pulled up, released when idle
+chan COP = 0 in MDIO lsb        # end bit = bit 0 = the read/write flag
+chan CA  = 1 in MDIO msb        # PHYAD, REGAD: 5-bit values, skip 3 leading zeros
+chan CD  = 2 in MDIO msb        # data bytes, bit 15 first
+
+place RUN TICK
+place CLO* CHI
+place IDLE* L1 L2 PRE ST0 ST1 OP1 PA RL RA TW0 TW1 WH WL TR GAP
+
+counter n = 0 reload 31         # preamble ticks after the first bit
+counter j = 1 reload 3          # leading zero bits to skip in a 5-bit field
+counter k = 2 reload 5          # address field bits
+counter d = 3 reload 8          # data bits per byte
+counter r = 4 reload 17         # read: TA2 + 16 data bits, released
+
+# ---- MDC generator
+CLO -> CHI      when RUN, not TICK after H-2 do MDC high
+CHI -> CLO TICK after H-1 do MDC low
+
+# ---- frame sequencer
+GAP  -> IDLE    after GAPCLK-1
+
+# start: drive preamble bit 1, start the clock, then prepare PHYAD
+IDLE -> L1 RUN  do load COP, MDIO high
+L1   -> L2      do load CA, reload j
+L2   -> L2      when j != 0 do shift CA, dec j
+L2   -> PRE     when j == 0 do reload n
+
+# PRE: 31 more ones, then ST = 0 1
+PRE TICK -> PRE when n != 0 do dec n
+PRE TICK -> ST0 when n == 0 do MDIO low
+ST0 TICK -> ST1 do MDIO high
+
+# OP: read 10, write 01
+ST1 TICK -> OP1 when COP bit1 do MDIO low
+ST1 TICK -> OP1 when COP bit0 do MDIO high
+OP1 TICK -> PA  when COP bit1 do MDIO high, reload k
+OP1 TICK -> PA  when COP bit0 do MDIO low, reload k
+
+# PHYAD, 5 bits MSB first; then load REGAD and skip its 3 leading zeros
+PA TICK -> PA   when k != 0 do MDIO data CA, shift CA, dec k
+PA   -> RL      when k == 0 do load CA, reload j
+RL   -> RL      when j != 0 do shift CA, dec j
+RL   -> RA      when j == 0 do reload k
+
+# REGAD, 5 bits; then TA: write drives 1 0, read releases
+RA TICK -> RA   when k != 0 do MDIO data CA, shift CA, dec k
+RA TICK -> TW0  when k == 0, COP bit1 do MDIO high
+RA TICK -> TR   when k == 0, COP bit0 do MDIO release, reload r
+
+# write: TA2 = 0, then 16 data bits, then release and stop MDC
+TW0  -> TW1     do load CD, reload d
+TW1 TICK -> WH  do MDIO low
+WH TICK -> WH   when d != 0 do MDIO data CD, shift CD, dec d
+WH   -> WL      when d == 0 do load CD, reload d
+WL TICK -> WL   when d != 0 do MDIO data CD, shift CD, dec d
+WL TICK RUN -> GAP when d == 0 do MDIO release
+
+# read: MDIO stays released for TA2 and 16 data bits (the PHY drives them)
+TR TICK -> TR   when r != 0 do dec r
+TR TICK RUN -> GAP when r == 0 do MDIO release
+
+home {IDLE CLO}

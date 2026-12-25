@@ -1,0 +1,41 @@
+# EV1527 / PT2262-style encoder on PetriChip, feat-safe, 50 MHz clock.
+# One code word per message: C0..C19, D0..D3 (each bit 4T, rising edge
+# first), then sync: high 1T, low 31T.
+# Host pushes 4 bytes per message into D0's TX FIFO:
+#   code[7:0], code[15:8], code[19:16], data[3:0]
+# Bytes 0 and 1 are sent as two nibbles, bytes 2 and 3 as one nibble
+# (low 4 bits, LSB first).
+
+const T  = 17500            # 350 us at 50 MHz (20 ns per clock)
+const SYNC_UNITS = 31       # sync low = 31 T (EV1527: 124 osc clocks)
+
+pin DOUT = 8 low
+chan D = 0 lsb
+counter n = 0 reload 4      # bits left in the current nibble
+counter k = 1 reload SYNC_UNITS
+
+net enc
+# sequencer: which nibble is next
+place Q0* X0a X0b X1a X1b X2 X3 SY1 SY2
+# nibble engine
+place E A B C DONE
+
+# --- sequencer -------------------------------------------------------
+Q0       -> E X0a  do load D, reload n      # byte 0 (C0..C7), low nibble
+DONE X0a -> E X0b  do reload n              # byte 0, high nibble
+DONE X0b -> E X1a  do load D, reload n      # byte 1 (C8..C15), low nibble
+DONE X1a -> E X1b  do reload n              # byte 1, high nibble
+DONE X1b -> E X2   do load D, reload n      # byte 2 (C16..C19)
+DONE X2  -> E X3   do load D, reload n      # byte 3 (D0..D3)
+DONE X3  -> SY1    do DOUT high             # sync: rising edge
+SY1 -> SY2         after T-1 do DOUT low, reload k
+SY2 -> SY2         when k != 0 after T-1 do dec k
+SY2 -> Q0          when k == 0              # word done, wait for next byte
+
+# --- nibble engine: n bits, LSB first ---------------------------------
+# bit: high T, then DOUT = bit for 2T, then low T  ->  0: 1T/3T, 1: 3T/1T
+E -> A             do DOUT high
+A -> B             after T-1 do DOUT data D, shift D, dec n
+B -> C             after 2T-1 do DOUT low
+C -> A             when n != 0 after T-1 do DOUT high
+C -> DONE          when n == 0 after T-3    # 2 hops (DONE->E, E->A) follow

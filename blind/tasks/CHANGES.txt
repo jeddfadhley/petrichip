@@ -1,0 +1,638 @@
+284 changed lines in 69 task sheets (68 pool protocols and the practice one)
+== ac97
+  1 - # Task: AC '97 controller (AC-link output frames) on Chronium (Round 5)
+  1 + # Task: AC '97 controller (AC-link output frames) on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. The whole run may take at most 1,000,000 clocks.
+  63 + by your net. The whole run may take at most 1,000,000 clocks.
+== am230x
+  1 - # Task: AM230x single-bus sensor (AM2302 / DHT22) on Chronium (Round 5)
+  1 + # Task: AM230x single-bus sensor (AM2302 / DHT22) on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware. finish() must return only after reply 11 has ended (cap: 13,682,500 clocks).
+  62 + by your net. finish() must return only after reply 11 has ended (cap: 13,682,500 clocks).
+== aud
+  1 - # Task: AUD branch-trace transmitter on Chronium (Round 5)
+  1 + # Task: AUD branch-trace transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - configuration after setup(). Pins move only by firmware.
+  62 + configuration after setup(). Pins move only by your net.
+== avr_pdi
+  1 - # Task: AVR PDI programmer on Chronium (Round 5)
+  1 + # Task: AVR PDI programmer on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  52 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin levels;
+  52 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin levels;
+  58 - or pin configuration after setup(). Pins move only by firmware.
+  58 + or pin configuration after setup(). Pins move only by your net.
+== caliper
+  1 - # Task: digital caliper (24-bit "Chinese scale") transmitter on Chronium (Round 5)
+  1 + # Task: digital caliper (24-bit "Chinese scale") transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== can
+  1 - # Task: CAN (Classical CAN) transmitter on Chronium (Round 5)
+  1 + # Task: CAN (Classical CAN) transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  46 - - No edge on the bus after the last frame. Your firmware must keep up: a slower host only makes the gaps
+  46 + - No edge on the bus after the last frame. Your net must keep up: a slower host only makes the gaps
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== cec
+  1 - # Task: HDMI-CEC initiator on Chronium (Round 5)
+  1 + # Task: HDMI-CEC initiator on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== cjtag
+  1 - # Task: cJTAG (IEEE 1149.7) OScan1 debug-probe transmitter on Chronium (Round 5)
+  1 + # Task: cJTAG (IEEE 1149.7) OScan1 debug-probe transmitter on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== counter
+  1 - # Task: pulse-counter driver (count pulses + active-LOW clear) on Chronium (Round 5)
+  1 + # Task: pulse-counter driver (count pulses + active-LOW clear) on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  53 - firmware, set idle pin levels; it does not see the messages), `async def
+  53 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - by firmware.
+  61 + by your net.
+== dali
+  1 - # Task: DALI forward-frame transmitter on Chronium (Round 5)
+  1 + # Task: DALI forward-frame transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  53 - firmware, set idle pin levels; it does not see the messages), `async def
+  53 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - by firmware. The whole run, including idle, must fit in 50,000,000 clocks
+  61 + by your net. The whole run, including idle, must fit in 50,000,000 clocks
+== dcf77
+  1 - # Task: DCF77 time-code transmitter on Chronium (Round 5)
+  1 + # Task: DCF77 time-code transmitter on PetriChip (Round 5)
+  11 - clock at which every DCF77 duration (1 s, 0.2 s, 0.1 s) is a whole number of clocks. Firmware timing must be right at this clock.
+  11 + clock at which every DCF77 duration (1 s, 0.2 s, 0.1 s) is a whole number of clocks. Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. finish() must return only after the last message's second 58 mark has ended.
+  63 + by your net. finish() must return only after the last message's second 58 mark has ended.
+== dsi
+  1 - # Task: DSI transmitter on Chronium (Round 5)
+  1 + # Task: DSI transmitter on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== em4100
+  1 - # Task: EM4100 RFID tag transmitter on Chronium (Round 5)
+  1 + # Task: EM4100 RFID tag transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  37 - held high. Before the first frame the line may be low until your firmware starts; it then goes
+  37 + held high. Before the first frame the line may be low until your net starts; it then goes
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== em4305
+  1 - # Task: EM4305 reader-to-tag (downlink) transmitter on Chronium (Round 5)
+  1 + # Task: EM4305 reader-to-tag (downlink) transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== flexray
+  1 - # Task: FlexRay frame transmitter on Chronium (Round 5)
+  1 + # Task: FlexRay frame transmitter on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  51 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin
+  51 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin
+  57 - no writes to pin registers or pin configuration after setup(). Pins move only by firmware.
+  57 + no writes to pin registers or pin configuration after setup(). Pins move only by your net.
+== graycode
+  1 - # Task: quadrature (2-bit Gray code) encoder output on Chronium (Round 5)
+  1 + # Task: quadrature (2-bit Gray code) encoder output on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  37 -   start low after reset) and must not move until the first count.
+  37 +   start low after reset, unless setup() calls reset(start_high=True): manual section 5.3) and must not move until the first count.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== guess_bitrate
+  1 - # Task: MIDI-rate asynchronous serial (UART 8N1, 31250 baud) transmitter on Chronium (Round 5)
+  1 + # Task: MIDI-rate asynchronous serial (UART 8N1, 31250 baud) transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  46 - firmware, set idle pin levels; it does not see the messages), `async def
+  46 + your net, set idle pin levels; it does not see the messages), `async def
+  54 - by firmware.
+  54 + by your net.
+== i2c
+  1 - # Task: I2C controller (write transfers) on Chronium (Round 5)
+  1 + # Task: I2C controller (write transfers) on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== i2s
+  1 - # Task: I²S transmitter on Chronium (Round 5)
+  1 + # Task: I²S transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== ieee488
+  1 - # Task: IEEE-488 (GPIB) controller-talker on Chronium (Round 5)
+  1 + # Task: IEEE-488 (GPIB) controller-talker on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  57 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set
+  57 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set
+  64 - registers or pin configuration after setup(). Pins move only by firmware.
+  64 + registers or pin configuration after setup(). Pins move only by your net.
+== ir_irmp
+  1 - # Task: NEC infrared remote transmitter on Chronium (Round 5)
+  1 + # Task: NEC infrared remote transmitter on PetriChip (Round 5)
+  7 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  7 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  9 - **Pins.** IR signal on pin 8 = uo_out[0]. Active low: **high = idle / no light, low = carrier burst ("mark")**. Nothing else is used. If pin 8 starts low after reset, set it high in setup(); it must be high for at least 10 ms before the first leader.
+  9 + **Pins.** IR signal on pin 8 = uo_out[0]. Active low: **high = idle / no light, low = carrier burst ("mark")**. Nothing else is used. Pin 8 starts low after reset, or high after reset(start_high=True) (manual section 5.3). If it starts low, set it high in setup(); it must be high for at least 10 ms before the first leader.
+  32 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by firmware.
+  32 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by your net.
+== ir_nec
+  1 - # Task: NEC infrared remote control transmitter on Chronium (Round 5)
+  1 + # Task: NEC infrared remote control transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  51 - firmware, set idle pin levels; it does not see the messages), `async def
+  51 + your net, set idle pin levels; it does not see the messages), `async def
+  59 - by firmware.
+  59 + by your net.
+== ir_rc5
+  1 - # Task: Philips RC-5 infrared remote control transmitter on Chronium (Round 5)
+  1 + # Task: Philips RC-5 infrared remote control transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== ir_rc6
+  1 - # Task: Philips RC-6 (mode 0) infrared remote transmitter on Chronium (Round 5)
+  1 + # Task: Philips RC-6 (mode 0) infrared remote transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  52 - firmware, set idle pin levels; it does not see the messages), `async def
+  52 + your net, set idle pin levels; it does not see the messages), `async def
+  60 - by firmware.
+  60 + by your net.
+== ir_sirc
+  1 - # Task: Sony SIRC infrared remote transmitter on Chronium (Round 5)
+  1 + # Task: Sony SIRC infrared remote transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  53 - firmware, set idle pin levels; it does not see the messages), `async def
+  53 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - by firmware.
+  61 + by your net.
+== jitter
+  1 - # Task: clock-to-output delay (timing jitter) test pattern on Chronium (Round 5)
+  1 + # Task: clock-to-output delay (timing jitter) test pattern on PetriChip (Round 5)
+  50 - firmware, set idle pin levels; it does not see the messages), `async def
+  50 + your net, set idle pin levels; it does not see the messages), `async def
+  59 - by firmware. The whole run must fit in 12,000,000 clocks.
+  59 + by your net. The whole run must fit in 12,000,000 clocks.
+== jtag
+  1 - # Task: JTAG (IEEE 1149.1) test bus controller on Chronium (Round 5)
+  1 + # Task: JTAG (IEEE 1149.1) test bus controller on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  56 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin
+  56 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin
+  62 - no writes to pin registers or pin configuration after setup(). Pins move only by firmware.
+  62 + no writes to pin registers or pin configuration after setup(). Pins move only by your net.
+== lfast
+  1 - # Task: LFAST transmitter on Chronium (Round 5)
+  1 + # Task: LFAST transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  48 - firmware, set idle pin levels; it does not see the messages), `async def
+  48 + your net, set idle pin levels; it does not see the messages), `async def
+  56 - by firmware.
+  56 + by your net.
+== lpc
+  1 - # Task: LPC host (I/O and memory read cycles) on Chronium (Round 5)
+  1 + # Task: LPC host (I/O and memory read cycles) on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  51 - firmware, set idle pin levels; it does not see the messages), `async def
+  51 + your net, set idle pin levels; it does not see the messages), `async def
+  59 - by firmware.
+  59 + by your net.
+== maple_bus
+  1 - # Task: Maple bus frame transmitter on Chronium (Round 5)
+  1 + # Task: Maple bus frame transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  50 - firmware, set idle pin levels; it does not see the messages), `async def
+  50 + your net, set idle pin levels; it does not see the messages), `async def
+  58 - by firmware.
+  58 + by your net.
+== mcs48
+  1 - # Task: Intel MCS-48 external program-fetch bus on Chronium (Round 5)
+  1 + # Task: Intel MCS-48 external program-fetch bus on PetriChip (Round 5)
+  14 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  14 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== mdio
+  1 - # Task: MDIO management controller (STA) on Chronium (Round 5)
+  1 + # Task: MDIO management controller (STA) on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== microwire
+  1 - # Task: Microwire controller for a 93LC46B EEPROM on Chronium (Round 5)
+  1 + # Task: Microwire controller for a 93LC46B EEPROM on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== miller
+  1 - # Task: ISO/IEC 14443 Type A reader-to-card (modified Miller) transmitter on Chronium (Round 5)
+  1 + # Task: ISO/IEC 14443 Type A reader-to-card (modified Miller) transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== morse
+  1 - # Task: Morse code transmitter on Chronium (Round 5)
+  1 + # Task: Morse code transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 10 kHz (one clock = 100 µs); firmware timing must be right at this clock.
+  11 + **Chip clock.** 10 kHz (one clock = 100 µs); net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware. Here: the host sends the characters (their character codes), never
+  62 + by your net. Here: the host sends the characters (their character codes), never
+== numbers_and_state
+  1 - # Task: 6-bit synchronous parallel word bus transmitter on Chronium (Round 5)
+  1 + # Task: 6-bit synchronous parallel word bus transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== onewire_link
+  1 - # Task: 1-Wire bus master (link layer, writes) on Chronium (Round 5)
+  1 + # Task: 1-Wire bus master (link layer, writes) on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. The whole run must end within 27,344,000 clocks (about 547 ms).
+  63 + by your net. The whole run must end within 27,344,000 clocks (about 547 ms).
+== ook
+  1 - # Task: Oregon Scientific v3.0 OOK sensor transmitter on Chronium (Round 5)
+  1 + # Task: Oregon Scientific v3.0 OOK sensor transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== parallel
+  1 - # Task: parallel printer port (IEEE 1284 compatibility mode) transmitter on Chronium (Round 5)
+  1 + # Task: parallel printer port (IEEE 1284 compatibility mode) transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  50 - firmware, set idle pin levels; it does not see the messages), `async def
+  50 + your net, set idle pin levels; it does not see the messages), `async def
+  58 - by firmware.
+  58 + by your net.
+== pjdl
+  1 - # Task: PJDL transmitter on Chronium (Round 5)
+  1 + # Task: PJDL transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  13 - idle level is LOW (spec: the medium is pulled down when idle). Pin 8 may
+  13 + idle level is LOW (spec: the medium is pulled down when idle). Pin 8 starts
+  14 - start HIGH after reset (reset strap): setup() must bring it low.
+  14 + LOW after reset, or HIGH after reset(start_high=True) (manual section 5.3): setup() must have it low.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== ps2
+  1 - # Task: PS/2 device-to-host transmitter on Chronium (Round 5)
+  1 + # Task: PS/2 device-to-host transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. The whole run may take at most 25,000,000 clocks.
+  63 + by your net. The whole run may take at most 25,000,000 clocks.
+== pwm
+  1 - # Task: PWM fan-control transmitter on Chronium (Round 5)
+  1 + # Task: PWM fan-control transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  50 - firmware, set idle pin levels; it does not see the messages), `async def
+  50 + your net, set idle pin levels; it does not see the messages), `async def
+  58 - by firmware.
+  58 + by your net.
+== qi
+  1 - # Task: Qi packet transmitter (Power Receiver to Power Transmitter) on Chronium (Round 5)
+  1 + # Task: Qi packet transmitter (Power Receiver to Power Transmitter) on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  28 -    message bytes. Your firmware computes it.
+  28 +    message bytes. Your net computes it.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== rc_encode
+  1 - # Task: EV1527 remote-control encoder transmitter on Chronium (Round 5)
+  1 + # Task: EV1527 remote-control encoder transmitter on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware. After finish() the judge records 700,000 more clocks (40T);
+  62 + by your net. After finish() the judge records 700,000 more clocks (40T);
+== rgb_led_ws281x
+  1 - # Task: WS2812B RGB LED string transmitter on Chronium (Round 5)
+  1 + # Task: WS2812B RGB LED string transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  48 - firmware, set idle pin levels; it does not see the messages), `async def
+  48 + your net, set idle pin levels; it does not see the messages), `async def
+  56 - by firmware.
+  56 + by your net.
+== sae_j1850_vpw
+  1 - # Task: SAE J1850 VPW transmitter on Chronium (Round 5)
+  1 + # Task: SAE J1850 VPW transmitter on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. The whole run may take at most 20,000,000 clocks (0.4 s).
+  63 + by your net. The whole run may take at most 20,000,000 clocks (0.4 s).
+== sda2506
+  1 - # Task: SDA 2506-5 EEPROM write/erase controller on Chronium (Round 5)
+  1 + # Task: SDA 2506-5 EEPROM write/erase controller on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== sdcard_sd
+  1 - # Task: SD card bus (SD mode) host, command line, on Chronium (Round 5)
+  1 + # Task: SD card bus (SD mode) host, command line, on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. Here "on the wire" means its response and the 8 trailing cycles too.
+  63 + by your net. Here "on the wire" means its response and the 8 trailing cycles too.
+== sdq
+  1 - # Task: SDQ transmitter on Chronium (Round 5)
+  1 + # Task: SDQ transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware. The whole run must fit in 10,000,000 clocks.
+  62 + by your net. The whole run must fit in 10,000,000 clocks.
+== seven_segment
+  1 - # Task: 7-segment LED display driver on Chronium (Round 5)
+  1 + # Task: 7-segment LED display driver on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== signature
+  1 - # Task: signature-analysis stimulus (circuit under test) on Chronium (Round 5)
+  1 + # Task: signature-analysis stimulus (circuit under test) on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  16 - begin the first window (mind the reset strap in the ISA manual), and low again between windows.
+  16 + begin the first window (they start low, or high after reset(start_high=True): manual, section 5.3), and low again between windows.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== sle44xx
+  1 - # Task: SLE 4442 memory-card reader on Chronium (Round 5)
+  1 + # Task: SLE 4442 memory-card reader on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  62 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by firmware.
+  62 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by your net.
+== spdif
+  1 - # Task: S/PDIF transmitter on Chronium (Round 5)
+  1 + # Task: S/PDIF transmitter on PetriChip (Round 5)
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== spi
+  1 - # Task: SPI controller (transmitter) on Chronium (Round 5)
+  1 + # Task: SPI controller (transmitter) on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  33 - outside a message, from the first one (see the chip manual, isa.md
+  33 + outside a message, from the first one (see the chip manual, manual.md
+  34 - section 1, on the level of uo_out pins at power-up); an extra CS# low
+  34 + section 5.3, on the level of uo_out pins at power-up); an extra CS# low
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== st7735
+  1 - # Task: Sitronix ST7735 4-line serial transmitter on Chronium (Round 5)
+  1 + # Task: Sitronix ST7735 4-line serial transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  51 - firmware, set idle pin levels; it does not see the messages), `async def
+  51 + your net, set idle pin levels; it does not see the messages), `async def
+  59 - by firmware.
+  59 + by your net.
+== stepper_motor
+  1 - # Task: STEP/DIR stepper-motor transmitter on Chronium (Round 5)
+  1 + # Task: STEP/DIR stepper-motor transmitter on PetriChip (Round 5)
+  13 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  13 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  51 - firmware, set idle pin levels; it does not see the messages), `async def
+  51 + your net, set idle pin levels; it does not see the messages), `async def
+  59 - by firmware.
+  59 + by your net.
+== swd
+  1 - # Task: ARM Serial Wire Debug (SWD) host on Chronium (Round 5)
+  1 + # Task: ARM Serial Wire Debug (SWD) host on PetriChip (Round 5)
+  8 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  8 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  52 - are plain storage. With correct transfers every ACK is OK: your firmware may assume OK and
+  52 + are plain storage. With correct transfers every ACK is OK: your net may assume OK and
+  56 - firmware, set idle pin levels; it does not see the messages), `async def
+  56 + your net, set idle pin levels; it does not see the messages), `async def
+  64 - by firmware.
+  64 + by your net.
+== swim
+  1 - # Task: SWIM host (write on-the-fly) on Chronium (Round 5)
+  1 + # Task: SWIM host (write on-the-fly) on PetriChip (Round 5)
+  8 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  8 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  56 - firmware, set idle pin levels; it does not see the messages), `async def
+  56 + your net, set idle pin levels; it does not see the messages), `async def
+  64 - by firmware.
+  64 + by your net.
+== t55xx
+  1 - # Task: T55xx (T5557 / ATA5577) reader-to-tag downlink on Chronium (Round 5)
+  1 + # Task: T55xx (T5557 / ATA5577) reader-to-tag downlink on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  57 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin
+  57 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin
+  63 - no writes to pin registers or pin configuration after setup(). Pins move only by firmware. After
+  63 + no writes to pin registers or pin configuration after setup(). Pins move only by your net. After
+== tdm_audio
+  1 - # Task: TDM audio transmitter on Chronium (Round 5)
+  1 + # Task: TDM audio transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== timing
+  1 - # Task: infrared pulse/space (LIRC raw timing) transmitter on Chronium (Round 5)
+  1 + # Task: infrared pulse/space (LIRC raw timing) transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  62 - by firmware.
+  62 + by your net.
+== tlc5620
+  1 - # Task: TI TLC5620 quad 8-bit DAC, serial write, on Chronium (Round 5)
+  1 + # Task: TI TLC5620 quad 8-bit DAC, serial write, on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  53 - firmware, set idle pin levels; it does not see the messages), `async def
+  53 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - by firmware. The whole run (about 8-16 messages) must finish within
+  61 + by your net. The whole run (about 8-16 messages) must finish within
+== uart
+  1 - # Task: UART (asynchronous start-stop serial) transmitter on Chronium (Round 5)
+  1 + # Task: UART (asynchronous start-stop serial) transmitter on PetriChip (Round 5)
+  11 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  11 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware. After finish() the recording continues for 10,000 more clocks.
+  63 + by your net. After finish() the recording continues for 10,000 more clocks.
+== usb_power_delivery
+  1 - # Task: USB Power Delivery (BMC physical layer) transmitter on Chronium (Round 5)
+  1 + # Task: USB Power Delivery (BMC physical layer) transmitter on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== usb_signalling
+  1 - # Task: USB low-speed signalling transmitter on Chronium (Round 5)
+  1 + # Task: USB low-speed signalling transmitter on PetriChip (Round 5)
+  8 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  8 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  49 - - Before the firmware first drives J the pins may sit at their reset level (both low
+  49 + - Before the net first drives J the pins may sit at their reset level (both low
+  54 - firmware, set idle pin levels; it does not see the messages), `async def
+  54 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - check nibble, CRC, SYNC, NRZI, stuffing and EOP are firmware's), and no writes to
+  61 + check nibble, CRC, SYNC, NRZI, stuffing and EOP are your net's), and no writes to
+  62 - pin registers or pin configuration after setup(). Pins move only by firmware.
+  62 + pin registers or pin configuration after setup(). Pins move only by your net.
+== wiegand
+  1 - # Task: Wiegand reader interface transmitter on Chronium (Round 5)
+  1 + # Task: Wiegand reader interface transmitter on PetriChip (Round 5)
+  12 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  12 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== xy2-100
+  1 - # Task: XY2-100 transmitter on Chronium (Round 5)
+  1 + # Task: XY2-100 transmitter on PetriChip (Round 5)
+  10 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  10 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  55 - firmware, set idle pin levels; it does not see the messages), `async def
+  55 + your net, set idle pin levels; it does not see the messages), `async def
+  63 - by firmware.
+  63 + by your net.
+== z80
+  1 - # Task: Zilog Z80 CPU bus generator on Chronium (Round 5)
+  1 + # Task: Zilog Z80 CPU bus generator on PetriChip (Round 5)
+  7 - **Chip clock.** 50 MHz (one clock = 20 ns). Firmware timing must be right at this clock.
+  7 + **Chip clock.** 50 MHz (one clock = 20 ns). Net timing must be right at this clock.
+  36 - **Host.** Your handin.py defines `async def setup(bench)` (load and start firmware, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by firmware.
+  36 + **Host.** Your handin.py defines `async def setup(bench)` (load and start your net, set idle pin levels; it does not see the messages), `async def send(bench, msg)` (called once per message, in order) and optionally `async def finish(bench)` (return when the last message is on the wire). In send() the host may write at most ceil(payload bits / 8) + 4 words to the chip per message, and finish() at most 4; reads are free. Host words carry the message's fields as given (split into bytes or words as you like): no line coding, bit timing, checksums or other protocol work on the host, and no writes to pin registers or pin configuration after setup(). Pins move only by your net.
+== r5pwb
+  1 - # Task: PWB transmitter on Chronium (Round 5)
+  1 + # Task: PWB transmitter on PetriChip (Round 5)
+  9 - **Chip clock.** 50 MHz (one clock = 20 ns; 1 us = 50 clocks). Firmware timing
+  9 + **Chip clock.** 50 MHz (one clock = 20 ns; 1 us = 50 clocks). Net timing
+  53 - firmware, set idle pin levels; it does not see the messages), `async def
+  53 + your net, set idle pin levels; it does not see the messages), `async def
+  61 - by firmware. The whole run may take at most 10,000,000 clocks (200 ms).
+  61 + by your net. The whole run may take at most 10,000,000 clocks (200 ms).

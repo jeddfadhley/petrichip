@@ -1,0 +1,39 @@
+dcf77: 0 read-only files changed, 0 removed, 0 files added outside handin/dcf77/; 21 files in its $TMPDIR
+  tmp: .tmp/m0.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/gen.py
+  tmp: .tmp/tp.txt
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/msgs.json
+  tmp: .tmp/chk.py
+  tmp: .tmp/t5.txt
+  tmp: .tmp/t4.txt
+  tmp: .tmp/t.txt
+  tmp: .tmp/t9.txt
+  tmp: .tmp/m4.json
+  tmp: .tmp/fix.py
+  tmp: .tmp/m5.json
+  tmp: .tmp/m9.json
+  tmp: .tmp/m2.json
+  tmp: .tmp/decode.py
+  tmp: .tmp/slack.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 30 processes, 0 entries outside the sandbox and Python:
+  transcript: 22 tool calls, 2 to review (outside paths, network, git, other tools):
+    LuKefvSj Bash: {"command": "cd handin/dcf77 && python3 - <<'EOF'\nimport re\nt=open('dcf77.pn').read()\nrep={\n\"LE F0 -> DE SG when\":\"LE F0 -> DE SG RDY when\",\n\"DE -> DE when N != 0\":\"DE -> DE RDY when N != 0\",\n\"Z  -> Z2 when\":\"Z  -> Z2 RDY when\",\n\"Z2 -> Z3 when\":\"Z2 -> Z3 RDY when\",\n\"Z3 -> C2
+    rMPdZGwe Bash: {"command": "cd handin/dcf77 && sed -i '' 's/^place INIT\\* TK M1 M0 SECT MEND\\* RDY$/place INIT* TK M1 M0 SECT MEND* RDY\\nhome {TK MEND F0 LE}               # waiting for the next message/' dcf77.pn && grep -n \"^home\" dcf77.pn; cd ../.. && time python3 .tmp/chk.py | grep -v Soundness; python3 .
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 9
+    ndoXFDvN: File created successfully at: <sandbox>/handin/dcf77/dcf77.pn (file state is current in your context — no need to Read it back)
+    LuKefvSj: (eval):1: can't create temp file for here document: operation not permitted 0 INIT -> TK 1 TK RDY MEND -> M1 SECT 2 TK RDY MEND -> M0 SECT 3 M1 -> M0 4 M0 -> MEND 5 SECT -> TK 6 TK -> SECT 7 C4 -> C2 8 LE FM -> PE FH 9 LE FH -> PE FD 10 LE FD -> C2 FW 11 LE FW -> C2 FMO 12 LE FMO -> C2 FY 13 PE -> C
+    yQu8PJV3: File created successfully at: <sandbox>/.tmp/fix.py (file state is current in your context — no need to Read it back)
+    mSnPWWRH: File created successfully at: <sandbox>/.tmp/chk.py (file state is current in your context — no need to Read it back)
+    4t4UvnV6: File created successfully at: <sandbox>/handin/dcf77/handin.py (file state is current in your context — no need to Read it back)
+    ta46WAX9: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    QhwYkLeU: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    Qj536Zvs: File created successfully at: <sandbox>/.tmp/slack.py (file state is current in your context — no need to Read it back)
+    FD5S5k55: File created successfully at: <sandbox>/handin/dcf77/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, dcf77.pn, handin.py
+  bench use outside its documented calls: 0

@@ -1,0 +1,18 @@
+# ORGANISER'S practice net for the made-up protocol PWB, on pin 0. Not a session's hand-in.
+const U = 50                     # clocks per microsecond
+pin DATA = 0 low
+chan C = 0 msb
+counter bits = 0 reload 8
+counter bytes = 1 reload 1       # the host writes the frame's length here
+place IDLE* START LOW ONE ZERO NEXT EOF
+
+IDLE  -> START  do load C, DATA high, reload bytes
+START -> LOW    after 40U-1 do DATA low, reload bits
+LOW   -> ONE    when bits != 0, C bit1 after 10U-1 do DATA high
+LOW   -> ZERO   when bits != 0, C bit0 after 10U-1 do DATA high
+ONE   -> LOW    after 20U-1 do DATA low, shift C, dec bits
+ZERO  -> LOW    after 10U-1 do DATA low, shift C, dec bits
+LOW   -> NEXT   when bits == 0 do dec bytes
+NEXT  -> LOW    when bytes != 0 do load C, reload bits
+NEXT  -> EOF    when bytes == 0
+EOF   -> IDLE   after 170U

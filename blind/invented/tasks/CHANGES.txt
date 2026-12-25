@@ -1,0 +1,668 @@
+318 changed lines in 31 sheets and the prompt
+== xpwb   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f01b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f02a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f02b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f03a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f03b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f04a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f04b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f05a
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f05b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f06a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f07a
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f07b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f08a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f08b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f09a
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f09b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f10b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f11a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f11b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f12a
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f12b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f13a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f13b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f14b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f15a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f15b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f16a
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f17a   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f17b
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== f18b   (its published sheet is not a send sheet)
+  3 - This protocol was invented for this test after the chip was frozen. Its
+  4 - spec ("The protocol", below) is the whole truth about it: nothing else
+  5 - about it exists anywhere.
+  3 + This protocol was invented for a test like this one. It is not a published
+  4 + standard. Its spec ("The protocol", below) is the whole truth about it:
+  5 + the judge uses nothing else.
+  9 - Program Chronium to **send** this protocol: firmware that puts the host's
+  9 + Program PetriChip to **send** this protocol: a net that puts the host's
+  27 - - `setup(bench)`: load and start your firmware. It sees no message.
+  27 + - `setup(bench)`: load and start your net. It sees no message.
+  32 -   `finish()` may use 4. No writes to PIN_OUT, PIN_OE, PIN_SET, PIN_CLR,
+  33 -   PIN_LATE or an engine's PINMAP or PINCFG in `send()` or `finish()`.
+  32 +   `finish()` may use 4. In `send()` and `finish()` the host may write
+  33 +   only the TX FIFOs and the counter reload registers (COUNTER).
+  35 -   symbols, their timing), framing and checks must come from the firmware;
+  35 +   symbols, their timing), framing and checks must come from the net;
+  39 - - The bench API is in `sw/pemu/bench.py` and `sw/pemu/hostapi.py`.
+  39 + - The bench API is in `kit/petribench.py`.
+  47 - then rerun on the chip's RTL with every host access over SPI (about 220
+  47 + then rerun on the chip's RTL with every host access over SPI (about 200
+== prompt-programmer.txt, against the first part's
+  11 - YOUR TASK is on one page: TASK.md. It names the protocol ({proto}), its
+  12 - public spec and everything the judge will check. You have no network: what
+  13 - TASK.md does not say about the protocol, you must know or decide yourself.
+  11 + YOUR TASK is on one page: TASK.md. It holds the whole spec of the
+  12 + protocol ({proto}) and everything the judge will check. You have no network.
+  13 + The protocol was invented for a test: what TASK.md does not say, decide yourself.
+  55 -     python3 kit/run_handin.py {proto} MSGS.json --preset {preset} --trace .tmp/t.txt
+  56 - (see its docstring for MSGS.json). The model matches the chip's RTL on every
+  55 +     python3 kit/run_handin.py {proto} MSGS.json --preset {preset} --tail 100000 --max 16000000 --trace .tmp/t.txt
+  56 + (see its docstring for MSGS.json). It records from clock 0; the judged capture
+  57 + starts at bench.cycles as it is when setup() returns. The model matches the chip's RTL on every
+  59 - example a decoder of the protocol written from TASK.md and the spec as you
+  60 - know it) in handin/{proto}/ or .tmp/.
+  60 + example a decoder of the protocol written from
+  61 + TASK.md) in handin/{proto}/ or .tmp/.

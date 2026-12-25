@@ -1,0 +1,91 @@
+# T5557 / ATA5577 downlink (reader -> tag), pulse interval coding.
+# Clock 50 MHz. Carrier 125 kHz on pin 8. All bit timing is made here.
+#
+# Host feeds:
+#   channel 1 (H, msb first): one header byte per message
+#       reset  : 1 1 0 0 0 0 0 0
+#       wake   : 1 0 0 0 0 0 0 0
+#       wr/rd  : 0 p pw wr L A2 A1 A0   (pw = password given, wr = write; L = 0 for read)
+#   channel 0 (S, msb first): password bytes (if given, or wake), then data bytes
+#       (write), each 32-bit field as 4 bytes, most significant byte first.
+
+const FC   = 400              # one field clock (8 us) in chip clocks
+const HALF = FC/2             # carrier half period
+const T0   = 23FC             # field-on for a '0'  (measured T0 - 0.5 FC: 22.5, window 16..31)
+const T1   = 55FC             # field-on for a '1'  (measured 54.5, window 48..63)
+const TG   = 12FC - HALF      # write gap: measured TG + HALF = 12 FC (8..30)
+const TSG  = 16FC - HALF      # start gap: measured 16 +- 0.5 FC (10..50)
+const TPS  = 100FC            # field on before a start gap (read/wake exit 64 FC)
+const TLP  = 100FC            # one turn of the write programming loop
+const TPR  = 65535            # extra wait after reset: 163.8 FC (+ TPS > 256 FC)
+
+pin F = 8 low
+chan S = 0 msb
+chan H = 1 msb
+counter b = 0 reload 4        # bytes of a 32-bit field
+counter n = 1 reload 8        # bits of a byte
+counter a = 2 reload 3        # block address bits
+counter e = 3 reload 7        # 7 x 100 FC programming wait after a write
+
+# ---------------- carrier: free-running unless a gap place is marked
+place OL* OH EG SG
+OL -> OH when not EG, not SG after HALF-1 do F high
+OH -> OL after HALF-1 do F low
+
+# ---------------- bit emitter: field on for T0/T1, then a write gap, then DONE
+place E1 E0 DONE
+E1 -> EG after T1-1
+E0 -> EG after T0-1
+EG -> DONE after TG-1
+
+# ---------------- sequencer
+place PRS* PS SGP PW
+place C_A C_X C_1 C_2 C_PW C_LW C_L C_LD C_R0
+place SL SB SBW RET_PW RET_WK RET_D AB ABW
+
+# initial power-up / after-reset wait, then the wait before every start gap
+PRS -> PS after TPR
+PS  -> SGP SG after TPS-1 do load H                     # start gap begins
+
+# end of start gap: first bit
+SGP SG -> C_A E1 when H bit0 after TSG-1 do shift H     # write/read: '1'
+SGP SG -> C_X    when H bit1 after TSG-1 do shift H     # wake or reset
+
+# wake: 1 0 P ; reset: 0 0
+C_X -> C_1 E1 RET_WK when H bit0                        # wake: '1'
+C_X -> C_1 E0        when H bit1                        # reset: '0'
+C_1 DONE -> C_2 E0                                      # '0'
+C_2 DONE -> SL when RET_WK do reload b                  # wake: password
+C_2 DONE -> PRS when not RET_WK                         # reset: done
+
+# write / read: 1 p [P] (L D | 0) A
+C_A DONE -> C_PW E1 when H bit1 do shift H              # p
+C_A DONE -> C_PW E0 when H bit0 do shift H
+C_PW DONE -> SL RET_PW when H bit1 do shift H, reload b # password follows
+C_PW DONE -> C_LW      when H bit0 do shift H
+C_LW -> C_L     when H bit1 do shift H                  # write
+C_LW -> C_R0 E0 when H bit0 do shift H                  # read: '0'
+C_L -> C_LD E1 when H bit1 do shift H                   # L
+C_L -> C_LD E0 when H bit0 do shift H
+C_LD DONE -> SL RET_D do reload b                       # data follows
+C_R0 DONE -> AB do shift H, reload a                    # skip the L slot
+
+# 32 bits from the stream channel S
+SL  -> SB when b != 0 do load S, reload n
+SB  -> SBW E1 when n != 0, S bit1
+SB  -> SBW E0 when n != 0, S bit0
+SBW DONE -> SB do shift S, dec n
+SB  -> SL when n == 0 do dec b
+SL RET_PW -> C_LW when b == 0
+SL RET_WK -> PS   when b == 0
+SL -> AB when RET_D, b == 0 do reload a
+
+# 3 address bits from H
+AB  -> ABW E1 when a != 0, H bit1
+AB  -> ABW E0 when a != 0, H bit0
+ABW DONE -> AB do shift H, dec a
+AB RET_D -> PW when a == 0 do reload e                  # write: programming wait
+AB -> PS when a == 0, not RET_D                         # read
+
+PW -> PW when e != 0 after TLP-1 do dec e
+PW -> PS when e == 0

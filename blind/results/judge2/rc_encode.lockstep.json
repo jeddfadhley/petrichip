@@ -1,0 +1,116 @@
+{
+ "protocol": "rc_encode",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "rc_encode-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 11,
+ "clocks": 25391708,
+ "start_high": false,
+ "run_s": 155.8,
+ "judge_s": 7.9,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 11,
+ "texts_expected": 11,
+ "texts_decoded": 11,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Address 0x1A 30 8",
+  "Address 0x50 25 B",
+  "Address 0x36 84 D",
+  "Address 0x9 C2 0",
+  "Address 0xFF FE F",
+  "Address 0x55 55 5",
+  "Address 0x0 0 0",
+  "Address 0xAA AA A",
+  "Address 0x80 0 0",
+  "Address 0xFF FF F",
+  "Address 0xC 90 C"
+ ],
+ "got": [
+  "Address 0x1A 30 8",
+  "Address 0x50 25 B",
+  "Address 0x36 84 D",
+  "Address 0x9 C2 0",
+  "Address 0xFF FE F",
+  "Address 0x55 55 5",
+  "Address 0x0 0 0",
+  "Address 0xAA AA A",
+  "Address 0x80 0 0",
+  "Address 0xFF FF F",
+  "Address 0xC 90 C"
+ ],
+ "lockstep": {
+  "clocks_compared": 25391724,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 17499 clocks at clock 12107259 (inside a 52500-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 12142259 moved 10500 clocks later (0.6 T, T = 17499 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 12142259 to the end (275 edges removed or merged)"
+  ]
+ ]
+}

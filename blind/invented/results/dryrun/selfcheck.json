@@ -1,0 +1,5671 @@
+{
+ "xpwb": {
+  "good_samples": 944357,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 485 clocks at clock 548763 (inside a 8278-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 530266 moved 291 clocks later (0.6 T, T = 485 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 530266 to the end (675 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_25pct",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 6; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 1301",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 1325 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 852",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 574721",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 97",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 131",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 188 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 715",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 643382",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 546",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f01b": {
+  "good_samples": 113344,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 35 clocks at clock 105863 (inside a 465-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 106448 moved 21 clocks later (0.6 T, T = 35 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 106448 to the end (1097 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_little_endian",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fast_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fixed_fourth",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_start",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 20; send #1: 41 host writes, limit 20"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 1677",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 1280 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 1088",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 71336",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 1616",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 268",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 1634 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 1456",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 40489",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 545",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f02a": {
+  "good_samples": 258154,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 36 clocks at clock 177341 (inside a 161-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 177279 moved 22 clocks later (0.6 T, T = 36 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 177279 to the end (339 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_init0",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_end",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken pair_swap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_7pct",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken wide_pulses",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 12 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 18; send #1: 41 host writes, limit 20"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 340",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 240 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 134",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 67361",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 125",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 432",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 247 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 424",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 178066",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 236",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f02b": {
+  "good_samples": 306486,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 585 clocks at clock 197112 (inside a 3331-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 201425 moved 512 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 0 from clock 201893 to the end (424 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0500",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_without_header",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken digits_lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fast_20pct",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken header_n",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken zero_based_positions",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 15 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 16; send #1: 41 host writes, limit 13"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 607",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 417 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 405",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 119004",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.2500",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 546",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 482 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 586",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 87344",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.7500",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f03a": {
+  "good_samples": 77086,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 45 clocks at clock 90124 (inside a 2272-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 88172 moved 27 clocks later (0.6 T, T = 45 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 88172 to the end (290 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_init_ff",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken pair_swapped",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_start",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_clock_12pct",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 16 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 19; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 101",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 111 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 181",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 50806",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 47",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 337",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 372 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 194",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 33151",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 487",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f03b": {
+  "good_samples": 119766,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 35 clocks at clock 108241 (inside a 122-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 108320 moved 21 clocks later (0.6 T, T = 35 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 108320 to the end (430 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_weights_2i",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fast_clock_8pct",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fixed_high_fill",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_start",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 15 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 6; send #1: 41 host writes, limit 8"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 572",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 156 x1.4",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 719",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 31915",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 362",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 567",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 200 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 333",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 65869",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 339",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f04a": {
+  "good_samples": 117102,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 46 clocks at clock 105947 (inside a 207-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 105867 moved 28 clocks later (0.6 T, T = 46 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 105867 to the end (320 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken clock_10pct_slow",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken crc_init_ff",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_stuff_run",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_tail_pulse",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 14; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 52",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 372 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 437",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 50422",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 519",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 76",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 605 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 94",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 31918",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 213",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f04b": {
+  "good_samples": 73069,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted on clocks 86676-86823 (around the uio1 edges at 86725 and 86775)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 86628 moved 98 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 1 from clock 86675 to the end (279 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken msb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_parking",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_stuffing",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken steps_20pct_fast",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken xor_check",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 9 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 20; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 38",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 180 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 178",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 39925",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 2",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 146 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 99",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 38763",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f05a": {
+  "good_samples": 71519,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 36 clocks at clock 83816 (inside a 164-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 83916 moved 22 clocks later (0.6 T, T = 36 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 83916 to the end (418 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken gap_too_short",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_dibit_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_closing_pulse",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken rate_12pct_slow",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken unweighted_check",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 9 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 7; send #1: 41 host writes, limit 14"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 84",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 772 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 684",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 40864",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 167",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 367",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 222 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 614",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 31326",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 647",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f05b": {
+  "good_samples": 54159,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted on clocks 69262-69412 (around the uio1 edges at 69314 and 69365)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 80006 moved 105 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 0 from clock 70082 to the end (186 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken bit_period_1240ns",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken gap_too_short",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_closing_bits",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken single_poly_crc",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken words_lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 9 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 5; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 225",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 30 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 356",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 20135",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 205",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 27 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 50",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 36157",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f06a": {
+  "good_samples": 116993,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted on clocks 112352-112501 (around the uio0 edges at 112403 and 112454)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 98410 moved 153 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 112403 to the end (657 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_unseeded",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken data_no_setup",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_end_marker",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_symbol_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken swapped_symbol_fields",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 8 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 14; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 1149",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 654 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 95",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 81694",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 845",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 993 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 69",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 81335",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f07a": {
+  "good_samples": 98792,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted on clocks 97013-97332 (around the uio1 edges at 97096 and 97238)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 97775 moved 68 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 0 from clock 102158 to the end (256 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9750",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_init_ff",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_homing",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken skewed_both",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken too_fast",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 15 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 12; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 185",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 308 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 388",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 47843",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 449",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 29 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 222",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 49512",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f07b": {
+  "good_samples": 96317,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted on clocks 96720-96862 (around the uio0 edges at 96765 and 96813)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 97160 moved 1737 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 96765 to the end (356 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_without_tag",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken one_end_burst",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken starts_on_b",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken too_fast",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 15 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 7; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 389",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 613 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 304",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 51410",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 524",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 174 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 633",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 25029",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f08a": {
+  "good_samples": 28456,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio2 inverted on clocks 61734-61876 (around the uio0 edges at 61780 and 61832)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio2 edge at clock 60207 moved 96 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 61490 to the end (98 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_no_plus1",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken late_closing",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken period_too_short",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_parity_wire",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 16 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 10; send #1: 41 host writes, limit 12"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 119",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 2 run 46 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 2 in run 116",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 11639",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->2",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 2 run 22",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 2 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 2 in run 126",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 14237",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f08b": {
+  "good_samples": 45188,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio2 inverted on clocks 73975-74116 (around the uio0 edges at 74013 and 74074)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio2 edge at clock 68298 moved 72 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 74013 to the end (287 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_seed_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken long_pulse_60",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken low_nibble_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken setup_too_short",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 16 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 20; send #1: 41 host writes, limit 18"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 2 run 63",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 59 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 2 in run 101",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 22457",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->2",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 110",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 2 run 118 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 2 in run 94",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 32287",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f09a": {
+  "good_samples": 41486,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 47 clocks at clock 71114 (inside a 1447-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 69955 moved 29 clocks later (0.6 T, T = 47 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 69955 to the end (147 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9750",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_without_pad",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken pad_front",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 5; send #1: 41 host writes, limit 9"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 98",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 50 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 112",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 11748",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 226",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 142",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 103 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 46",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 19652",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 69",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f09b": {
+  "good_samples": 92111,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 35 clocks at clock 97967 (inside a 196-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 98541 moved 21 clocks later (0.6 T, T = 35 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 98541 to the end (516 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_init_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_end_mark",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_start",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 13 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 8; send #1: 41 host writes, limit 7"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 187",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 926 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 47",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 67400",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 240",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 903",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 803 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 437",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 34639",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 919",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f10b": {
+  "good_samples": 50659,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted for T = 101 clocks at clock 71253 (inside a 1459-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 72178 moved 232 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 72306 to the end (79 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_no_offset",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken low_nibble_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_group_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken reversed_order",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 5; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 150",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 25 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 57",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 26754",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 102",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 2 run 114 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 7",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 27673",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 3<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f11a": {
+  "good_samples": 163342,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 113 clocks at clock 134781 (inside a 450-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 135063 moved 68 clocks later (0.6 T, T = 113 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 135063 to the end (201 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner mixed",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_without_length",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken digit_offset",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken flat_training",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_end_pulse",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken too_fast",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 20; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 51",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 300 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 103",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 102311",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 132",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 89",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 347 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 295",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 108510",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 340",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f11b": {
+  "good_samples": 144567,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted for T = 101 clocks at clock 139488 (inside a 336-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 145756 moved 335 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 139592 to the end (106 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner mixed",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken cell_5_units",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken crc_init_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lag_from_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lead_inverted",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken wires_swapped",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 8 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 10; send #1: 41 host writes, limit 4"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 206",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 113 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 5",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 106449",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 183",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 34 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 118",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 104012",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f12a": {
+  "good_samples": 61723,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 45 clocks at clock 79534 (inside a 168-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 78362 moved 27 clocks later (0.6 T, T = 45 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 78362 to the end (189 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_without_count",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_close",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_sync",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 13 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 12; send #1: 41 host writes, limit 12"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 214",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 108 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 233",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 25410",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 197",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 367",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 160 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 320",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 18144",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 232",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f12b": {
+  "good_samples": 104341,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted on clocks 100684-100838 (around the uio0 edges at 100733 and 100786)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 91722 moved 80 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 100733 to the end (935 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken even_parity",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_hold",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_sync",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken sync_dat_low",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 11 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 13; send #1: 41 host writes, limit 15"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 35",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 376 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 394",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 39672",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 1682",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 369 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 1078",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 51916",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f13a": {
+  "good_samples": 52529,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 35 clocks at clock 77533 (inside a 158-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 77630 moved 21 clocks later (0.6 T, T = 35 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 1 from clock 77630 to the end (253 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken count_minus_one",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsd_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_start",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 9 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 6; send #1: 41 host writes, limit 6"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 67",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 405 x1.4",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 41",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 26386",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 34",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 200",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 304 x1.4",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 475",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 36914",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 378",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f13b": {
+  "good_samples": 118436,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted on clocks 110296-110450 (around the uio0 edges at 110349 and 110398)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 109509 moved 77 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 110194 to the end (1017 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0150",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken dat_on_clock_edge",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fast_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken header_count_n",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_interleave",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 14 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 5; send #1: 41 host writes, limit 20"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 458",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 108 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 317",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage truncate at 67418",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 1627",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 215 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 600",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 56966",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f14b": {
+  "good_samples": 86415,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted on clocks 90773-93959 (around the uio0 edges at 90810 and 93920)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 97209 moved 98 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 96895 to the end (133 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow_jitter",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0200",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_seed_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken gap_steps",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_pair_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_message_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken wires_swapped",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 8 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 8; send #1: 41 host writes, limit 6"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 180",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 141 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 150",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 44056",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9000",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 77",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 133 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 44",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 47717",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1000",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f15a": {
+  "good_samples": 104660,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 48 clocks at clock 101709 (inside a 157-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 101655 moved 29 clocks later (0.6 T, T = 48 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 101655 to the end (458 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken bad_check",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_closing_edge",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 13 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 5; send #1: 41 host writes, limit 19"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 166",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 235 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 488",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 59660",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 257",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 560",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 253 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 236",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 48315",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 498",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f15b": {
+  "good_samples": 55242,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted on clocks 80779-80928 (around the uio1 edges at 80830 and 80877)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 74711 moved 104 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 1 from clock 80830 to the end (238 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken bad_check",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken close_always_pulse",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken fast_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken open_down",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 7; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 299",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 431 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 148",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 25382",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 31",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 239 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 299",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 23176",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "PASS",
+    ""
+   ]
+  ]
+ },
+ "f16a": {
+  "good_samples": 115883,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 47 clocks at clock 102476 (inside a 2996-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 101002 moved 29 clocks later (0.6 T, T = 47 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 101002 to the end (493 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner squeeze",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner widen",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x0.9850",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken crc_init_zero",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_end",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken pad_ones",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken slow_clock",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 14 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 17; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 703",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 832 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 637",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 29023",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.0750",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 22",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 217",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 748 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 621",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 62359",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.9250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 758",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f17a": {
+  "good_samples": 274538,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted for T = 57 clocks at clock 192756 (inside a 405-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 192987 moved 35 clocks later (0.6 T, T = 57 clocks)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 192987 to the end (455 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner wander",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken half_duty",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken linear_ratios",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken no_seed",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 14 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 7; send #1: 41 host writes, limit 5"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 0 run 461",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 883 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 848",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 200040",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 766",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 811",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 0 run 668 x0.6",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 0 in run 115",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 70047",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 0 run 66",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f17b": {
+  "good_samples": 239815,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio1 inverted for T = 167 clocks at clock 168972 (inside a 943-clock run)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio1 edge at clock 155237 moved 2684 clocks later (past the next two uio0 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio0 held at 0 from clock 167616 to the end (187 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner wander",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_no_plus1",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken header_mark",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken lsb_first",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken quarter_positions",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken short_gap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken too_fast",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 10 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 20; send #1: 41 host writes, limit 12"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 20",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 303 x1.4",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 311",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 148447",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 0<->1",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 23",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 298 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 49",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 183301",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ },
+ "f18b": {
+  "good_samples": 134465,
+  "checks": [
+   [
+    "good, whole path",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "wire flip",
+    "FAIL",
+    "FAIL",
+    "uio0 inverted on clocks 112052-112167 (around the uio1 edges at 112089 and 112129)"
+   ],
+   [
+    "wire shift",
+    "FAIL",
+    "FAIL",
+    "uio0 edge at clock 113205 moved 76 clocks later (past the next two uio1 edges)"
+   ],
+   [
+    "wire cut",
+    "FAIL",
+    "FAIL",
+    "uio1 held at 0 from clock 112089 to the end (714 edges removed or merged)"
+   ],
+   [
+    "corner nominal",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner fast",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner slow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner narrow",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "corner wide",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "scale_in x1.0250",
+    "PASS",
+    "PASS",
+    ""
+   ],
+   [
+    "broken check_order",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken crossed_wires",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken handover_overlap",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "broken long_pulse",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "idle chip, whole path",
+    "FAIL",
+    "FAIL",
+    "0 of 12 texts right, 0 decoded"
+   ],
+   [
+    "another seed's messages",
+    "FAIL",
+    "FAIL",
+    ""
+   ],
+   [
+    "host words over the limit",
+    "FAIL",
+    "FAIL",
+    "send #0: 41 host writes, limit 19; send #1: 41 host writes, limit 18"
+   ],
+   [
+    "pin write in send()",
+    "FAIL",
+    "FAIL",
+    "send #0: host wrote PIN_OUT (0x09); send #1: host wrote PIN_OUT (0x09)"
+   ],
+   [
+    "damage drop_pulse wire 1 run 130",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 226 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 1240",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 88365",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x0.8750",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage drop_pulse wire 1 run 240",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage stretch wire 1 run 332 x0.6",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage extra_pulse wire 1 in run 900",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage truncate at 93736",
+    "-",
+    "FAIL",
+    ""
+   ],
+   [
+    "damage scale_out x1.1250",
+    "-",
+    "PASS",
+    ""
+   ],
+   [
+    "damage swap_wires 1<->0",
+    "-",
+    "FAIL",
+    ""
+   ]
+  ]
+ }
+}

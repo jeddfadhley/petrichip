@@ -1,0 +1,112 @@
+part	protocol	line	old	new	verdict	judged_wires_identical_to_untouched	all_pins_identical	why_fail
+1	dcf77	32	3	2	PASS	False	False	
+1	dcf77	32	3	4	PASS	False	False	
+1	em4305	72	3	2	PASS	True	False	
+1	em4305	72	3	4	PASS	True	False	
+1	qi	42	7	8	PASS	False	False	
+1	qi	42	7	5	PASS	False	False	
+1	usb_power_delivery	50	2	1	PASS	True	False	
+1	usb_power_delivery	50	2	3	PASS	True	False	
+1	usb_signalling	67	3	2	PASS	True	False	
+1	usb_signalling	67	3	4	PASS	True	False	
+1	usb_signalling	68	2	1	PASS	True	True	
+1	usb_signalling	68	2	3	FAIL	False	False	send #0: past the limit of 2000000 clocks; 2000001 clocks, more than MAX_CLOCKS 2000000
+1	xy2-100	24	19	23	PASS	False	False	
+1	xy2-100	24	19	14	PASS	False	False	
+2	f02a	53	7	8	PASS	False	False	
+2	f02a	53	7	5	PASS	False	False	
+2	f05a	34	1	0	PASS	False	False	
+2	f05a	34	1	2	PASS	False	False	
+2	f08b	80	3	2	PASS	False	False	
+2	f08b	80	3	4	PASS	False	False	
+2	f11b	45	3	2	PASS	True	True	
+2	f11b	45	3	4	PASS	True	True	
+2	f11b	88	3	2	PASS	False	False	
+2	f11b	88	3	4	PASS	True	False	
+2	f11b	89	3	2	PASS	True	False	
+2	f11b	89	3	4	PASS	True	False	
+2	f15a	40	10	12	PASS	False	False	
+2	f15a	40	10	7	PASS	False	False	
+2	f15a	43	29	36	PASS	False	False	
+2	f15a	43	29	21	PASS	False	False	
+2	f15a	44	9	11	PASS	False	False	
+2	f15a	44	9	6	PASS	False	False	
+2	f15a	48	18	22	PASS	False	False	
+2	f15a	48	18	13	PASS	False	False	
+2	f15a	49	18	22	PASS	False	False	
+2	f15a	49	18	13	PASS	False	False	
+2	f15a	57	39	48	PASS	False	False	
+2	f15a	57	39	29	PASS	False	False	
+2	f15a	58	8	10	PASS	False	False	
+2	f15a	58	8	6	PASS	False	False	
+2	f15a	77	3	2	PASS	True	True	
+2	f15a	77	3	4	PASS	True	True	
+2	f15a	80	3	2	PASS	True	True	
+2	f15a	80	3	4	PASS	True	True	
+2	f15a	83	3	2	PASS	True	False	
+2	f15a	83	3	4	PASS	True	False	
+2	f15a	84	3	2	PASS	True	False	
+2	f15a	84	3	4	PASS	True	False	
+2	f15a	85	3	2	PASS	True	False	
+2	f15a	85	3	4	PASS	True	False	
+2	f17a	38	3	2	PASS	True	False	
+2	f17a	38	3	4	PASS	True	False	
+2	f17a	39	3	2	PASS	True	False	
+2	f17a	39	3	4	PASS	True	False	
+2	f17a	40	3	2	PASS	True	False	
+2	f17a	40	3	4	PASS	True	False	
+2	f17a	41	3	2	PASS	True	False	
+2	f17a	41	3	4	PASS	True	False	
+2	f17a	42	3	2	PASS	True	False	
+2	f17a	42	3	4	PASS	True	False	
+2	f17a	43	3	2	PASS	True	False	
+2	f17a	43	3	4	PASS	True	False	
+2	f17a	44	3	2	PASS	True	False	
+2	f17a	44	3	4	PASS	True	False	
+2	f17a	45	3	2	PASS	True	True	
+2	f17a	45	3	4	PASS	True	True	
+2	f17a	53	2	1	PASS	False	False	
+2	f17a	53	2	3	PASS	False	False	
+1	em4305	72	3	1	FAIL	False	False	limits: command 0 (login): bit 41 on the wire is 0, the command format needs 1; command 1 (write): bit 48 on the wire is
+1	em4305	72	3	0	FAIL	False	False	limits: command 0 (login): bit 41 on the wire is 0, the command format needs 1; command 1 (write): bit 48 on the wire is
+1	usb_power_delivery	50	2	0	FAIL	False	False	0 of 35 texts right, 38 decoded
+1	usb_signalling	67	3	1	PASS	True	False	
+1	usb_signalling	67	3	0	PASS	True	False	
+1	usb_signalling	68	2	0	PASS	True	True	
+1	dcf77	32	3	1	PASS	False	False	
+2	f11b	45	3	1	FAIL	False	False	1 of 11 texts right, 1 decoded
+2	f11b	88	3	1	FAIL	False	False	0 of 11 texts right, 0 decoded
+2	f11b	89	3	1	PASS	True	False	
+2	f15a	77	3	1	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	80	3	1	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	83	3	1	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	84	3	1	PASS	True	False	
+2	f15a	85	3	1	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	43	29	37	PASS	False	False	
+2	f15a	43	29	38	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	43	29	20	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	57	39	49	PASS	False	False	
+2	f15a	57	39	50	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f15a	57	39	28	FAIL	False	False	0 of 9 texts right, 0 decoded
+2	f17a	38	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	39	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	40	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	41	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	42	3	1	PASS	True	False	
+2	f17a	43	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	44	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+2	f17a	45	3	1	FAIL	False	False	0 of 10 texts right, 0 decoded
+1	xy2-100	24	19	0	PASS	False	False	
+1	xy2-100	24	19	5000	PASS	False	False	
+1	dcf77	32	3*SEC-1 (2999)	3748	PASS	False	False	
+1	dcf77	32	3*SEC-1 (2999)	2249	PASS	False	False	
+2	f17a	53	2U-2 (198)	247	PASS	False	False	
+2	f17a	53	2U-2 (198)	148	PASS	False	False	
+1	usb_signalling	68+66	2 and 5	3 and 6	PASS	True	False	
+1	usb_signalling	68+66	2 and 5	4 and 6	FAIL	False	False	send #0: past the limit of 2000000 clocks
+2	f02a	53	7	15	PASS	False	False	
+2	f02a	53	7	17	PASS	False	False	
+2	f02a	53	7	18	FAIL	False	False	1 of 8 texts right, 1 decoded
+2	f05a	34	1	9	PASS	False	False	
+2	f05a	34	1	11	PASS	False	False	
+2	f05a	34	1	12	FAIL	False	False	0 of 12 texts right, 0 decoded

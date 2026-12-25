@@ -1,0 +1,40 @@
+# DALI forward-frame transmitter, 1200 bit/s, on pin 8 (uo_out[0]).
+# Frame: start bit (1), address byte, data byte, MSB first, bi-phase:
+#   1 = low half then high half, 0 = high half then low half.
+# The host pushes the two bytes of a message into D0's TX FIFO.
+const H  = 20833            # half-bit in clocks at 50 MHz: 416.66 us
+const GW = 65536            # one gap-loop pass in clocks: 1.311 ms
+net dali
+place INIT* GAP IDLE SB A1 B1 L A2 B2
+home {IDLE}
+pin LINE = 8 high
+chan D0 = 0 msb
+counter n = 0 reload 8      # bits left in the current byte
+counter g = 1 reload 11     # gap passes: 11 * 1.311 ms = 14.4 ms idle
+
+# Idle before the first frame and after every frame (>= 13.5 ms settling).
+INIT -> GAP   do reload g
+GAP  -> GAP   when g != 0 after GW-1 do dec g
+GAP  -> IDLE  when g == 0
+
+# Start bit: low half, high half. Loads the address byte.
+IDLE -> SB    do load D0, LINE low, reload n
+SB   -> A1    after H-1 do LINE high
+
+# Address byte: first half is the inverse of the bit, second half the bit.
+A1 -> B1      when D0 bit1, n != 0 after H-1 do LINE low
+A1 -> B1      when D0 bit0, n != 0 after H-1 do LINE high
+B1 -> A1      after H-1 do LINE data D0, shift D0, dec n
+
+# Load the data byte one clock early, then send its first half.
+A1 -> L       when n == 0 after H-2 do load D0, reload n
+L  -> B2      when D0 bit1 do LINE low
+L  -> B2      when D0 bit0 do LINE high
+
+# Data byte.
+A2 -> B2      when D0 bit1, n != 0 after H-1 do LINE low
+A2 -> B2      when D0 bit0, n != 0 after H-1 do LINE high
+B2 -> A2      after H-1 do LINE data D0, shift D0, dec n
+
+# End of the last bit: line high (stop condition), start the settling gap.
+A2 -> GAP     when n == 0 after H-1 do LINE high, reload g

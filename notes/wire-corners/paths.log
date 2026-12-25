@@ -823,3 +823,91 @@ Path Type: max
            -21.0625   data arrival time
 -------------------------------------------------------------
             -0.3234   slack (VIOLATED)
+=== scaled-R1.2-C1.2.slow
+clk period_min = 21.34 fmax = 46.87
+_73650_/CLK (high)                      0.2592    9.9547    9.6955 (MET)
+== worst setup paths; flops and pads that miss setup: 346
+max_delay/setup group asynchronous
+_72965_/RESET_B (sg13cmos5l_dfrbpq_1)   20.6563   10.7773    9.8790 (MET)
+_72972_/RESET_B (sg13cmos5l_dfrbpq_1)   20.6568   10.7769    9.8799 (MET)
+_72971_/RESET_B (sg13cmos5l_dfrbpq_1)   20.6568   10.7769    9.8799 (MET)
+_72966_/RESET_B (sg13cmos5l_dfrbpq_1)   20.6578   10.7766    9.8812 (MET)
+_72969_/RESET_B (sg13cmos5l_dfrbpq_1)   20.6576   10.7761    9.8815 (MET)
+max_delay/setup group clk
+_73333_/D (sg13cmos5l_dfrbpq_1)        20.8015   22.1376   -1.3361 (VIOLATED)
+_72721_/D (sg13cmos5l_dfrbpq_1)        20.7851   21.9956   -1.2104 (VIOLATED)
+_73329_/D (sg13cmos5l_dfrbpq_1)        20.8352   22.0164   -1.1812 (VIOLATED)
+_72730_/D (sg13cmos5l_dfrbpq_1)        20.8893   22.0572   -1.1679 (VIOLATED)
+_73342_/D (sg13cmos5l_dfrbpq_1)        20.8753   22.0259   -1.1506 (VIOLATED)
+== worst hold paths
+min_delay/hold group asynchronous
+_73494_/RESET_B (sg13cmos5l_dfrbpq_1)    1.2583    2.2856    1.0273 (MET)
+_72723_/RESET_B (sg13cmos5l_dfrbpq_1)    1.2585    2.6957    1.4371 (MET)
+_73331_/RESET_B (sg13cmos5l_dfrbpq_1)    1.2549    2.6971    1.4423 (MET)
+_73592_/RESET_B (sg13cmos5l_dfrbpq_1)    1.2598    2.7144    1.4546 (MET)
+_73445_/RESET_B (sg13cmos5l_dfrbpq_1)    1.2559    2.7153    1.4594 (MET)
+min_delay/hold group clk
+_73237_/D (sg13cmos5l_dfrbpq_1)         1.4025    2.2288    0.8263 (MET)
+_73003_/D (sg13cmos5l_dfrbpq_1)         1.4369    2.2799    0.8430 (MET)
+_72862_/D (sg13cmos5l_dfrbpq_1)         1.3799    2.2263    0.8464 (MET)
+_73208_/D (sg13cmos5l_dfrbpq_1)         1.4064    2.2551    0.8488 (MET)
+_72940_/D (sg13cmos5l_dfrbpq_1)         1.3862    2.2355    0.8493 (MET)
+== over our slew and fan-out limits
+max slew
+_60530_/A1                              0.7500    0.9426   -0.1926 (VIOLATED)
+_62351_/A0                              0.7500    0.9378   -0.1878 (VIOLATED)
+place20805/A                            0.7500    0.9371   -0.1871 (VIOLATED)
+place20806/X                            0.7500    0.9369   -0.1869 (VIOLATED)
+_58774_/B2                              0.7500    0.9041   -0.1541 (VIOLATED)
+_79215_/A                               0.7500    0.8952   -0.1452 (VIOLATED)
+hold25367/A                             0.7500    0.8951   -0.1451 (VIOLATED)
+_73328_/Q                               0.7500    0.8951   -0.1451 (VIOLATED)
+_39811_/D                               0.7500    0.8423   -0.0923 (VIOLATED)
+place18249/X                            0.7500    0.8399   -0.0899 (VIOLATED)
+_55002_/D                               0.7500    0.7985   -0.0485 (VIOLATED)
+_55000_/Y                               0.7500    0.7985   -0.0485 (VIOLATED)
+_62476_/A2                              0.7500    0.7779   -0.0279 (VIOLATED)
+hold25348/A                             0.7500    0.7751   -0.0251 (VIOLATED)
+_73266_/Q                               0.7500    0.7750   -0.0250 (VIOLATED)
+_58865_/B                               0.7500    0.7693   -0.0193 (VIOLATED)
+_58841_/Y                               0.7500    0.7693   -0.0193 (VIOLATED)
+_52571_/D                               0.7500    0.7547   -0.0047 (VIOLATED)
+_52570_/Y                               0.7500    0.7547   -0.0047 (VIOLATED)
+_45733_/B1                              0.7500    0.7507   -0.0007 (VIOLATED)
+max fanout
+place16528/X                              8      9        (VIOLATED)
+wire22651/X                               8      9        (VIOLATED)
+wire26918/X                               8      9        (VIOLATED)
+=== notes/fixed-circuits/sync_slack.tcl, shipped.slow
+check: worst setup slack 0.6170086838316773, worst hold slack 0.8169992691401622
+_72724_/D (u_core.petrichip_pins_fc._18766) -> uo_out[0]: fanout ends 4, slack 13.624378
+_72725_/D (u_core.petrichip_pins_fc._18761) -> uo_out[1]: fanout ends 4, slack 13.640119
+_72726_/D (u_core.petrichip_pins_fc._18756) -> uo_out[2]: fanout ends 4, slack 13.538479
+_72727_/D (u_core.petrichip_pins_fc._18751) -> uo_out[3]: fanout ends 4, slack 13.634659
+_72728_/D (u_core.petrichip_pins_fc._18746) -> uo_out[4]: fanout ends 4, slack 13.877607
+_72729_/D (u_core.petrichip_pins_fc._18741) -> uo_out[5]: fanout ends 4, slack 13.693095
+_72730_/D (u_core.petrichip_pins_fc._18736) -> uo_out[6]: fanout ends 4, slack 13.693215
+_72749_/D (u_core.pin_s1[0]) -> _72766_/D: fanout ends 1, slack 17.710510
+_72750_/D (u_core.pin_s1[1]) -> _72767_/D: fanout ends 1, slack 17.730545
+_72751_/D (u_core.pin_s1[2]) -> _72768_/D: fanout ends 1, slack 17.419607
+_72752_/D (u_core.pin_s1[3]) -> _72769_/D: fanout ends 1, slack 17.500559
+_72753_/D (u_core.pin_s1[4]) -> _72770_/D: fanout ends 1, slack 17.805489
+_72754_/D (u_core.pin_s1[5]) -> _72771_/D: fanout ends 1, slack 17.531834
+_72755_/D (u_core.pin_s1[6]) -> _72772_/D: fanout ends 1, slack 17.574856
+_72756_/D (u_core.pin_s1[7]) -> _72773_/D: fanout ends 1, slack 17.730709
+_72757_/D (u_core.pin_s1[8]) -> _72774_/D: fanout ends 1, slack 17.625555
+_72758_/D (u_core.pin_s1[9]) -> _72775_/D: fanout ends 1, slack 17.675306
+_72759_/D (u_core.pin_s1[10]) -> _72776_/D: fanout ends 1, slack 17.843546
+_72760_/D (u_core.pin_s1[11]) -> _72777_/D: fanout ends 1, slack 17.542768
+_72761_/D (u_core.pin_s1[12]) -> _72778_/D: fanout ends 1, slack 17.976095
+_72762_/D (u_core.petrichip_spi.sck_s1) -> _72779_/D: fanout ends 1, slack 17.657276
+_72763_/D (u_core.petrichip_spi.mosi_s1) -> _72780_/D: fanout ends 1, slack 17.990620
+_72764_/D (u_core.pin_s1[15]) -> _72781_/D: fanout ends 1, slack 17.810621
+_73336_/D (u_core.petrichip_pins_fc._14219) -> _73280_/D: fanout ends 3, slack 16.943090
+_73337_/D (u_core.petrichip_pins_fc._13656) -> _73281_/D: fanout ends 3, slack 16.830734
+_73338_/D (u_core.petrichip_pins_fc._13093) -> _73282_/D: fanout ends 3, slack 16.722591
+_73339_/D (u_core.petrichip_pins_fc._12530) -> _73283_/D: fanout ends 3, slack 16.595543
+_73340_/D (u_core.petrichip_pins_fc._11967) -> _73284_/D: fanout ends 3, slack 16.837288
+_73341_/D (u_core.petrichip_pins_fc._11404) -> _73285_/D: fanout ends 3, slack 17.006706
+_73342_/D (u_core.petrichip_pins_fc._10841) -> _73286_/D: fanout ends 3, slack 16.893261
+_73940_/D (u_core.petrichip_spi.cs_s1) -> _73939_/D: fanout ends 1, slack 17.997292

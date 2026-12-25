@@ -1,0 +1,116 @@
+{
+ "protocol": "qi",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "qi-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 11,
+ "clocks": 22816688,
+ "start_high": true,
+ "run_s": 96.0,
+ "judge_s": 6.9,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   8,
+   12
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   25,
+   29
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 11,
+ "texts_expected": 11,
+ "texts_decoded": 11,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Identification: Version = 8.7, Manufacturer = 3d9c, Device = 76b616f1",
+  "End Power Transfer: Charge Complete",
+  "Control Error: -128",
+  "Unknown",
+  "Received Power: 195",
+  "Proprietary",
+  "Charge Status: 255",
+  "Unknown",
+  "Signal Strength: 18",
+  "Unknown",
+  "Configuration: Power Class = 0, Maximum Power = 57, Prop = 0,Count = 1, Window Size = 9, Window Offset = 4"
+ ],
+ "got": [
+  "Identification: Version = 8.7, Manufacturer = 3d9c, Device = 76b616f1",
+  "End Power Transfer: Charge Complete",
+  "Control Error: -128",
+  "Unknown",
+  "Received Power: 195",
+  "Proprietary",
+  "Charge Status: 255",
+  "Unknown",
+  "Signal Strength: 18",
+  "Unknown",
+  "Configuration: Power Class = 0, Maximum Power = 57, Prop = 0,Count = 1, Window Size = 9, Window Offset = 4"
+ ],
+ "lockstep": {
+  "clocks_compared": 22816704,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 12500 clocks at clock 11755426 (inside a 60002-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 11281565 moved 7500 clocks later (0.6 T, T = 12500 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 11281565 to the end (690 edges removed or merged)"
+  ]
+ ]
+}

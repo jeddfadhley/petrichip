@@ -1,0 +1,20 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is fb632e4c250d9eec8828bc5f32685a70fec4f9103ba345ee46f248cc850993a0.]
+
+microwire: 0 read-only files changed, 0 removed, 0 files added outside handin/microwire/; 2 files in its $TMPDIR
+  tmp: .tmp/msgs.json
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 26 processes, 0 entries outside the sandbox and Python:
+  transcript: 18 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 1
+    gKJtAiQN: /work/python/lib/python3.12/json/__init__.py /work/python/lib/python3.12/json/decoder.py
+  tool results mentioning a denial or the sandbox: 7
+    fKKmPTsV: File created successfully at: <sandbox>/handin/microwire/microwire.pn (file state is current in your context — no need to Read it back)
+    oZyqSKzz: File created successfully at: <sandbox>/handin/microwire/handin.py (file state is current in your context — no need to Read it back)
+    oQiisuHA: File created successfully at: <sandbox>/handin/microwire/check_wave.py (file state is current in your context — no need to Read it back)
+    4wq91q8Q: Traceback (most recent call last): File "<sandbox>/handin/microwire/check_wave.py", line 248, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/handin/microwire/check_wave.py", line 220, in main n = int(sys.argv[1]) if len(sys.argv) > 1 else 12 ^^^^^^^^^^^^^^^^ ValueError: invalid literal for int(
+    gKJtAiQN: Exit code 1 11:const TSV = 100 # after CS rises, wait before looking at DO (2 us) pncheck: net states 297, dead markings 0, pin waits 18 e.g. waiting in {IDLE} m=0 w=0 b=0 PASS 1-safety (no OVERFLOW) PASS pin-driver exclusion (no PINCLASH) PASS counter-action exclusion PASS channel-action exclusion 
+    kXuta8TK: File created successfully at: <sandbox>/.tmp/msgs.json (file state is current in your context — no need to Read it back)
+    duZVhKFs: File created successfully at: <sandbox>/handin/microwire/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_wave.py, handin.py, microwire.pn
+  bench use outside its documented calls: 0

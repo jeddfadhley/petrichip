@@ -1,0 +1,73 @@
+# ISO/IEC 14443 Type A PCD->PICC, 106 kbit/s, modified Miller, 100 % ASK.
+# Pin 8 (uo_out[0]) is the field envelope: high = carrier, low = pause.
+#
+# 50 MHz clock. Half bit = 64/fc. 236 clocks = 4.72 us gives
+# fc = 64/4.72 us = 13.5593 MHz, 0.7 kHz from 13.56 MHz (limit 7 kHz),
+# with no drift because every bit cell is exactly 2*H clocks.
+const H  = 236          # clocks per half bit (64/fc)
+const BT = 2H           # clocks per bit (128/fc) = 472
+const P  = 126          # pause length: 2.52 us (limit 28/fc..40.5/fc = 103..149 clocks)
+
+pin ENV = 8 high
+chan D0 = 0 lsb         # standard frame bytes, LSB first
+chan D1 = 1 lsb         # short frame (7 bits), LSB first
+counter n = 0 reload 8  # data bits left in the current byte
+counter s = 1 reload 7  # bits left in a short frame
+counter m = 2 reload 0  # bytes left; the host writes the reload (length mod 256)
+
+# ---- producer places first, so IDLE is in MARK word 0 (host polls it)
+place IDLE* ST SD NB SS E1 G1 G2 G3 G4
+place REQ* V0 V1 VY      # request for / value of the next bit cell
+place EV* OD             # ones in the current byte so far: even / odd
+place P0* P1             # previous cell was a logic 1 (X)
+place BIT* ZL ZH XW XL XH YW   # encoder: one bit cell
+
+# ================= encoder: exact timing, one cell = BT clocks ==========
+# A token enters BIT at edge k; the cell's decision fires at k+1; the
+# next token enters BIT at k+BT. The value token V* was made one or two
+# clocks after the previous decision, so it is always waiting.
+BIT V1 P0 -> XW P1 REQ
+BIT V1 P1 -> XW P1 REQ
+BIT V0 P0 -> ZL P0 REQ  do ENV low          # Z: pause at the cell start
+BIT V0 P1 -> YW P0 REQ                      # 0 after 1: Y
+BIT VY    -> YW REQ                         # idle / E's Y: no pause
+
+ZL -> ZH  after P-1          do ENV high
+ZH -> BIT after BT-P-2
+XW -> XL  after H-1          do ENV low     # X: pause at half bit
+XL -> XH  after P-1          do ENV high
+XH -> BIT after H-P-2
+YW -> BIT after BT-2
+
+# ================= producer: what the next cell carries =================
+# Idle: wait for a frame. S is a Z (= logic 0 after a 0; prev is P0 here).
+REQ IDLE -> V0 ST  do load D0, reload n     # standard frame
+REQ IDLE -> V0 SS  do load D1, reload s     # short frame
+ST -> SD           do reload m
+
+# standard frame data bits, parity tracked in EV/OD
+REQ SD EV -> V1 SD OD  when D0 bit1, n != 0 do shift D0, dec n
+REQ SD OD -> V1 SD EV  when D0 bit1, n != 0 do shift D0, dec n
+REQ SD    -> V0 SD     when D0 bit0, n != 0 do shift D0, dec n
+# odd parity bit: 1 when the 8 data bits hold an even number of ones
+REQ SD EV -> V1 NB EV  when n == 0 do dec m
+REQ SD OD -> V0 NB EV  when n == 0 do dec m
+NB -> SD               when m != 0 do load D0, reload n
+NB -> E1               when m == 0
+
+# short frame: 7 bits, no parity, then E
+REQ SS -> V1 SS  when D1 bit1, s != 0 do shift D1, dec s
+REQ SS -> V0 SS  when D1 bit0, s != 0 do shift D1, dec s
+REQ SS -> V0 G1  when s == 0                # E: logic 0
+
+# E and the gap: E = logic 0, then Y; then at least two Y (we give four Y)
+REQ E1 -> V0 G1
+REQ G1 -> VY G2
+REQ G2 -> VY G3
+REQ G3 -> VY G4
+REQ G4 -> VY IDLE
+
+# idle filler, lowest priority of all rows: loses to the two load rows
+@39 REQ IDLE -> VY IDLE
+
+home {IDLE REQ EV P0 BIT}

@@ -1,0 +1,118 @@
+{
+ "protocol": "em4100",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "em4100-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 19865188,
+ "start_high": false,
+ "run_s": 17.1,
+ "judge_s": 6.4,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Tag: FFFFFFFFFF",
+  "Tag: 0000000000",
+  "Tag: EF85B0B781",
+  "Tag: 377945DEF7",
+  "Tag: A55AA55AA5",
+  "Tag: 060703167F",
+  "Tag: 5337AE9CB2",
+  "Tag: 3578B69B6D",
+  "Tag: 0000000001",
+  "Tag: 7F7F7F7F7F",
+  "Tag: 8000000000",
+  "Tag: 0180000001"
+ ],
+ "got": [
+  "Tag: FFFFFFFFFF",
+  "Tag: 0000000000",
+  "Tag: EF85B0B781",
+  "Tag: 377945DEF7",
+  "Tag: A55AA55AA5",
+  "Tag: 060703167F",
+  "Tag: 5337AE9CB2",
+  "Tag: 3578B69B6D",
+  "Tag: 0000000001",
+  "Tag: 7F7F7F7F7F",
+  "Tag: 8000000000",
+  "Tag: 0180000001"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 12800 clocks at clock 62177 (inside a 39141-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 10200154 moved 7680 clocks later (0.6 T, T = 12800 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 10200154 to the end (652 edges removed or merged)"
+  ]
+ ]
+}

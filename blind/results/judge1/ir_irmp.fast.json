@@ -1,0 +1,102 @@
+{
+ "protocol": "ir_irmp",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "ir_irmp-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 8,
+ "clocks": 68078468,
+ "start_high": true,
+ "run_s": 1.0,
+ "judge_s": 15.3,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Protocol: NEC (2), Address 0xffff, Command: 0x00ff, Flags: -",
+  "Protocol: NEC (2), Address 0xffff, Command: 0x0000, Flags: -",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: -",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0xe4a7, Command: 0x0057, Flags: -",
+  "Protocol: NEC (2), Address 0xe4a7, Command: 0x0057, Flags: repeat",
+  "Protocol: NEC (2), Address 0xf84f, Command: 0x0043, Flags: -",
+  "Protocol: NEC (2), Address 0x956a, Command: 0x00bc, Flags: -",
+  "Protocol: NEC (2), Address 0x837c, Command: 0x00ab, Flags: -",
+  "Protocol: NEC (2), Address 0xcb5f, Command: 0x0031, Flags: -"
+ ],
+ "got": [
+  "Protocol: NEC (2), Address 0xffff, Command: 0x00ff, Flags: -",
+  "Protocol: NEC (2), Address 0xffff, Command: 0x0000, Flags: -",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: -",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0x4eb1, Command: 0x00e3, Flags: repeat",
+  "Protocol: NEC (2), Address 0xe4a7, Command: 0x0057, Flags: -",
+  "Protocol: NEC (2), Address 0xe4a7, Command: 0x0057, Flags: repeat",
+  "Protocol: NEC (2), Address 0xf84f, Command: 0x0043, Flags: -",
+  "Protocol: NEC (2), Address 0x956a, Command: 0x00bc, Flags: -",
+  "Protocol: NEC (2), Address 0x837c, Command: 0x00ab, Flags: -",
+  "Protocol: NEC (2), Address 0xcb5f, Command: 0x0031, Flags: -"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 28125 clocks at clock 36309139 (inside a 84375-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 36421639 moved 16875 clocks later (0.6 T, T = 28125 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 36421639 to the end (280 edges removed or merged)"
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+# QUINTRUN f13a: claimed "does not fit" (see NOTES.md).
+# This net only holds LINE (pin 0) at its idle level, high.
+pin LINE = 0 high
+place IDLE*
+IDLE -> IDLE

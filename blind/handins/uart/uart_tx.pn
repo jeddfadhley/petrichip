@@ -1,0 +1,17 @@
+# UART 8N1 transmitter, 115200 bit/s at 50 MHz, TX on pin 8 (uo_out[0]).
+# B = clocks per unit interval: 50e6/115200 = 434.03 -> 434 (-0.007 %).
+const B = 434
+net uart_tx
+place IDLE* DATA STOP
+pin UTX = 8 high
+chan D0 = 0 in UTX lsb
+counter n = 0 reload 8
+
+# start element: pop a byte, line to space, 8 data bits to go
+IDLE -> DATA  do load D0, UTX low, reload n
+# each data bit, LSB first, B clocks apart
+DATA -> DATA  when n != 0 after B-1 do UTX data D0, shift D0, dec n
+# stop element (mark)
+DATA -> STOP  when n == 0 after B-1 do UTX high
+# stop element: B clocks including the one-clock hop of IDLE -> DATA
+STOP -> IDLE  after B-2

@@ -1,0 +1,52 @@
+# Signature-analysis stimulus (HP 5004A style) on PetriChip, feat-safe, 50 MHz.
+# START = pin 8, STOP = pin 9, CLOCK = pin 10, DATA = pin 11. All idle low.
+#
+# Per message (one window):
+#   pre-edge  : one CLOCK pulse with START, STOP, DATA low (START seen low)
+#   open edge : START high, DATA = bit 0
+#   bit edges : DATA = bit i, START low again (ignored inside the window)
+#   close edge: STOP high, DATA low; then STOP low, all four low.
+# The host writes N into two counter reload registers (LO = N & 0xFF,
+# HI = N >> 8) and then pushes the ceil(N/8) data bytes into channel 0.
+# The window starts when the first byte is in the FIFO.
+#
+# Timing (clocks of 20 ns): CLOCK high H clocks, low at least 5 clocks;
+# DATA/START/STOP change at least L clocks before every rising CLOCK edge.
+const H = 4          # CLOCK high: 4 clocks = 80 ns (>= 50 ns)
+const L = 2          # setup: rise L clocks after DATA changes (>= 1)
+const P = 3          # wait before the pre-edge rise
+
+place IDLE* S1 S2 PRE PREH CHK CHKH BORROW SEND BIT RISEW HIGH CL1 CL2 CL3
+pin START = 8 low
+pin STOP  = 9 low
+pin CLK   = 10 low
+pin DATA  = 11 low
+chan D0 = 0 msb
+counter K  = 0 reload 8     # bits left in the current byte
+counter LO = 1 reload 0     # N & 0xFF, written by the host per message
+counter HI = 2 reload 0     # N >> 8,   written by the host per message
+home {IDLE}
+
+# start of a message: first byte waiting
+IDLE   -> S1     do load D0, reload K
+S1     -> S2     do reload LO
+S2     -> PRE    do reload HI
+PRE    -> PREH   after P-1 do CLK high                  # pre-edge, START low
+PREH   -> CHK    after H-1 do CLK low, START high       # START high for the opening edge
+
+# one bit: count down the 16-bit length HI:LO
+CHK    -> SEND   when LO != 0 do dec LO
+CHK    -> CHKH   when LO == 0
+CHKH   -> BORROW when HI != 0 do dec HI
+BORROW -> SEND   do dec LO                              # LO 0 -> 255
+SEND   -> BIT    when K != 0
+SEND   -> BIT    when K == 0 do load D0, reload K       # waits for the next byte
+BIT    -> RISEW  do DATA data D0, shift D0, dec K
+RISEW  -> HIGH   after L-1 do CLK high                  # rising edge takes DATA
+HIGH   -> CHK    after H-1 do CLK low, START low
+
+# no bits left: closing edge with STOP high
+CHKH   -> CL1    when HI == 0 do STOP high, DATA low
+CL1    -> CL2    after L do CLK high                    # closing edge
+CL2    -> CL3    after H-1 do CLK low, STOP low
+CL3    -> IDLE

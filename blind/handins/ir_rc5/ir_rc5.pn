@@ -1,0 +1,53 @@
+# Philips RC-5 (extended) transmitter, demodulated, active low, on pin 8.
+# 50 MHz clock. Half a bit = 888.9 us = 44444 clocks.
+# Host pushes per message: toggle byte -> CT, address byte -> CA, command byte -> CC.
+# Frame: S1=1, S2=!c6, T, a4..a0, c5..c0. Bit value v: first half level v,
+# second half level !v (1 = high then low).
+const H = 44444          # clocks per half bit
+const GAPH = 102         # idle half bits between frame end and next frame (>= 100)
+
+place START* GAP IDLE L1 L2 PS S1A S1B S2A S2B TA TB AA AB CA_ CB END
+pin IR = 8 high
+chan CT = 0 lsb          # toggle: end bit = bit 0
+chan CA = 1 msb          # address 000a4..a0: three pre-shifts
+chan CC = 2 msb          # command 0c6..c0: one pre-shift
+counter g = 0 reload GAPH
+counter p = 1 reload 3
+counter n = 2 reload 5
+counter m = 3 reload 6
+home {GAP}
+
+# idle gap (also the idle time before the first frame)
+START -> GAP  do reload g
+GAP   -> GAP  when g != 0 after H-1 do dec g
+GAP   -> IDLE when g == 0
+
+# take one message
+IDLE -> L1    do load CT
+L1   -> L2    do load CA
+L2   -> PS    do load CC, reload p
+PS   -> PS    when p != 0 do shift CA, dec p
+PS   -> S1A   when p == 0 do shift CC, IR high
+
+# S1 = 1
+S1A -> S1B    after H-1 do IR low
+# S2 = not c6 (end bit of CC is c6 now)
+S1B -> S2A    when CC bit1 after H-1 do IR low
+S1B -> S2A    when CC bit0 after H-1 do IR high
+S2A -> S2B    after H-1 do IR data CC, shift CC
+# toggle
+S2B -> TA     after H-1 do IR data CT
+TA  -> TB     when CT bit1 after H-1 do IR low
+TA  -> TB     when CT bit0 after H-1 do IR high
+TB  -> AA     after H-1 do IR data CA, reload n
+# address a4..a0
+AA  -> AB     when CA bit1 after H-1 do IR low, shift CA, dec n
+AA  -> AB     when CA bit0 after H-1 do IR high, shift CA, dec n
+AB  -> AA     when n != 0 after H-1 do IR data CA
+AB  -> CA_    when n == 0 after H-1 do IR data CC, reload m
+# command c5..c0
+CA_ -> CB     when CC bit1 after H-1 do IR low, shift CC, dec m
+CA_ -> CB     when CC bit0 after H-1 do IR high, shift CC, dec m
+CB  -> CA_    when m != 0 after H-1 do IR data CC
+CB  -> END    when m == 0 after H-1 do IR high
+END -> GAP    do reload g

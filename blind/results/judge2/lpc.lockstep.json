@@ -1,0 +1,122 @@
+{
+ "protocol": "lpc",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "lpc-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 73176,
+ "start_high": false,
+ "run_s": 0.7,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Address: 0x7e2649b3",
+  "Address: 0x3c0d735c",
+  "Address: 0xf70aba6c",
+  "Address: 0x00000000",
+  "Address: 0x0000",
+  "Address: 0xfffffff0",
+  "Address: 0xffffffff",
+  "Address: 0xec864527",
+  "Address: 0xffff",
+  "Address: 0xa5a5",
+  "Address: 0xf0f0f0f0",
+  "Address: 0x0060"
+ ],
+ "got": [
+  "Address: 0x7e2649b3",
+  "Address: 0x3c0d735c",
+  "Address: 0xf70aba6c",
+  "Address: 0x00000000",
+  "Address: 0x0000",
+  "Address: 0xfffffff0",
+  "Address: 0xffffffff",
+  "Address: 0xec864527",
+  "Address: 0xffff",
+  "Address: 0xa5a5",
+  "Address: 0xf0f0f0f0",
+  "Address: 0x0060"
+ ],
+ "lockstep": {
+  "clocks_compared": 73192,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio2 inverted on clocks 60835-60841 (around the uo1 edges at 60836 and 60840)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio2 edge at clock 60855 moved 4 clocks later (past the next two uo1 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo1 held at 0 from clock 60848 to the end (200 edges removed or merged)"
+  ]
+ ]
+}

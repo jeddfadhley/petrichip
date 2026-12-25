@@ -1,0 +1,85 @@
+# SD card bus (SD mode), host side, command line only.
+# CLK on pin 8 (uo_out[0]), CMD on pin 0 (uio[0], open bus, pulled up).
+# The host pushes 5 bytes per message into D0: cmd index, then arg MSB..LSB.
+# The net sends: start 0, transmission 1, 6 index bits, 32 arg bits,
+# CRC7 (computed here, Galois register C6..C0, one place per bit), end 1.
+# Then CMD is released and CLK keeps running RW cycles for the card's answer.
+
+const T  = 128          # nominal; the loop below gives a period of exactly 127
+const H  = T/2          # clocks (393.7 kHz, limit 125 clocks): high 64, low 63
+const RW = 230          # CLK cycles of waiting after the end bit (8-bit counter)
+
+pin CMD = 0 z
+pin CLK = 8 low
+chan D = 0 in CMD msb
+
+counter n = 0 reload 8      # bits left in the current byte
+counter k = 1 reload 7      # CRC bits left
+counter w = 2 reload RW     # wait cycles left
+
+# clock generator
+place HI* LO LO2 WORK WDONE
+home {HI SIDLE}
+# transmitter states
+place SINIT* SWAIT SIDLE STRANS SK SDATA SCRC SEND SREL
+# CRC register (token = bit is 1) and feedback bit
+place C0 C1 C2 C3 C4 C5 C6 F
+# shift chain phases
+place P5 P4 P3 P2 P1 P0 PF X
+
+# ---- CLK: falls, hands WORK to the transmitter, rises when WDONE is back
+HI  -> LO WORK after H-1 do CLK low
+LO  -> LO2     after H-3
+LO2 WDONE -> HI do CLK high
+
+# ---- power-up: RW cycles with CMD released (pulled up) before anything
+WORK SINIT -> WDONE SWAIT do reload w
+WORK -> WDONE when SWAIT, w != 0 do dec w
+WORK SWAIT -> WDONE SIDLE when w == 0
+
+# ---- idle: wait for the first byte; start bit 0. CRC after "01" is 0x09.
+WORK -> WDONE when SIDLE, D empty
+WORK SIDLE -> WDONE STRANS C0 C3 do load D, CMD low, reload n
+
+# ---- transmission bit 1, then drop the 2 unused top bits of the index byte
+WORK STRANS -> SK SDATA do CMD high, shift D, dec n
+SK -> WDONE do shift D, dec n
+
+# ---- one data bit: send it, f = d xor c6
+WORK C6 -> P5 when SDATA, D bit1 do CMD data D
+WORK C6 -> P5 F when SDATA, D bit0 do CMD data D
+WORK -> P5 F when SDATA, not C6, D bit1 do CMD data D
+WORK -> P5 when SDATA, not C6, D bit0 do CMD data D
+
+# ---- one CRC bit: send c6, f = 0
+WORK C6 -> P5 when SCRC do CMD high, dec k
+WORK -> P5 when SCRC, not C6 do CMD low, dec k
+
+# ---- shift: c6=c5 c5=c4 c4=c3 c3=c2^f c2=c1 c1=c0 c0=f   (c<<1 ^ 0x09.f)
+P5 C5 -> P4 C6 do shift D, dec n
+P5 -> P4 when not C5 do shift D, dec n
+P4 C4 -> P3 C5
+P4 -> P3 when not C4
+P3 C3 -> P2 C4
+P3 -> P2 when not C3
+P2 C2 -> P1 C3 when not F
+P2 C2 -> P1 when F
+P2 -> P1 C3 when not C2, F
+P2 -> P1 when not C2, not F
+P1 C1 -> P0 C2
+P1 -> P0 when not C1
+P0 C0 -> PF C1
+P0 -> PF when not C0
+PF F -> X C0
+PF -> X when not F
+
+# ---- after the bit: next bit, next byte, CRC, end
+X -> WDONE when SDATA, n != 0
+X -> WDONE when SDATA, n == 0 do load D, reload n
+X SDATA -> WDONE SCRC when n == 0, D empty do reload k
+X -> WDONE when SCRC, k != 0
+X SCRC -> WDONE SEND when k == 0
+
+# ---- end bit 1, then release CMD and clock the card's answer
+WORK SEND -> WDONE SREL do CMD high
+WORK SREL -> WDONE SWAIT do CMD release, reload w

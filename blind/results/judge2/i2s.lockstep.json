@@ -1,0 +1,214 @@
+{
+ "protocol": "i2s",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "i2s-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 124504,
+ "start_high": false,
+ "run_s": 0.8,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   64,
+   68
+  ],
+  [
+   56,
+   60
+  ],
+  [
+   32,
+   36
+  ],
+  [
+   48,
+   52
+  ],
+  [
+   64,
+   68
+  ],
+  [
+   16,
+   20
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   64,
+   68
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   48,
+   52
+  ],
+  [
+   48,
+   52
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 58,
+ "texts_expected": 58,
+ "texts_decoded": 58,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Left channel: 0aa1e4bc",
+  "Left channel: 99d03d2d",
+  "Left channel: 80000000",
+  "Left channel: 80000001",
+  "Left channel: f6194b2c",
+  "Left channel: 80000000",
+  "Left channel: fffffffe",
+  "Left channel: 00000000",
+  "Left channel: 030ceb0e",
+  "Left channel: 0bf7ae02",
+  "Left channel: 7fffffff",
+  "Left channel: 2e89ee08",
+  "Left channel: fffffffe",
+  "Left channel: cb3b6f75",
+  "Left channel: 00000000",
+  "Left channel: 80000000",
+  "Left channel: 55555555",
+  "Left channel: fbcf72e4",
+  "Left channel: 1302e188",
+  "Left channel: 80000000",
+  "Left channel: 80000001",
+  "Left channel: 07ee86d3",
+  "Left channel: 5f81122a",
+  "Left channel: 00800000",
+  "Left channel: 4cfbf0fd",
+  "Left channel: 80000001",
+  "Left channel: 678da452",
+  "Left channel: 7fffffff",
+  "Left channel: 94e39f89",
+  "Left channel: 7ffffffe",
+  "Left channel: 281eee07",
+  "Left channel: b59a3cab",
+  "Left channel: 84c24cf3",
+  "Left channel: 915a0146",
+  "Left channel: 00000001",
+  "Left channel: 1ead3824",
+  "Left channel: a65120cc",
+  "Left channel: 47ca2e00",
+  "Left channel: 89b43ee6",
+  "Left channel: 80000000",
+  "Left channel: a4851cba",
+  "Left channel: 55397caf",
+  "Left channel: 40000000",
+  "Left channel: 40000000",
+  "Left channel: efeaa21d",
+  "Left channel: 00800000",
+  "Left channel: 64597e04",
+  "Left channel: aaaaaaaa",
+  "Left channel: 453d06d9",
+  "Left channel: 00000001",
+  "Left channel: 0000ffff",
+  "Left channel: 7fffffff",
+  "Left channel: be8bed4e",
+  "Left channel: 8e2d0c6e",
+  "Left channel: 92df3b2e",
+  "Left channel: 80000000",
+  "Left channel: ffffffff",
+  "Left channel: a52aeda0"
+ ],
+ "got": [
+  "Left channel: 0aa1e4bc",
+  "Left channel: 99d03d2d",
+  "Left channel: 80000000",
+  "Left channel: 80000001",
+  "Left channel: f6194b2c",
+  "Left channel: 80000000",
+  "Left channel: fffffffe",
+  "Left channel: 00000000",
+  "Left channel: 030ceb0e",
+  "Left channel: 0bf7ae02",
+  "Left channel: 7fffffff",
+  "Left channel: 2e89ee08",
+  "Left channel: fffffffe",
+  "Left channel: cb3b6f75",
+  "Left channel: 00000000",
+  "Left channel: 80000000",
+  "Left channel: 55555555",
+  "Left channel: fbcf72e4",
+  "Left channel: 1302e188",
+  "Left channel: 80000000",
+  "Left channel: 80000001",
+  "Left channel: 07ee86d3",
+  "Left channel: 5f81122a",
+  "Left channel: 00800000",
+  "Left channel: 4cfbf0fd",
+  "Left channel: 80000001",
+  "Left channel: 678da452",
+  "Left channel: 7fffffff",
+  "Left channel: 94e39f89",
+  "Left channel: 7ffffffe",
+  "Left channel: 281eee07",
+  "Left channel: b59a3cab",
+  "Left channel: 84c24cf3",
+  "Left channel: 915a0146",
+  "Left channel: 00000001",
+  "Left channel: 1ead3824",
+  "Left channel: a65120cc",
+  "Left channel: 47ca2e00",
+  "Left channel: 89b43ee6",
+  "Left channel: 80000000",
+  "Left channel: a4851cba",
+  "Left channel: 55397caf",
+  "Left channel: 40000000",
+  "Left channel: 40000000",
+  "Left channel: efeaa21d",
+  "Left channel: 00800000",
+  "Left channel: 64597e04",
+  "Left channel: aaaaaaaa",
+  "Left channel: 453d06d9",
+  "Left channel: 00000001",
+  "Left channel: 0000ffff",
+  "Left channel: 7fffffff",
+  "Left channel: be8bed4e",
+  "Left channel: 8e2d0c6e",
+  "Left channel: 92df3b2e",
+  "Left channel: 80000000",
+  "Left channel: ffffffff",
+  "Left channel: a52aeda0"
+ ],
+ "lockstep": {
+  "clocks_compared": 124520,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo2 inverted on clocks 84269-84291 (around the uo0 edges at 84276 and 84284)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo2 edge at clock 87180 moved 17 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 84300 to the end (3713 edges removed or merged)"
+  ]
+ ]
+}

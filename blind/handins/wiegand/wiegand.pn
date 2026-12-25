@@ -1,0 +1,63 @@
+# Wiegand reader (transmitter), 26- or 34-bit, on PetriChip feat-safe, 50 MHz.
+# Host per message: COUNTER c reload = F (26 or 34), then FC bytes (MSB byte
+# first; 1 byte for F=26, 2 for F=34), then CN high byte, CN low byte, into CA.
+# Pre-pass: each byte is loaded into CA, copied unchanged to CB's TX FIFO by
+# the bridge (push before shifting), then shifted to compute the parity of
+# the first (F-2)/2 data bits.  Transmit: parity bit E, F-2 data bits from CB,
+# then the odd parity bit.  The parity flag PZ/PO keeps toggling over all data
+# bits, so at the end it holds the parity of the second half.
+
+const W   = 2500          # pulse width: 50 us
+const PER = 100000        # pulse interval: 2 ms, leading edge to leading edge
+const X   = 48750         # high time after the pulse is split in two waits
+const Y   = PER - W - X - 1
+const GT  = 50000         # gap loop period: 1 ms
+const GN  = 52            # 52 ms idle after the last pulse of a frame
+
+pin D0 = 8 high
+pin D1 = 9 high
+chan CA = 0 msb bridge
+chan CB = 1 msb
+counter c = 0 reload 34   # host writes F here before each message
+counter b = 1 reload 8
+counter g = 2 reload GN
+
+place IDLE* L1 R1 R2 A B C NB FLAG PZ* PO
+place TX0 TX1 TX2 PLOW GAP G2 CHK DB DLOW LASTP LLOW IGAP
+
+# ---- pre-pass (fast, no pin activity)
+IDLE -> L1        do load CA, reload c
+L1   -> R1        do push CA, reload b
+R1   -> R2        do dec c
+R2   -> A         do dec c
+A    -> B         when c != 0 do dec c
+A    -> R1 FLAG   when c == 0, not FLAG do reload c
+A FLAG -> TX0     when c == 0
+B    -> C         when b != 0 do dec b
+B    -> NB        when b == 0 do load CA
+NB   -> B         do push CA, reload b
+C PZ -> A PO      when CA bit1, not FLAG do shift CA, dec c
+C PO -> A PZ      when CA bit1, not FLAG do shift CA, dec c
+C    -> A         when CA bit0 do shift CA, dec c
+C    -> A         when CA bit1, FLAG do shift CA, dec c
+
+# ---- transmit
+TX0  -> TX1       do reload c, load CB
+TX1  -> TX2       do dec c
+TX2 PZ -> PLOW PZ do D0 low, dec c
+TX2 PO -> PLOW PO do D1 low, dec c
+PLOW -> GAP       after W-1 do D0 high, D1 high, reload b
+GAP  -> G2        after X-1
+G2   -> DB        when b != 0 after Y-1
+G2   -> CHK       when b == 0 after Y-1
+CHK  -> DB        when c != 0 do load CB, reload b
+CHK  -> LASTP     when c == 0
+DB PZ -> DLOW PO  when CB bit1 do D1 low, shift CB, dec c
+DB PO -> DLOW PZ  when CB bit1 do D1 low, shift CB, dec c
+DB   -> DLOW      when CB bit0 do D0 low, shift CB, dec c
+DLOW -> GAP       after W-1 do D0 high, D1 high, dec b
+LASTP PZ -> LLOW PZ do D1 low
+LASTP PO -> LLOW PZ do D0 low
+LLOW -> IGAP      after W-1 do D0 high, D1 high, reload g
+IGAP -> IGAP      when g != 0 after GT-1 do dec g
+IGAP -> IDLE      when g == 0

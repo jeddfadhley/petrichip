@@ -1,0 +1,31 @@
+# DSI transmitter (controller side), 1200 Bd bi-phase, at a 50 MHz clock.
+# Frame: start bit 0, then 8 level bits MSB first. Value = level in the
+# second half of the cell: 1 = low then high, 0 = high then low.
+# Then the bus stays high for 4 half-bits (stop bits) before the next frame.
+const TE = 41667              # half-bit: 833.33 us at 50 MHz (41,666.7 clocks)
+const STOPHALVES = 4          # idle half-bits after a frame (minimum 4)
+
+net dsi
+place INIT* IDLE S1 H1 H2 STOP
+pin BUS = 8 high              # uo_out[0], idle high
+chan D0 = 0 msb               # level byte, MSB sent first
+counter n = 0 reload 8        # level bits still to send
+counter m = 1 reload STOPHALVES   # stop half-bits still to wait
+home {IDLE}                   # INIT is a one-time power-up wait
+
+# power-up: hold idle for STOPHALVES half-bits before the first frame
+INIT  -> STOP do reload m
+
+# start bit cell begins at the load: first half high (bus already high)
+IDLE  -> S1   do load D0, reload n
+# start bit second half: low
+S1    -> H2   after TE-1 do BUS low
+# end of a cell's second half: first half of the next level bit = NOT bit
+H2    -> H1   when n != 0, D0 bit1 after TE-1 do BUS low
+H2    -> H1   when n != 0, D0 bit0 after TE-1 do BUS high
+# second half of a level bit: the bit itself, then move to the next
+H1    -> H2   after TE-1 do BUS data D0, shift D0, dec n
+# end of the last cell: back to idle high, then wait the stop bits
+H2    -> STOP when n == 0 after TE-1 do BUS high, reload m
+STOP  -> STOP when m != 0 after TE-1 do dec m
+STOP  -> IDLE when m == 0

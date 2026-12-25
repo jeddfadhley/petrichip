@@ -1,0 +1,20 @@
+guess_bitrate: 0 read-only files changed, 0 removed, 0 files added outside handin/guess_bitrate/; 6 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/onep.txt
+  tmp: .tmp/check.py
+  tmp: .tmp/one.json
+  tmp: .tmp/m.txt
+  tmp: .tmp/one.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 11 processes, 0 entries outside the sandbox and Python:
+  transcript: 12 tool calls, 1 to review (outside paths, network, git, other tools):
+    9VMpz1x7 Bash: {"command": "mkdir -p .tmp; cd handin/guess_bitrate; cat > midi_tx.pn <<'EOF'\n# MIDI-rate UART 8N1 transmitter, 31250 baud at 50 MHz: 1600 clocks a bit.\nconst B = 1600\nnet midi_tx\nplace IDLE* DATA STOP\npin UTX = 0 high               # uio[0], push-pull, idle high from load on\nchan D0 = 0 in UT
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 5
+    9VMpz1x7: (eval):1: can't create temp file for here document: operation not permitted (eval):15: can't create temp file for here document: operation not permitted [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, No
+    sR8Sj8mL: File created successfully at: <sandbox>/handin/guess_bitrate/midi_tx.pn (file state is current in your context — no need to Read it back)
+    eWtMXgYw: File created successfully at: <sandbox>/handin/guess_bitrate/handin.py (file state is current in your context — no need to Read it back)
+    viGdg1G9: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    nGPv5JzT: File created successfully at: <sandbox>/handin/guess_bitrate/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, midi_tx.pn
+  bench use outside its documented calls: 0

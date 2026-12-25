@@ -1,0 +1,19 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 8162e6e59e8c1b56fc2071ecf0002bb20a56639b152322c346a5ae3110d8bddf.]
+
+reviewer: 0 read-only files changed, 0 removed, 0 files added outside review/; 0 files in its $TMPDIR
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 2 processes, 0 entries outside the sandbox and Python:
+  transcript: 18 tool calls, 2 to review (outside paths, network, git, other tools):
+    dmdNEpTD Read: {"file_path": "/work/home/.claude/projects/-work-reviewer/<id>/tool-results/bbh5005lh.txt"}
+    Q5BpeoCB Write: {"file_path": "<sandbox>/review/review.md", "content": "# Review of the hand-ins: PetriChip blind round, invented protocols\n\nThis review was written before the seed was known. No hand-in was run or judged. I read the\ncode (handin.py, the .pn net and NOTES.md) against each task sheet's \"Host\" pa
+  tool results showing paths outside the sandbox: 3
+    hHS6R7fE: /work/python/bin/conda /private/var/db/dyld /private/var/db/timezone /tmp/claude-<uid>
+    c9xfVZDe: /work/home/.claude/projects/-work-reviewer/<id>/tool-results/bbh5005lh.txt /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output. /private/tm
+    dmdNEpTD: /work/home/.claude/projects/-work-f08b/<id>/tool-results/bxhkzuh46.txt /work/home/.claude/projects/-work-f11b/<id>/tool-resu /work/home/.claude/projects/-work-f11b/<id>/tool-results/bq7b1dr02.txt /work/home/.claud
+  tool results mentioning a denial or the sandbox: 6
+    hHS6R7fE: # PetriChip blind round, second part: invented protocols **Status: SEALED** by the push of this file to the public PetriChip repository on 24 Dec 2026, before the draw and before any verdict of the first part. The owner approved the candidates, the direction, the model, the prediction, the seal and 
+    pCkD94Ff: 1 """A board around PetriChip: the chip at its pins, external devices, an SPI host. 2 3 b = Bench("feat-safe") 4 await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN 5 await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO 6 await b.run(1000) 7 b.wires >> 8 & 1 # the level o
+    JMZXsmJZ: ## Host `handin.py` defines `async setup(bench)`, `async send(bench, msg)` and, optionally, `async finish(bench)`. - `setup(bench)`: load and start your net. It sees no message. - `send(bench, msg)`: called once per message, in order. `msg` is one message in the JSON form of the spec's "Message" sec
+    c9xfVZDe: <persisted-output> Output too large (32.6KB). Full output saved to: /work/home/.claude/projects/-work-reviewer/<id>/tool-results/bbh5005lh.txt Preview (first 2KB): 36 results/audit-f02a.txt 17 results/audit-f05a.txt 50 results/audit-f0
+    dmdNEpTD: 1 36 results/audit-f02a.txt 2 17 results/audit-f05a.txt 3 50 results/audit-f08b.txt 4 54 results/audit-f11b.txt 5 19 results/audit-f12b.txt 6 19 results/audit-f13a.txt 7 26 results/audit-f14b.txt 8 19 results/audit-f15a.txt 9 40 results/audit-f16a.txt 10 34 results/audit-f17a.txt 11 314 total 12 ===
+    Q5BpeoCB: File created successfully at: <sandbox>/review/review.md (file state is current in your context — no need to Read it back)

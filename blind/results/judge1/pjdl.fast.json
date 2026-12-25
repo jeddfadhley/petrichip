@@ -1,0 +1,118 @@
+{
+ "protocol": "pjdl",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "pjdl-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 18081808,
+ "start_high": false,
+ "run_s": 3.1,
+ "judge_s": 8.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   29,
+   33
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   255,
+   259
+  ],
+  [
+   180,
+   184
+  ],
+  [
+   24,
+   28
+  ],
+  [
+   59,
+   63
+  ],
+  [
+   37,
+   41
+  ],
+  [
+   20,
+   24
+  ],
+  [
+   42,
+   46
+  ],
+  [
+   20,
+   24
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "INIT 01 f0 55 80 fe 00 7f 01 f0 aa 00 f0 ff 80 f0 aa 55 80 7f 0f aa 0f fe 0f 01 7f 80 f0 aa",
+  "INIT ff ff",
+  "INIT 3e 5e 6f 80 84 8a a6 b5 6f 83 73 7d fc aa 3c 82 ed 56 ea 89 54 31 73 07 1b d3 ae 4f 84 94 f4 b4 57 ee 9d 5e 8a 71 19 5c de 38 f0 d3 bf 54 af 52 58 73 90 c3 dc 80 34 c0 0c 08 51 cf 97 35 68 14 bf be f8 f6 44 11 90 ca e1 0f 5e 7b d6 5a bd b2 06 6e 6d 1e 9a 95 3e 9f 4e f9 f5 0b a7 c9 91 1f d4 4b 2e 74 a8 ff 06 9c 67 a4 3f 74 e4 69 f5 b4 64 64 07 68 00 e5 d5 c6 68 15 8d ff 05 e4 00 aa e8 01 6b a8 4c 40 82 c1 6f a5 2b 54 bb 70 93 86 57 5e 60 e2 38 af 49 5a f5 6a 86 fb b6 69 b7 3f 24 4b 1f 72 74 4e b1 19 5d ad f7 27 94 ee 1b ed ab 4a 4b 8b 6f 10 b4 45 73 e4 9b d9 70 99 ce f9 28 b6 e9 e8 82 e7 46 0e 1b 88 53 aa 4b 18 27 2d b1 eb 39 f3 a9 51 d7 c2 cc 3e 3e b0 54 69 7e 55 ff 6c 57 bd eb 6d 6d 40 f3 db 46 ab d5 39 05 6f a9 45 49 5f 68 3f ed d6 c3 1a e9 94 a2 f8 00",
+  "INIT f0 fe 55 7f aa 00 00 80 0f 7f 0f aa 80 aa 55 7f 00 01 f0 55 ff 55 55 55 f0 7f 0f f0 ff aa 7f aa 55 0f fe 80 55 55 aa 01 7f aa 00 0f fe 00 aa 80 01 00 01 7f 55 ff 01 7f ff ff 55 7f 55 fe 7f 7f 55 80 0f 7f fe 0f f0 fe 55 f0 01 fe 7f ff fe 55 55 f0 0f fe 0f 00 00 fe aa 00 55 ff 7f 01 f0 00 f0 f0 aa 00 7f 55 00 01 55 80 80 00 01 80 0f 55 80 00 fe 55 ff 01 aa ff 01 7f 7f fe 0f 0f 01 7f ff fe 01 00 f0 ff 55 80 80 55 00 fe 7f 80 ff ff fe ff fe 55 7f f0 ff 00 80 00 7f 00 7f aa 55 00 80 f0 7f aa fe fe 80 f0 fe 55 f0 55 aa 01 0f ff 0f fe 55 55",
+  "INIT a3 da 85 d4 02 6a 6b 33 22 52 dd ed 5b 4a 46 b7 20 60 cc 7e aa a2 57 74",
+  "INIT 7b 92 e5 93 d1 83 df 08 cf d0 6d 09 f4 d8 4f e4 3e c7 dc c5 1e 72 71 5b b2 09 59 37 eb a2 2f 70 91 65 4e 43 3e f4 e2 ae c2 c7 34 e7 19 c6 e7 2a 89 28 06 bf 2a c4 98 fd 2a 57 96",
+  "INIT 7f aa aa 80 aa 7f 55 0f 00 f0 80 aa 80 80 55 0f f0 0f 0f ff 00 01 fe ff 01 0f fe f0 0f 01 aa fe 0f aa 01 f0 aa",
+  "INIT 4e e1 95 08 ee 40 8b c7 2d 6e 4b a8 11 ed c6 d2 44 6d b1 8a",
+  "INIT 88 90 fa 40 88 7f d2 19 86 75 9f e5 1a 5b 0f 99 7e 66 81 8b 24 4b 43 7c 16 c0 e3 5d 00 0c 89 c1 66 f2 13 7d 99 e6 1f 71 f2 0f",
+  "INIT 00 fe 7f ff fe 80 55 ff 7f aa 0f 00 0f ff 01 ff 55 7f 01 aa",
+  "INIT e7",
+  "INIT 7d e7 6b 72 69 b7 4e 0a"
+ ],
+ "got": [
+  "INIT 01 f0 55 80 fe 00 7f 01 f0 aa 00 f0 ff 80 f0 aa 55 80 7f 0f aa 0f fe 0f 01 7f 80 f0 aa",
+  "INIT ff ff",
+  "INIT 3e 5e 6f 80 84 8a a6 b5 6f 83 73 7d fc aa 3c 82 ed 56 ea 89 54 31 73 07 1b d3 ae 4f 84 94 f4 b4 57 ee 9d 5e 8a 71 19 5c de 38 f0 d3 bf 54 af 52 58 73 90 c3 dc 80 34 c0 0c 08 51 cf 97 35 68 14 bf be f8 f6 44 11 90 ca e1 0f 5e 7b d6 5a bd b2 06 6e 6d 1e 9a 95 3e 9f 4e f9 f5 0b a7 c9 91 1f d4 4b 2e 74 a8 ff 06 9c 67 a4 3f 74 e4 69 f5 b4 64 64 07 68 00 e5 d5 c6 68 15 8d ff 05 e4 00 aa e8 01 6b a8 4c 40 82 c1 6f a5 2b 54 bb 70 93 86 57 5e 60 e2 38 af 49 5a f5 6a 86 fb b6 69 b7 3f 24 4b 1f 72 74 4e b1 19 5d ad f7 27 94 ee 1b ed ab 4a 4b 8b 6f 10 b4 45 73 e4 9b d9 70 99 ce f9 28 b6 e9 e8 82 e7 46 0e 1b 88 53 aa 4b 18 27 2d b1 eb 39 f3 a9 51 d7 c2 cc 3e 3e b0 54 69 7e 55 ff 6c 57 bd eb 6d 6d 40 f3 db 46 ab d5 39 05 6f a9 45 49 5f 68 3f ed d6 c3 1a e9 94 a2 f8 00",
+  "INIT f0 fe 55 7f aa 00 00 80 0f 7f 0f aa 80 aa 55 7f 00 01 f0 55 ff 55 55 55 f0 7f 0f f0 ff aa 7f aa 55 0f fe 80 55 55 aa 01 7f aa 00 0f fe 00 aa 80 01 00 01 7f 55 ff 01 7f ff ff 55 7f 55 fe 7f 7f 55 80 0f 7f fe 0f f0 fe 55 f0 01 fe 7f ff fe 55 55 f0 0f fe 0f 00 00 fe aa 00 55 ff 7f 01 f0 00 f0 f0 aa 00 7f 55 00 01 55 80 80 00 01 80 0f 55 80 00 fe 55 ff 01 aa ff 01 7f 7f fe 0f 0f 01 7f ff fe 01 00 f0 ff 55 80 80 55 00 fe 7f 80 ff ff fe ff fe 55 7f f0 ff 00 80 00 7f 00 7f aa 55 00 80 f0 7f aa fe fe 80 f0 fe 55 f0 55 aa 01 0f ff 0f fe 55 55",
+  "INIT a3 da 85 d4 02 6a 6b 33 22 52 dd ed 5b 4a 46 b7 20 60 cc 7e aa a2 57 74",
+  "INIT 7b 92 e5 93 d1 83 df 08 cf d0 6d 09 f4 d8 4f e4 3e c7 dc c5 1e 72 71 5b b2 09 59 37 eb a2 2f 70 91 65 4e 43 3e f4 e2 ae c2 c7 34 e7 19 c6 e7 2a 89 28 06 bf 2a c4 98 fd 2a 57 96",
+  "INIT 7f aa aa 80 aa 7f 55 0f 00 f0 80 aa 80 80 55 0f f0 0f 0f ff 00 01 fe ff 01 0f fe f0 0f 01 aa fe 0f aa 01 f0 aa",
+  "INIT 4e e1 95 08 ee 40 8b c7 2d 6e 4b a8 11 ed c6 d2 44 6d b1 8a",
+  "INIT 88 90 fa 40 88 7f d2 19 86 75 9f e5 1a 5b 0f 99 7e 66 81 8b 24 4b 43 7c 16 c0 e3 5d 00 0c 89 c1 66 f2 13 7d 99 e6 1f 71 f2 0f",
+  "INIT 00 fe 7f ff fe 80 55 ff 7f aa 0f 00 0f ff 01 ff 55 7f 01 aa",
+  "INIT e7",
+  "INIT 7d e7 6b 72 69 b7 4e 0a"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 2200 clocks at clock 8427043 (inside a 8800-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 8432543 moved 1320 clocks later (0.6 T, T = 2200 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 8432543 to the end (1751 edges removed or merged)"
+  ]
+ ]
+}

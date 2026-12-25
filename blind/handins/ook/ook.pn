@@ -1,0 +1,76 @@
+# Oregon Scientific v3.0 OOK transmitter, Manchester at 1024 bit/s, 50 MHz clock.
+# Wire: 24 x 1, sync 0xA (0,1,0,1), payload nibbles from D0 (each LSB first),
+# checksum = sum of payload nibbles mod 256 computed here, 8 bits LSB first.
+# Then the line is low and a gap of >10 ms runs before IDLE.
+#
+# Host: per message writes counter N's reload register = len(data), then the
+# payload bytes, two nibbles per byte, the earlier nibble in the low 4 bits.
+
+const H  = 24414          # half bit cell in clocks (24414.0625 exact)
+const GD = 65000          # gap loop step
+pin TX = 8 low
+chan D0 = 0 lsb
+
+place IDLE* X Y PRE SYN F FDONE
+place RDY BIT Q0* Q1 Q2 Q3 E W2 W4 W8 RDYN HA* HB
+place HAL HV1 HV2 MV MV2 PAR DONEH GAP
+
+counter p = 0 reload 23   # preamble bits after the first
+counter s = 1 reload 4    # sync bits
+counter N = 2 reload 1    # payload nibbles: host writes len(data), net adds 8
+counter S = 3 reload 0    # checksum sum
+counter Q = 4 reload 0    # halving partner
+counter c = 5 reload 8    # checksum bits
+counter g = 6 reload 8    # gap loops
+
+home {IDLE Q0 HA}
+
+# ---- bit grid: Y = first half running, X = second half running
+IDLE -> Y PRE  do load D0, TX high, reload p          # first preamble bit
+Y -> X  after H-1 do TX toggle                         # every mid-cell edge
+X -> Y  when PRE, p != 0 after H-1 do TX high, dec p   # preamble 1s
+X PRE -> X SYN F  when p == 0 do reload N              # N := len(data)
+F -> F  do inc N                                       # 8 incs: N := len+8
+F -> FDONE after 8 do reload s
+X -> Y  when SYN, s != 0 after H-1 do dec s            # sync: no edge at cell start
+X SYN FDONE -> X RDY when s == 0                       # into the payload
+X RDY -> Y BIT after H-1 do TX data D0                 # payload bit
+
+# ---- ring: position in nibble, shifts D0, adds bit weight into S
+BIT Q0 -> Q1 RDY    when D0 bit1 do shift D0, inc S
+BIT Q0 -> Q1 RDY    when D0 bit0 do shift D0
+BIT Q1 -> Q2 E W2   when D0 bit1 do shift D0, inc S
+BIT Q1 -> Q2 RDY    when D0 bit0 do shift D0
+BIT Q2 -> Q3 E W4   when D0 bit1 do shift D0, inc S
+BIT Q2 -> Q3 RDY    when D0 bit0 do shift D0
+BIT Q3 -> Q0 E W8   when D0 bit1 do shift D0, inc S
+BIT Q3 -> Q0 RDYN   when D0 bit0 do shift D0, dec N
+E -> E do inc S                                        # one inc per clock
+E W2 -> RDY  after 1                                   # +1 more  (total 2)
+E W4 -> RDY  after 3                                   # +3 more  (total 4)
+E W8 -> RDYN after 7 do dec N                          # +7 more  (total 8)
+
+# ---- nibble ends
+RDYN HA -> RDY HB  when N != 0
+RDYN HB -> RDY HA  when N != 0 do load D0
+RDYN HA -> HAL HA  when N == 0 do reload c
+RDYN HB -> HAL HA  when N == 0 do reload c
+
+# ---- S -> Q = S/2, PAR = S odd; then Q back into S; DONEH
+HAL -> HV1    when S != 0 do dec S
+HV1 -> HV2    when S != 0 do dec S
+HV2 -> HAL    do inc Q
+HAL -> MV     when S == 0
+HV1 -> MV PAR when S == 0
+MV -> MV2     when Q != 0 do dec Q
+MV2 -> MV     do inc S
+MV -> DONEH   when Q == 0
+
+# ---- checksum bits
+X DONEH PAR -> Y HAL when c != 0 after H-1 do TX high, dec c
+X DONEH -> Y HAL     when not PAR, c != 0 after H-1 do TX low, dec c
+X DONEH -> GAP       when not PAR, c == 0 after H-1 do TX low, reload g   # end of last cell
+
+# ---- gap
+GAP -> GAP  when g != 0 after GD-1 do dec g
+GAP -> IDLE when g == 0

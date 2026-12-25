@@ -1,0 +1,91 @@
+# USB Power Delivery BMC transmitter (SOP packets), PetriChip feat-safe, 50 MHz.
+#
+# Host pushes, per message, into channel B (ch 0): header (2 bytes, little
+# endian), each data object (4 bytes, little endian), then the CRC-32 (4 bytes,
+# little endian, computed by the host). The net sends Preamble, SOP, every
+# byte as two 4b5b symbols (low nibble first, b0 first), EOP, the trailing
+# edge, drives CC low 1 UI later if needed, then waits the inter-frame gap.
+#
+# 4b5b in the net: the nibble d3..d0 is copied to loopback pins Q0..Q2 (d0..d2)
+# while d3 stays at B's end bit. Code sent = d0, X, d1', d2', d3' where
+#   n = 4..D : X=1, d' = d          n = E,F : X=0, d' = d
+#   n = 2,3  : X=0, d' = 1,0,1      n = 1   : X=0, d' = 0,1,0    n = 0 : X=1, d' = 1,1,1
+# The fixup rows put X on pin XP and d1'..d3' on Q1..Q3. The K-codes are the
+# same five pins with constant values: Sync-1 = (Q0..Q3 0,0,1,1, X 0),
+# Sync-2 = (1,0,0,1, X 0), EOP = (1,1,1,0, X 0).
+#
+# BMC ticker: a cell is U clocks. T0 DONE -> T1 toggles CC (cell start);
+# T1 -> T0 MID at mid-cell; one emission row consumes MID, toggles CC for a 1,
+# and gives DONE back.
+
+const U  = 167          # clocks per bit cell: 3.34 us, 299.4 kbit/s
+const H1 = 82           # mid toggle comes H1+1 clocks after the cell start
+const A  = U - H1 - 2   # rest of the cell (2 hops: MID -> DONE, DONE -> toggle)
+const G  = 1500         # extra idle after CC is low: gap >= 25 us
+const NPRE = 31         # preamble: NPRE+1 pairs of bits 0,1
+const NS1  = 2          # Sync-1 sent NS1+1 times
+
+place IDLE* T0 T1 DONE MID PRE0 PRE1 P0 P1 P2 P3 P4 NEND
+place S1 S2 LO HI EP L0 L1 L2 FW FX FL E1 TL
+
+pin CC = 8 low
+pin Q0 = 0 low
+pin Q1 = 1 low
+pin Q2 = 2 low
+pin Q3 = 3 low
+pin XP = 4 low
+chan B = 0 lsb
+counter c = 0 reload NPRE
+counter k = 1 reload NS1
+
+# ---- ticker (timed) ----
+T0 DONE -> T1 after A do CC toggle
+T1 -> T0 MID when not NEND after H1-1
+
+# ---- end of frame (timed): 1 UI after the trailing edge drive low, then gap ----
+T1 NEND EP -> TL after U-1 do CC low
+TL -> IDLE after G-1
+
+# ---- fixup waits for the pin copies to be readable ----
+FW -> FX after 2
+
+# ---- start: first byte loaded, preamble ----
+IDLE -> T0 DONE PRE0 do load B, reload c, XP low, Q0 low
+MID PRE0 -> DONE PRE1 do Q2 high, Q3 high
+MID PRE1 -> DONE PRE0 when c != 0 do CC toggle, dec c, Q1 low
+MID PRE1 -> DONE P0 S1 when c == 0 do CC toggle, reload k
+
+# ---- emission of one 5-bit code from the pins ----
+MID P0 -> DONE P1 when Q0 high do CC toggle
+MID P0 -> DONE P1 when Q0 low
+MID P1 -> DONE P2 when XP high do CC toggle
+MID P1 -> DONE P2 when XP low
+MID P2 -> DONE P3 when Q1 high do CC toggle
+MID P2 -> DONE P3 when Q1 low
+MID P3 -> DONE P4 when Q2 high do CC toggle
+MID P3 -> DONE P4 when Q2 low
+MID P4 -> DONE NEND when Q3 high do CC toggle, XP low
+MID P4 -> DONE NEND when Q3 low do XP low
+
+# ---- what comes after a code ----
+NEND S1 -> P0 S1 when k != 0 do dec k
+NEND S1 -> P0 S2 when k == 0 do Q0 high, Q2 low
+NEND S2 -> L0 LO
+NEND LO -> L0 HI
+NEND HI -> L0 LO do load B
+NEND HI -> E1 when B empty do Q0 high, Q1 high
+E1 -> P0 EP do Q2 high, Q3 low
+
+# ---- one nibble: copy d0..d2 to pins, X defaults to 1 ----
+L0 -> L1 do Q0 data B, XP high, shift B
+L1 -> L2 do Q1 data B, shift B
+L2 -> FW do Q2 data B, shift B
+
+# ---- fixup: d3 is B's end bit. The first three are exclusive; the default
+# row must sit in a higher slot than them. ----
+@36 FX -> P0 when Q1 high, Q2 high, B bit1 do XP low, Q3 high, shift B
+@37 FX -> P0 when Q1 high, Q2 low, B bit0 do XP low, Q3 high, shift B
+@38 FX -> FL when Q1 low, Q2 low, B bit0 do Q2 high, Q3 low, shift B
+@39 FX -> P0 do Q3 data B, shift B
+FL -> P0 when Q0 high do XP low
+FL -> P0 when Q0 low do Q1 high, Q3 high

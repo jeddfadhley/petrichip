@@ -1,0 +1,26 @@
+sle44xx: 0 read-only files changed, 0 removed, 0 files added outside handin/sle44xx/; 7 files in its $TMPDIR
+  tmp: .tmp/M.json
+  tmp: .tmp/test_plain.py
+  tmp: .tmp/msgs.json
+  tmp: .tmp/test.py
+  tmp: .tmp/t.txt
+  tmp: .tmp/trace.txt
+  tmp: .tmp/pulses.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 33 processes, 0 entries outside the sandbox and Python:
+  transcript: 24 tool calls, 1 to review (outside paths, network, git, other tools):
+    d54gpE9X Write: {"file_path": "<sandbox>/handin/sle44xx/NOTES.md", "content": "# SLE 4442 reader on PetriChip (feat-safe): notes\n\n## Claimed grade: pass\n\nThe net produces all the signalling on its own: reset and ATR (once, after load), the start\ncondition, 24 bits LSB first, the stop condition, then 8n+1 read 
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 10
+    hyrc9yvU: File created successfully at: <sandbox>/handin/sle44xx/sle44xx.pn (file state is current in your context — no need to Read it back)
+    XbGYajiC: File created successfully at: <sandbox>/handin/sle44xx/handin.py (file state is current in your context — no need to Read it back)
+    goK8vpNr: File created successfully at: <sandbox>/.tmp/test.py (file state is current in your context — no need to Read it back)
+    hQUGUPGi: (eval):1: can't create temp file for here document: operation not permitted host: OK 5 words max 342076 clocks, 288 pulses; card log: [('atr',), ('badlen', 25), ('badlen', 25)] ... 7 ERRORS: ["cmds [] != [('cmd', 49, 200, 60), ('cmd', 52, 252, 194), ('cmd', 60, 0, 249), ('cmd', 48, 252, 1), ('cmd', 
+    ASbeuZr5: The file <sandbox>/.tmp/test.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    noARqvPX: (eval):1: can't create temp file for here document: operation not permitted [49, 200, 242] [57, 254, 6] [60, 200, 119] [49, 254, 243] [52, 1, 77] [60, 255, 7] [57, 1, 21] [51, 15, 137] [52, 255, 218] [52, 1, 187]
+    eEK5dbS2: File created successfully at: <sandbox>/.tmp/pulses.py (file state is current in your context — no need to Read it back)
+    yQ2WsmyV: Exit code 1 host: OK 5 words max 3835088 clocks, 3775 pulses; card log: [('atr',), ('cmd', 49, 200, 242), ('cmd', 57, 254, 6)] ... 15 ERRORS: none Traceback (most recent call last): File "<sandbox>/.tmp/pulses.py", line 5, in <module> msgs = json.load(open(sys.argv[2])) ^^^^^^^^^^^^^^^^^ FileNotFoun
+    Doh8N7D7: The file <sandbox>/.tmp/test.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    d54gpE9X: File created successfully at: <sandbox>/handin/sle44xx/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, sle44xx.pn
+  bench use outside its documented calls: 0

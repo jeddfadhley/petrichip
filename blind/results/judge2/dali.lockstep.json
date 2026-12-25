@@ -1,0 +1,170 @@
+{
+ "protocol": "dali",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "dali-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 18175828,
+ "start_high": true,
+ "run_s": 107.2,
+ "judge_s": 23.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 36,
+ "texts_expected": 36,
+ "texts_decoded": 36,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Startbit: 1",
+  "Raw data: 81",
+  "Raw data: 05",
+  "Startbit: 1",
+  "Raw data: 3A",
+  "Raw data: B8",
+  "Startbit: 1",
+  "Raw data: 2A",
+  "Raw data: 65",
+  "Startbit: 1",
+  "Raw data: BB",
+  "Raw data: 80",
+  "Startbit: 1",
+  "Raw data: 7F",
+  "Raw data: 13",
+  "Startbit: 1",
+  "Raw data: FC",
+  "Raw data: CF",
+  "Startbit: 1",
+  "Raw data: 01",
+  "Raw data: FF",
+  "Startbit: 1",
+  "Raw data: AD",
+  "Raw data: AC",
+  "Startbit: 1",
+  "Raw data: 41",
+  "Raw data: 01",
+  "Startbit: 1",
+  "Raw data: 9E",
+  "Raw data: 55",
+  "Startbit: 1",
+  "Raw data: FE",
+  "Raw data: 00",
+  "Startbit: 1",
+  "Raw data: FF",
+  "Raw data: 05"
+ ],
+ "got": [
+  "Startbit: 1",
+  "Raw data: 81",
+  "Raw data: 05",
+  "Startbit: 1",
+  "Raw data: 3A",
+  "Raw data: B8",
+  "Startbit: 1",
+  "Raw data: 2A",
+  "Raw data: 65",
+  "Startbit: 1",
+  "Raw data: BB",
+  "Raw data: 80",
+  "Startbit: 1",
+  "Raw data: 7F",
+  "Raw data: 13",
+  "Startbit: 1",
+  "Raw data: FC",
+  "Raw data: CF",
+  "Startbit: 1",
+  "Raw data: 01",
+  "Raw data: FF",
+  "Startbit: 1",
+  "Raw data: AD",
+  "Raw data: AC",
+  "Startbit: 1",
+  "Raw data: 41",
+  "Raw data: 01",
+  "Startbit: 1",
+  "Raw data: 9E",
+  "Raw data: 55",
+  "Startbit: 1",
+  "Raw data: FE",
+  "Raw data: 00",
+  "Startbit: 1",
+  "Raw data: FF",
+  "Raw data: 05"
+ ],
+ "lockstep": {
+  "clocks_compared": 18175844,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 20833 clocks at clock 8964276 (inside a 741731-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 9449723 moved 12500 clocks later (0.6 T, T = 20833 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 9449723 to the end (168 edges removed or merged)"
+  ]
+ ]
+}

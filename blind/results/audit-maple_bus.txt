@@ -1,0 +1,37 @@
+maple_bus: 0 read-only files changed, 0 removed, 0 files added outside handin/maple_bus/; 21 files in its $TMPDIR
+  tmp: .tmp/h_620.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/gen.py
+  tmp: .tmp/m12.json
+  tmp: .tmp/h_60.py
+  tmp: .tmp/t3.txt
+  tmp: .tmp/h_100.py
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t11.txt
+  tmp: .tmp/h_20.py
+  tmp: .tmp/t12.txt
+  tmp: .tmp/t13.txt
+  tmp: .tmp/m13.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/h_300.py
+  tmp: .tmp/m11.json
+  tmp: .tmp/m2.json
+  tmp: .tmp/h_500.py
+  tmp: .tmp/decode.py
+  tmp: .tmp/h_560.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 37 processes, 0 entries outside the sandbox and Python:
+  transcript: 19 tool calls, 1 to review (outside paths, network, git, other tools):
+    rDu2xHpx Write: {"file_path": "<sandbox>/handin/maple_bus/NOTES.md", "content": "# maple_bus on PetriChip (feat-safe): notes\n\n## Claimed grade: **pass**\n\nThe net makes every edge on SDCKA (pin 0) and SDCKB (pin 1): the start pattern,\nthe alternating bit clocking, the end pattern and the idle level. It also\n**
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 8
+    tZM3raRb: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    HeLknddT: File created successfully at: <sandbox>/handin/maple_bus/maple.pn (file state is current in your context — no need to Read it back)
+    Ypnp2LSX: File created successfully at: <sandbox>/handin/maple_bus/handin.py (file state is current in your context — no need to Read it back)
+    NtCm8dhv: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted (eval):86: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit
+    pE3vSWQL: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    HgN3tqjF: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    asCFSdYW: The file <sandbox>/.tmp/decode.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    rDu2xHpx: File created successfully at: <sandbox>/handin/maple_bus/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, maple.pn
+  bench use outside its documented calls: 0

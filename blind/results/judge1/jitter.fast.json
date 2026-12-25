@@ -1,0 +1,185 @@
+{
+ "protocol": "jitter",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "jitter-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 1278396,
+ "start_high": false,
+ "run_s": 1.1,
+ "judge_s": 0.7,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   0,
+   14
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   14,
+   22
+  ],
+  [
+   11,
+   27
+  ],
+  [
+   7,
+   14
+  ],
+  [
+   0,
+   17
+  ],
+  [
+   0,
+   14
+  ],
+  [
+   4,
+   12
+  ],
+  [
+   0,
+   27
+  ],
+  [
+   0,
+   22
+  ],
+  [
+   6,
+   17
+  ],
+  [
+   10,
+   22
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 1,
+ "texts_expected": 55,
+ "texts_decoded": 31,
+ "warnings": [],
+ "limits": [
+  "31 CLK rising edges, want 55 (one per clock cycle)",
+  "31 CLK falling edges, want 55 (one per clock cycle)",
+  "31 SIG rising edges, want 55 (one per clock cycle)",
+  "31 SIG falling edges, want 55 (one per clock cycle)"
+ ],
+ "want": [
+  "40.0ns",
+  "20.0ns",
+  "80.0ns",
+  "1.0ms",
+  "4.4ms",
+  "980.0ns",
+  "13.3\u03bcs",
+  "41.7\u03bcs",
+  "1.0\u03bcs",
+  "980.0ns",
+  "50.0\u03bcs",
+  "40.0ns",
+  "5.0\u03bcs",
+  "1000.0ns",
+  "980.0ns",
+  "1.5\u03bcs",
+  "1.7\u03bcs",
+  "1000.0ns",
+  "1.0\u03bcs",
+  "500.0\u03bcs",
+  "500.0\u03bcs",
+  "980.0ns",
+  "80.0ns",
+  "80.0ns",
+  "40.0ns",
+  "40.0ns",
+  "60.0ns",
+  "60.0ns",
+  "60.0ns",
+  "1.5\u03bcs",
+  "5.0\u03bcs",
+  "20.0ns",
+  "20.0ns",
+  "80.0ns",
+  "60.0ns",
+  "40.0ns",
+  "40.0ns",
+  "80.0ns",
+  "80.0ns",
+  "80.0ns",
+  "20.0ns",
+  "40.0ns",
+  "180.0ns",
+  "480.0ns",
+  "480.0ns",
+  "20.0ns",
+  "3.9\u03bcs",
+  "4.4\u03bcs",
+  "5.0\u03bcs",
+  "40.0ns",
+  "1000.0ns",
+  "1.0\u03bcs",
+  "26.0\u03bcs",
+  "1.0\u03bcs",
+  "50.0\u03bcs"
+ ],
+ "got": [
+  "1.0ms",
+  "4.4ms",
+  "980.0ns",
+  "13.3\u03bcs",
+  "41.7\u03bcs",
+  "1.0\u03bcs",
+  "980.0ns",
+  "50.0\u03bcs",
+  "40.0ns",
+  "5.0\u03bcs",
+  "1000.0ns",
+  "980.0ns",
+  "1.5\u03bcs",
+  "1.7\u03bcs",
+  "1000.0ns",
+  "1.0\u03bcs",
+  "500.0\u03bcs",
+  "500.0\u03bcs",
+  "980.0ns",
+  "1.5\u03bcs",
+  "5.0\u03bcs",
+  "20.0ns",
+  "3.9\u03bcs",
+  "4.4\u03bcs",
+  "5.0\u03bcs",
+  "40.0ns",
+  "1000.0ns",
+  "1.0\u03bcs",
+  "26.0\u03bcs",
+  "1.0\u03bcs",
+  "50.0\u03bcs"
+ ],
+ "verdict": "FAIL",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo1 inverted for T = 50 clocks at clock 1087224 (inside a 250-clock run)"
+  ],
+  [
+   "shift",
+   "not made",
+   "no uo1 edge with room to move"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 1087323 to the end (31 edges removed or merged)"
+  ]
+ ]
+}

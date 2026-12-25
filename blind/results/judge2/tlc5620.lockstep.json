@@ -1,0 +1,122 @@
+{
+ "protocol": "tlc5620",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "tlc5620-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 75718,
+ "start_high": false,
+ "run_s": 0.5,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Setting DACA voltage to 4.38V",
+  "Setting DACB voltage to 1.64V",
+  "Setting DACB voltage to 6.57V",
+  "Setting DACA voltage to 3.29V",
+  "Setting DACD voltage to 1.65V",
+  "Setting DACC voltage to 0.00V",
+  "Setting DACC voltage to 0.03V",
+  "Setting DACD voltage to 2.19V",
+  "Setting DACC voltage to 1.34V",
+  "Setting DACA voltage to 1.96V",
+  "Setting DACC voltage to 4.23V",
+  "Setting DACB voltage to 1.44V"
+ ],
+ "got": [
+  "Setting DACA voltage to 4.38V",
+  "Setting DACB voltage to 1.64V",
+  "Setting DACB voltage to 6.57V",
+  "Setting DACA voltage to 3.29V",
+  "Setting DACD voltage to 1.65V",
+  "Setting DACC voltage to 0.00V",
+  "Setting DACC voltage to 0.03V",
+  "Setting DACD voltage to 2.19V",
+  "Setting DACC voltage to 1.34V",
+  "Setting DACA voltage to 1.96V",
+  "Setting DACC voltage to 4.23V",
+  "Setting DACB voltage to 1.44V"
+ ],
+ "lockstep": {
+  "clocks_compared": 75734,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo1 inverted on clocks 57233-57321 (around the uo0 edges at 57262 and 57292)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo1 edge at clock 58516 moved 625 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 57916 to the end (132 edges removed or merged)"
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+feat-safe: 40 random nets and 22 library nets, 4362280 clocks: equal
+feat-lean: 40 random nets and 22 library nets, 4633999 clocks: equal
+feat: 40 random nets and 22 library nets, 4649757 clocks: equal
+spec: 40 random nets and 20 library nets, 4733496 clocks: equal
+18379532 clocks compared with plain, 3017703 of them skipped by the fast core, 184 s; 0 differences

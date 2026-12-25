@@ -1,0 +1,214 @@
+{
+ "protocol": "am230x",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "am230x-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 6262440,
+ "start_high": false,
+ "run_s": 11.1,
+ "judge_s": 1.9,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 60,
+ "texts_expected": 60,
+ "texts_decoded": 60,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Byte: 0x03",
+  "Byte: 0xcf",
+  "Byte: 0x81",
+  "Byte: 0x8a",
+  "Byte: 0xdd",
+  "Byte: 0xc6",
+  "Byte: 0x25",
+  "Byte: 0x07",
+  "Byte: 0x63",
+  "Byte: 0x55",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x39",
+  "Byte: 0x5a",
+  "Byte: 0xb6",
+  "Byte: 0x68",
+  "Byte: 0xb1",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xfc",
+  "Byte: 0x02",
+  "Byte: 0x45",
+  "Byte: 0x02",
+  "Byte: 0xa8",
+  "Byte: 0xf1",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x03",
+  "Byte: 0x20",
+  "Byte: 0x23",
+  "Byte: 0x01",
+  "Byte: 0xd9",
+  "Byte: 0x80",
+  "Byte: 0xbb",
+  "Byte: 0x15",
+  "Byte: 0x03",
+  "Byte: 0xe8",
+  "Byte: 0x81",
+  "Byte: 0x90",
+  "Byte: 0xfc",
+  "Byte: 0x01",
+  "Byte: 0xaa",
+  "Byte: 0x00",
+  "Byte: 0x02",
+  "Byte: 0xad",
+  "Byte: 0x02",
+  "Byte: 0x94",
+  "Byte: 0x81",
+  "Byte: 0x03",
+  "Byte: 0x1a",
+  "Byte: 0x03",
+  "Byte: 0xe7",
+  "Byte: 0x80",
+  "Byte: 0x01",
+  "Byte: 0x6b"
+ ],
+ "got": [
+  "Byte: 0x03",
+  "Byte: 0xcf",
+  "Byte: 0x81",
+  "Byte: 0x8a",
+  "Byte: 0xdd",
+  "Byte: 0xc6",
+  "Byte: 0x25",
+  "Byte: 0x07",
+  "Byte: 0x63",
+  "Byte: 0x55",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x39",
+  "Byte: 0x5a",
+  "Byte: 0xb6",
+  "Byte: 0x68",
+  "Byte: 0xb1",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xff",
+  "Byte: 0xfc",
+  "Byte: 0x02",
+  "Byte: 0x45",
+  "Byte: 0x02",
+  "Byte: 0xa8",
+  "Byte: 0xf1",
+  "Byte: 0x00",
+  "Byte: 0x00",
+  "Byte: 0x03",
+  "Byte: 0x20",
+  "Byte: 0x23",
+  "Byte: 0x01",
+  "Byte: 0xd9",
+  "Byte: 0x80",
+  "Byte: 0xbb",
+  "Byte: 0x15",
+  "Byte: 0x03",
+  "Byte: 0xe8",
+  "Byte: 0x81",
+  "Byte: 0x90",
+  "Byte: 0xfc",
+  "Byte: 0x01",
+  "Byte: 0xaa",
+  "Byte: 0x00",
+  "Byte: 0x02",
+  "Byte: 0xad",
+  "Byte: 0x02",
+  "Byte: 0x94",
+  "Byte: 0x81",
+  "Byte: 0x03",
+  "Byte: 0x1a",
+  "Byte: 0x03",
+  "Byte: 0xe7",
+  "Byte: 0x80",
+  "Byte: 0x01",
+  "Byte: 0x6b"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted for T = 1300 clocks at clock 3524351 (inside a 50000-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 3500001 moved 780 clocks later (0.6 T, T = 1300 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio0 held at 1 from clock 3500001 to the end (516 edges removed or merged)"
+  ]
+ ]
+}

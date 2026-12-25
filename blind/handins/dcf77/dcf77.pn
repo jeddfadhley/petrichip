@@ -1,0 +1,87 @@
+# DCF77 time-code transmitter, chip clock 1 kHz (1 clock = 1 ms).
+# DATA (pin 8) high = carrier reduced (second mark).
+#
+# Two parts share a one-bit handshake:
+#   timing   : the second grid, the marks, the minute gap (no mark at second 59).
+#   producer : computes the next bit and leaves it on pin BITP, then marks RDY.
+# Scratch storage on pins 0 and 1 (uio, driven, read back by the net):
+#   BITP = value of the next bit,  PARP = running parity of the 1-bits sent.
+
+const SEC  = 1000          # clocks per second
+const M0T  = 100           # mark of a 0 bit
+const M1T  = 200           # mark of a 1 bit
+const LAT  = 3             # pin read-back latency (manual 4, rule 7)
+
+pin DATA = 8 low
+pin BITP = 0 low
+pin PARP = 1 low
+chan D0 = 0 in BITP lsb
+
+counter S = 0 reload 59    # marks left in this minute
+counter N = 1 reload 8     # bits left in the current FIFO byte
+counter V = 2 reload 0     # field value (reload register written by the host)
+counter K = 3 reload 9     # units left before the next decimal carry
+counter B = 4 reload 0     # BCD value being sent, halved once per bit
+counter H = 5 reload 0     # B / 2 while halving
+counter W = 6 reload 7     # bits left in the current BCD field (7 = minute)
+
+# ------------------------------------------------------------ timing
+place INIT* TK M1 M0 SECT MEND* RDY
+home {TK MEND F0 LE}               # waiting for the next message
+
+INIT -> TK after 3*SEC-1 do inc S                       # lead-in = second 58 of a minute
+TK RDY MEND -> M1 SECT when S != 0, BITP high after LAT do DATA high, PARP toggle, dec S
+TK RDY MEND -> M0 SECT when S != 0, BITP low  after LAT do DATA high, dec S
+M1 -> M0 after M1T-M0T-1
+M0 -> MEND after M0T-1 do DATA low
+SECT -> TK after SEC-LAT-2
+TK -> SECT when S == 0 after LAT do reload S            # second 59: no mark
+
+# ------------------------------------------------------------ producer
+# field identity
+place FM FH FD FW FMO FY* F0
+# front (seconds 0-20), from FIFO D0: b1 = special[7:0],
+# b2 = special[13:8] | call<<6 | A1<<7, b3 = cest | A2<<1
+place DE SG Z Z2 Z3 C20
+# BCD conversion, halving, loop control
+place C2 C3 C4 HA HB HC CP CQ LC LE* PE
+
+LE F0 -> DE SG RDY when not RDY do load D0, reload N, BITP low      # second 0: 0
+DE -> DE RDY when N != 0, not RDY do BITP data D0, shift D0, dec N  # seconds 1-16
+DE SG -> DE when N == 0 do load D0, reload N
+DE -> Z when N == 0, not SG do load D0, reload V                # V = minute
+Z  -> Z2 RDY when not RDY do BITP data D0                           # 17: Z1 = cest
+Z2 -> Z3 RDY when not RDY do BITP toggle, shift D0                  # 18: Z2 = not cest
+Z3 -> C20 RDY when not RDY do BITP data D0                          # 19: A2
+C20 -> C2 FM RDY when not RDY do BITP high, PARP high, reload W     # 20: 1; parity even after it
+
+# B = BCD(V): count V down into B, add 6 at every decimal carry
+C2 -> C3 when V != 0 do dec V
+C2 -> LC when V == 0 do reload K
+C3 -> C4 do inc B
+C4 -> C2 when K != 0 do dec K
+C4 -> C2 when K == 0 after 6 do reload K
+C4 -> C4 when K == 0 do inc B
+
+# W bits of B, lowest first: halve B into H, the remainder is the bit
+LC -> HA when W != 0 do dec W
+LC -> LE when W == 0
+HA -> HB when B != 0 do dec B
+HA -> CP RDY when B == 0, not RDY do BITP low
+HB -> HC when B != 0 do dec B
+HB -> CP RDY when B == 0, not RDY do BITP high
+HC -> HA do inc H
+CP -> CQ when H != 0 do dec H
+CQ -> CP do inc B
+CP -> LC when H == 0
+
+# next field: the delay of the row is the width of the next field (W counts it up)
+LE -> LE when not F0, not FY do inc W
+LE FM  -> PE FH  after 6 do reload V        # P1, then hour (6 bits)
+LE FH  -> PE FD  after 6 do reload V        # P2, then day (6 bits)
+LE FD  -> C2 FW  after 3 do reload V        # weekday (3 bits)
+LE FW  -> C2 FMO after 5 do reload V        # month (5 bits)
+LE FMO -> C2 FY  after 8 do reload V        # year (8 bits)
+LE FY  -> PE F0                             # P3, then the next minute
+PE -> C2 RDY when not RDY, PARP high after LAT do BITP high
+PE -> C2 RDY when not RDY, PARP low  after LAT do BITP low

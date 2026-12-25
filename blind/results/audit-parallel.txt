@@ -1,0 +1,22 @@
+parallel: 0 read-only files changed, 0 removed, 0 files added outside handin/parallel/; 4 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/test.py
+  tmp: .tmp/t.txt
+  tmp: .tmp/margins.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 9 processes, 0 entries outside the sandbox and Python:
+  transcript: 19 tool calls, 1 to review (outside paths, network, git, other tools):
+    rrNxs4fA Bash: {"command": "mkdir -p .tmp; cd sw && python3 -c \"\nfrom petri import asm, PRESETS\nfrom petri.pncheck import check_text\ncfg=PRESETS['feat-safe']; t=open('../handin/parallel/parallel.pn').read()\na=asm.assemble_full(t,cfg); print(a.symbols['places']); print(a.symbols['rows'])\nprint(check_text(t,cf
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 9
+    AY5UjA6C: File created successfully at: <sandbox>/handin/parallel/parallel.pn (file state is current in your context — no need to Read it back)
+    bLbjE7sZ: File created successfully at: <sandbox>/handin/parallel/handin.py (file state is current in your context — no need to Read it back)
+    RZxBWzmh: File created successfully at: <sandbox>/.tmp/test.py (file state is current in your context — no need to Read it back)
+    FxU4hLeJ: (eval):1: can't create temp file for here document: operation not permitted seed 39: 73 bytes, 128488 clocks, ok=True [] [] ignored 0 words: [('send #0', 40, 44), ('send #1', 26, 30), ('send #2', 2, 6), ('send #3', 5, 9)] ALL OK
+    hJgMK28X: (eval):1: can't create temp file for here document: operation not permitted
+    H8cbtLe8: File created successfully at: <sandbox>/.tmp/margins.py (file state is current in your context — no need to Read it back)
+    iPgsAmmr: File created successfully at: <sandbox>/handin/parallel/NOTES.md (file state is current in your context — no need to Read it back)
+    TRAEee3u: The file <sandbox>/handin/parallel/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+    UbvgTvpq: The file <sandbox>/handin/parallel/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, parallel.pn
+  bench use outside its documented calls: 0

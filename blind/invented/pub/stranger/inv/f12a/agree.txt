@@ -1,0 +1,86 @@
+ok  valid  agree-0/random: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/corner:nominal: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/corner:fast: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/corner:slow: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/corner:fast_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/corner:slow_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-0/scale_in x1.0150: ref accepts the messages; dec2 accepts the messages
+ok  broken agree-0/broken:check_without_count: ref rejects; dec2 rejects
+ok  broken agree-0/broken:lsb_first: ref rejects; dec2 rejects
+ok  broken agree-0/broken:no_close: ref rejects; dec2 rejects
+ok  broken agree-0/broken:short_gap: ref rejects; dec2 rejects
+ok  broken agree-0/broken:short_sync: ref rejects; dec2 rejects
+ok  damage agree-0/p00:drop_pulse wire 0 run 105: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 104: 375 samples is not a digit']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 104: digit 22 run of 375 outside windows']
+ok  damage agree-0/p01:stretch wire 0 run 166 x1.4: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509]] ['frame 6: check 106 != 155']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509]] ['run 192: check value 106 received, 155 computed']
+ok  damage agree-0/p02:extra_pulse wire 0 in run 80: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 81: high run of 100 samples is not a SYNC']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 81: SYNC expected, high run of 100']
+ok  damage agree-0/p03:truncate at 19376: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['cut off: frame not finished at end of capture']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 114: frame cut off in digit 32']
+ok  damage agree-0/p04:scale_out x0.9250: ref REJECT [[19834, 54856], [0]] ['frame 2: check 224 != 42']; dec2 REJECT [[19834, 54856], [0]] ['run 80: check value 224 received, 42 computed']
+ok  damage agree-0/p05:drop_pulse wire 0 run 82: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 81: high run of 549 samples is not a SYNC']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 81: SYNC expected, high run of 549']
+ok  damage agree-0/p06:drop_pulse wire 0 run 114: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 113: 350 samples is not a digit']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 113: digit 31 run of 350 outside windows']
+ok  damage agree-0/p07:stretch wire 0 run 51 x1.4: ref REJECT [[19834, 54856], [0]] ['run 51: 174 samples is not a digit']; dec2 REJECT [[19834, 54856], [0]] ['run 51: digit 9 run of 174 outside windows']
+ok  damage agree-0/p08:extra_pulse wire 0 in run 120: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 121: high run of 100 samples is not a SYNC']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 121: SYNC expected, high run of 100']
+ok  damage agree-0/p09:truncate at 30463: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509]] ['run 153: high run of 1 samples is not a SYNC']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509]] ['run 153: SYNC expected, high run of 1']
+ok  damage agree-0/p10:scale_out x0.9250: ref REJECT [[19834, 54856], [0]] ['frame 2: check 224 != 42']; dec2 REJECT [[19834, 54856], [0]] ['run 80: check value 224 received, 42 computed']
+ok  damage agree-0/p11:drop_pulse wire 0 run 45: ref REJECT [[19834, 54856], [0]] ['run 44: 300 samples is not a digit']; dec2 REJECT [[19834, 54856], [0]] ['run 44: digit 2 run of 300 outside windows']
+ok  damage agree-0/p12:drop_pulse wire 0 run 27: ref REJECT [[19834, 54856]] ['run 26: 147 samples is not a digit']; dec2 REJECT [[19834, 54856]] ['run 26: digit 0 run of 147 outside windows']
+ok  damage agree-0/p13:stretch wire 0 run 8 x0.6: ref REJECT [] ['frame 0: check 145 != 159']; dec2 REJECT [] ['run 24: check value 145 received, 159 computed']
+ok  damage agree-0/p14:extra_pulse wire 0 in run 192: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509], [65535, 60640, 44533, 19318]] ['run 193: high run of 100 samples is not a SYNC']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509], [65535, 60640, 44533, 19318]] ['run 193: SYNC expected, high run of 100']
+ok  damage agree-0/p15:truncate at 17129: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['cut off: frame not finished at end of capture']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 96: frame cut off in digit 14']
+ok  damage agree-0/p16:scale_out x1.0750: ref REJECT [[19834, 54856], [0]] ['run 55: 138 samples is not a digit']; dec2 REJECT [[19834, 54856], [0]] ['run 55: digit 13 run of 138 outside windows']
+ok  damage agree-0/p17:drop_pulse wire 0 run 152: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442]] ['run 151: 2465 samples is not a CLOSE']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442]] ['run 151: CLOSE expected, run of 2465']
+ok  damage agree-0/p18:drop_pulse wire 0 run 211: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509], [65535, 60640, 44533, 19318]] ['run 210: 298 samples is not a digit']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442], [59509], [65535, 60640, 44533, 19318]] ['run 210: digit 16 run of 298 outside windows']
+ok  damage agree-0/p19:stretch wire 0 run 86 x1.4: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 86: 181 samples is not a digit']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044]] ['run 86: digit 4 run of 181 outside windows']
+ok  damage agree-0/p20:extra_pulse wire 0 in run 151: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442]] ['run 151: 58 samples is not a CLOSE']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535], [24442]] ['run 151: CLOSE expected, run of 58']
+ok  damage agree-0/p21:truncate at 24370: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 135: 1 samples is not a CLOSE']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 135: CLOSE expected, run of 1']
+ok  damage agree-0/p22:scale_out x0.9250: ref REJECT [[19834, 54856], [0]] ['frame 2: check 224 != 42']; dec2 REJECT [[19834, 54856], [0]] ['run 80: check value 224 received, 42 computed']
+ok  damage agree-0/p23:drop_pulse wire 0 run 126: ref REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 125: 327 samples is not a digit']; dec2 REJECT [[19834, 54856], [0], [59250, 65535, 36537, 24044], [65535, 65535, 65535, 65535]] ['run 125: digit 3 run of 327 outside windows']
+ok  valid  agree-1/random: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/corner:nominal: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/corner:fast: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/corner:slow: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/corner:fast_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/corner:slow_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-1/scale_in x0.9850: ref accepts the messages; dec2 accepts the messages
+ok  broken agree-1/broken:check_without_count: ref rejects; dec2 rejects
+ok  broken agree-1/broken:lsb_first: ref rejects; dec2 rejects
+ok  broken agree-1/broken:no_close: ref rejects; dec2 rejects
+ok  broken agree-1/broken:short_gap: ref rejects; dec2 rejects
+ok  broken agree-1/broken:short_sync: ref rejects; dec2 rejects
+ok  damage agree-1/p00:drop_pulse wire 0 run 144: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354]] ['run 143: 283 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354]] ['run 143: digit 21 run of 283 outside windows']
+ok  damage agree-1/p01:stretch wire 0 run 37 x0.6: ref REJECT [[2008, 6340, 30476]] ['frame 1: check 73 != 223']; dec2 REJECT [[2008, 6340, 30476]] ['run 48: check value 73 received, 223 computed']
+ok  damage agree-1/p02:extra_pulse wire 0 in run 265: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 265: high run of 101 samples is not a SYNC']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 265: SYNC expected, high run of 101']
+ok  damage agree-1/p03:truncate at 28356: ref ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] []; dec2 ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] []
+ok  damage agree-1/p04:scale_out x1.0750: ref REJECT [] ['run 1: high run of 331 samples is not a SYNC']; dec2 REJECT [] ['run 1: SYNC expected, high run of 331']
+ok  damage agree-1/p05:drop_pulse wire 0 run 96: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['run 95: 329 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['run 95: digit 5 run of 329 outside windows']
+ok  damage agree-1/p06:drop_pulse wire 0 run 89: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['run 89: high run of 54 samples is not a SYNC']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['run 89: SYNC expected, high run of 54']
+ok  damage agree-1/p07:stretch wire 0 run 157 x1.4: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549]] ['run 157: 183 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549]] ['run 157: digit 3 run of 183 outside windows']
+ok  damage agree-1/p08:extra_pulse wire 0 in run 1: ref REJECT [] ['run 1: high run of 104 samples is not a SYNC']; dec2 REJECT [] ['run 1: SYNC expected, high run of 104']
+ok  damage agree-1/p09:truncate at 33693: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] ['run 201: 1 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] ['run 201: digit 23 run of 1 outside windows']
+ok  damage agree-1/p10:scale_out x0.9250: ref ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 []; dec2 ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 []
+ok  damage agree-1/p11:drop_pulse wire 0 run 70: ref REJECT [[2008, 6340, 30476], [39267]] ['run 69: 379 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267]] ['run 69: digit 19 run of 379 outside windows']
+ok  damage agree-1/p12:drop_pulse wire 0 run 211: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] ['run 210: 304 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436]] ['run 210: digit 32 run of 304 outside windows']
+ok  damage agree-1/p13:stretch wire 0 run 106 x0.6: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['frame 3: check 115 != 177']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535]] ['run 120: check value 115 received, 177 computed']
+ok  damage agree-1/p14:extra_pulse wire 0 in run 33: ref REJECT [[2008, 6340, 30476]] ['run 33: high run of 102 samples is not a SYNC']; dec2 REJECT [[2008, 6340, 30476]] ['run 33: SYNC expected, high run of 102']
+ok  damage agree-1/p15:truncate at 42838: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 245: 1 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 245: digit 3 run of 1 outside windows']
+ok  damage agree-1/p16:scale_out x1.0750: ref REJECT [] ['run 1: high run of 331 samples is not a SYNC']; dec2 REJECT [] ['run 1: SYNC expected, high run of 331']
+ok  damage agree-1/p17:drop_pulse wire 0 run 266: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 265: high run of 480 samples is not a SYNC']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 265: SYNC expected, high run of 480']
+ok  damage agree-1/p18:drop_pulse wire 0 run 30: ref REJECT [] ['run 29: 404 samples is not a digit']; dec2 REJECT [] ['run 29: digit 27 run of 404 outside windows']
+ok  damage agree-1/p19:stretch wire 0 run 414 x1.4: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 414: 181 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 414: digit 36 run of 181 outside windows']
+ok  damage agree-1/p20:extra_pulse wire 0 in run 240: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 241: high run of 100 samples is not a SYNC']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523], [14239, 7 ['run 241: SYNC expected, high run of 100']
+ok  damage agree-1/p21:truncate at 35243: ref ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523]] []; dec2 ACCEPT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354], [25877, 31486, 49549], [7366, 23436], [23637, 32443, 6877, 60523]] []
+ok  damage agree-1/p22:scale_out x1.0750: ref REJECT [] ['run 1: high run of 331 samples is not a SYNC']; dec2 REJECT [] ['run 1: SYNC expected, high run of 331']
+ok  damage agree-1/p23:drop_pulse wire 0 run 144: ref REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354]] ['run 143: 283 samples is not a digit']; dec2 REJECT [[2008, 6340, 30476], [39267], [65535, 65535, 65535, 65535], [12926, 24171, 48354]] ['run 143: digit 21 run of 283 outside windows']
+ok  valid  agree-2/random: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/corner:nominal: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/corner:fast: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/corner:slow: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/corner:fast_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/corner:slow_jitter: ref accepts the messages; dec2 accepts the messages
+ok  valid  agree-2/scale_in x0.9850: ref accepts the messages; dec2 accepts the messages
+ok  broken agree-2/broken:check_without_count: ref rejects; dec2 rejects
+ok  broken agree-2/broken:lsb_first: ref rejects; dec2 rejects
+ok  broken agree-2/broken:no_close: ref rejects; dec2 rejects
+ok  broken agree-2/broken:short_gap: ref rejects; dec2 rejects
+ok  broken agree-2/broken:short_sync: ref rejects; dec2 rejects
+ok  idle: ref ACCEPT [] []; dec2 ACCEPT [] []
+AGREE: 0 case(s) failed of 85

@@ -1,0 +1,128 @@
+{
+ "protocol": "z80",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "z80-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 14,
+ "clocks": 88060,
+ "start_high": false,
+ "run_s": 0.1,
+ "judge_s": 0.2,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   10,
+   11
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 13,
+ "texts_expected": 13,
+ "texts_decoded": 13,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "CALL 6739h",
+  "LD SP,730Fh",
+  "SBC A,B",
+  "RET",
+  "IN C,(C)",
+  "LD B,3Ch",
+  "POP IX",
+  "LD A,(3EAFh)",
+  "OUT (0Ch),A",
+  "BIT 7,(IY-22)",
+  "JR NZ,$+1",
+  "OR 0A3h",
+  "LD (0BC2Ch),IY"
+ ],
+ "got": [
+  "CALL 6739h",
+  "LD SP,730Fh",
+  "SBC A,B",
+  "RET",
+  "IN C,(C)",
+  "LD B,3Ch",
+  "POP IX",
+  "LD A,(3EAFh)",
+  "OUT (0Ch),A",
+  "BIT 7,(IY-22)",
+  "JR NZ,$+1",
+  "OR 0A3h",
+  "LD (0BC2Ch),IY"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio3 inverted on clocks 52626-53464 (around the uio1 edges at 52653 and 53437)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio3 edge at clock 67332 moved 22 clocks later (past the next two uio1 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio1 held at 1 from clock 67339 to the end (60 edges removed or merged)"
+  ]
+ ]
+}

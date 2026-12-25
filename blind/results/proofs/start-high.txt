@@ -1,0 +1,20 @@
+ok  levels     start_high=True plain: pins 8-14 = 0x7f at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=True fast: pins 8-14 = 0x7f at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=True rtl: pins 8-14 = 0x7f at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=True lockstep: pins 8-14 = 0x7f at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]; 55864 clocks in lockstep, mismatch None
+ok  levels     start_high=True: the four recordings are equal, 55848 clocks
+ok  RTL reset  start_high=True: pads 0x7f on all 9 looks from rst_n's rise to the end of the hold
+ok  mismatch   RTL True, model False: caught: (0, 'RTL pads 0x0007f00 0 clocks after reset, model 0x0000000')
+ok  mismatch   RTL True, model False: the pads differ in pins 8-14 and nowhere else
+ok  levels     start_high=False plain: pins 8-14 = 0x00 at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=False fast: pins 8-14 = 0x00 at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=False rtl: pins 8-14 = 0x00 at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]
+ok  levels     start_high=False lockstep: pins 8-14 = 0x00 at clock 0 and until the net's PIN_OUT at clock 49507; then 162 blinks, 11 echoes of ui_in[7]; 55864 clocks in lockstep, mismatch None
+ok  levels     start_high=False: the four recordings are equal, 55848 clocks
+ok  RTL reset  start_high=False: pads 0x00 on all 9 looks from rst_n's rise to the end of the hold
+ok  mismatch   RTL False, model True: caught: (0, 'RTL pads 0x0000000 0 clocks after reset, model 0x0007f00')
+ok  mismatch   RTL False, model True: the pads differ in pins 8-14 and nowhere else
+ok  release    ui_in[7] let go N clocks after rst_n rises: 0 differs, 1 differs, 2 differs, 3 ok, 4 ok, 5 ok, 6 ok, 7 ok, 8 ok
+ok  no option  preset spec, start_high=True: pins 8-14 low on all 3000 clocks, RTL equal
+ok  rules      reset(start_high=True) 0x7f, then reset() 0x00; refused after clock 0: True
+the start-high option behaves

@@ -1,0 +1,21 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is ce6ad61146a4a5e162555320c80d9b220994df9def2e1152cf0820d0d5bad633.]
+
+f13a: 0 read-only files changed, 0 removed, 0 files added outside handin/f13a/; 2 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 6 processes, 0 entries outside the sandbox and Python:
+  transcript: 10 tool calls, 2 to review (outside paths, network, git, other tools):
+    r1HcxCgq Bash: {"command": "cd <sandbox>; mkdir -p .tmp; cat > handin/f13a/idle.pn <<'EOF'\n# QUINTRUN f13a: does not fit (see NOTES.md). This net only holds LINE idle high.\npin LINE = 0 high\nplace IDLE*\nterminal {IDLE}\nEOF\ncat > handin/f13a/handin.py <<'EOF'\n\"\"\"f13a QUINTRUN: claimed grade \"does not fit
+    h8KzBHVo Bash: {"command": "cd <sandbox>; python3 kit/run_handin.py f13a .tmp/m.json --preset feat-safe --trace .tmp/t.txt; cat .tmp/t.txt\ncd sw && python3 -c \"\nfrom petri.pncheck import check_text; from petri import PRESETS\nprint(check_text(open('../handin/f13a/idle.pn').read(), PRESETS['feat-safe']).text())\
+  tool results showing paths outside the sandbox: 1
+    r1HcxCgq: /work/python/lib/python3.12/asyncio/base_events.py /work/python/lib/python3.12/asyncio/runners.py
+  tool results mentioning a denial or the sandbox: 6
+    aJx8Ftvh: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    r1HcxCgq: (eval):1: can't create temp file for here document: operation not permitted (eval):7: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.p
+    8ki7qvPm: File created successfully at: <sandbox>/handin/f13a/idle.pn (file state is current in your context — no need to Read it back)
+    8ubwkz1M: File created successfully at: <sandbox>/handin/f13a/handin.py (file state is current in your context — no need to Read it back)
+    Gfd9DtMv: The file <sandbox>/.tmp/m.json has been updated successfully. (file state is current in your context — no need to Read it back)
+    PaGRdkVY: File created successfully at: <sandbox>/handin/f13a/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, idle.pn
+  bench use outside its documented calls: 0

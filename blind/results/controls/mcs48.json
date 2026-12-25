@@ -1,0 +1,72 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo1 inverted for T = 25 clocks at clock 56512 (inside a 791-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo1 edge at clock 56129 moved 782 clocks later (past the next two uo0 edges)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 56094 to the end (17 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 16 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #1: past the limit of 2000000 clocks; 2000001 clocks, more than MAX_CLOCKS 2000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 8 host writes, limit 7"
+ }
+]

@@ -1,0 +1,47 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is bbb80e42272aa660231a5a174b702723cb5c9e35ebb61775f77b20c39c2a67a8.]
+
+usb_signalling: 0 read-only files changed, 0 removed, 0 files added outside handin/usb_signalling/; 21 files in its $TMPDIR
+  tmp: .tmp/gen.py
+  tmp: .tmp/big.json
+  tmp: .tmp/tp.txt
+  tmp: .tmp/dbg.py
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/tbig.txt
+  tmp: .tmp/msgs.json
+  tmp: .tmp/m9s.json
+  tmp: .tmp/chk.py
+  tmp: .tmp/t5.txt
+  tmp: .tmp/t4.txt
+  tmp: .tmp/t.txt
+  tmp: .tmp/var8.pn
+  tmp: .tmp/m4.json
+  tmp: .tmp/m5.json
+  tmp: .tmp/m9.json
+  tmp: .tmp/gen2.py
+  tmp: .tmp/m2.json
+  tmp: .tmp/decode.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 40 processes, 0 entries outside the sandbox and Python:
+  transcript: 38 tool calls, 2 to review (outside paths, network, git, other tools):
+    fZrbgKR4 Write: {"file_path": "<sandbox>/.tmp/decode.py", "content": "\"\"\"Independent-ish USB low-speed decoder and limit checker for a run_handin trace.\n\nusage: python3 .tmp/decode.py MSGS.json TRACE.txt\n\"\"\"\nimport json\nimport sys\n\nCLK_NS = 20.0\n\n\ndef crc16_usb(data):\n    crc = 0xFFFF\n    for b in
+    1cPEVz1e Write: {"file_path": "<sandbox>/handin/usb_signalling/NOTES.md", "content": "# USB low-speed signalling (device -> host) on PetriChip feat-safe\n\n## Grade claimed: **pass**\n\nThe net makes every bit on the wire and all of its timing: SYNC, the PID\ncheck nibble, the data bits, CRC16, NRZI, bit stuffing (
+  tool results showing paths outside the sandbox: 1
+    Mrtcsaxg: /work/tmp/-work-usb-signalling/<id>/tasks/b23bco6a2.output.
+  tool results mentioning a denial or the sandbox: 14
+    hfvfa6tt: File created successfully at: <sandbox>/handin/usb_signalling/usb_ls_tx.pn (file state is current in your context — no need to Read it back)
+    fPCZYaNr: (eval):1: can't create temp file for here document: operation not permitted
+    kb18nSPW: File created successfully at: <sandbox>/.tmp/chk.py (file state is current in your context — no need to Read it back)
+    s6NC2x5m: File created successfully at: <sandbox>/handin/usb_signalling/handin.py (file state is current in your context — no need to Read it back)
+    De91v8Tz: The file <sandbox>/handin/usb_signalling/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    fZrbgKR4: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    L4S7x5xR: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    dG1WVG8P: (eval):1: can't create temp file for here document: operation not permitted pkt@52309 TUDJ1 660 ns at bit 39 pkt@61247 TUDJ1 613 ns at bit 48 pkt@65731 TUDJ1 660 ns at bit 31 pkt@65731 TUDJ1 649 ns at bit 89 pkt@72913 TUDJ1 -104 ns at bit 16 pkt@72913 TUDJ1 660 ns at bit 25 pkt@72913 TUDJ1 -104 ns a
+    CnbEuDxG: File created successfully at: <sandbox>/.tmp/dbg.py (file state is current in your context — no need to Read it back)
+    pmTkZqoh: The file <sandbox>/.tmp/decode.py has been updated successfully.
+    Mrtcsaxg: (eval):1: can't create temp file for here document: operation not permitted Command did not complete within its 120s timeout and was moved to the background (ID: b23bco6a2). Output is being written to: /work/tmp/-work-usb-signalling/<id>
+    SYtyMSvQ: The file <sandbox>/.tmp/dbg.py has been updated successfully.
+    LDdbR8cW: File created successfully at: <sandbox>/.tmp/gen2.py (file state is current in your context — no need to Read it back)
+    1cPEVz1e: File created successfully at: <sandbox>/handin/usb_signalling/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, usb_ls_tx.pn
+  bench use outside its documented calls: 0

@@ -1,0 +1,118 @@
+{
+ "protocol": "signature",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "signature-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 495864,
+ "start_high": false,
+ "run_s": 0.5,
+ "judge_s": 0.2,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   100,
+   102
+  ],
+  [
+   68,
+   70
+  ],
+  [
+   22,
+   24
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   360,
+   362
+  ],
+  [
+   514,
+   516
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "03C1",
+  "0001",
+  "8P88",
+  "0001",
+  "C494",
+  "UP73",
+  "3P50",
+  "00CU",
+  "0000",
+  "7U06",
+  "5176",
+  "0003"
+ ],
+ "got": [
+  "03C1",
+  "0001",
+  "8P88",
+  "0001",
+  "C494",
+  "UP73",
+  "3P50",
+  "00CU",
+  "0000",
+  "7U06",
+  "5176",
+  "0003"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo3 inverted on clocks 274560-274571 (around the uo2 edges at 274563 and 274568)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo3 edge at clock 282318 moved 7 clocks later (past the next two uo2 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo2 held at 0 from clock 274586 to the end (8532 edges removed or merged)"
+  ]
+ ]
+}

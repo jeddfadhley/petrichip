@@ -1,0 +1,50 @@
+# 6-bit synchronous parallel word bus transmitter (TASK.md, numbers_and_state)
+# CLK on pin 8, D0..D5 on pins 9..14. All outputs start low.
+# The host packs the 6-bit words LSB first into a bit stream, cut into bytes
+# (word k bit i is stream bit 6k+i; byte j holds stream bits 8j..8j+7, bit 0
+# first), pushes them into D0's TX FIFO, and writes the word count N into the
+# reload register of counter w just before the first byte.
+# The net takes bits from the channel one by one onto D0..D5, loading a new
+# byte whenever the bit counter b runs out, raises CLK once per word, then
+# after N words sends the end-of-record word 0.
+
+const SU = 1          # extra clocks of data set-up before the CLK rise (>= 0)
+
+net bus6
+place IDLE* START S0 S1 S2 S3 S4 S5 SET HI E0 E1 E2 E3 EHI
+pin CLK = 8 low
+pin D0 = 9 low
+pin D1 = 10 low
+pin D2 = 11 low
+pin D3 = 12 low
+pin D4 = 13 low
+pin D5 = 14 low
+chan Q = 0 lsb
+counter b = 0 reload 8     # bits left in the shift register
+counter w = 1 reload 0     # words left in this message; host writes N
+
+# words of the record
+SET  -> HI   after SU do CLK high, dec w
+IDLE  -> START  do load Q, reload b
+START -> S0     do reload w
+S0 -> S1  when b != 0 do D0 data Q, shift Q, dec b
+S0 -> S0  when b == 0 do load Q, reload b
+S1 -> S2  when b != 0 do D1 data Q, shift Q, dec b
+S1 -> S1  when b == 0 do load Q, reload b
+S2 -> S3  when b != 0 do D2 data Q, shift Q, dec b
+S2 -> S2  when b == 0 do load Q, reload b
+S3 -> S4  when b != 0 do D3 data Q, shift Q, dec b
+S3 -> S3  when b == 0 do load Q, reload b
+S4 -> S5  when b != 0 do D4 data Q, shift Q, dec b
+S4 -> S4  when b == 0 do load Q, reload b
+S5 -> SET when b != 0 do D5 data Q, shift Q, dec b
+S5 -> S5  when b == 0 do load Q, reload b
+HI -> S0  when w != 0 do CLK low
+HI -> E0  when w == 0 do CLK low
+
+# end of record: the word 0
+E0  -> E1   do D0 low, D1 low
+E1  -> E2   do D2 low, D3 low
+E2  -> E3   do D4 low, D5 low
+E3  -> EHI  after SU do CLK high
+EHI -> IDLE do CLK low

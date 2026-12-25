@@ -1,0 +1,32 @@
+# Pulse source for a 74HC161/163-style counter: /MR clear, then N pulses on CP.
+# N = 256*H + L. The host writes L and H into the reload registers of
+# counters 0 and 1, then pushes one byte into D0's TX FIFO as the start mark.
+const W_MR = 3        # clocks /MR stays LOW (spec: >= 1)
+const W_H  = 2        # clocks CP stays HIGH per pulse (spec: >= 1)
+const W_L  = 2        # min clocks CP stays LOW before a rise; also the /MR->CP recovery (spec: >= 1)
+
+net cnt
+place IDLE* CLR CLR2 LO LHI HB HB2 ILO IHI
+pin CP = 8 low
+pin MR = 9 high
+chan D0 = 0
+counter L = 0 reload 0      # low byte, reload written by the host per message
+counter H = 1 reload 0      # high byte, reload written by the host per message
+counter I = 2 reload 0      # 256-pulse inner loop (do-while from 0)
+home {IDLE}
+
+# clear
+IDLE -> CLR       do load D0, MR low, reload L
+CLR  -> CLR2      do reload H
+CLR2 -> LO        after W_MR-2 do MR high
+# L single pulses
+LO   -> LHI       when L != 0 after W_L-1 do CP high, dec L
+LHI  -> LO        after W_H-1 do CP low
+LO   -> HB        when L == 0
+# H blocks of 256 pulses
+HB   -> HB2       when H != 0 do dec H
+HB2  -> ILO       do reload I
+ILO  -> IHI       after W_L-1 do CP high, dec I
+IHI  -> ILO       when I != 0 after W_H-1 do CP low
+IHI  -> HB        when I == 0 after W_H-1 do CP low
+HB   -> IDLE      when H == 0

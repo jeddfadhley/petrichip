@@ -1,0 +1,77 @@
+# Microwire controller for a 93LC46B (x16), PetriChip feat-safe, 50 MHz clock.
+#
+# Host, per message: (READ only) COUNTER w reload = words, then into D0:
+#   header byte = opcode(2) << 6 | address field(6)   (the 8 payload bits)
+#   WRITE / WRAL: data high byte, data low byte.
+# The net adds the start bit, decodes the opcode to know what follows
+# (nothing, 16 data bits, or 16*words read clocks), and does all timing.
+
+const HI   = 15     # SK high, clocks (300 ns >= TCKH 250 ns)
+const LO   = 15     # SK low, clocks  (300 ns >= TCKL 200 ns); period 600 ns
+const TSV  = 100    # after CS rises, wait before looking at DO (2 us)
+const K    = 10     # DO must read high (ready) for K clocks in a row
+const TH   = 10     # SK low to CS low (TCSH >= 0)
+const TCSL = 20     # CS low before the next CS rise (>= 250 ns = 13 clocks)
+
+pin CS = 8 low
+pin SK = 9 low
+pin DI = 10 low
+pin DO = 0          # uio[0], input only, never driven
+chan D0 = 0 in DO msb bridge     # the bits sent on DI; push copies to D1
+chan D1 = 1 in DO msb            # private copy of the header, for decoding
+
+counter m = 0 reload 8      # bits left in the current byte
+counter w = 1 reload 1      # READ: words left (host writes the reload)
+counter b = 2 reload 16     # READ: clocks left in the current word
+
+place IDLE* C1 C2 SEQ POLL BH BF BL
+place Q0 Q1A Q1B Q2 Q3 F_NONE F_DATA F_D2 F_READ
+place RF RL RH RF2 RW E1 E2
+
+# ---- start: take the header, raise CS, copy the header for decoding
+IDLE -> C1          do load D0, CS high, reload w
+C1   -> C2          do push D0
+C2   -> SEQ Q0      do load D1
+
+# ---- decode the opcode on D1 (immediate rows, done in a few clocks)
+# READ 10, WRITE 01, ERASE 11, EWEN 0011, EWDS 0000, ERAL 0010, WRAL 0001
+Q0  -> Q1A    when D1 bit1 do shift D1
+Q0  -> Q1B    when D1 bit0 do shift D1
+Q1A -> F_NONE when D1 bit1              # 11: ERASE
+Q1A -> F_READ when D1 bit0              # 10: READ
+Q1B -> F_DATA when D1 bit1              # 01: WRITE
+Q1B -> Q2     when D1 bit0 do shift D1  # 00: look at A5 A4
+Q2  -> F_NONE when D1 bit1              # 001x: EWEN, ERAL
+Q2  -> Q3     when D1 bit0 do shift D1
+Q3  -> F_DATA when D1 bit1              # 0001: WRAL
+Q3  -> F_NONE when D1 bit0              # 0000: EWDS
+
+# ---- ready/busy: wait, put the start bit on DI, then DO high for K clocks
+SEQ  -> POLL   after TSV-1 do DI high
+POLL -> BH     when DO high after K-1 do SK high, reload m     # start bit clocked
+
+# ---- bit loop: SK high HI clocks, fall, next bit on DI one clock later
+BH -> BF       when m != 0 after HI-1 do SK low
+BF -> BL       do DI data D0, shift D0, dec m
+BL -> BH       after LO-2 do SK high
+
+# ---- end of a byte (m == 0, SK high): what comes next depends on the class
+BH F_DATA -> BF F_D2   when m == 0 after HI-1 do SK low, load D0, reload m
+BH F_D2   -> BF F_NONE when m == 0 after HI-1 do SK low, load D0, reload m
+BH F_NONE -> E1        when m == 0 after HI-1 do SK low, DI low
+BH F_READ -> RF        when m == 0 after HI-1 do SK low
+
+# ---- READ: 16 * words clocks with DI low
+RF  -> RL      do DI low, reload b
+RL  -> RH      after LO-2 do SK high, dec b
+RH  -> RF2     when b != 0 after HI-1 do SK low
+RF2 -> RL
+RH  -> RW      when b == 0 after HI-1 do SK low, dec w
+RW  -> RL      when w != 0 do reload b
+RW  -> E1      when w == 0
+
+# ---- end: CS low with SK low, then hold CS low for TCSL
+E1 -> E2       after TH-1 do CS low
+E2 -> IDLE     after TCSL-1
+
+home {IDLE}

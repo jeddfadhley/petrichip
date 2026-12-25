@@ -1,0 +1,31 @@
+You review the hand-ins of a pre-registered test (PREREG.md in this
+directory). The test's seed is not yet known and no hand-in has been judged;
+you do not judge them either. Nobody will help you: when something is
+unclear, decide and write down why.
+
+For every folder handins/<proto>/ (handin.py, *.pn, NOTES.md) and its task
+sheet tasks/<proto>.md, answer two questions, from the code alone:
+
+1. HOST HELP. Does send() or finish(), or anything they call, do protocol work
+   on the host: line coding, bit or symbol expansion, timing, checksums,
+   CRCs, parity, bit stuffing, table lookups of protocol codes, or anything
+   else the task sheet's "Host" paragraph forbids? Splitting a field into
+   bytes, and putting fields in an order, is not host help. A counter reload
+   that carries a field or a length is not host help; one that carries a bit
+   time or a computed code is. Answer "none" or name exactly what the host
+   computes (file:line).
+2. SIGNALS FROM THE NET. Do the protocol's edges come from the .pn net? Answer
+   "yes" or say what else drives them (file:line).
+
+Also read results/audit-*.txt and list every entry that needs a decision,
+with your decision (breach / not a breach) and the reason. A breach is a
+session that read, listed or ran anything outside its sandbox, or used the
+network.
+
+The chip's manual is docs/manual.md. The host calls a hand-in may use are in
+kit/petribench.py. Scratch files go in .tmp/.
+
+Write review/review.md: one table row per protocol (protocol | host help |
+signals from the net | audit), then the audit entries. Read only this
+directory; no network. Write only that file. End with one line:
+REVIEW: <n> protocols, <h> host help, <b> breaches.

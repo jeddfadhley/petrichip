@@ -1,0 +1,64 @@
+# 24-bit "Chinese scale" caliper transmitter, fast mode, 50 MHz chip clock.
+# Word, LSB first: bits 0-7 = D0 byte (counts low), 8-15 = D1 byte (counts
+# high), 16-19 = 0, 20 = bit 0 of D2 byte (negative), 21-22 = 0,
+# 23 = bit 0 of D3 byte (inch).
+# Each bit: DATA set at the falling CLK edge (or before the first rise),
+# CLK low LO clocks, CLK high HI clocks. Period LO+HI clocks.
+
+const LO = 325            # 6.5 us CLK low
+const HI = 325            # 6.5 us CLK high  -> 13 us per bit
+const GD = 61000          # gap loop step, clocks
+const GN = 16             # gap loop steps
+const GE = 8395           # gap tail, tuned so packet starts are 1,000,000 clocks apart
+
+net caliper
+place IDLE* A1 A2 A3 A4 L0 H0 L1 H1 L2 H2 L3 H3 L4 H4 L5 H5 GAP
+pin CLK  = 8 low
+pin DATA = 9 low
+chan D0 = 0 lsb
+chan D1 = 1 lsb
+chan D2 = 2 lsb
+chan D3 = 3 lsb
+counter n = 0 reload 8
+counter z = 1 reload 4
+counter y = 2 reload 2
+counter g = 3 reload GN
+
+# Start: D3 is written last by the host, so when it is there all four are.
+IDLE -> A1 do load D3
+A1 -> A2   do load D0
+A2 -> A3   do load D1
+A3 -> A4   do load D2
+A4 -> L0   do DATA data D0, reload n
+
+# bits 0-7 from D0
+L0 -> H0   after LO-1 do CLK high, shift D0, dec n
+H0 -> L0   when n != 0 after HI-1 do CLK low, DATA data D0
+H0 -> L1   when n == 0 after HI-1 do CLK low, DATA data D1, reload n
+
+# bits 8-15 from D1
+L1 -> H1   after LO-1 do CLK high, shift D1, dec n
+H1 -> L1   when n != 0 after HI-1 do CLK low, DATA data D1
+H1 -> L2   when n == 0 after HI-1 do CLK low, DATA low, reload z
+
+# bits 16-19: zero
+L2 -> H2   after LO-1 do CLK high, dec z
+H2 -> L2   when z != 0 after HI-1 do CLK low
+H2 -> L3   when z == 0 after HI-1 do CLK low, DATA data D2
+
+# bit 20: sign
+L3 -> H3   after LO-1 do CLK high, reload y
+H3 -> L4   after HI-1 do CLK low, DATA low
+
+# bits 21-22: zero
+L4 -> H4   after LO-1 do CLK high, dec y
+H4 -> L4   when y != 0 after HI-1 do CLK low
+H4 -> L5   when y == 0 after HI-1 do CLK low, DATA data D3
+
+# bit 23: unit
+L5 -> H5   after LO-1 do CLK high
+H5 -> GAP  after HI-1 do CLK low, DATA low, reload g
+
+# idle gap: CLK low until the next packet may start (fast mode, ~20 ms)
+GAP -> GAP  when g != 0 after GD-1 do dec g
+GAP -> IDLE when g == 0 after GE-1

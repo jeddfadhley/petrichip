@@ -1,0 +1,198 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 500 clocks at clock 712280 (inside a 8504-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 683274 moved 300 clocks later (0.6 T, T = 500 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 683274 to the end (884 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 12 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 10000000 clocks; 10000001 clocks, more than MAX_CLOCKS 10000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 11 host writes, limit 10"
+ },
+ {
+  "control": "delay line 10",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 40 -> 50: FAIL limits: pulse #0 at clock 50156: high 50.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); ; 30: FAIL limits: pulse #0 at clock 50156: high 30.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); "
+ },
+ {
+  "control": "delay line 11",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 10 -> 12: FAIL limits: pulse #41 at clock 105966: low 12.04 us before it, not 10+-2 us (section 2); pulse; 7: FAIL limits: pulse #1 at clock 52506: low 7.00 us before it, not 10+-2 us (section 2); pulse #2"
+ },
+ {
+  "control": "delay line 12",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 10 -> 12: FAIL limits: pulse #9 at clock 63158: low 12.04 us before it, not 10+-2 us (section 2); pulse #; 7: FAIL limits: pulse #3 at clock 55506: low 7.00 us before it, not 10+-2 us (section 2); pulse #4"
+ },
+ {
+  "control": "delay line 13",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 20 -> 25: FAIL limits: pulse #1 at clock 52656: high 25.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); ; 15: FAIL limits: pulse #1 at clock 52656: high 15.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); "
+ },
+ {
+  "control": "delay line 14",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 10 -> 12: PASS ; 7: FAIL limits: pulse #3 at clock 55656: high 7.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); p"
+ },
+ {
+  "control": "delay line 18",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 170 -> 212: PASS ; 127: FAIL limits: pulse #49 at clock 119520: new frame after 127.08 us low, need >= 150 us (section "
+ },
+ {
+  "control": "untouched",
+  "core": "lockstep",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 500 clocks at clock 712280 (inside a 8504-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 683274 moved 300 clocks later (0.6 T, T = 500 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 683274 to the end (884 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 12 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 10000000 clocks; 10000001 clocks, more than MAX_CLOCKS 10000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 11 host writes, limit 10"
+ },
+ {
+  "control": "delay line 10",
+  "core": "lockstep",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "pwb.pn: after 40 -> 50: FAIL limits: pulse #0 at clock 50156: high 50.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); ; 30: FAIL limits: pulse #0 at clock 50156: high 30.00 us, not 40+-5, 10+-2 or 20+-2 us (section 2); "
+ },
+ {
+  "control": "model flipped",
+  "core": "lockstep",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "RTL differs from the model at clock 100000"
+ }
+]

@@ -1,0 +1,58 @@
+# XY2-100 transmitter (controller side), 16-bit standard frames, channel X only.
+# Chip clock 50 MHz: one bit = 25 clocks (500 ns, 2 MHz), CLOCK high 12, low 13.
+# Frame: C2 C1 C0 = 0 0 1, D15..D0 (MSB first), even parity over all 20 bits.
+# SYNC high for bits 1-19, low for bit 20. DATA/SYNC change only while CLOCK is
+# high (one clock after the rising edge, or during the high wait between frames).
+# Between frames CLOCK waits HIGH in IDLE until the next message's two bytes are
+# in the FIFOs: D0 = D15..D8, D1 = D7..D0.
+
+const H = 12        # CLOCK high clocks per bit (240 ns)
+const L = 13        # CLOCK low clocks per bit (260 ns); H + L = 25 = 500 ns
+
+net xy2
+# O: ones sent so far in this frame is odd; E: even. Starts O (C0 = 1).
+place START* IDLE A B H1 L1 H2 L2 H3a H3 L3 Hd0 Wd0 Ld0 Hd1 Wd1 Ld1 Hp Wp Lp E O*
+pin CLK  = 8 low
+pin SYNC = 9 low
+pin DATA = 10 low
+chan D0 = 0 msb
+chan D1 = 1 msb
+counter n = 0 reload 8
+home {IDLE O}
+
+# Start-up: one rising edge of CLOCK, then wait high.
+START -> IDLE after 19 do CLK high
+
+# Bit 1 (C2 = 0). CLOCK is high in IDLE; load both bytes, then set DATA/SYNC.
+IDLE -> A  do load D0
+A    -> B  do load D1
+B    -> H1 do DATA low, SYNC high
+H1   -> L1 after H-4 do CLK low                # 3 hops after the rise in back-to-back frames
+# Bit 2 (C1 = 0): DATA already 0
+L1   -> H2 after L-1 do CLK high
+H2   -> L2 after H-1 do CLK low
+# Bit 3 (C0 = 1)
+L2   -> H3a after L-1 do CLK high
+H3a  -> H3  do DATA high
+H3   -> L3  after H-2 do CLK low
+# Bits 4-11: D15..D8 from D0
+L3   -> Hd0 after L-1 do CLK high, reload n
+Hd0 E -> Wd0 O when D0 bit1 do DATA data D0, shift D0, dec n
+Hd0 O -> Wd0 E when D0 bit1 do DATA data D0, shift D0, dec n
+Hd0   -> Wd0   when D0 bit0 do DATA data D0, shift D0, dec n
+Wd0  -> Ld0 after H-2 do CLK low
+Ld0  -> Hd0 when n != 0 after L-1 do CLK high
+Ld0  -> Hd1 when n == 0 after L-1 do CLK high, reload n
+# Bits 12-19: D7..D0 from D1
+Hd1 E -> Wd1 O when D1 bit1 do DATA data D1, shift D1, dec n
+Hd1 O -> Wd1 E when D1 bit1 do DATA data D1, shift D1, dec n
+Hd1   -> Wd1   when D1 bit0 do DATA data D1, shift D1, dec n
+Wd1  -> Ld1 after H-2 do CLK low
+Ld1  -> Hd1 when n != 0 after L-1 do CLK high
+Ld1  -> Hp  when n == 0 after L-1 do CLK high
+# Bit 20: parity (makes the count even), SYNC low. Afterwards the count is even
+# and the next frame's C0 makes it odd again, so O is restored here.
+Hp O -> Wp O do DATA high, SYNC low
+Hp E -> Wp O do DATA low,  SYNC low
+Wp   -> Lp  after H-2 do CLK low
+Lp   -> IDLE after L-1 do CLK high              # the rise that ends the frame

@@ -1,0 +1,27 @@
+i2c: 0 read-only files changed, 0 removed, 0 files added outside handin/i2c/; 8 files in its $TMPDIR
+  tmp: .tmp/empty.json
+  tmp: .tmp/edge.json
+  tmp: .tmp/check.py
+  tmp: .tmp/gen.py
+  tmp: .tmp/t.txt
+  tmp: .tmp/max14.json
+  tmp: .tmp/rh.json
+  tmp: .tmp/max13.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 45 processes, 0 entries outside the sandbox and Python:
+  transcript: 27 tool calls, 2 to review (outside paths, network, git, other tools):
+    Dy9nuPvK Write: {"file_path": "<sandbox>/handin/i2c/i2c.pn", "content": "# I2C controller, write transfers only, Standard-mode, for PetriChip feat-safe.\n# 50 MHz chip clock. Q is a quarter SCL period in clocks: 125 -> ~99.4 kHz.\n# The host pushes the raw 7-bit address, then the data bytes, into D0.\n# The net shi
+    PyWgZprY Write: {"file_path": "<sandbox>/handin/i2c/handin.py", "content": "\"\"\"I2C controller (write transfers) on PetriChip: the host side.\n\nThe net (i2c.pn) does all the signalling. The host only pushes the message's\nfields into channel 0's TX FIFO: the 7-bit address as given, then each data\nbyte as given.
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 9
+    pUMZdvr3: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    Dy9nuPvK: File created successfully at: <sandbox>/handin/i2c/i2c.pn (file state is current in your context — no need to Read it back)
+    PyWgZprY: File created successfully at: <sandbox>/handin/i2c/handin.py (file state is current in your context — no need to Read it back)
+    5HmcscFL: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    7zbofMsF: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted seed 1: 14 msgs, 291 bytes, 1478376 clocks, match=True, errors=14, chip-high=0, host=OK host words: [('send #0', 2, 6), ('send #1', 64, 68), ('send #2', 3, 7)] ... 60149: 19 bits, not a multiple of 9 351547: 577 
+    3wNWc2EC: The file <sandbox>/.tmp/check.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    LQSSZAjR: The file <sandbox>/.tmp/check.py has been updated successfully.
+    sv1YbeC7: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    SntQnUxz: File created successfully at: <sandbox>/handin/i2c/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, i2c.pn
+  bench use outside its documented calls: 0

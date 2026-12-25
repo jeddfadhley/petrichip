@@ -1,0 +1,35 @@
+# Quadrature (2-bit Gray code) encoder output, PetriChip feat-safe.
+# A = pin 8 (uo_out[0]), B = pin 9 (uo_out[1]).
+# Host per message: COUNTER 0 reload = |n| (1..255), then one byte on D0:
+#   0 = positive (A leads B), 1 = negative.  (bit 0 is the sign.)
+# Every edge comes T clocks after the move starts / after the previous edge,
+# so every state lasts at least T clocks, also across rests.
+const T = 1000                 # clocks per state: 20 us at 50 MHz (50,000 counts/s)
+
+pin A = 8 low
+pin B = 9 low
+chan D0 = 0 lsb
+counter n = 0 reload 0
+
+place IDLE* DIR FWD BWD
+place S0* S1 S2 S3             # Gray state = position mod 4: S0=00 S1=10 S2=11 S3=01 (A,B)
+mutex {S0} {S1} {S2} {S3}
+mutex {IDLE DIR} {FWD} {BWD}
+
+# forward (+1): 00 -> 10 -> 11 -> 01 -> 00
+FWD S0 -> FWD S1  when n != 0 after T-1 do A high, dec n
+FWD S1 -> FWD S2  when n != 0 after T-1 do B high, dec n
+FWD S2 -> FWD S3  when n != 0 after T-1 do A low,  dec n
+FWD S3 -> FWD S0  when n != 0 after T-1 do B low,  dec n
+# backward (-1): 00 -> 01 -> 11 -> 10 -> 00
+BWD S0 -> BWD S3  when n != 0 after T-1 do B high, dec n
+BWD S3 -> BWD S2  when n != 0 after T-1 do A high, dec n
+BWD S2 -> BWD S1  when n != 0 after T-1 do B low,  dec n
+BWD S1 -> BWD S0  when n != 0 after T-1 do A low,  dec n
+
+# take one move: sign byte from the FIFO, count from the reload register
+IDLE -> DIR  do load D0, reload n
+DIR  -> FWD  when D0 bit0
+DIR  -> BWD  when D0 bit1
+FWD  -> IDLE when n == 0
+BWD  -> IDLE when n == 0

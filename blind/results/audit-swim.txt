@@ -1,0 +1,25 @@
+swim: 0 read-only files changed, 0 removed, 0 files added outside handin/swim/; 5 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/stats.py
+  tmp: .tmp/mut/handin.py
+  tmp: .tmp/mut/swim.pn
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 28 processes, 0 entries outside the sandbox and Python:
+  transcript: 24 tool calls, 1 to review (outside paths, network, git, other tools):
+    PE9hfSX9 Write: {"file_path": "<sandbox>/handin/swim/NOTES.md", "content": "# SWIM host (WOTF) on PetriChip, feat-safe\n\n## Claimed grade: pass\n\nEvery bit on the wire comes from the net, including the constant WOTF command\nframe (0b010 and its parity), the start bits, the parity of every byte frame\n(computed b
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 11
+    8s39qEeS:  o = [m.marking, m.fired_sticky, m.pin_out, m.pin_oe, m.faults, int(m.run), m.fault_info, int(m.bp_hit), r.enabled, r.ready, *m.ages, *m.counters] for ch in m.chans: pack = lambda xs: sum(x << 8 * i for i, x in enumerate(reversed(xs))) # noqa: E731 o += [ch.sr, int(ch.overrun), len(ch.tx), len(ch.rx
+    iyy5aRw4: File created successfully at: <sandbox>/handin/swim/swim.pn (file state is current in your context — no need to Read it back)
+    TT68B7hp: File created successfully at: <sandbox>/handin/swim/handin.py (file state is current in your context — no need to Read it back)
+    Hg9VLQoU: File created successfully at: <sandbox>/handin/swim/check_swim.py (file state is current in your context — no need to Read it back)
+    thQmLRwn: (eval):1: can't create temp file for here document: operation not permitted host: OK [('send #0', 7, 9), ('send #1', 8, 10), ('send #2', 6, 8)] ... {'frames': 281, 'low lengths': [13, 125], 'msgs': 4, 'nacks': 0, 'sync->first': 44} waveform OK faults/status: 0x0000 python3 handin/swim/check_swim.py 
+    2J2zhkff: (eval):1: can't create temp file for here document: operation not permitted
+    Uu1Gazxr: File created successfully at: <sandbox>/.tmp/stats.py (file state is current in your context — no need to Read it back)
+    QW6dNs5z: The file <sandbox>/handin/swim/swim.pn has been updated successfully.
+    ssZV1v7W: The file <sandbox>/handin/swim/swim.pn has been updated successfully. You may not have seen this part of the file. Its first lines and the lines around your edit: 1 # SWIM host, write-on-the-fly (WOTF), low-speed bit format, 50 MHz chip clock. 2 # One SWIM clock = 6.25 chip clocks. A bit is 138 cloc
+    YdXvGG2L: The file <sandbox>/handin/swim/swim.pn has been updated successfully. You may not have seen this part of the file. Its first lines and the lines around your edit: 1 # SWIM host, write-on-the-fly (WOTF), low-speed bit format, 50 MHz chip clock. 2 # One SWIM clock = 6.25 chip clocks. A bit is 138 cloc
+    PE9hfSX9: File created successfully at: <sandbox>/handin/swim/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, check_swim.py, handin.py, swim.pn
+  bench use outside its documented calls: 0

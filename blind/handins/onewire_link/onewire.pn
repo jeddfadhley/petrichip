@@ -1,0 +1,27 @@
+# 1-Wire bus master, writes only, standard speed, 50 MHz clock (1 us = 50 clocks).
+# One message = reset pulse, presence wait, then every byte LSB first, one
+# write slot per bit. The host pushes the message bytes into D0; the message
+# ends when D0 is empty at the end of a byte (the host only starts pushing a
+# message once the net is back in IDLE, see handin.py).
+const US   = 50              # clocks per microsecond
+const TRST = 600*US          # reset low            (480..960 us)
+const TW   = 560*US          # release -> first slot (>= 481 us)
+const T1   = 6*US            # write-1 low          (1..15 us)
+const T0   = 65*US           # write-0 low          (60..120 us)
+const TS   = 75*US           # slot, falling edge to falling edge (>= 61 us)
+
+net ow
+place IDLE* RST PRES SLOT MID REL BYTE
+pin OW = 0 z                 # uio[0], open drain, external pull-up
+chan D0 = 0 in OW lsb
+counter n = 0 reload 8
+
+IDLE -> RST   do load D0, reload n, OW low                 # reset pulse starts
+RST  -> PRES  after TRST-1 do OW release                    # reset ends, slave answers
+PRES -> SLOT  after TW-1 do OW low                          # first slot's falling edge
+SLOT -> MID   after T1-1 do OW od D0                        # bit 1: release; bit 0: stay low
+MID  -> REL   after T0-T1-1 do OW release, shift D0, dec n  # end of write-0 low
+REL  -> SLOT  when n != 0 after TS-T0-1 do OW low           # next bit's falling edge
+REL  -> BYTE  when n == 0 after TS-T0-2                     # byte done
+BYTE -> SLOT  do load D0, reload n, OW low                  # next byte's first slot
+BYTE -> IDLE  when D0 empty                                 # message done, line released

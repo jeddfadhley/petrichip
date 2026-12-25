@@ -1,0 +1,74 @@
+# HDMI-CEC initiator for PetriChip (feat-safe, 50 MHz).
+# CEC line: uio pin 0, open drain (drive low / release only).
+#
+# Host per message: COUNTER[nb] reload = len(data), then D0 bytes:
+#   src, dst, data[0..len-1]   (src and dst as given; the net sends their low nibbles)
+#
+# Times in clocks at 50 MHz (20 ns).
+const T1LO   = 30000          # logical 1 low  0.6 ms
+const T0LO   = 75000          # logical 0 low  1.5 ms
+const TBIT   = 120000         # bit period     2.4 ms
+const TSLO   = 185000         # start low      3.7 ms
+const TSBIT  = 225000         # start period   4.5 ms
+const TGAPT  = 50000          # gap tick       1.0 ms
+const GAPN   = 18             # gap ticks after the last bit period: 2.4 + 18 = 20.4 ms >= 19.2 ms
+
+pin CEC = 0 z
+chan D0 = 0 in CEC msb
+counter h  = 0 reload 4       # header nibble bits (skip 4, send 4)
+counter n  = 1 reload 8       # data byte bits
+counter nb = 2 reload 0       # data bytes left: reload written by the host per message
+counter g  = 3 reload GAPN    # signal free time ticks
+
+place INIT* GAP IDLE
+place ST1 ST2 ST3 SH
+place SKA SK SKD
+place NEXT S1 X1 S0 S0B H0
+place PHDR PHS PHD PDATA E PACK PACKL PEND
+
+# ---- signal free time (also before the first frame: >= 18 ms after load)
+INIT -> GAP                    do reload g
+GAP  -> GAP  when g != 0 after TGAPT-1 do dec g
+GAP  -> IDLE when g == 0
+
+# ---- start bit; at the same time load src and skip its high nibble
+IDLE -> ST1 SKA PHDR PHS       do load D0, CEC low, reload nb
+ST1  -> ST2  after TSLO/3-1
+ST2  -> ST3  after TSLO/3-1
+ST3  -> SH   after TSLO-2*(TSLO/3)-1 do CEC release
+SH SKD -> NEXT after TSBIT-TSLO-2
+
+# ---- skip 4 bits (high nibble), then reload h for the 4 bits to send
+SKA -> SK                      do reload h
+SK  -> SK   when h != 0        do shift D0, dec h
+SK  -> SKD  when h == 0        do reload h
+SKD -> NEXT when PHD
+
+# ---- header block: 4 bits of src, then 4 bits of dst
+NEXT -> S1  when PHDR, h != 0, D0 bit1 do CEC low, shift D0, dec h
+NEXT -> S0  when PHDR, h != 0, D0 bit0 do CEC low, shift D0, dec h
+NEXT PHS -> SKA PHD when h == 0        do load D0
+NEXT PHD PHDR -> E  when h == 0
+
+# ---- data block: 8 bits
+NEXT -> S1  when PDATA, n != 0, D0 bit1 do CEC low, shift D0, dec n
+NEXT -> S0  when PDATA, n != 0, D0 bit0 do CEC low, shift D0, dec n
+NEXT PDATA -> E when n == 0
+
+# ---- EOM bit: 1 when no data byte is left
+E -> S1 PACKL when nb == 0     do CEC low
+E -> S0 PACK  when nb != 0     do CEC low, reload n
+
+# ---- ACK bit, sent as a logical 1 (a follower may hold it low)
+NEXT PACK  -> S1 PDATA         do CEC low, load D0, dec nb
+NEXT PACKL -> S1 PEND          do CEC low
+NEXT PEND  -> GAP              do reload g
+
+# ---- one bit cell: entered with the line just pulled low; NEXT one bit period later
+S1  -> X1   after T1LO-1       do CEC release
+X1  -> H0   after (T0LO-T1LO)-1
+S0  -> S0B  after T0LO/2-1
+S0B -> H0   after T0LO-T0LO/2-1 do CEC release
+H0  -> NEXT after (TBIT-T0LO)-2
+
+home {GAP}

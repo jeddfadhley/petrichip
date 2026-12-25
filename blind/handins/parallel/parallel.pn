@@ -1,0 +1,34 @@
+# IEEE 1284 compatibility-mode forward transfer (host side) on PetriChip.
+# 50 MHz clock: one clock = 20 ns. 750 ns = 37.5 clocks; we use 1 us margins.
+const TS = 50        # data setup: clocks from last data change to nStrobe fall
+const TP = 50        # nStrobe low width
+const TH = 50        # data hold after nStrobe rises (before data may change)
+
+net lpt
+place IDLE* S0 S1 S2 S3 S4 S5 S6 S7 SETUP LOW HOLD
+pin D0 = 0 low
+pin D1 = 1 low
+pin D2 = 2 low
+pin D3 = 3 low
+pin D4 = 4 low
+pin D5 = 5 low
+pin D6 = 6 low
+pin D7 = 7 low
+pin NSTB = 8 high    # uo_out[0], output
+pin BUSY = 8         # ui_in[0], input from the printer
+chan TX = 0 lsb
+
+# Wait for Busy low and a byte, then copy the byte onto D0..D7, one bit a clock.
+IDLE  -> S0    when BUSY low do load TX
+S0    -> S1    do D0 data TX, shift TX
+S1    -> S2    do D1 data TX, shift TX
+S2    -> S3    do D2 data TX, shift TX
+S3    -> S4    do D3 data TX, shift TX
+S4    -> S5    do D4 data TX, shift TX
+S5    -> S6    do D5 data TX, shift TX
+S6    -> S7    do D6 data TX, shift TX
+S7    -> SETUP do D7 data TX, shift TX
+# Setup time, then strobe (only while Busy is low), pulse, hold.
+SETUP -> LOW   when BUSY low after TS-1 do NSTB low
+LOW   -> HOLD  after TP-1 do NSTB high
+HOLD  -> IDLE  after TH-1

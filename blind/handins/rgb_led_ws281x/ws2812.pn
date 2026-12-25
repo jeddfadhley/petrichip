@@ -1,0 +1,32 @@
+# WS2812B transmitter, 50 MHz clock (20 ns). DIN on pin 8 = uo_out[0].
+# Host: writes the reload register of counter m = number of bytes
+# (3 x pixels), then pushes the bytes G,R,B per pixel into D0's TX FIFO.
+const T0H = 20          # 400 ns  (limits 13..27 clocks)
+const T0L = 43          # 860 ns  (limits 35..50)
+const T1H = 40          # 800 ns  (limits 33..47)
+const T1L = 23          # 460 ns  (limits 15..30)
+const RES = 3000        # 60 us low after the frame (limit: at least 2501)
+
+net ws
+place IDLE* S1 HI LOW1 LOW0 NB RST
+pin DIN = 8 low
+chan D0 = 0 msb
+counter n = 0 reload 8
+counter m = 1 reload 0
+home {IDLE}
+
+# frame start: first byte, byte count from the host's reload value
+IDLE -> S1   do load D0, reload m
+S1   -> HI   do DIN high, reload n
+# high phase: its length is the bit's value
+HI   -> LOW1 when D0 bit1 after T1H-1 do DIN low, shift D0, dec n
+HI   -> LOW0 when D0 bit0 after T0H-1 do DIN low, shift D0, dec n
+# low phase, more bits in this byte
+LOW1 -> HI   when n != 0 after T1L-1 do DIN high
+LOW0 -> HI   when n != 0 after T0L-1 do DIN high
+# low phase, byte done: one hop through NB (so one clock less here)
+LOW1 -> NB   when n == 0 after T1L-2 do dec m
+LOW0 -> NB   when n == 0 after T0L-2 do dec m
+NB   -> HI   when m != 0 do load D0, reload n, DIN high
+NB   -> RST  when m == 0
+RST  -> IDLE after RES-1

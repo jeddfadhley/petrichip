@@ -1,0 +1,106 @@
+{
+ "protocol": "ir_sirc",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "ir_sirc-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 10,
+ "clocks": 21390596,
+ "start_high": true,
+ "run_s": 2.0,
+ "judge_s": 8.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 10,
+ "texts_expected": 10,
+ "texts_decoded": 10,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Command: 0x61",
+  "Command: 0x7F",
+  "Command: 0x7F",
+  "Command: 0x45",
+  "Command: 0x53",
+  "Command: 0x40",
+  "Command: 0x01",
+  "Command: 0x4F",
+  "Command: 0x1C",
+  "Command: 0x00"
+ ],
+ "got": [
+  "Command: 0x61",
+  "Command: 0x7F",
+  "Command: 0x7F",
+  "Command: 0x45",
+  "Command: 0x53",
+  "Command: 0x40",
+  "Command: 0x01",
+  "Command: 0x4F",
+  "Command: 0x1C",
+  "Command: 0x00"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 30000 clocks at clock 11344785 (inside a 120000-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 11479785 moved 18000 clocks later (0.6 T, T = 30000 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 11479785 to the end (155 edges removed or merged)"
+  ]
+ ]
+}

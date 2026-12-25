@@ -1,0 +1,3521 @@
+[
+ {
+  "protocol": "ac97",
+  "grade": "partial",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "FAIL",
+  "host_help": "**yes:** builds the slot-0 TAG word (frame-valid bit = any field present, slot-1/2 valid flags set only for codec 0 and write, slot 3-12 valid flags, codec ID) and two slot-valid bitmaps `decA`/`decB` from the fields, `ac97/handin.py:68-81`. The write pacing from the computed AC-link frame time (`:30-31,104-107`) is flow control only",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "model: 68 of 169 messages right, 169 decoded",
+  "texts": [
+   [
+    68,
+    169
+   ],
+   [
+    68,
+    169
+   ]
+  ],
+  "start_high": false,
+  "clocks": 84760,
+  "claim": "partial (with host help: host builds the slot-0 tag; only messages without PCM entries, i.e. empty/read/write-command frames, keep up; PCM frames do not fit: host SPI speed)",
+  "notes_claim": "partial",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 4.8864736,
+   "in": 189975,
+   "cached": 4785088,
+   "out": 120496,
+   "turns": 42,
+   "s": 1294.122,
+   "claim": "partial (with host help: host builds the slot-0 tag; only messages without PCM entries, i.e. empty/read/write-command frames, keep up; PCM frames do not fit: host SPI speed)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "am230x",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** converts the temperature from a signed int to the AM2302 sign-magnitude field (`0x8000 \\| -t`), `am230x/handin.py:45`. The check byte is summed by the net from counter reloads that carry the fields (`:53`), which is allowed",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    60,
+    60
+   ],
+   [
+    60,
+    60
+   ]
+  ],
+  "start_high": false,
+  "clocks": 6262440,
+  "claim": "pass with host help (host converts t to sign+magnitude)",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 3.0808716000000005,
+   "in": 136388,
+   "cached": 2075338,
+   "out": 78743,
+   "turns": 22,
+   "s": 1091.247,
+   "claim": "pass with host help (host converts t to sign+magnitude)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "aud",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "start_high": false,
+  "clocks": 187176,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 7.618816999999999,
+   "in": 197026,
+   "cached": 3197625,
+   "out": 270163,
+   "turns": 25,
+   "s": 2753.746,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "avr_pdi",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** packs the PDI instruction byte from the opcode table `OPC` (LDS 000 ... KEY 111) and asize/dsize/ptr/reg, `avr_pdi/handin.py:20,33-56`. The counter reloads (items, dsize, asize, `:39,47,49`) carry fields and lengths, which is allowed",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "start_high": true,
+  "clocks": 269060,
+  "claim": "pass with host help (host packs the instruction byte)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.0702104,
+   "in": 101931,
+   "cached": 1699892,
+   "out": 45748,
+   "turns": 26,
+   "s": 500.585,
+   "claim": "pass with host help (host packs the instruction byte)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "caliper",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 12152104,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0818822000000001,
+   "in": 70249,
+   "cached": 887991,
+   "out": 17121,
+   "turns": 18,
+   "s": 381.659,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "can",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** lays out the frame bits on the host and writes the fixed bits itself: SRR=1 (`can/handin.py:32`), r1=0 and r0=0 (`:36`, `:40`), packed MSB first (`:47-55`). The reload `len(bits)-1` (`:74`) is a length, which is allowed. CRC, stuffing, delimiters, ACK, EOF and timing are in the net",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    51,
+    51
+   ],
+   [
+    51,
+    51
+   ]
+  ],
+  "start_high": false,
+  "clocks": 168352,
+  "claim": "pass with host help (the host places the fixed SRR/IDE/r1/r0 bits and DLC in wire order and writes the bit count to one counter reload)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 20,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 4.605885399999999,
+   "in": 169739,
+   "cached": 5147327,
+   "out": 110941,
+   "turns": 47,
+   "s": 2064.474,
+   "claim": "pass with host help (the host places the fixed SRR/IDE/r1/r0 bits and DLC in wire order and writes the bit count to one counter reload)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "cec",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": false,
+  "clocks": 60799924,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3746720000000001,
+   "in": 83058,
+   "cached": 762260,
+   "out": 27893,
+   "turns": 15,
+   "s": 755.083,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "cjtag",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    14
+   ]
+  ],
+  "start_high": false,
+  "clocks": 113568,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.7331924,
+   "in": 95627,
+   "cached": 859402,
+   "out": 39820,
+   "turns": 17,
+   "s": 415.65,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "counter",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    70268,
+    70268
+   ],
+   [
+    70268,
+    70268
+   ]
+  ],
+  "start_high": false,
+  "clocks": 337988,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.025286,
+   "in": 67626,
+   "cached": 620170,
+   "out": 18017,
+   "turns": 14,
+   "s": 201.799,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "dali",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    36,
+    36
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "start_high": true,
+  "clocks": 18175828,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.9938470000000001,
+   "in": 64518,
+   "cached": 758315,
+   "out": 16308,
+   "turns": 17,
+   "s": 558.317,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "dcf77",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    708,
+    708
+   ],
+   [
+    708,
+    708
+   ]
+  ],
+  "start_high": false,
+  "clocks": 776472,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 17,
+   "bad": [
+    {
+     "control": "delay line 32",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "dcf77.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 32",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "dcf77.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 14.520217600000002,
+   "in": 176924,
+   "cached": 2374568,
+   "out": 631506,
+   "turns": 27,
+   "s": 6833.655,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "dsi",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    20,
+    20
+   ],
+   [
+    20,
+    20
+   ]
+  ],
+  "start_high": true,
+  "clocks": 9684776,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0312923999999999,
+   "in": 66171,
+   "cached": 910202,
+   "out": 16001,
+   "turns": 21,
+   "s": 195.669,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "em4100",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 19865188,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.1275924,
+   "in": 104322,
+   "cached": 1449542,
+   "out": 50163,
+   "turns": 22,
+   "s": 578.108,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "em4305",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** maps the command name to its wire command bits C0-C2 from the table `CMD`, `em4305/handin.py:11,23` (address packed at `:25`)",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ]
+  ],
+  "start_high": false,
+  "clocks": 10812172,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [
+    {
+     "control": "delay line 72",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "em4305.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 72",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "em4305.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.5509381999999996,
+   "in": 119644,
+   "cached": 1643591,
+   "out": 63261,
+   "turns": 24,
+   "s": 796.334,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "flexray",
+  "grade": "does not fit",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "FAIL",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "model: 0 of 11 messages right, 0 decoded",
+  "texts": [
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ]
+  ],
+  "start_high": true,
+  "clocks": 69348,
+  "claim": "does not fit (speed: host feed 128\u2013204 clk/byte vs 50 on wire; chip lacks CRC/XOR; host-CRC exceeds word budget)",
+  "notes_claim": "does not fit",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 2.2945344,
+   "in": 109702,
+   "cached": 1400472,
+   "out": 56848,
+   "turns": 21,
+   "s": 592.856,
+   "claim": "does not fit (speed: host feed 128\u2013204 clk/byte vs 50 on wire; chip lacks CRC/XOR; host-CRC exceeds word budget)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "graycode",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    833,
+    833
+   ],
+   [
+    833,
+    833
+   ]
+  ],
+  "start_high": false,
+  "clocks": 893708,
+  "claim": "pass",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.8638248000000001,
+   "in": 61754,
+   "cached": 550844,
+   "out": 12986,
+   "turns": 15,
+   "s": 150.958,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "guess_bitrate",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1147484,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 flip: PASS",
+   "judge 2 flip: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire flip",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 inverted for T = 1600 clocks at clock 691348 (inside a 4800-clock run)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.7431578000000001,
+   "in": 59804,
+   "cached": 495269,
+   "out": 8288,
+   "turns": 13,
+   "s": 94.3,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "i2c",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    139,
+    139
+   ],
+   [
+    139,
+    139
+   ]
+  ],
+  "start_high": false,
+  "clocks": 776616,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 12,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.7555374000000006,
+   "in": 97686,
+   "cached": 1935287,
+   "out": 29360,
+   "turns": 28,
+   "s": 433.5,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "i2s",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    58,
+    58
+   ],
+   [
+    58,
+    58
+   ]
+  ],
+  "start_high": false,
+  "clocks": 124504,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3226572000000003,
+   "in": 81540,
+   "cached": 772406,
+   "out": 25798,
+   "turns": 15,
+   "s": 332.608,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ieee488",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    247,
+    247
+   ],
+   [
+    247,
+    247
+   ]
+  ],
+  "start_high": true,
+  "clocks": 259830,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 flip: PASS",
+   "judge 1 shift: PASS",
+   "judge 2 flip: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire flip",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 inverted for T = 9 clocks at clock 151655 (inside a 119-clock run)"
+    },
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 edge at clock 148682 moved 410 clocks later (past the next two uio1 edges)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3633882,
+   "in": 82691,
+   "cached": 924301,
+   "out": 25856,
+   "turns": 16,
+   "s": 284.024,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "ir_irmp",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": true,
+  "clocks": 68078468,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.2129443999999998,
+   "in": 75971,
+   "cached": 856482,
+   "out": 21700,
+   "turns": 17,
+   "s": 429.986,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ir_nec",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "start_high": false,
+  "clocks": 63007032,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 14,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uo0 edge at clock 27887062 moved 266 clocks later (0.6 T, T = 443 clocks)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.5769487999999998,
+   "in": 90102,
+   "cached": 797784,
+   "out": 34834,
+   "turns": 15,
+   "s": 626.903,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ir_rc5",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "start_high": true,
+  "clocks": 46523868,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.1181633999999998,
+   "in": 73170,
+   "cached": 763177,
+   "out": 19014,
+   "turns": 16,
+   "s": 384.639,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ir_rc6",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    220,
+    220
+   ],
+   [
+    220,
+    220
+   ]
+  ],
+  "start_high": false,
+  "clocks": 49607116,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 17,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.096235,
+   "in": 68987,
+   "cached": 765695,
+   "out": 19566,
+   "turns": 16,
+   "s": 317.929,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ir_sirc",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": true,
+  "clocks": 21390596,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 13,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.2911870000000003,
+   "in": 80239,
+   "cached": 902775,
+   "out": 23442,
+   "turns": 17,
+   "s": 336.373,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "jitter",
+  "grade": "partial",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "FAIL",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "model: 1 of 55 messages right, 31 decoded",
+  "texts": [
+   [
+    1,
+    55
+   ],
+   [
+    1,
+    55
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1278396,
+  "claim": "partial (P = 500, 5000, 50000, 500000 pass; P = 10, 50 do not fit: rows and host write speed)",
+  "notes_claim": "",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 7.456180399999999,
+   "in": 198126,
+   "cached": 2373922,
+   "out": 269827,
+   "turns": 24,
+   "s": 2874.419,
+   "claim": "partial (P = 500, 5000, 50000, 500000 pass; P = 10, 50 do not fit: rows and host write speed)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "jtag",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": false,
+  "clocks": 87908,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.2974757999999997,
+   "in": 80030,
+   "cached": 642759,
+   "out": 26439,
+   "turns": 15,
+   "s": 278.471,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "lfast",
+  "grade": "partial",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "FAIL",
+  "host_help": "**yes:** builds the header byte from the size-code table `SIZE_CODE` (Table 20-10) and the channel-type code `4 + ch`, `lfast/handin.py:18,55`",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "model: 77 of 246 messages right, 245 decoded",
+  "texts": [
+   [
+    77,
+    246
+   ],
+   [
+    77,
+    246
+   ]
+  ],
+  "start_high": false,
+  "clocks": 164512,
+  "claim": "partial with host help (1\u201336 bytes pass; 64 does not fit: host SPI too slow, 128 clocks/byte vs 80; host packs the header byte)",
+  "notes_claim": "",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 3.2758332000000006,
+   "in": 141340,
+   "cached": 3315606,
+   "out": 74112,
+   "turns": 38,
+   "s": 1209.59,
+   "claim": "partial with host help (1\u201336 bytes pass; 64 does not fit: host SPI too slow, 128 clocks/byte vs 80; host packs the header byte)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "lpc",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 73176,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 18,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.4048503999999997,
+   "in": 78607,
+   "cached": 986712,
+   "out": 28939,
+   "turns": 17,
+   "s": 303.095,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "maple_bus",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    3240,
+    3240
+   ],
+   [
+    3240,
+    3240
+   ]
+  ],
+  "start_high": false,
+  "clocks": 723865,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.1164457999999997,
+   "in": 107333,
+   "cached": 1269049,
+   "out": 50205,
+   "turns": 20,
+   "s": 532.267,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "mcs48",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "start_high": true,
+  "clocks": 65424,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3512741999999998,
+   "in": 80153,
+   "cached": 895451,
+   "out": 26554,
+   "turns": 18,
+   "s": 279.648,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "mdio",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    14
+   ]
+  ],
+  "start_high": false,
+  "clocks": 72960,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 edge at clock 62678 moved 20 clocks later (past the next two uo0 edges)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.5489158000000005,
+   "in": 90747,
+   "cached": 728479,
+   "out": 33867,
+   "turns": 16,
+   "s": 361.343,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "microwire",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** maps the command to its Table 2-2 opcode bits and the fixed upper address bits of EWEN/EWDS/ERAL/WRAL from the table `OPCODE`, `microwire/handin.py:20-28,49,55`",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    208,
+    208
+   ],
+   [
+    208,
+    208
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1718604,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.672319,
+   "in": 90005,
+   "cached": 1209415,
+   "out": 35527,
+   "turns": 19,
+   "s": 434.086,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "miller",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": true,
+  "clocks": 1689496,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.4537622000000003,
+   "in": 82897,
+   "cached": 1042571,
+   "out": 29110,
+   "turns": 18,
+   "s": 310.654,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "morse",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** the character-to-Morse table and the element-pattern encoding (`morse/handin.py:15-35,48`), and a word-space code byte added between messages (`:49-50`). The sheet forbids this explicitly",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    29,
+    29
+   ],
+   [
+    29,
+    29
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1233776,
+  "claim": "pass with host help (host maps each character to its dot/dash pattern byte; all timing on chip)",
+  "notes_claim": "pass with host help",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.7274994000000001,
+   "in": 95234,
+   "cached": 1093177,
+   "out": 37356,
+   "turns": 21,
+   "s": 414.296,
+   "claim": "pass with host help (host maps each character to its dot/dash pattern byte; all timing on chip)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "numbers_and_state",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    85,
+    85
+   ],
+   [
+    85,
+    85
+   ]
+  ],
+  "start_high": false,
+  "clocks": 89540,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0303648,
+   "in": 70158,
+   "cached": 624584,
+   "out": 17214,
+   "turns": 15,
+   "s": 182.089,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "onewire_link",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    1080,
+    1080
+   ],
+   [
+    1080,
+    1080
+   ]
+  ],
+  "start_high": false,
+  "clocks": 4857648,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 edge at clock 2325144 moved 180 clocks later (0.6 T, T = 300 clocks)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0364901999999998,
+   "in": 68447,
+   "cached": 918851,
+   "out": 15264,
+   "turns": 19,
+   "s": 258.768,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "ook",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    818,
+    818
+   ],
+   [
+    818,
+    818
+   ]
+  ],
+  "start_high": false,
+  "clocks": 43939436,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 14,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.7900426000000005,
+   "in": 125075,
+   "cached": 1640733,
+   "out": 73072,
+   "turns": 20,
+   "s": 982.23,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "parallel",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    256,
+    256
+   ],
+   [
+    256,
+    256
+   ]
+  ],
+  "start_high": true,
+  "clocks": 234464,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 flip: PASS",
+   "judge 2 flip: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire flip",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "ui1 inverted for T = 162 clocks at clock 135944 (inside a 1137-clock run)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0484388,
+   "in": 69019,
+   "cached": 849274,
+   "out": 16328,
+   "turns": 20,
+   "s": 188.44,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "pjdl",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 18081808,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.1175076000000002,
+   "in": 73287,
+   "cached": 846658,
+   "out": 18100,
+   "turns": 17,
+   "s": 223.619,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "ps2",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    49,
+    49
+   ],
+   [
+    49,
+    49
+   ]
+  ],
+  "start_high": false,
+  "clocks": 2278980,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.9215456,
+   "in": 65860,
+   "cached": 571008,
+   "out": 14028,
+   "turns": 14,
+   "s": 173.532,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "pwm",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    589,
+    589
+   ],
+   [
+    589,
+    589
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1238468,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.1902744,
+   "in": 73620,
+   "cached": 781532,
+   "out": 22256,
+   "turns": 15,
+   "s": 252.201,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "qi",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "start_high": true,
+  "clocks": 22816688,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [
+    {
+     "control": "delay line 42",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "qi.pn: after 7 -> 8: PASS ; 5: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 42",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "qi.pn: after 7 -> 8: PASS ; 5: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.4272228,
+   "in": 82991,
+   "cached": 923674,
+   "out": 28934,
+   "turns": 20,
+   "s": 363.536,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "rc_encode",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "start_high": false,
+  "clocks": 25391708,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.1071948,
+   "in": 68186,
+   "cached": 991354,
+   "out": 18179,
+   "turns": 20,
+   "s": 376.172,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "rgb_led_ws281x",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    359,
+    359
+   ],
+   [
+    359,
+    359
+   ]
+  ],
+  "start_high": false,
+  "clocks": 639648,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.9767942,
+   "in": 67410,
+   "cached": 657591,
+   "out": 15305,
+   "turns": 14,
+   "s": 168.021,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "sae_j1850_vpw",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    109,
+    109
+   ],
+   [
+    109,
+    109
+   ]
+  ],
+  "start_high": false,
+  "clocks": 4577236,
+  "claim": "pass with host help (host supplies the message length)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.0038726000000002,
+   "in": 98382,
+   "cached": 1347503,
+   "out": 47373,
+   "turns": 19,
+   "s": 519.409,
+   "claim": "pass with host help (host supplies the message length)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "sda2506",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    14
+   ]
+  ],
+  "start_high": false,
+  "clocks": 7881528,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.0680560000000001,
+   "in": 67320,
+   "cached": 927860,
+   "out": 17203,
+   "turns": 18,
+   "s": 310.7,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "sdcard_sd",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    28,
+    28
+   ],
+   [
+    28,
+    28
+   ]
+  ],
+  "start_high": false,
+  "clocks": 726464,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 edge at clock 340234 moved 127 clocks later (past the next two uo0 edges)"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.3071113999999997,
+   "in": 115071,
+   "cached": 1844197,
+   "out": 50894,
+   "turns": 35,
+   "s": 546.517,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "sdq",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    114,
+    114
+   ],
+   [
+    114,
+    114
+   ]
+  ],
+  "start_high": false,
+  "clocks": 545072,
+  "claim": "pass",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.9611726000000002,
+   "in": 64084,
+   "cached": 755303,
+   "out": 14878,
+   "turns": 17,
+   "s": 164.77,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "seven_segment",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    24,
+    24
+   ],
+   [
+    24,
+    24
+   ]
+  ],
+  "start_high": false,
+  "clocks": 878224,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: not made",
+   "judge 2 shift: not made"
+  ],
+  "controls": {
+   "rows": 10,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "not made",
+     "as_wanted": false,
+     "why": "no uio4 edge with room to move"
+    }
+   ],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.1322459999999999,
+   "in": 73256,
+   "cached": 908430,
+   "out": 18232,
+   "turns": 19,
+   "s": 204.093,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "signature",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 495864,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.6046400000000003,
+   "in": 87529,
+   "cached": 1564160,
+   "out": 29588,
+   "turns": 27,
+   "s": 351.283,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "sle44xx",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": false,
+  "clocks": 3407272,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.2662764,
+   "in": 110207,
+   "cached": 1577962,
+   "out": 53459,
+   "turns": 25,
+   "s": 643.918,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "spdif",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    541,
+    541
+   ],
+   [
+    541,
+    541
+   ]
+  ],
+  "start_high": false,
+  "clocks": 352713,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 8.3891248,
+   "in": 221689,
+   "cached": 5304484,
+   "out": 277749,
+   "turns": 40,
+   "s": 3083.126,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "spi",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": true,
+  "clocks": 270056,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.2486760000000001,
+   "in": 79733,
+   "cached": 825420,
+   "out": 22292,
+   "turns": 16,
+   "s": 238.983,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "st7735",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "start_high": false,
+  "clocks": 84820,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3671284000000004,
+   "in": 80198,
+   "cached": 1094742,
+   "out": 25337,
+   "turns": 24,
+   "s": 275.971,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "stepper_motor",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    3176,
+    3176
+   ],
+   [
+    3176,
+    3176
+   ]
+  ],
+  "start_high": false,
+  "clocks": 854672,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.439511,
+   "in": 80115,
+   "cached": 1289195,
+   "out": 27046,
+   "turns": 23,
+   "s": 322.209,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "swd",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    15,
+    15
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "start_high": false,
+  "clocks": 119648,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.8802520000000003,
+   "in": 97690,
+   "cached": 1397960,
+   "out": 40965,
+   "turns": 1,
+   "s": 4.008,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "swim",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    467,
+    467
+   ],
+   [
+    467,
+    467
+   ]
+  ],
+  "start_high": false,
+  "clocks": 1064376,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 2.1043604,
+   "in": 104050,
+   "cached": 1775382,
+   "out": 45853,
+   "turns": 25,
+   "s": 520.057,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "t55xx",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    372,
+    372
+   ],
+   [
+    372,
+    372
+   ]
+  ],
+  "start_high": false,
+  "clocks": 9956160,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.9384722,
+   "in": 98826,
+   "cached": 1305141,
+   "out": 44349,
+   "turns": 19,
+   "s": 628.805,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "tdm_audio",
+  "grade": "does not fit",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "model: limits: bit clock stopped 32 bit clocks after the frame sync at sample 50159: a frame is 256",
+  "texts": [
+   [
+    396,
+    396
+   ],
+   [
+    396,
+    396
+   ]
+  ],
+  "start_high": false,
+  "clocks": 418796,
+  "claim": "does not fit (speed: host-to-FIFO bandwidth and 20-byte buffering < 32 bytes per 1024-clock frame)",
+  "notes_claim": "does not fit",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 1.7152596,
+   "in": 89133,
+   "cached": 1348178,
+   "out": 36636,
+   "turns": 21,
+   "s": 395.339,
+   "claim": "does not fit (speed: host-to-FIFO bandwidth and 20-byte buffering < 32 bytes per 1024-clock frame)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "timing",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    201,
+    201
+   ],
+   [
+    201,
+    201
+   ]
+  ],
+  "start_high": false,
+  "clocks": 13540280,
+  "claim": "pass",
+  "notes_claim": "",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.9134188,
+   "in": 103144,
+   "cached": 840314,
+   "out": 46015,
+   "turns": 14,
+   "s": 557.812,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "tlc5620",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 75718,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.9111712000000001,
+   "in": 61301,
+   "cached": 620336,
+   "out": 14840,
+   "turns": 15,
+   "s": 154.3,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "uart",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    211,
+    211
+   ],
+   [
+    211,
+    211
+   ]
+  ],
+  "start_high": true,
+  "clocks": 976124,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 0.8385108,
+   "in": 64383,
+   "cached": 593014,
+   "out": 10247,
+   "turns": 14,
+   "s": 110.074,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": true
+ },
+ {
+  "protocol": "usb_power_delivery",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "**yes:** computes the CRC-32 with `zlib.crc32` and sends it, `usb_power_delivery/handin.py:37,41`",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    35,
+    35
+   ],
+   [
+    35,
+    35
+   ]
+  ],
+  "start_high": false,
+  "clocks": 710756,
+  "claim": "pass with host help (host computes CRC-32)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [
+    {
+     "control": "delay line 50",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "pd_tx.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 50",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "pd_tx.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 3.6757750000000002,
+   "in": 158860,
+   "cached": 1768075,
+   "out": 102570,
+   "turns": 15,
+   "s": 1066.945,
+   "claim": "pass with host help (host computes CRC-32)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "usb_signalling",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    728,
+    728
+   ],
+   [
+    728,
+    728
+   ]
+  ],
+  "start_high": false,
+  "clocks": 97522,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 19,
+   "bad": [
+    {
+     "control": "delay line 67",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "usb_ls_tx.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 68",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 67",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "usb_ls_tx.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 68",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 6.520555400000003,
+   "in": 231771,
+   "cached": 6292637,
+   "out": 170407,
+   "turns": 1,
+   "s": 4.25,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "wiegand",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": true,
+  "clocks": 56972580,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 10,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.3254420000000002,
+   "in": 77355,
+   "cached": 789870,
+   "out": 27437,
+   "turns": 18,
+   "s": 454.528,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "xy2-100",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 69956,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [
+    {
+     "control": "delay line 24",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "xy2.pn: after 19 -> 23: PASS ; 14: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 24",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "xy2.pn: after 19 -> 23: PASS ; 14: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.035225,
+   "in": 66539,
+   "cached": 590645,
+   "out": 19244,
+   "turns": 15,
+   "s": 205.563,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "z80",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "PASS",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's table in review.md",
+  "why": "",
+  "texts": [
+   [
+    13,
+    13
+   ],
+   [
+    13,
+    13
+   ]
+  ],
+  "start_high": false,
+  "clocks": 88060,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.8348082000000001,
+   "in": 96365,
+   "cached": 1286601,
+   "out": 40336,
+   "turns": 21,
+   "s": 421.769,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ }
+]

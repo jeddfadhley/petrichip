@@ -1,0 +1,58 @@
+# Qi receiver -> transmitter packet sender (differential bi-phase, 2 kHz).
+# One timing token walks I2/TA/MIDp/ADV/.../WAIT2; one sequencer token
+# (S_PRE, S_DATA, S_STOP, S_NEXT) says which bit comes next.
+# V (pin 1) holds the value of the bit being sent, Q (pin 2) its byte's
+# running odd parity, P (pin 0) the next checksum bit fed into D1.
+const T = 25000              # one t_CLK at 50 MHz, 2 kHz
+const H = T/2                # half bit
+const QUIET = 60000          # idle time before every preamble (> 50,000)
+const PRE = 12               # preamble ONE bits
+
+pin P = 0 low                # checksum bit, shifted into D1
+pin V = 1 high               # value of the bit on the wire
+pin Q = 2 high               # odd parity of the current byte
+pin W = 8 high               # the Qi data line
+chan D0 = 0 lsb              # message bytes from the host, then the checksum
+chan D1 = 1 in P lsb bridge  # running XOR checksum; push D1 -> D0's TX FIFO
+counter p = 0 reload PRE-1   # preamble bits after the first
+counter n = 1 reload 8       # data bits of a byte
+
+place Q1* IDLE I2 TA MIDp ADV WAIT2
+place S_PRE S_DATA S_STOP S_NEXT C1 C0 X K1 K2 CSM FIN
+home {Q1}
+
+# ---- timing thread: bit start, half bit, middle transition for a ONE
+IDLE  -> I2 S_PRE do load D0, V high, reload p
+I2    -> TA       do W toggle
+WAIT2 -> TA       after H-2 do W toggle
+TA    -> MIDp     after H-2
+MIDp  -> ADV      when V high do W toggle
+MIDp  -> ADV      when V low
+
+# ---- sequencer: on ADV (middle of a bit) set up the next bit
+ADV S_PRE  -> WAIT2 S_PRE  when p != 0 do dec p
+ADV S_PRE  -> WAIT2 S_DATA when p == 0 do V low, Q high, reload n
+
+# data bit: V = D0 bit, parity, checksum bit P = D1 bit xor D0 bit
+ADV S_DATA -> C1 S_DATA when n != 0, D0 bit1 do V high, Q toggle, shift D0, dec n
+ADV S_DATA -> C0 S_DATA when n != 0, D0 bit0 do V low, shift D0, dec n
+C1 -> X when D1 bit1 do P low
+C1 -> X when D1 bit0 do P high
+C0 -> X do P data D1
+X  -> WAIT2 after 7 do shift D1
+
+# parity bit, stop bit
+ADV S_DATA -> WAIT2 S_STOP when n == 0, Q high do V high
+ADV S_DATA -> WAIT2 S_STOP when n == 0, Q low do V low
+ADV S_STOP -> WAIT2 S_NEXT do V high
+
+# after a stop bit: next message byte, or the checksum, or the end
+ADV S_NEXT -> WAIT2 S_DATA when not CSM do load D0, V low, Q high, reload n
+ADV S_NEXT -> K1 when D0 empty, not CSM
+K1 -> K2 CSM do push D1
+K2 -> WAIT2 S_DATA do load D0, V low, Q high, reload n
+ADV S_NEXT CSM -> FIN
+
+# closing transition, then quiet
+FIN -> Q1 after H-2 do W toggle
+Q1  -> IDLE after QUIET-1

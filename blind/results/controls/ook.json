@@ -1,0 +1,100 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 24414 clocks at clock 20803596 (inside a 520002-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 20555802 moved 14649 clocks later (0.6 T, T = 24414 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 20555802 to the end (685 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 818 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 100625008 clocks; 100625009 clocks, more than MAX_CLOCKS 100625008"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 12 host writes, limit 11"
+ },
+ {
+  "control": "delay line 34",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "ook.pn: after 8 -> 10: FAIL send #1: past the limit of 100625008 clocks; 100625009 clocks, more than MAX_CLOCKS 100625; 6: FAIL send #1: past the limit of 100625008 clocks; 100625009 clocks, more than MAX_CLOCKS 100625"
+ },
+ {
+  "control": "delay line 49",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ook.pn: after 1 -> 1: PASS ; 0: FAIL send #0: past the limit of 100625008 clocks; 100625009 clocks, more than MAX_CLOCKS 100625"
+ },
+ {
+  "control": "delay line 50",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ook.pn: after 3 -> 3: PASS ; 2: FAIL 670 of 818 texts right, 820 decoded"
+ },
+ {
+  "control": "delay line 51",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "ook.pn: after 7 -> 8: FAIL 766 of 818 texts right, 817 decoded; 5: FAIL 677 of 818 texts right, 820 decoded"
+ }
+]

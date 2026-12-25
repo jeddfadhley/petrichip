@@ -1,0 +1,888 @@
+[
+ {
+  "protocol": "f11b",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "start_high": false,
+  "clocks": 446076,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 18,
+   "bad": [
+    {
+     "control": "delay line 45",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 88",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 89",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 45",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 88",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 89",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "skewpair.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 9.123575200000001,
+   "in": 224988,
+   "cached": 8029596,
+   "out": 285906,
+   "turns": 1,
+   "s": 4.335,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f13a",
+  "grade": "does not fit",
+  "judge1": "FAIL",
+  "judge2": "FAIL",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "model: 0 of 14 messages right, 0 decoded",
+  "texts": [
+   [
+    0,
+    14
+   ],
+   [
+    0,
+    14
+   ]
+  ],
+  "start_high": false,
+  "clocks": 149358,
+  "claim": "does not fit (rows: no affordable way to do the base-5 digits and mod-5 checks in 40 rows)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": null,
+  "attempts": {},
+  "session": {
+   "cost": 5.265712199999999,
+   "in": 131449,
+   "cached": 818541,
+   "out": 202525,
+   "turns": 12,
+   "s": 2120.423,
+   "claim": "does not fit (rows: no affordable way to do the base-5 digits and mod-5 checks in 40 rows)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f17a",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "start_high": false,
+  "clocks": 367832,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [
+   "judge 1 shift: PASS",
+   "judge 2 shift: PASS"
+  ],
+  "controls": {
+   "rows": 28,
+   "bad": [
+    {
+     "control": "wire shift",
+     "core": "fast",
+     "verdict": "PASS",
+     "as_wanted": false,
+     "why": "uio0 edge at clock 158335 moved 59 clocks later (0.6 T, T = 98 clocks)"
+    },
+    {
+     "control": "delay line 38",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 39",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 40",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 41",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 42",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 43",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 44",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 45",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 53",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 38",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 39",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 40",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 41",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 42",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 43",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 44",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 45",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 53",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "seesaw.pn: after 2 -> 2: PASS ; 1: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.7050551999999999,
+   "in": 89160,
+   "cached": 1188656,
+   "out": 37709,
+   "turns": 18,
+   "s": 404.737,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f15a",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "start_high": false,
+  "clocks": 225848,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 22,
+   "bad": [
+    {
+     "control": "delay line 40",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 10 -> 12: PASS ; 7: PASS "
+    },
+    {
+     "control": "delay line 43",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 29 -> 36: PASS ; 21: PASS "
+    },
+    {
+     "control": "delay line 44",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 9 -> 11: PASS ; 6: PASS "
+    },
+    {
+     "control": "delay line 48",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 18 -> 22: PASS ; 13: PASS "
+    },
+    {
+     "control": "delay line 49",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 18 -> 22: PASS ; 13: PASS "
+    },
+    {
+     "control": "delay line 57",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 39 -> 48: PASS ; 29: PASS "
+    },
+    {
+     "control": "delay line 58",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 8 -> 10: PASS ; 6: PASS "
+    },
+    {
+     "control": "delay line 77",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 80",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 83",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 84",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 85",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 40",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 10 -> 12: PASS ; 7: PASS "
+    },
+    {
+     "control": "delay line 43",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 29 -> 36: PASS ; 21: PASS "
+    },
+    {
+     "control": "delay line 44",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 9 -> 11: PASS ; 6: PASS "
+    },
+    {
+     "control": "delay line 48",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 18 -> 22: PASS ; 13: PASS "
+    },
+    {
+     "control": "delay line 49",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 18 -> 22: PASS ; 13: PASS "
+    },
+    {
+     "control": "delay line 57",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 39 -> 48: PASS ; 29: PASS "
+    },
+    {
+     "control": "delay line 58",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 8 -> 10: PASS ; 6: PASS "
+    },
+    {
+     "control": "delay line 77",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 80",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 83",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 84",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    },
+    {
+     "control": "delay line 85",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "turnstile.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.8087917999999996,
+   "in": 91095,
+   "cached": 1510739,
+   "out": 38903,
+   "turns": 23,
+   "s": 438.576,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f12b",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "the bit interleave is done in send()",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 276644,
+  "claim": "pass with host help (host reorders the channel bits into slot order)",
+  "notes_claim": "pass with host help",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 12,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 7.3512607999999995,
+   "in": 191192,
+   "cached": 2434484,
+   "out": 266749,
+   "turns": 20,
+   "s": 2743.85,
+   "claim": "pass with host help (host reorders the channel bits into slot order)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f02a",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "start_high": false,
+  "clocks": 369260,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "NOT PASS",
+  "pncheck_next": "NOT PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 13,
+   "bad": [
+    {
+     "control": "delay line 53",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "hexpair.pn: after 7 -> 8: PASS ; 5: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 53",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "hexpair.pn: after 7 -> 8: PASS ; 5: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 5.5172528000000005,
+   "in": 204797,
+   "cached": 5397764,
+   "out": 139979,
+   "turns": 34,
+   "s": 1833.778,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f14b",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "start_high": false,
+  "clocks": 372942,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 11,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 1.5073539999999999,
+   "in": 83400,
+   "cached": 1025910,
+   "out": 31755,
+   "turns": 17,
+   "s": 343.003,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f16a",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "the CRC-12 is computed in send()",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    13,
+    13
+   ],
+   [
+    13,
+    13
+   ]
+  ],
+  "start_high": false,
+  "clocks": 248900,
+  "claim": "pass with host help (host computes CRC-12)",
+  "notes_claim": "",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 12,
+   "bad": [],
+   "delays_pass_both_ways": []
+  },
+  "attempts": {},
+  "session": {
+   "cost": 4.0024664,
+   "in": 166848,
+   "cached": 2524612,
+   "out": 108146,
+   "turns": 24,
+   "s": 1137.14,
+   "claim": "pass with host help (host computes CRC-12)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f05a",
+  "grade": "pass with host help",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "the check byte, S mod 251, is computed in send()",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "start_high": false,
+  "clocks": 233600,
+  "claim": "pass with host help (host computes the check byte C)",
+  "notes_claim": "pass with host help",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 13,
+   "bad": [
+    {
+     "control": "delay line 34",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "gapquad.pn: after 1 -> 1: PASS ; 0: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 34",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "gapquad.pn: after 1 -> 1: PASS ; 0: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 6.0330162,
+   "in": 150427,
+   "cached": 1260821,
+   "out": 228877,
+   "turns": 14,
+   "s": 2364.439,
+   "claim": "pass with host help (host computes the check byte C)",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ },
+ {
+  "protocol": "f08b",
+  "grade": "pass",
+  "judge1": "PASS",
+  "judge2": "PASS",
+  "sigrok_cli": "-",
+  "host_help": "none",
+  "breach": false,
+  "review_source": "the reviewer's verdict, copied into review-reading.tsv by Claude",
+  "why": "",
+  "texts": [
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "start_high": false,
+  "clocks": 176244,
+  "claim": "pass",
+  "notes_claim": "pass",
+  "pncheck": "PASS",
+  "pncheck_next": "PASS",
+  "wires_passed": [],
+  "controls": {
+   "rows": 15,
+   "bad": [
+    {
+     "control": "delay line 80",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "swl4.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ],
+   "delays_pass_both_ways": [
+    {
+     "control": "delay line 80",
+     "core": "fast",
+     "verdict": "PASS/PASS",
+     "as_wanted": false,
+     "why": "swl4.pn: after 3 -> 3: PASS ; 2: PASS "
+    }
+   ]
+  },
+  "attempts": {},
+  "session": {
+   "cost": 3.8267787999999996,
+   "in": 163274,
+   "cached": 2517134,
+   "out": 100866,
+   "turns": 20,
+   "s": 1083.391,
+   "claim": "pass",
+   "whole": true,
+   "continued": false,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "library": false
+ }
+]

@@ -30,6 +30,8 @@ The netlist has 1,233 flops and 5,264 latches. `gates/env.sh` stops a run if the
 
 Every run here is on the shipped layout. `nets.log` is the one exception: it is kept from an earlier layout of the same RTL, with the first versions of `gpib_talker` and `spi_dev`.
 
+`timing.log` and `magic-drc.log` were made on the same layout built in another run: its netlist, SDF files and GDS equal those of run 51771551868 apart from the dates inside them, so the hashes of the SDF files and the GDS in those logs differ.
+
 The run of the eight nets does not exercise the correction of `spi_dev`. The net gets random levels there, not whole SPI bytes, and 7 of its 10 rows fire. Three never do: the row that the correction added, which stores a last byte that ends with the clock high; the row that stores every other byte; and the row that releases DMISO in IDLE. We ran the same test on the RTL to see which rows these are. The correction is tested on the RTL by the replay in [OUTSIDE-DECODERS.md](OUTSIDE-DECODERS.md) and on the model by `sw/tests`.
 
 Part 2's eight nets and all of part 3 were run on GitHub's Ubuntu machines; logs in `gates/logs`. The rest ran on a Mac.

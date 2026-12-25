@@ -1,0 +1,94 @@
+{
+ "protocol": "ir_nec",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "ir_nec-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 8,
+ "clocks": 63007032,
+ "start_high": false,
+ "run_s": 51.9,
+ "judge_s": 25.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 8,
+ "texts_expected": 8,
+ "texts_decoded": 8,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Command: 0xE0",
+  "Command: 0x01",
+  "Command: 0x00",
+  "Command: 0x84",
+  "Command: 0x55",
+  "Command: 0xF5",
+  "Command: 0x03",
+  "Command: 0xFF"
+ ],
+ "got": [
+  "Command: 0xE0",
+  "Command: 0x01",
+  "Command: 0x00",
+  "Command: 0x84",
+  "Command: 0x55",
+  "Command: 0xF5",
+  "Command: 0x03",
+  "Command: 0xFF"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 443 clocks at clock 27844092 (inside a 85497-clock run)"
+  ],
+  [
+   "shift",
+   "PASS",
+   "uo0 edge at clock 27887062 moved 266 clocks later (0.6 T, T = 443 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 27887062 to the end (9660 edges removed or merged)"
+  ]
+ ]
+}

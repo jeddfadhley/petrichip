@@ -1,0 +1,16 @@
+cec: 0 read-only files changed, 0 removed, 0 files added outside handin/cec/; 2 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 11 processes, 0 entries outside the sandbox and Python:
+  transcript: 14 tool calls, 1 to review (outside paths, network, git, other tools):
+    Qj3RFTaK Write: {"file_path": "<sandbox>/handin/cec/NOTES.md", "content": "# CEC initiator on PetriChip (feat-safe): notes\n\n## Grade claimed: **pass**\n\nThe net makes every bit and every time on the line: start bit, the 8\ninformation bits of each block, EOM, the ACK bit (always sent as a 1), and the\nsignal fre
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 5
+    n5uvt8WA:  o = [m.marking, m.fired_sticky, m.pin_out, m.pin_oe, m.faults, int(m.run), m.fault_info, int(m.bp_hit), r.enabled, r.ready, *m.ages, *m.counters] for ch in m.chans: pack = lambda xs: sum(x << 8 * i for i, x in enumerate(reversed(xs))) # noqa: E731 o += [ch.sr, int(ch.overrun), len(ch.tx), len(ch.rx
+    XX7RZyex: File created successfully at: <sandbox>/handin/cec/cec.pn (file state is current in your context — no need to Read it back)
+    2Jt1nFmN: File created successfully at: <sandbox>/handin/cec/handin.py (file state is current in your context — no need to Read it back)
+    sFvkxGGg: File created successfully at: <sandbox>/handin/cec/check_cec.py (file state is current in your context — no need to Read it back)
+    Qj3RFTaK: File created successfully at: <sandbox>/handin/cec/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, cec.pn, check_cec.py, handin.py
+  bench use outside its documented calls: 0

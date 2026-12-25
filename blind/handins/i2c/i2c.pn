@@ -1,0 +1,36 @@
+# I2C controller, write transfers only, Standard-mode, for PetriChip feat-safe.
+# 50 MHz chip clock. Q is about a quarter SCL period in clocks.
+# The host pushes the raw 7-bit address, then the data bytes, into D0.
+# The net shifts the address left by one itself (filling bit 0 with SDA,
+# which it is holding low for START), so R/W = 0 comes from the net.
+const Q = 125      # SCL low 2Q+1, high 2Q+1: period 502 clocks = 10.04 us (99.6 kHz)
+const TSTA = 215   # START to first SCL fall: 4.3 us (>= 4.0)
+const TSTO = 215   # last SCL rise to STOP: 4.3 us (>= 4.0)
+const TBUF = 245   # STOP to the next START, at least: 4.9 us (>= 4.7)
+net i2c
+place IDLE* S1 S2 LO SET RISE ASET ARISE ACKED P1 P2 P3
+pin SCL = 0 z
+pin SDA = 1 z
+chan D0 = 0 in SDA msb
+counter n = 0 reload 8
+
+# START: both lines high and the address waiting. SDA falls while SCL is high.
+IDLE  -> S1    when SCL high, SDA high do load D0, SDA low, reload n
+# Make the address byte: shift left once; the fill bit is SDA, low here -> R/W = 0.
+S1    -> S2    after Q-1 do shift D0
+S2    -> LO    after TSTA-Q-1 do SCL low
+# One bit: set SDA Q after SCL fell, release SCL Q+1 later, hold high 2Q+1.
+LO    -> SET   when n != 0 after Q-1 do SDA od D0
+SET   -> RISE  after Q do SCL release
+RISE  -> LO    when SCL high after 2Q-1 do SCL low, shift D0, dec n
+# Ninth clock: release SDA, the target ACKs. The ACK is not checked.
+LO    -> ASET  when n == 0 after Q-1 do SDA release
+ASET  -> ARISE after Q do SCL release
+ARISE -> ACKED when SCL high after 2Q-2 do SCL low
+# Next byte, or STOP when the FIFO is empty.
+ACKED -> LO    do load D0, reload n
+ACKED -> P1    when D0 empty after Q-1 do SDA low
+P1    -> P2    after Q do SCL release
+P2    -> P3    when SCL high after TSTO-3 do SDA release
+# Bus free time before the next START.
+P3    -> IDLE  after TBUF-2

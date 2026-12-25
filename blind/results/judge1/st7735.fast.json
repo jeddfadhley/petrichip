@@ -1,0 +1,116 @@
+{
+ "protocol": "st7735",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "st7735-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 84820,
+ "start_high": false,
+ "run_s": 0.1,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   129,
+   133
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   21,
+   25
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 11,
+ "texts_expected": 11,
+ "texts_decoded": 11,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Unknown command: C7. Data: A5",
+  "Unknown command: 35. Data: FE",
+  "Unknown command: 2D. Data: F4 00 2F 00 B6 AA FE 00 E3 01 14 DC D7 B7 AA 69 8E 56 7F F9 EA DC 7F 7C 18 55 C0 AF 80 7F 60 4A 82 71 BB 00 5A 56 00 00 00 D0 FA 77 FF F1 33 C7 BD 00 73 B1 4B 37 0B 3E 55 FF AA 58 59 AA 5B 69 FF 20 C0 FE 1C 1D AE 32 B3 7A D2 D6 65 28 55 C5 7F FC 00 FF 0E 80 01 11 E4 9B 67 63 9E 4E AF DC FD 7F 55 4E 50 58 97 95 FF 80 CB D7 1F D4 00 62 FF FF 7F 3A 84 00 FE 01 E0 6E 0C DD 01 3E EA...",
+  "PTLAR: Partial start/end address set",
+  "Unknown command: 26. Data: FF",
+  "GMCTRN1: Gamma '-'polarity correction characteristics setting",
+  "Unknown command: 39. Data: (none)",
+  "RAMWR: Memory write",
+  "RASET: Row address set",
+  "GMCTRN1: Gamma '-'polarity correction characteristics setting",
+  "CASET: Column address set"
+ ],
+ "got": [
+  "Unknown command: C7. Data: A5",
+  "Unknown command: 35. Data: FE",
+  "Unknown command: 2D. Data: F4 00 2F 00 B6 AA FE 00 E3 01 14 DC D7 B7 AA 69 8E 56 7F F9 EA DC 7F 7C 18 55 C0 AF 80 7F 60 4A 82 71 BB 00 5A 56 00 00 00 D0 FA 77 FF F1 33 C7 BD 00 73 B1 4B 37 0B 3E 55 FF AA 58 59 AA 5B 69 FF 20 C0 FE 1C 1D AE 32 B3 7A D2 D6 65 28 55 C5 7F FC 00 FF 0E 80 01 11 E4 9B 67 63 9E 4E AF DC FD 7F 55 4E 50 58 97 95 FF 80 CB D7 1F D4 00 62 FF FF 7F 3A 84 00 FE 01 E0 6E 0C DD 01 3E EA...",
+  "PTLAR: Partial start/end address set",
+  "Unknown command: 26. Data: FF",
+  "GMCTRN1: Gamma '-'polarity correction characteristics setting",
+  "Unknown command: 39. Data: (none)",
+  "RAMWR: Memory write",
+  "RASET: Row address set",
+  "GMCTRN1: Gamma '-'polarity correction characteristics setting",
+  "CASET: Column address set"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo2 inverted on clocks 64232-64236 (around the uo1 edges at 64233 and 64235)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo2 edge at clock 63837 moved 5 clocks later (past the next two uo1 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo1 held at 0 from clock 64351 to the end (1656 edges removed or merged)"
+  ]
+ ]
+}

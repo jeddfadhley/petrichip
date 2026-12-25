@@ -1,0 +1,22 @@
+# Invented-protocols round (INVENTED-PREREG.md): the 18 declared families.
+# One inventor session per family invents two protocols, <fid>a and <fid>b:
+# 36 candidates, of which at most 30 enter the round by the draw.
+# Format: <fid> | <short name> | <what the inventor is told>
+f01 | (left out: one of its two protocols is held back)
+f02 | pulse position | symbols carried by WHERE a pulse falls inside a time slot (one or two wires), with more than two positions per slot
+f03 | pulse width alphabet | symbols carried by the DURATIONS of pulses and/or gaps, with an alphabet of three or more durations
+f04 | framing with stuffing | an unusual frame delimiter and a stuffing or escaping rule that keeps the delimiter out of the data (bit-, symbol- or run-level), on one or two wires
+f05 | odd check | frames protected by an unusual error check (a non-standard checksum, a weighted or position-dependent sum, an unusual CRC construction or bit order), carried on any simple signalling of your design
+f06 | (left out: one of its two protocols is held back)
+f07 | clockless two-wire | two wires and no clock: each bit or symbol is marked by a change on one or both wires (delay-insensitive or transition-signalled), not Wiegand, not dual-rail return-to-zero as published
+f08 | parallel with strobe | three or four wires carrying data nibbles or symbols in parallel, with a strobe or timing rule that frames them
+f09 | run-length self-clocking | the receiver recovers the bits from the lengths of runs between transitions, under a run-length constraint of your design
+f10 | (left out: one of its two protocols is held back)
+f11 | announced rate | each message begins with a training or rate-announcing part from which the receiver learns the bit time; the rest of the message is at that rate, which can differ from message to message within a stated range
+f12 | time-slotted channels | one wire carries several logical channels in time slots, with a sync marker; a message is the content of one frame across the channels
+f13 | error-correcting on the wire | the wire carries a forward-error-correcting code of your design (beyond a single parity bit); the receiver must correct (or reject, as your spec says) damaged symbols
+f14 | (left out: one of its two protocols is held back)
+f15 | edge direction | meaning carried by the direction of edges (rising versus falling) and their spacing, on one or two wires, decodable without knowing the line's starting level
+f16 | (left out: one of its two protocols is held back)
+f17 | ratio coding | values carried by the RATIO of two durations (so the coding works at any rate inside a wide range), not by absolute durations
+f18 | (left out: one of its two protocols is held back)

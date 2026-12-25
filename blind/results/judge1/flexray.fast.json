@@ -1,0 +1,102 @@
+{
+ "protocol": "flexray",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "flexray-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 11,
+ "clocks": 69348,
+ "start_high": true,
+ "run_s": 0.0,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   0,
+   215
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   261
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   0,
+   223
+  ],
+  [
+   0,
+   137
+  ],
+  [
+   0,
+   11
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 0,
+ "texts_expected": 11,
+ "texts_decoded": 0,
+ "warnings": [],
+ "limits": [
+  "frame 0: missing (no TSS)"
+ ],
+ "want": [
+  "Frame CRC: 0x98E5 (OK)",
+  "Frame CRC: 0xDE798B (OK)",
+  "Frame CRC: 0x21E191 (OK)",
+  "Frame CRC: 0x8070FB (OK)",
+  "Frame CRC: 0xDE2454 (OK)",
+  "Frame CRC: 0x463ACF (OK)",
+  "Frame CRC: 0x3A75C9 (OK)",
+  "Frame CRC: 0x1A0ECC (OK)",
+  "Frame CRC: 0x1416C8 (OK)",
+  "Frame CRC: 0x3AD588 (OK)",
+  "Frame CRC: 0xF56953 (OK)"
+ ],
+ "got": [],
+ "verdict": "FAIL",
+ "wire_faults": [
+  [
+   "flip",
+   "not made",
+   "data wire has fewer than 3 edges"
+  ],
+  [
+   "shift",
+   "not made",
+   "data wire has fewer than 3 edges"
+  ],
+  [
+   "cut",
+   "not made",
+   ""
+  ]
+ ]
+}

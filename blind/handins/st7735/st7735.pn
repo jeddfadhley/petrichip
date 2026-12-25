@@ -1,0 +1,42 @@
+# ST7735 4-line serial write (SPI mode 0, MSB first) on PetriChip, feat-safe.
+# Channel D0 carries command bytes (sent with D/CX low), channel D1 carries
+# parameter bytes (sent with D/CX high). The host keeps the order: it pushes a
+# command only when D1 is empty, and parameters only when D0 is empty.
+#
+# Clock 20 ns. SCL: H clocks high, H clocks low (H = 2: 80 ns cycle >= 66 ns).
+
+const H = 2          # SCL half period, clocks
+const T = 600        # idle clocks after a byte before CSX is raised
+const W = 4          # CSX high at least W clocks (80 ns >= 40 ns)
+
+pin CSX = 8 high
+pin SCL = 9 low
+pin SDA = 10 low
+pin DCX = 11 low
+chan DC = 0 msb      # commands
+chan DD = 1 msb      # parameters
+counter n = 0 reload 8
+
+place IDLE* UP DONE SC LC HC SD LD HD
+
+# start a transfer: CSX falls, D/CX set, byte loaded
+IDLE -> SC  do load DC, CSX low, DCX low, reload n
+IDLE -> SD  do load DD, CSX low, DCX high, reload n
+# next byte with CSX still low (D/CX changes after the 8th falling edge)
+DONE -> SC  do load DC, DCX low, reload n
+DONE -> SD  do load DD, DCX high, reload n
+# nothing came for T clocks: end the transfer
+DONE -> UP  after T-1 do CSX high
+UP   -> IDLE after W-1
+
+# command byte bits
+SC -> LC   do SDA data DC
+LC -> HC   after H-1 do SCL high, shift DC, dec n
+HC -> LC   when n != 0 after H-1 do SCL low, SDA data DC
+HC -> DONE when n == 0 after H-1 do SCL low
+
+# parameter byte bits
+SD -> LD   do SDA data DD
+LD -> HD   after H-1 do SCL high, shift DD, dec n
+HD -> LD   when n != 0 after H-1 do SCL low, SDA data DD
+HD -> DONE when n == 0 after H-1 do SCL low

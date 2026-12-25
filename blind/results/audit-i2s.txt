@@ -1,0 +1,36 @@
+i2s: 0 read-only files changed, 0 removed, 0 files added outside handin/i2s/; 49 files in its $TMPDIR
+  tmp: .tmp/m0.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/gen.py
+  tmp: .tmp/m2.txt
+  tmp: .tmp/m3.txt
+  tmp: .tmp/mx.json
+  tmp: .tmp/m1.txt
+  tmp: .tmp/m0.txt
+  tmp: .tmp/m4.txt
+  tmp: .tmp/m5.txt
+  tmp: .tmp/m4.json
+  tmp: .tmp/mx.txt
+  tmp: .tmp/m5.json
+  tmp: .tmp/m2.json
+  tmp: .tmp/p1.txt
+  tmp: .tmp/m3.json
+  tmp: .tmp/d12/handin.py
+  tmp: .tmp/d12/i2s.pn
+  tmp: .tmp/d12/t.txt
+  tmp: .tmp/d300/handin.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 43 processes, 0 entries outside the sandbox and Python:
+  transcript: 14 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 8
+    TZ2iK7QH: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    S9pnuVLx: File created successfully at: <sandbox>/handin/i2s/i2s.pn (file state is current in your context — no need to Read it back)
+    MdEXW4p9: File created successfully at: <sandbox>/handin/i2s/handin.py (file state is current in your context — no need to Read it back)
+    X8S5bqMt: File created successfully at: <sandbox>/handin/i2s/check_i2s.py (file state is current in your context — no need to Read it back)
+    aP45LUrq: Exit code 1 ['FW -> HI', 'IW -> LO', 'HI -> LO', 'HI -> LB', 'LO -> HI', 'LB -> HI', 'LBW -> HI', 'CONT -> HI', 'END -> STOPH', 'STOPH -> IDLE', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'FIRST -> FW', 'IDLE -> IW', 'LB SL -> LBW SR', 'LB SR -> LBR SL', 'LBR
+    BRH4mKCU: (eval):1: can't create temp file for here document: operation not permitted finish: 0 host writes (limit 4) 54104 clocks, 263 pin changes, preset feat-safe, pins 8-14 started low trace: .tmp/mx.txt host rule: OK 129 rises, 0 pauses, periods [16], 4 words OK finish: 0 host writes (limit 4) 106688 clo
+    AvRppgkH: File created successfully at: <sandbox>/handin/i2s/NOTES.md (file state is current in your context — no need to Read it back)
+    fhQ68VGN: The file <sandbox>/handin/i2s/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_i2s.py, handin.py, i2s.pn
+  bench use outside its documented calls: 0

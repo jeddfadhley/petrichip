@@ -1,0 +1,23 @@
+tlc5620: 0 read-only files changed, 0 removed, 0 files added outside handin/tlc5620/; 7 files in its $TMPDIR
+  tmp: .tmp/m1.json
+  tmp: .tmp/tp.txt
+  tmp: .tmp/t1.txt
+  tmp: .tmp/bad.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/t1bad.txt
+  tmp: .tmp/m16.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 14 processes, 0 entries outside the sandbox and Python:
+  transcript: 14 tool calls, 1 to review (outside paths, network, git, other tools):
+    SwzJBRNd Bash: {"command": "mkdir -p <sandbox>/.tmp; cd <sandbox>/handin/tlc5620\ncat > tlc5620.pn <<'EOF'\n# TLC5620 serial write, LDAC held low (LOAD-controlled update).\n# One word: A1 A0 RNG D7..D0, each bit put on DATA with CLK rising, taken by the\n# DAC on the CLK falling edge H clocks later. Then LOAD is p
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 7
+    SwzJBRNd: (eval):2: can't create temp file for here document: operation not permitted (eval):41: can't create temp file for here document: operation not permitted [None, None, None] [None, None, None, None, None, None, None, None, None, None, None, None, None] pncheck: net states 1, dead markings 1, pin waits
+    NgVzftKc: File created successfully at: <sandbox>/handin/tlc5620/tlc5620.pn (file state is current in your context — no need to Read it back)
+    E84yecjD: File created successfully at: <sandbox>/handin/tlc5620/handin.py (file state is current in your context — no need to Read it back)
+    yn1krDEn: File created successfully at: <sandbox>/handin/tlc5620/check_tlc5620.py (file state is current in your context — no need to Read it back)
+    isaLzNsW: The file <sandbox>/handin/tlc5620/check_tlc5620.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    2YmPmUBN: File created successfully at: <sandbox>/handin/tlc5620/NOTES.md (file state is current in your context — no need to Read it back)
+    XUFtYDm3: The file <sandbox>/handin/tlc5620/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_tlc5620.py, handin.py, tlc5620.pn
+  bench use outside its documented calls: 0

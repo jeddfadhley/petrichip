@@ -1,0 +1,72 @@
+# Maple bus frame transmitter, 2 Mbit/s at 50 MHz (bit cell 25 clocks).
+# SDCKA = pin 0, SDCKB = pin 1, push-pull, idle high.
+# Pin 2 (XP) is a scratch pin: the XOR accumulator's feedback wire.
+#
+# Channel D (0) carries the frame bytes from the host, msb first.
+# Channel C (1) is the checksum accumulator: before each bit is put on the
+# wire, XP := C.end XOR data bit, and C shifts XP in. After 8 bits the
+# register has rotated once, so C holds the XOR of all bytes so far. The
+# checksum byte is then sent from C while XP is held low, which leaves C = 0
+# for the next frame.
+#
+# One bit cell, t = 0 at the fall that clocked the previous bit:
+#   t=0  fall row     clock line low, XP := C.end
+#   t=1  xor row      XP toggled if the bit to send is 1 (or XP low: checksum)
+#   t=12 set row      data line := bit, the next clock line high, shift/load D
+#   t=16 shift row    shift C (samples XP, driven >= 3 edges earlier)
+#   t=25 next fall
+
+const CELL = 25          # clocks per bit (500 ns)
+const E = 12             # clocks between edges in start/end patterns (240 ns)
+const SB = 10            # set row:   fires 12 clocks after the fall
+const SC = 3             # shift row: fires 4 clocks after the set
+const SA = CELL - 4 - SB - SC   # fall row: completes the 25-clock cell
+
+place IDLE* SL SH X T U S PA* PB CK EF END1 EL EH
+pin SDA = 0 high         # SDCKA
+pin SDB = 1 high         # SDCKB
+pin XP = 2 low           # XOR feedback (not part of the bus)
+chan D = 0 msb
+chan C = 1 in XP msb
+counter q = 0 reload 4   # start pattern: 4 pulses of SDCKB
+counter k = 1 reload 7   # bits left in the byte after this one
+counter r = 2 reload 2   # end pattern: 2 pulses of SDCKA
+home {IDLE PA}
+
+# ---- start pattern: SDCKA falls, SDCKB pulses low 4 times, SDCKA rises
+IDLE -> SL  after E-1 do load D, SDA low, reload q
+SL -> SH    when q != 0 after E-1 do SDB low, dec q
+SH -> SL    after E-1 do SDB high
+SL -> X     when q == 0 after E-1 do SDA high, reload k
+
+# ---- bit cell: fall (clock the bit on the line that is not data)
+S PA -> X PB          after SA do SDA low, XP data C
+S PB -> X PA          when not EF after SA do SDB low, XP data C
+S PB EF -> END1 PA    after SA do SDB low
+
+# ---- XOR of the bit about to be sent into XP
+X -> T   when not CK, D bit1 do XP toggle
+X -> T   when not CK, D bit0
+X -> T   when CK do XP low
+
+# ---- set: put the bit on the data line, raise the next clock line
+# PA: SDCKA clocks next, SDCKB carries data. PB: the reverse.
+T -> U     when PA, not CK, k != 0 after SB do SDB data D, SDA high, shift D, dec k
+T -> U     when PB, not CK, k != 0 after SB do SDA data D, SDB high, shift D, dec k
+# last bit of a byte (always an odd bit, so PB): load the next byte ...
+T -> U     when PB, not CK, k == 0 after SB do SDA data D, SDB high, load D, reload k
+# ... or, with no byte left, go on to the checksum
+T -> U CK  when PB, not CK, k == 0, D empty after SB do SDA data D, SDB high, reload k
+# checksum bits come from the accumulator
+T -> U     when PA, CK, k != 0 after SB do SDB data C, SDA high, dec k
+T -> U     when PB, CK, k != 0 after SB do SDA data C, SDB high, dec k
+T CK -> U EF  when PB, k == 0 after SB do SDA data C, SDB high
+
+# ---- accumulator shift
+U -> S   after SC do shift C
+
+# ---- end pattern: SDCKB low, SDCKA pulses low twice, SDCKB rises
+END1 -> EL  after E-1 do SDA high, reload r
+EL -> EH    when r != 0 after E-1 do SDA low, dec r
+EH -> EL    after E-1 do SDA high
+EL -> IDLE  when r == 0 after E-1 do SDB high

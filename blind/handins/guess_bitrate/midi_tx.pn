@@ -1,0 +1,12 @@
+# MIDI-rate UART 8N1 transmitter, 31250 baud at 50 MHz: 1600 clocks a bit.
+const B = 1600
+net midi_tx
+place IDLE* DATA STOP
+pin UTX = 0 high               # uio[0], push-pull, idle high from load on
+chan D0 = 0 in UTX lsb         # D0 (LSB) first
+counter n = 0 reload 8
+
+IDLE -> DATA  do load D0, UTX low, reload n                          # start bit
+DATA -> DATA  when n != 0 after B-1 do UTX data D0, shift D0, dec n  # D0..D7
+DATA -> STOP  when n == 0 after B-1 do UTX high                      # stop bit
+STOP -> IDLE  after B-2                                              # +1 hop = B

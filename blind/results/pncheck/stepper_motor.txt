@@ -1,0 +1,13 @@
+checker: frozen
+== stepper.pn: PASS
+pncheck: net
+states 6216, dead markings 0, pin waits 16
+  e.g. waiting in {IDLE R0} L0=0 L1=0 L2=0 L3=0 J=0 K=0
+PASS       1-safety (no OVERFLOW)
+PASS       pin-driver exclusion (no PINCLASH)
+PASS       counter-action exclusion
+PASS       channel-action exclusion
+PASS       mutex {R0 Q0} {R1 Q1} {R2 Q2} {R3 Q3}
+PASS       deadlock freedom
+PASS       home-state reachability: home {IDLE R0} reachable from every state
+Soundness: explicit BFS over (marking, counters) with pins, data bits, FIFO contents and DELAY free and priority ignored; every chip run from reset (no host token writes while running) is a run here. Safety PASS (1-safety, PINCLASH, counter clash, channel clash, mutex) therefore holds on the chip. A FAIL may be a false alarm needing pin/data/timing behaviour that never occurs. Deadlock means no row can fire for any input; pin waits are counted, not failed. Home-state PASS is about the abstraction and assumes a cooperative outside world. Timing is not checked. INCOMPLETE = state bound hit, nothing proved.

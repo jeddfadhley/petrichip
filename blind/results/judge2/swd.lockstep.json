@@ -1,0 +1,148 @@
+{
+ "protocol": "swd",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "swd-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 17,
+ "clocks": 119648,
+ "start_high": false,
+ "run_s": 1.1,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 15,
+ "texts_expected": 15,
+ "texts_decoded": 15,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "0x2ba01477",
+  "0x50e6b200",
+  "0xff000080",
+  "0x4f98b2a5",
+  "0x0ea0026e",
+  "0x00000000",
+  "0xa6249d58",
+  "0x00000017",
+  "0x2ba01477",
+  "0xffffffff",
+  "0xa6249d58",
+  "0xa6249d58",
+  "0x00000000",
+  "0xc06c268b",
+  "0xf0e6b200"
+ ],
+ "got": [
+  "0x2ba01477",
+  "0x50e6b200",
+  "0xff000080",
+  "0x4f98b2a5",
+  "0x0ea0026e",
+  "0x00000000",
+  "0xa6249d58",
+  "0x00000017",
+  "0x2ba01477",
+  "0xffffffff",
+  "0xa6249d58",
+  "0xa6249d58",
+  "0x00000000",
+  "0xc06c268b",
+  "0xf0e6b200"
+ ],
+ "lockstep": {
+  "clocks_compared": 119664,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted on clocks 84465-84541 (around the uo0 edges at 84490 and 84516)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 72479 moved 52 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 84516 to the end (1352 edges removed or merged)"
+  ]
+ ]
+}

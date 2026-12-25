@@ -1,0 +1,84 @@
+# S/PDIF (IEC 60958) consumer transmitter for PetriChip, feat-safe.
+# 48 kHz, 2 channels, 24-bit words. Output: pin 8 (uo_out[0]).
+#
+# Timing: a free-running UI ticker puts a token in T on every UI boundary.
+# UI = 8 clocks six times, then 9 clocks once (57 clocks per 7 UI,
+# 8.142857 clocks/UI, +594 ppm). Every coder row that changes the line
+# consumes T, so every transition sits on (tick edge + 1).
+#
+# Coder: one token walks  IDLE/Q0 Q1 Q2 Q3 QS  (preamble, 8 UI)
+#   then A/B for 27 time slots (24 audio + V U C; A = slot start pending,
+#   B = mid pending), then the P slot.  P's mid sets the line low: the line
+#   always idles low before a preamble, so this is exactly even parity.
+# Preamble: UI0 high, UI3 low (main token); one 1-UI high pulse at UI4 (Z),
+#   UI5 (Y) or UI6 (X) by a pulse token that starts in PW0, PW1 or PW2.
+# Block: counters decremented every subframe/frame, re-armed at the special
+#   frames 0 (Z), 2, 25, 32, 33, 35 (channel status 1).
+
+const NX = 6            # ticker: NX UIs of 8 clocks then one of 9
+
+pin LINE = 8 low
+chan D  = 0 lsb         # audio bytes, LSB byte first, from the host
+chan GO = 1 lsb         # one byte from the host starts the stream
+
+counter c   = 0 reload NX      # ticker
+counter w   = 1 reload 3       # preamble UI4..UI6 skip
+counter n   = 2 reload 8       # bits left in the byte
+counter v   = 3 reload 0       # validity: the host writes the reload register
+counter g2  = 4 reload 4       # 2 frames  (4 subframes)
+counter g23 = 5 reload 46      # 23 frames (46 subframes)
+counter g7  = 6 reload 14      # 7 frames  (14 subframes)
+counter gz  = 7 reload 157     # 157 frames
+
+place TM* T
+place IDLE* Q0 Q1 Q2 Q3 QS PRE2
+place A B NB1 NB2 NB3 DPH VPH UPH CPH PPH
+place PW2 PW1 PW0* PH DONEP
+place S2F CS
+place EA* EB EC ED EE EZ
+
+# --- ticker (period 8 / 9: "not T" costs one enabled edge)
+@0  TM -> TM T when c != 0, not T after NX     do dec c
+@1  TM -> TM T when c == 0, not T after NX+1   do reload c
+
+# --- preamble
+@2  IDLE T -> Q1        do LINE high, load GO, reload g2
+@3  Q0 T -> Q1          do LINE high
+@4  Q1 T -> -           when D empty                 # no more audio: stop, line stays high
+@5  Q1 T -> Q2          do dec g2
+@6  Q2 T -> Q3          when not S2F do reload v
+@7  Q2 T -> Q3          when S2F
+@8  Q3 T -> QS PRE2     do LINE low, reload w
+@9  QS T -> QS          when w != 0 do dec w
+@10 QS PRE2 T -> A NB1 DPH  when w == 0 do load D, reload n
+@11 PW2 -> PW1          when T, PRE2
+@12 PW1 -> PW0          when T, PRE2
+@13 PW0 -> PH           when T, PRE2 do LINE high
+@14 PH -> DONEP         when T, PRE2 do LINE low
+
+# --- time slots 4..30
+@15 A T -> B            when n != 0 do LINE toggle
+@16 B T -> A            when DPH, D bit1 do LINE toggle, shift D, dec n
+@17 B T -> A            when DPH, D bit0 do shift D, dec n
+@18 A NB1 -> A NB2      when n == 0 do load D, reload n
+@19 A NB2 -> A NB3      when n == 0 do load D, reload n
+@20 A NB3 DPH -> A VPH  when n == 0 do reload n
+@21 B VPH T -> A UPH    when v != 0 do LINE toggle, dec g7
+@22 B VPH T -> A UPH    when v == 0 do dec g7
+@23 B UPH T -> A CPH    do dec g23
+@24 B CPH T -> A PPH    when CS, not S2F do LINE toggle
+@25 B CPH CS T -> A PPH when S2F do LINE toggle
+@26 B CPH T -> A PPH    when not CS
+
+# --- slot 31 (P) mid, and the block sequencer at the frame boundary
+@27 B PPH DONEP T -> Q0 PW1 S2F          when not S2F do LINE low, dec gz
+@28 B PPH DONEP S2F T EA -> Q0 PW2 CS EB when g2 == 0  do LINE low, reload g23
+@29 B PPH DONEP S2F T EB -> Q0 PW2 CS EC when g23 == 0 do LINE low, reload g7
+@30 B PPH DONEP S2F T EC -> Q0 PW2 CS ED when g7 == 0  do LINE low
+@31 B PPH DONEP S2F T ED -> Q0 PW2 CS EE                do LINE low, reload g2
+@32 B PPH DONEP S2F T EE -> Q0 PW2 CS EZ when g2 == 0  do LINE low, reload gz
+@33 B PPH DONEP S2F T EZ -> Q0 PW0 EA    when gz == 0  do LINE low, reload g2
+@34 B PPH DONEP S2F T -> Q0 PW2                         do LINE low
+
+# --- a tick nobody used (before the start, after the end)
+@39 T -> -

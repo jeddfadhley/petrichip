@@ -1,0 +1,130 @@
+{
+ "protocol": "dsi",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "dsi-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 10,
+ "clocks": 9684776,
+ "start_high": true,
+ "run_s": 51.6,
+ "judge_s": 13.2,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 20,
+ "texts_expected": 20,
+ "texts_decoded": 20,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Startbit: 0",
+  "Data: 01",
+  "Startbit: 0",
+  "Data: FF",
+  "Startbit: 0",
+  "Data: 30",
+  "Startbit: 0",
+  "Data: BA",
+  "Startbit: 0",
+  "Data: 00",
+  "Startbit: 0",
+  "Data: 15",
+  "Startbit: 0",
+  "Data: 36",
+  "Startbit: 0",
+  "Data: FE",
+  "Startbit: 0",
+  "Data: 7F",
+  "Startbit: 0",
+  "Data: 80"
+ ],
+ "got": [
+  "Startbit: 0",
+  "Data: 01",
+  "Startbit: 0",
+  "Data: FF",
+  "Startbit: 0",
+  "Data: 30",
+  "Startbit: 0",
+  "Data: BA",
+  "Startbit: 0",
+  "Data: 00",
+  "Startbit: 0",
+  "Data: 15",
+  "Startbit: 0",
+  "Data: 36",
+  "Startbit: 0",
+  "Data: FE",
+  "Startbit: 0",
+  "Data: 7F",
+  "Startbit: 0",
+  "Data: 80"
+ ],
+ "lockstep": {
+  "clocks_compared": 9684792,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 41667 clocks at clock 4716055 (inside a 208337-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 4591053 moved 25001 clocks later (0.6 T, T = 41667 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 4591053 to the end (76 edges removed or merged)"
+  ]
+ ]
+}

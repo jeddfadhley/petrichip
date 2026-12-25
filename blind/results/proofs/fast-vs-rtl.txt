@@ -1,0 +1,2 @@
+feat-safe: 60 random nets and 22 library nets, 5769323 clocks: equal
+5769323 clocks compared with rtl, 1012462 of them skipped by the fast core, 34 s; 0 differences

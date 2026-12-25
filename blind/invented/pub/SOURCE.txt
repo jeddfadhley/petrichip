@@ -1,0 +1,2 @@
+Copied byte for byte on 24 Dec 2026 from https://github.com/jeddfadhley/protocol-emulator-asic
+commit f87a6900465163e9c94919cbe95dd00bb14a5a10. The same paths as there. SHA256SUMS lists every file.

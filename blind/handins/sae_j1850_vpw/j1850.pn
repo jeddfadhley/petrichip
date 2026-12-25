@@ -1,0 +1,77 @@
+# SAE J1850 VPW transmitter, 1x (10.4 kbit/s), 50 MHz clock.
+# Bus on pin 8 (uo_out[0]): passive = low, active = high.
+# CRC-8 (0x1D, preset 0xFF, sent inverted) computed by the net in channel C.
+#
+# Channel D0: message bytes from the host (msb first), then the CRC byte,
+#             which channel C pushes into D0's TX FIFO through the bridge.
+# Channel C : holds d = ~crc. Its input pin is P (pin 0, read back), so
+#             "drive P, then shift C" makes a 9-bit ring (8 bits + P).
+#             One CRC step per message bit, f = crc7 ^ bit:
+#               f = 0: pre-drive P = 1, rotate once        -> d<<1 | 1
+#               f = 1: pre-drive P = 0, rotate 10 times,
+#                      rotations 5-7 inverted              -> (d<<1|1) ^ 0x1D
+
+const CLK_US = 50                 # clocks per microsecond (50 MHz)
+const TS   = 64 * CLK_US          # Tv1 short symbol, 3200
+const TL   = 128 * CLK_US         # Tv2 long symbol, 6400
+const TSOF = 200 * CLK_US         # Tv3 SOF, 10000
+const TIFS = 302 * CLK_US         # Tv6 IFS (min 300), counted from first byte in FIFO
+const R    = 4                    # clocks per CRC rotation (pin read-back needs >= 3)
+
+pin BUS = 8 low
+pin P   = 0 low
+chan D0 = 0 msb
+chan C  = 1 in P msb bridge
+
+counter nb = 0 reload 0           # message bytes; the host writes the reload per message
+counter k  = 1 reload 3           # bit pairs left in a byte after the current one
+counter kz = 2 reload 8           # clear C: 8 shifts
+counter ka = 3 reload 4           # CRC f=1: plain rotations 1-4
+counter kb = 4 reload 3           # CRC f=1: inverted rotations 5-7
+counter kc = 5 reload 3           # CRC f=1: plain rotations 8-10
+
+place IDLE* CL CLL SOF PB PS PL PE AB AS AL AE BE CB LAST CD B0 B1 R0 RA RB RC
+home {IDLE}
+
+# ---- frame start: wait IFS with a byte present, SOF active, clear C ----
+IDLE -> CL  after TIFS-1 do load D0, BUS high, P low, reload nb
+CL   -> CLL do reload kz
+CLL  -> CLL when kz != 0 after R-1 do shift C, dec kz
+CLL  -> SOF when kz == 0
+# SOF lasts: 1 + 8R + 1 hops above, then this row, then the PB hop
+SOF  -> PB  after TSOF - (8R + 4) do reload k
+
+# ---- passive symbol: 0 short, 1 long ----
+PB -> PS B0 when D0 bit0 do BUS low
+PB -> PL B1 when D0 bit1 do BUS low
+PS -> PE after TS-3
+PL -> PE after TL-3
+PE CD -> AB do shift D0
+
+# ---- active symbol: 1 short, 0 long ----
+AB -> AS B1 when D0 bit1 do BUS high
+AB -> AL B0 when D0 bit0 do BUS high
+AS -> AE after TS-3
+AL -> AE after TL-3
+AE CD -> PB when k != 0 do shift D0, dec k
+AE CD -> BE when k == 0, not LAST do dec nb
+AE CD LAST -> IDLE when k == 0 do BUS low
+
+# ---- byte end: next message byte, or the CRC byte ----
+BE -> PB when nb != 0 do load D0, reload k
+BE -> CB when nb == 0 do push C
+CB -> PB LAST do load D0, reload k
+
+# ---- CRC step for one bit (b in B0/B1, d7 = C's end bit) ----
+B0 -> RA when C bit0 do P low, reload ka
+B0 -> R0 when C bit1 do P high
+B1 -> RA when C bit1 do P low, reload ka
+B1 -> R0 when C bit0 do P high
+R0 -> CD after R-1 do shift C
+RA -> RA when ka != 0 after R-1 do P data C, shift C, dec ka
+RA -> RB when ka == 0 do reload kb
+RB -> RB when kb != 0, C bit1 after R-1 do P low, shift C, dec kb
+RB -> RB when kb != 0, C bit0 after R-1 do P high, shift C, dec kb
+RB -> RC when kb == 0 do reload kc
+RC -> RC when kc != 0 after R-1 do P data C, shift C, dec kc
+RC -> CD when kc == 0

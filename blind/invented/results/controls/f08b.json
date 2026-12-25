@@ -1,0 +1,107 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio3 inverted on clocks 62960-63098 (around the uio0 edges at 62999 and 63059)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio3 edge at clock 67168 moved 112 clocks later (past the next two uio0 edges)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 held at 0 from clock 62899 to the end (191 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 9 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 16000000 clocks; 16000001 clocks, more than MAX_CLOCKS 16000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 21 host writes, limit 20"
+ },
+ {
+  "control": "delay line 47",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "swl4.pn: after 2 -> 2: PASS ; 1: FAIL 0 of 9 texts right, 2 decoded"
+ },
+ {
+  "control": "delay line 51",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "swl4.pn: after 2 -> 2: PASS ; 1: FAIL 1 of 9 texts right, 3 decoded"
+ },
+ {
+  "control": "delay line 52",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "swl4.pn: after 2 -> 2: PASS ; 1: FAIL 1 of 9 texts right, 3 decoded"
+ },
+ {
+  "control": "delay line 56",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "swl4.pn: after 2 -> 2: PASS ; 1: FAIL 0 of 9 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 80",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "swl4.pn: after 3 -> 3: PASS ; 2: PASS "
+ }
+]

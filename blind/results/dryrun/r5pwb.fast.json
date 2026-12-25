@@ -1,0 +1,117 @@
+{
+ "protocol": "r5pwb",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "r5pwb-petri:practice",
+ "messages": 12,
+ "clocks": 1307012,
+ "run_s": 1.2,
+ "judge_s": 0.5,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   6,
+   10
+  ],
+  [
+   14,
+   18
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   16,
+   20
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   16,
+   20
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   15,
+   19
+  ],
+  [
+   11,
+   15
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "FRAME CC 13 7F 2E 66 C9",
+  "FRAME 2F A0 FF 9C B6 E1 F9 C8 A0 27 80 BE A7 F4",
+  "FRAME AA 55 AA 55 AA 55 AA 55 AA 55",
+  "FRAME FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF",
+  "FRAME 00",
+  "FRAME 88 90 D7 E5 2E 0F EE 13 DA 53",
+  "FRAME 01 F9 FB 19 4E 5B 60 7E 0D A8 FE E1 99 DF FC 7C",
+  "FRAME AA",
+  "FRAME 80 01",
+  "FRAME 10 F9 31 CA 57 75 ED D9 44 BE D1 B4 DA E3 E2",
+  "FRAME FF 00 00 FF FF 00 00 FF 00 FF FF",
+  "FRAME 44 21 F8 67 8B 28 E6"
+ ],
+ "got": [
+  "FRAME CC 13 7F 2E 66 C9",
+  "FRAME 2F A0 FF 9C B6 E1 F9 C8 A0 27 80 BE A7 F4",
+  "FRAME AA 55 AA 55 AA 55 AA 55 AA 55",
+  "FRAME FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF",
+  "FRAME 00",
+  "FRAME 88 90 D7 E5 2E 0F EE 13 DA 53",
+  "FRAME 01 F9 FB 19 4E 5B 60 7E 0D A8 FE E1 99 DF FC 7C",
+  "FRAME AA",
+  "FRAME 80 01",
+  "FRAME 10 F9 31 CA 57 75 ED D9 44 BE D1 B4 DA E3 E2",
+  "FRAME FF 00 00 FF FF 00 00 FF 00 FF FF",
+  "FRAME 44 21 F8 67 8B 28 E6"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 500 clocks at clock 712446 (inside a 8671-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 683359 moved 300 clocks later (0.6 T, T = 500 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 683359 to the end (884 edges removed or merged)"
+  ]
+ ]
+}

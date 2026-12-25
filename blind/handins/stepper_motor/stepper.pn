@@ -1,0 +1,59 @@
+# STEP/DIR transmitter (DRV8825 indexer input) for PetriChip, feat-safe, 50 MHz.
+#
+# One move = |n| = 256*hi + lo steps, sign s.
+#   host: reload register of counter L<i> := lo (8 bits), i = move number mod 4,
+#         then one byte into D0: bit0 = s (1 = positive), bit1 = hi bit0 (256),
+#         bit2 = hi bit1 (512).
+#   net : the ring token R<i> says which L<i> the next move uses. Load byte and
+#         reload L<i>, DIR := bit0, J := number of 256-step blocks (inc from 0),
+#         then lo pulses counted by L<i>, then J blocks of 256 pulses on K.
+# Four reload registers let the host queue up to 4 moves (the FIFO depth)
+# without reading back between them.
+const TH = 125          # STEP high, clocks (>= 95)
+const TL = 125          # STEP low before each rising edge, clocks (>= 95)
+
+pin STEP = 8 low
+pin DIR  = 9 low
+chan D0 = 0 lsb
+counter L0 = 0 reload 0 # low byte of |n|: reload registers written by the host
+counter L1 = 1 reload 0
+counter L2 = 2 reload 0
+counter L3 = 3 reload 0
+counter J  = 4 reload 0 # blocks of 256 still to send (0..3), 0 at idle
+counter K  = 5 reload 0 # steps left in a 256 block, 0 outside a block
+
+place IDLE* R0* R1 R2 R3 Q0 Q1 Q2 Q3 H0 H1 H2 H3 LO1 HI1 BL BW HI2 LO2
+mutex {R0 Q0} {R1 Q1} {R2 Q2} {R3 Q3}
+home {IDLE R0}
+
+# start a move: take the byte, take lo from reload register i
+IDLE R0 -> H0 Q0  do load D0, reload L0
+IDLE R1 -> H0 Q1  do load D0, reload L1
+IDLE R2 -> H0 Q2  do load D0, reload L2
+IDLE R3 -> H0 Q3  do load D0, reload L3
+# DIR from bit0 (one hop after the load), then shift to the hi bits
+H0  -> H1    do DIR data D0, shift D0
+H1  -> H2    when D0 bit1 do inc J, shift D0
+H1  -> H2    when D0 bit0 do shift D0
+H2  -> H3    when D0 bit1 do inc J
+H2  -> LO1   when D0 bit0
+H3  -> LO1   do inc J
+
+# lo pulses: low TL clocks, then rise; high TH clocks, then fall
+LO1 -> HI1   when Q0, L0 != 0 after TL-1 do STEP high, dec L0
+LO1 -> HI1   when Q1, L1 != 0 after TL-1 do STEP high, dec L1
+LO1 -> HI1   when Q2, L2 != 0 after TL-1 do STEP high, dec L2
+LO1 -> HI1   when Q3, L3 != 0 after TL-1 do STEP high, dec L3
+HI1 -> LO1   after TH-1 do STEP low
+LO1 Q0 -> BL R1  when L0 == 0
+LO1 Q1 -> BL R2  when L1 == 0
+LO1 Q2 -> BL R3  when L2 == 0
+LO1 Q3 -> BL R0  when L3 == 0
+
+# blocks of 256 pulses (do-while on K: 0 -> 255 -> ... -> 0)
+BL  -> BW    when J != 0 do dec J
+BL  -> IDLE  when J == 0
+BW  -> HI2   after TL-1 do STEP high, dec K
+HI2 -> LO2   after TH-1 do STEP low
+LO2 -> HI2   when K != 0 after TL-1 do STEP high, dec K
+LO2 -> BL    when K == 0

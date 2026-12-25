@@ -1,0 +1,19 @@
+spi: 0 read-only files changed, 0 removed, 0 files added outside handin/spi/; 6 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/s.json
+  tmp: .tmp/bad.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/bad.txt
+  tmp: .tmp/p.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 18 processes, 0 entries outside the sandbox and Python:
+  transcript: 15 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 5
+    qRAChE7c: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    yV5Jb3KQ: File created successfully at: <sandbox>/handin/spi/spi.pn (file state is current in your context — no need to Read it back)
+    N5pfvfhK: File created successfully at: <sandbox>/handin/spi/handin.py (file state is current in your context — no need to Read it back)
+    9ssyMo3v: File created successfully at: <sandbox>/handin/spi/check_trace.py (file state is current in your context — no need to Read it back)
+    kw18MnWF: File created successfully at: <sandbox>/handin/spi/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, check_trace.py, handin.py, spi.pn
+  bench use outside its documented calls: 0

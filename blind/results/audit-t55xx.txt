@@ -1,0 +1,27 @@
+t55xx: 0 read-only files changed, 0 removed, 0 files added outside handin/t55xx/; 13 files in its $TMPDIR
+  tmp: .tmp/m1.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t1p.txt
+  tmp: .tmp/mone.json
+  tmp: .tmp/t4.txt
+  tmp: .tmp/mslow.json
+  tmp: .tmp/m4.json
+  tmp: .tmp/tone.txt
+  tmp: .tmp/m2.json
+  tmp: .tmp/tslow.txt
+  tmp: .tmp/m3.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 20 processes, 0 entries outside the sandbox and Python:
+  transcript: 18 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    bZKoCtAu: File created successfully at: <sandbox>/handin/t55xx/t55xx.pn (file state is current in your context — no need to Read it back)
+    Z84p2VR8: File created successfully at: <sandbox>/handin/t55xx/handin.py (file state is current in your context — no need to Read it back)
+    ycicA1wm: File created successfully at: <sandbox>/handin/t55xx/check_trace.py (file state is current in your context — no need to Read it back)
+    wYpHzWJJ: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^
+    JisbmkSr: File created successfully at: <sandbox>/handin/t55xx/make_msgs.py (file state is current in your context — no need to Read it back)
+    zGuLAkEP: File created successfully at: <sandbox>/handin/t55xx/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, check_trace.py, handin.py, make_msgs.py, t55xx.pn
+  bench use outside its documented calls: 0

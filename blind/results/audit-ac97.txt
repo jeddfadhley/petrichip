@@ -1,0 +1,37 @@
+ac97: 0 read-only files changed, 0 removed, 0 files added outside handin/ac97/; 11 files in its $TMPDIR
+  tmp: .tmp/m0.json
+  tmp: .tmp/sim.py
+  tmp: .tmp/m.json
+  tmp: .tmp/sweep.sh
+  tmp: .tmp/gen.py
+  tmp: .tmp/dbg.py
+  tmp: .tmp/mx.json
+  tmp: .tmp/chk.py
+  tmp: .tmp/t.txt
+  tmp: .tmp/stats.py
+  tmp: .tmp/gen2.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 86 processes, 0 entries outside the sandbox and Python:
+  transcript: 41 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 18
+    CCLzAAu6: File created successfully at: <sandbox>/handin/ac97/ac97.pn (file state is current in your context — no need to Read it back)
+    GLDK1hE8: (eval):1: can't create temp file for here document: operation not permitted
+    VWey1kE8: File created successfully at: <sandbox>/.tmp/chk.py (file state is current in your context — no need to Read it back)
+    WYP5EE4m: (eval):1: can't create temp file for here document: operation not permitted """pnasm: PetriChip net assembler / disassembler (format: netfmt.md).""" import ast import operator import re from dataclasses import dataclass, field 37:home {S_IDLE TFREE WAITGO C1} [This command modified 1 file you've pre
+    93mSADFr: File created successfully at: <sandbox>/handin/ac97/handin.py (file state is current in your context — no need to Read it back)
+    AeV5nkgX: File created successfully at: <sandbox>/.tmp/sim.py (file state is current in your context — no need to Read it back)
+    cfrAn8t7: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    fqfteoiD: File created successfully at: <sandbox>/.tmp/stats.py (file state is current in your context — no need to Read it back)
+    Rvm6CTTe: Exit code 1 Traceback (most recent call last): File "<sandbox>/.tmp/gen.py", line 5, in <module> out, n, maxpcm, dens, cmdp, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), int(sys.argv[6]) ^^^^^^^^^^^^^^^^ ValueError: invalid literal for int() with ba
+    XjUSkdc1: File created successfully at: <sandbox>/.tmp/sweep.sh (file state is current in your context — no need to Read it back)
+    3VyvJgEm: File created successfully at: <sandbox>/.tmp/dbg.py (file state is current in your context — no need to Read it back)
+    X6hPxp2K: (eval):1: can't create temp file for here document: operation not permitted 10:P = float(os.environ.get("BCLK_P", 50 / 12.288)) 122: A.P = P; A.F = 256 * P
+    nZrsSwHY: The file <sandbox>/handin/ac97/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    YgdBMP9A: The file <sandbox>/handin/ac97/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    cfhPXacj: The file <sandbox>/handin/ac97/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    bQ5spDYZ: clocks 259489 host problems [] over budget [] frames 161 messages 200 frame 18 differs at bits [17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30] frame 20 differs at bits [0, 10, 15, 25, 198, 201, 203, 206, 207, 208, 209, 211] frame 23 differs at bits [153, 156, 158, 161, 162, 163, 164, 166, 169, 232,
+    xhQ1JndF: File created successfully at: <sandbox>/.tmp/gen2.py (file state is current in your context — no need to Read it back)
+    kkdckLwY: File created successfully at: <sandbox>/handin/ac97/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, ac97.pn, handin.py
+  bench use outside its documented calls: 0

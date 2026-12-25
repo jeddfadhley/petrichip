@@ -1,0 +1,93 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 30000 clocks at clock 11344785 (inside a 120000-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 11479785 moved 18000 clocks later (0.6 T, T = 30000 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 1 from clock 11479785 to the end (155 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #1: past the limit of 52000000 clocks; 52000001 clocks, more than MAX_CLOCKS 52000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 7 host writes, limit 6"
+ },
+ {
+  "control": "delay line 28",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "sirc.pn: after 2 -> 2: PASS ; 1: FAIL limits: mark of 1800.0 us at clock 49753 where a 2400 us start burst (+-10%) must be; mark"
+ },
+ {
+  "control": "delay line 29",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "sirc.pn: after 2 -> 2: PASS ; 1: FAIL limits: mark of 1800.0 us at clock 49753 where a 2400 us start burst (+-10%) must be; mark"
+ },
+ {
+  "control": "delay line 34",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "sirc.pn: after 2 -> 2: PASS ; 1: FAIL 1 of 10 texts right, 10 decoded"
+ }
+]

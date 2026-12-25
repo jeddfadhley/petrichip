@@ -1,0 +1,88 @@
+# TURNSTILE sender (task f15a), PetriChip feat-safe.
+#
+# LINE = pin 0 (uio[0]), idle low. Every edge is a toggle of LINE.
+# Channel S (0, msb first) holds the byte being sent; its bits are used two at
+# a time: bit (direction), then bit (A=0 / B=1).
+# Channel C (1, msb first, bridged to channel 0) holds the check byte c.
+# C's shift input is pin FB (uio[1]), which the net drives: rotate-left is
+# "FB := C's bit 7, then shift"; c XOR b is done one bit at a time by setting
+# FB to (C's end bit XOR the data bit) before each shift. At the end of the
+# data bytes "push C" puts K into S's TX FIFO, and K is sent as one more byte.
+#
+# Timing: e0 = edge at which a START/DATA edge toggles LINE.
+#   e0+11  byte boundary work (load next byte, start rotation of C)
+#   e0+31  turn decision (needs d == LINE level -> TURN edge at e0+50)
+#   e'+41  length decision (e' = last edge, data or turn); data edge at
+#          e'+100 (A) or e'+150 (B)
+
+const U  = 50            # clocks per unit (1 us at 50 MHz)
+const TT = U             # T
+const TA = 2U            # A
+const TB = 3U            # B
+const GAPC = 1200        # low time after the last edge (>= 800 required)
+
+pin LINE = 0 low
+pin FB   = 1 low
+chan S = 0 msb
+chan C = 1 in FB msb bridge
+counter q  = 0 reload 4      # symbols left in the current byte
+counter nb = 1 reload 0      # data bytes left to load: host writes N to the reload register
+counter m  = 2 reload 4      # init loop
+
+place IDLE* CI CINIT* CKR* IA IB
+place S1 P0 P1 LD LD2 LK DPH KPH
+place TN Q0 NT L WA WB
+place X1 X0 Y ROT R2 E1 GAP
+
+# ---------------------------------------------------------------- sender
+# START edge (rise): first byte, length counter.
+IDLE CI -> S1 DPH do load S, LINE high, reload nb
+S1 -> LD2 ROT after 10 do dec nb                       # e0+11
+
+# after each START/DATA edge
+P0 -> P1 when q != 0 after 29                          # e0+30
+P0 -> LD when q == 0 after 9                           # e0+10
+LD DPH -> LD2 ROT DPH when nb != 0 do load S, dec nb   # e0+11: next data byte
+LD DPH CKR -> LK KPH CKR when nb == 0 do push C        # e0+11: K into S's FIFO
+LD KPH -> E1                                           # e0+11: message done
+LD2 -> P1 after 18 do reload q                         # e0+30
+LK -> P1 after 18 do load S, reload q                  # e0+30
+
+# turn decision at e0+31: a TURN edge is needed when d == LINE level
+P1 CKR -> TN X1 when S bit1, LINE high, not ROT do shift S
+P1 CKR -> TN X0 when S bit0, LINE low,  not ROT do shift S
+P1 CKR -> NT X1 when S bit1, LINE low,  not ROT do shift S
+P1 CKR -> NT X0 when S bit0, LINE high, not ROT do shift S
+TN -> Q0 after TT-32 do LINE toggle                    # TURN edge at e0+50
+Q0 -> L after 39                                       # e1+40
+NT -> L after 8                                        # e0+40
+
+# length decision at e'+41
+L CKR -> WB X1 when S bit1 do shift S, dec q
+L CKR -> WA X0 when S bit0 do shift S, dec q
+WA -> P0 after TA-42 do LINE toggle                    # DATA edge at e'+100
+WB -> P0 after TB-42 do LINE toggle                    # DATA edge at e'+150
+
+# end: CLOSING edge if LINE is high, then the gap
+E1 -> GAP when LINE high after TT-12 do LINE toggle    # e0+50
+E1 -> GAP when LINE low
+GAP -> IDLE CINIT after GAPC-1
+
+# ---------------------------------------------------------------- check byte
+# one bit: FB := C.end XOR data bit, then shift C (FB is seen 3 edges later)
+X1 -> Y when C bit1 do FB low
+X1 -> Y when C bit0 do FB high
+X0 -> Y when C bit1 do FB high
+X0 -> Y when C bit0 do FB low
+Y -> CKR after 3 do shift C
+# rotate left by one at the start of each data byte
+ROT CKR -> R2 do FB data C
+R2 -> CKR after 3 do shift C
+# c := 0x5A (shift in 0,1,0,1 then 1,0,1,0), during the gap
+CINIT CKR -> IA do FB low, reload m
+IA -> IA when m != 0 after 3 do shift C, FB toggle, dec m
+IA -> IB when m == 0 after 3 do FB high, reload m
+IB -> IB when m != 0 after 3 do shift C, FB toggle, dec m
+IB -> CI CKR when m == 0
+
+home {IDLE CI CKR}

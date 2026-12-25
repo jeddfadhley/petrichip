@@ -1,0 +1,43 @@
+# I2S transmitter, Philips format, clock master. 50 MHz chip clock.
+# One SCK period = 2H clocks = 16 clocks = 320 ns (3.125 MHz, inside +-10 %).
+# SD and WS change on the falling SCK edge (WS one clock after it, at a
+# word's LSB), so they always change 8-9 clocks after a rising edge.
+# The host bursts the message's bytes (MSB first, left word then right word)
+# into D0's TX FIFO. Message end = TX FIFO empty at the end of a right word.
+
+const H = 8            # SCK half period, clocks
+const D = 64           # wait after a message's first byte before its first edge
+
+pin SCK = 8 low
+pin WS  = 9 low
+pin SD  = 10 low
+chan D0 = 0 msb
+counter n = 0 reload 7     # bits left after the current one in this byte
+counter w = 1 reload 3     # bytes left after the current one in this word
+
+place FIRST* FW IDLE IW HI LO LB LBW LBR CONT END STOPH SL* SR
+home {IDLE SL}
+
+# very first message: one lead period with WS low, then the left MSB
+FIRST -> FW   do load D0, reload n
+FW    -> HI   after D-1 do SCK high, reload w
+
+# later messages: SCK rests low; put out the MSB, rise H clocks later
+IDLE  -> IW   do load D0
+IW    -> LO   after D-1 do SCK low, SD data D0, shift D0, dec n
+
+# one bit: falling edge puts the bit on SD, rising edge H clocks later
+HI    -> LO   when n != 0 after H-1 do SCK low, SD data D0, shift D0, dec n
+HI    -> LB   when n == 0 after H-1 do SCK low, SD data D0, reload n
+LO    -> HI   after H-1 do SCK high
+
+# end of a byte (its LSB is on SD)
+LB    -> HI   when w != 0 after H-1 do SCK high, load D0, dec w
+LB SL -> LBW SR when w == 0 do WS high, reload w      # left word done
+LB SR -> LBR SL when w == 0 do WS low, reload w       # right word done
+LBW   -> HI   after H-2 do SCK high, load D0
+LBR   -> CONT do load D0                              # more frames waiting
+LBR   -> END  when D0 empty                           # end of message
+CONT  -> HI   after H-3 do SCK high
+END   -> STOPH after H-3 do SCK high                  # the last LSB's rising edge
+STOPH -> IDLE after H-1 do SCK low                    # SCK rests low

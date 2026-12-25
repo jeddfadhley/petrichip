@@ -1,0 +1,89 @@
+# AC'97 controller, AC-link output frames (SYNC + SDATA_OUT), PetriChip feat-safe.
+#
+# Every bit is put on the pins by a row guarded by "BCLK rise" (immediate rows),
+# so outputs change 3 chip clocks after BIT_CLK rises: one clock after its
+# falling edge (BIT_CLK is high for 2 clocks), 1-2 clocks before the next fall.
+#
+# Channels (both msb first, shift fill from an undriven input = 0):
+#   T (ch1): per frame tagHi, tagLo, decA, decB
+#            decA = [slot1 slot2 slot3..slot6 . .] "send this slot's data" bits
+#            decB = [slot7 .. slot12 . .]
+#   D (ch0): slot data bytes of the slots that carry data, in slot order:
+#            slot 1: 1 byte (R/W, reg); slot 2: 2 bytes (data);
+#            PCM: 3 bytes (v>>12, v>>4, (v&15)<<4)
+#   G (ch2): one byte from the host starts the very first frame.
+# Two threads: SYNC thread (S_*) counts 16 + 240 rises; data thread emits bits.
+
+pin BCLK = 0 z
+pin SYNC = 8 low
+pin SDO  = 9 low
+pin ZERO = 11            # ui_in[3]: never driven, reads 0 (shift fill)
+chan D = 0 in ZERO msb
+chan T = 1 in ZERO msb
+chan G = 2 in ZERO msb
+
+counter h   = 0 reload 15   # SYNC high: rises 1..15 after the SYNC rise
+counter l   = 1 reload 239  # SYNC low: rises 17..255
+counter t   = 2 reload 6    # decision bits left in T's register
+counter c7  = 3 reload 7    # 8-bit segment (loop fires 7 times, exit emits the 8th)
+counter c11 = 4 reload 11   # 12-bit segment
+counter c3  = 5 reload 3    # 4-bit segment
+counter c19 = 6 reload 19   # 20-bit segment
+
+place S_INIT* S_IDLE S_H S_L TFREE* TAGGO
+place WAITGO* TS TH2 TAL TBL
+place DEC PH2 PH2W V I C1* C2 CP
+place A8 LD12 LDP8 Z12 P8 LDP4 P4 Z20
+home {S_IDLE TFREE WAITGO C1}
+
+# ---------------- SYNC thread
+S_INIT -> S_IDLE do load G
+S_IDLE TFREE -> S_H TAGGO when BCLK rise do load T, SYNC high, reload h
+S_H -> S_H  when BCLK rise, h != 0 do dec h
+S_H -> S_L  when BCLK rise, h == 0 do SYNC low, reload l
+S_L -> S_L  when BCLK rise, l != 0 do dec l
+S_L -> S_IDLE when l == 0
+
+# ---------------- data thread: tag (16 bits from T)
+WAITGO TAGGO -> TS do reload c7
+TS -> TS      when BCLK rise, c7 != 0 do SDO data T, shift T, dec c7
+TS -> TAL TH2 when BCLK rise, c7 == 0, not TH2 do SDO data T, shift T, reload c7
+TAL -> TS     do load T
+TS TH2 -> TBL when BCLK rise, c7 == 0 do SDO data T, shift T
+TBL -> DEC    do load T, reload t
+
+# ---------------- slot decisions (one T bit per slot)
+DEC -> V when T bit1, t != 0 do shift T, dec t
+DEC -> I when T bit0, t != 0 do shift T, dec t
+DEC -> DEC PH2 PH2W when t == 0, not PH2 do load T, reload t
+DEC PH2 CP -> WAITGO C1 when t == 0
+PH2W -> TFREE when t == 0
+
+V -> A8  do load D, reload c7
+I -> Z20 do reload c19
+
+# ---------------- 8 bits after the first load of a slot
+A8 -> A8 when BCLK rise, c7 != 0 do SDO data D, shift D, dec c7
+A8 -> Z12  when BCLK rise, c7 == 0, C1 do SDO data D, shift D, reload c11
+A8 -> LD12 when BCLK rise, c7 == 0, C2 do SDO data D, shift D, reload c11
+A8 -> LDP8 when BCLK rise, c7 == 0, CP do SDO data D, shift D, reload c7
+LD12 -> Z12 do load D
+LDP8 -> P8  do load D
+
+# ---------------- slots 1 and 2: 12 more bits
+Z12 -> Z12 when BCLK rise, c11 != 0 do SDO data D, shift D, dec c11
+Z12 C1 -> DEC C2 when BCLK rise, c11 == 0 do SDO data D, shift D
+Z12 C2 -> DEC CP when BCLK rise, c11 == 0 do SDO data D, shift D
+
+# ---------------- PCM slot: 8 + 4 more bits
+P8 -> P8   when BCLK rise, c7 != 0 do SDO data D, shift D, dec c7
+P8 -> LDP4 when BCLK rise, c7 == 0 do SDO data D, shift D, reload c3
+LDP4 -> P4 do load D
+P4 -> P4   when BCLK rise, c3 != 0 do SDO data D, shift D, dec c3
+P4 -> DEC  when BCLK rise, c3 == 0 do SDO data D, shift D
+
+# ---------------- slot without data: 20 zero bits (D's register is 0 here)
+Z20 -> Z20 when BCLK rise, c19 != 0 do SDO data D, shift D, dec c19
+Z20 C1 -> DEC C2 when BCLK rise, c19 == 0 do SDO data D, shift D
+Z20 C2 -> DEC CP when BCLK rise, c19 == 0 do SDO data D, shift D
+Z20 -> DEC when BCLK rise, c19 == 0, CP do SDO data D, shift D

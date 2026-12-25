@@ -1,0 +1,39 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is b2102d92e33b1bea16e7d743c9ee4b45b982470cee10f3df5fe8f794ab95374a.]
+
+swd: 0 read-only files changed, 0 removed, 0 files added outside handin/swd/; 17 files in its $TMPDIR
+  tmp: .tmp/edge.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/gen.py
+  tmp: .tmp/zoom.py
+  tmp: .tmp/big.txt
+  tmp: .tmp/big.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/writes.txt
+  tmp: .tmp/resets.json
+  tmp: .tmp/chk.py
+  tmp: .tmp/edge.txt
+  tmp: .tmp/phases.py
+  tmp: .tmp/writes.json
+  tmp: .tmp/resets.txt
+  tmp: .tmp/gen2.py
+  tmp: .tmp/p1.txt
+  tmp: .tmp/decode.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 27 processes, 0 entries outside the sandbox and Python:
+  transcript: 23 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 1
+    i5Cc66qi: /work/tmp/-work-swd/<id>/tasks/b6uvfvmrw.output.
+  tool results mentioning a denial or the sandbox: 11
+    ZqspZsod: File created successfully at: <sandbox>/handin/swd/swd.pn (file state is current in your context — no need to Read it back)
+    bNGCa8Ap: (eval):1: can't create temp file for here document: operation not permitted (eval):3: can't create temp file for here document: operation not permitted [This command modified 1 file you've previously read: handin/swd/swd.pn. Call Read before editing.]
+    2Rvm6Z2P: File created successfully at: <sandbox>/.tmp/chk.py (file state is current in your context — no need to Read it back)
+    f8ZKddij: File created successfully at: <sandbox>/handin/swd/handin.py (file state is current in your context — no need to Read it back)
+    gcf6bDQH: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    6AQUUKHn: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    i5Cc66qi: (eval):1: can't create temp file for here document: operation not permitted heredoc blocked Command did not complete within its 120s timeout and was moved to the background (ID: b6uvfvmrw). Output is being written to: /work/tmp/-work-swd/<id>
+    WhPKJzyh: File created successfully at: <sandbox>/.tmp/phases.py (file state is current in your context — no need to Read it back)
+    5fsQbZwe: File created successfully at: <sandbox>/.tmp/gen2.py (file state is current in your context — no need to Read it back)
+    aMfyeTYf: File created successfully at: <sandbox>/.tmp/zoom.py (file state is current in your context — no need to Read it back)
+    ppuvF8p9: File created successfully at: <sandbox>/handin/swd/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, swd.pn
+  bench use outside its documented calls: 0

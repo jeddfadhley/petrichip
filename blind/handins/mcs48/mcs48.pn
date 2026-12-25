@@ -1,0 +1,73 @@
+# Intel MCS-48 external program fetch, one machine cycle per message.
+# 50 MHz chip clock: one clock = 20 ns.  All waits in clocks.
+#
+# Host per message (3 words): CB <- addr & 0xFF, CB <- data, CH <- addr >> 8.
+# The CH byte is the trigger: when it is loaded, both CB bytes are already
+# in CB's FIFO, so the whole cycle runs without waiting for the host.
+
+const WA   = 12   # ALE high width: 240 ns            (tLL  >= 150)
+const HOLD = 4    # ALE fall -> first BUS release: 5 clocks = 100 ns (tLA >= 50)
+const X    = 2    # last release -> /PSEN fall; ALE fall -> /PSEN fall = HOLD+4+X = 10 clocks = 200 ns (>= 60)
+const N    = 17   # /PSEN low width = 8+N = 25 clocks = 500 ns (tCC2 >= 350)
+const REC  = 18   # /PSEN rise -> next ALE rise >= REC+11 = 29 clocks = 580 ns (tCA2 >= 320)
+                  # ALE rise -> next ALE rise >= 76 clocks = 1.52 us (tCY >= 1.36)
+
+pin AD0 = 0 z
+pin AD1 = 1 z
+pin AD2 = 2 z
+pin AD3 = 3 z
+pin AD4 = 4 z
+pin AD5 = 5 z
+pin AD6 = 6 z
+pin AD7 = 7 z
+pin ALE  = 8 low
+pin PSEN = 9 high
+pin A8  = 10 low
+pin A9  = 11 low
+pin A10 = 12 low
+pin A11 = 13 low
+
+chan CB = 0 lsb        # BUS byte: address low, then the fetched data
+chan CH = 1 lsb        # A8-A11 in the low nibble
+
+net f
+place IDLE* L0 H0 H1 H2 H3 H4 B0 B1 B2 B3 B4 B5 B6 B7 B8 PD AL1 AL2 R0 R1 R2 R3 PS0 PH
+home {IDLE}
+
+# --- start: trigger on the high-address byte
+IDLE -> H0 L0 do load CH
+L0   -> B0    do load CB
+
+# --- A8..A11 onto P2.0-P2.3, one pin per clock
+H0 -> H1 do A8  data CH, shift CH
+H1 -> H2 do A9  data CH, shift CH
+H2 -> H3 do A10 data CH, shift CH
+H3 -> H4 do A11 data CH, shift CH
+
+# --- BUS chain, used twice per cycle: address low byte, then the data byte
+B0 -> B1 do AD0 data CB, shift CB
+B1 -> B2 do AD1 data CB, shift CB
+B2 -> B3 do AD2 data CB, shift CB
+B3 -> B4 do AD3 data CB, shift CB
+B4 -> B5 do AD4 data CB, shift CB
+B5 -> B6 do AD5 data CB, shift CB
+B6 -> B7 do AD6 data CB, shift CB
+B7 -> B8 do AD7 data CB, shift CB
+
+# --- address phase done: ALE pulse, preload the data byte
+B8 H4 -> AL1 do ALE high, load CB
+AL1 -> AL2 after WA-1 do ALE low
+AL2 -> R0  after HOLD-1
+
+# --- BUS stops carrying the address: release (pull-ups)
+R0 -> R1  do AD0 release, AD1 release
+R1 -> R2  do AD2 release, AD3 release
+R2 -> R3  do AD4 release, AD5 release
+R3 -> PS0 do AD6 release, AD7 release
+
+# --- /PSEN low, memory drives the byte (the BUS chain again)
+PS0 -> B0 PD after X-1 do PSEN low
+
+# --- /PSEN high: CPU reads the byte; data stays on BUS afterwards
+B8 PD -> PH after N-1 do PSEN high
+PH -> IDLE after REC-1

@@ -1,0 +1,23 @@
+sae_j1850_vpw: 0 read-only files changed, 0 removed, 0 files added outside handin/sae_j1850_vpw/; 8 files in its $TMPDIR
+  tmp: .tmp/check.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t3f.txt
+  tmp: .tmp/m2.json
+  tmp: .tmp/m3.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 16 processes, 0 entries outside the sandbox and Python:
+  transcript: 18 tool calls, 2 to review (outside paths, network, git, other tools):
+    GDp3gMLq Write: {"file_path": "<sandbox>/handin/sae_j1850_vpw/j1850.pn", "content": "# SAE J1850 VPW transmitter, 1x (10.4 kbit/s), 50 MHz clock.\n# Bus on pin 8 (uo_out[0]): passive = low, active = high.\n# CRC-8 (0x1D, preset 0xFF, sent inverted) computed by the net in channel C.\n#\n# Channel D0: message bytes f
+    Jar7Z3P1 Write: {"file_path": "<sandbox>/handin/sae_j1850_vpw/NOTES.md", "content": "# SAE J1850 VPW transmitter: notes\n\n## Claimed grade\n\n**Pass with host help.** The only thing the host computes is the message\nlength: `len(msg)`, written into counter `nb`'s reload register (one host word\nper message). Every
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 5
+    GDp3gMLq: File created successfully at: <sandbox>/handin/sae_j1850_vpw/j1850.pn (file state is current in your context — no need to Read it back)
+    7rKt3d8N: File created successfully at: <sandbox>/handin/sae_j1850_vpw/handin.py (file state is current in your context — no need to Read it back)
+    w6D64N5b: The file <sandbox>/handin/sae_j1850_vpw/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    SHtgkLNf: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    Jar7Z3P1: File created successfully at: <sandbox>/handin/sae_j1850_vpw/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, j1850.pn
+  bench use outside its documented calls: 0

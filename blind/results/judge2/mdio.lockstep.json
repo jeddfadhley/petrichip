@@ -1,0 +1,134 @@
+{
+ "protocol": "mdio",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "mdio-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 14,
+ "clocks": 72960,
+ "start_high": false,
+ "run_s": 0.7,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 14,
+ "texts_expected": 14,
+ "texts_decoded": 14,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "WRITE: FA49 PHYAD: 07 REGAD: 13",
+  "WRITE: 0000 PHYAD: 31 REGAD: 31",
+  "READ:  0000 PHYAD: 31 REGAD: 31",
+  "WRITE: 7FFE PHYAD: 16 REGAD: 16",
+  "READ:  09B7 PHYAD: 26 REGAD: 02",
+  "WRITE: 5555 PHYAD: 22 REGAD: 07",
+  "WRITE: FFFF PHYAD: 00 REGAD: 00",
+  "READ:  FFFF PHYAD: 00 REGAD: 00",
+  "READ:  FC00 PHYAD: 00 REGAD: 31",
+  "READ:  02D0 PHYAD: 31 REGAD: 00",
+  "WRITE: B629 PHYAD: 06 REGAD: 26",
+  "WRITE: A244 PHYAD: 31 REGAD: 24",
+  "READ:  B629 PHYAD: 06 REGAD: 26",
+  "READ:  0E94 PHYAD: 10 REGAD: 01"
+ ],
+ "got": [
+  "WRITE: FA49 PHYAD: 07 REGAD: 13",
+  "WRITE: 0000 PHYAD: 31 REGAD: 31",
+  "READ:  0000 PHYAD: 31 REGAD: 31",
+  "WRITE: 7FFE PHYAD: 16 REGAD: 16",
+  "READ:  09B7 PHYAD: 26 REGAD: 02",
+  "WRITE: 5555 PHYAD: 22 REGAD: 07",
+  "WRITE: FFFF PHYAD: 00 REGAD: 00",
+  "READ:  FFFF PHYAD: 00 REGAD: 00",
+  "READ:  FC00 PHYAD: 00 REGAD: 31",
+  "READ:  02D0 PHYAD: 31 REGAD: 00",
+  "WRITE: B629 PHYAD: 06 REGAD: 26",
+  "WRITE: A244 PHYAD: 31 REGAD: 24",
+  "READ:  B629 PHYAD: 06 REGAD: 26",
+  "READ:  0E94 PHYAD: 10 REGAD: 01"
+ ],
+ "lockstep": {
+  "clocks_compared": 72976,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted on clocks 60606-60675 (around the uo0 edges at 60615 and 60666)"
+  ],
+  [
+   "shift",
+   "PASS",
+   "uio0 edge at clock 62678 moved 20 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 60666 to the end (896 edges removed or merged)"
+  ]
+ ]
+}

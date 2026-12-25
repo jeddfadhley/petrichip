@@ -1,0 +1,95 @@
+# SWD host (SW-DP, protocol v1) for PetriChip, preset feat-safe, 50 MHz clock.
+#
+# Two nets that share the places TICK and DONE:
+#   clk  : free-running SWCLK. Each falling edge puts a token in TICK; the next
+#          rising edge needs DONE, which the data net gives back.
+#   swd  : one row per SWCLK cycle consumes TICK (one clock after SWCLK falls),
+#          sets SWDIO for the coming rising edge and returns DONE.
+#          Rows without TICK do bookkeeping (byte loads, loop exits) between
+#          falling edges.
+#
+# Host bytes:
+#   D0 (header, lsb): reset = 0x00; transfer = 1 | ap<<1 | rnw<<2 | addr<<1
+#                     (addr = 0,4,8,12 so A[2],A[3] land in bits 3,4)
+#   D1 (write data, lsb): data bytes, least significant byte first.
+
+const HI_CLK  = 26        # SWCLK high phase, clocks (>= 25 needed)
+const LO_CLK  = 26        # SWCLK low phase, clocks (>= 25 needed)
+const NRESET  = 52        # line reset: SWDIO high cycles (>= 50)
+const NIDLE   = 9         # idle cycles after every transfer / reset (>= 8)
+const NRREL   = 38        # read: host released for edges 9..46
+const NWREL   = 5         # write: host released for edges 9..13
+
+pin SWCLK = 8 low
+pin SWDIO = 0 low
+chan H = 0 in SWDIO lsb
+chan D = 1 in SWDIO lsb
+
+counter cA = 0 reload 2          # A[2], A[3]
+counter cR = 1 reload NRESET-1   # line reset high cycles after the first
+counter cRd = 2 reload NRREL     # read release cycles
+counter cW = 3 reload NWREL      # write release cycles
+counter cB = 4 reload 5          # 4 data bytes (+1, decremented before load)
+counter c8 = 5 reload 8          # bits per byte
+counter cI = 6 reload NIDLE      # idle cycles
+
+place CLO* CHI TICK DONE*
+place IDLE* SEL LR AP RW AD STOP PARK RREL WREL DATA NB DPAR IDL
+place PE* PO RDF WRF
+
+# ---------------- clock
+CLO DONE -> CHI      after LO_CLK-2 do SWCLK high
+CHI -> CLO TICK      after HI_CLK-1 do SWCLK low
+
+# ---------------- idle, waiting for a header byte (SWDIO low, clock runs)
+IDLE TICK -> IDLE DONE   when H empty
+IDLE -> SEL              do load H
+
+# ---------------- first cycle: start bit of a request, or first line-reset bit
+SEL TICK -> AP DONE      when H bit1 do SWDIO high, shift H
+SEL TICK -> LR DONE      when H bit0 do SWDIO high, reload cR
+
+# ---------------- line reset
+LR TICK -> LR DONE       when cR != 0 do dec cR
+LR -> IDL                when cR == 0 do reload cI
+
+# ---------------- request: APnDP, RnW, A[2], A[3] with even parity in PE/PO
+AP TICK -> RW DONE       when H bit0 do SWDIO data H, shift H
+AP TICK PE -> RW DONE PO when H bit1 do SWDIO data H, shift H
+
+RW TICK -> AD DONE WRF       when H bit0 do SWDIO data H, shift H, reload cA
+RW TICK PE -> AD DONE RDF PO when H bit1 do SWDIO data H, shift H, reload cA
+RW TICK PO -> AD DONE RDF PE when H bit1 do SWDIO data H, shift H, reload cA
+
+AD TICK -> AD DONE       when cA != 0, H bit0 do SWDIO data H, shift H, dec cA
+AD TICK PE -> AD DONE PO when cA != 0, H bit1 do SWDIO data H, shift H, dec cA
+AD TICK PO -> AD DONE PE when cA != 0, H bit1 do SWDIO data H, shift H, dec cA
+AD TICK -> STOP DONE     when cA == 0, PE do SWDIO low
+AD TICK PO -> STOP DONE PE when cA == 0 do SWDIO high
+
+STOP TICK -> PARK DONE   do SWDIO low
+PARK TICK RDF -> RREL DONE do SWDIO high, reload cRd
+PARK TICK WRF -> WREL DONE do SWDIO high, reload cW
+
+# ---------------- read: released through the turnaround of edge 46
+RREL TICK -> RREL DONE   when cRd != 0 do SWDIO release, dec cRd
+RREL -> IDL              when cRd == 0 do reload cI
+
+# ---------------- write: released for edges 9..13, then 32 data bits + parity
+WREL TICK -> WREL DONE   when cW != 0 do SWDIO release, dec cW
+WREL -> DATA             when cW == 0 do reload cB
+
+DATA -> NB               when c8 == 0 do dec cB
+NB -> DATA               when cB != 0 do load D, reload c8
+NB -> DPAR               when cB == 0
+
+DATA TICK -> DATA DONE       when c8 != 0, D bit0 do SWDIO data D, shift D, dec c8
+DATA TICK PE -> DATA DONE PO when c8 != 0, D bit1 do SWDIO data D, shift D, dec c8
+DATA TICK PO -> DATA DONE PE when c8 != 0, D bit1 do SWDIO data D, shift D, dec c8
+
+DPAR TICK -> IDL DONE    when PE do SWDIO low, reload cI
+DPAR TICK PO -> IDL DONE PE do SWDIO high, reload cI
+
+# ---------------- idle cycles after every transfer and line reset
+IDL TICK -> IDL DONE     when cI != 0 do SWDIO low, dec cI
+IDL -> IDLE              when cI == 0

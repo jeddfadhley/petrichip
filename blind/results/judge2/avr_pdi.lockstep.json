@@ -1,0 +1,146 @@
+{
+ "protocol": "avr_pdi",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "avr_pdi-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 16,
+ "clocks": 269060,
+ "start_high": true,
+ "run_s": 2.6,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   2,
+   5
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   101,
+   105
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   13
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 16,
+ "texts_expected": 16,
+ "texts_decoded": 16,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "LDCS status 0x00",
+  "REPEAT 0x0000001c",
+  "LD *(ptr++) 0xcddeef00 0x8a9bacbc 0x47586879 0x04142536 0xc1d1e2f3 0x7d8e9fb0 0x3a4b5c6d 0xf7081929 0xb4c5d5e6 0x718292a3 0x2e3e4f60 0xeafb0c1d 0xa7b8c9da 0x64758696 0x21324353 0xdeefff10 0x9babbccd 0x5868798a 0x14253647 0xd1e2f304 0x8e9fb0c0 0x4b5c6c7d 0x0819293a 0xc5d5e6f7 0x8192a3b4 0x3e4f6071 0xfb0c1d2d 0xb8c9daea 0x758696a7",
+  "ST ptr 0xbc164f59",
+  "KEY 0x6b243755b8b02e4a",
+  "LDS 0x8b 0xb0c0d1e2",
+  "LD *(ptr) 0x8c9d",
+  "STS 0x63f9 0x5e2f",
+  "STCS status 0x00",
+  "ST *(ptr) 0xf970ca",
+  "STCS ctrl 0x03",
+  "LDCS ctrl 0x03",
+  "REPEAT 0x18",
+  "ST *(ptr++) 0xec31c30f 0xca49477a 0xead74cd6 0x1d173d48 0x18d90014 0x5b2956fd 0x74adbd64 0xf95cc1f4 0x7a55ba37 0x4afe69d6 0x44104096 0xb1beb27c 0x044595d2 0x914d0348 0x1d56fa6d 0x42f51dbe 0xd821fac8 0x0b24e501 0x5cc55f62 0x716b51ef 0x53f86115 0xd507180b 0x649556f3 0x762ee32e 0xfcc30272",
+  "LDS 0xffffffff 0xef0010",
+  "STS 0x0ec5b157 0x02bfac72"
+ ],
+ "got": [
+  "LDCS status 0x00",
+  "REPEAT 0x0000001c",
+  "LD *(ptr++) 0xcddeef00 0x8a9bacbc 0x47586879 0x04142536 0xc1d1e2f3 0x7d8e9fb0 0x3a4b5c6d 0xf7081929 0xb4c5d5e6 0x718292a3 0x2e3e4f60 0xeafb0c1d 0xa7b8c9da 0x64758696 0x21324353 0xdeefff10 0x9babbccd 0x5868798a 0x14253647 0xd1e2f304 0x8e9fb0c0 0x4b5c6c7d 0x0819293a 0xc5d5e6f7 0x8192a3b4 0x3e4f6071 0xfb0c1d2d 0xb8c9daea 0x758696a7",
+  "ST ptr 0xbc164f59",
+  "KEY 0x6b243755b8b02e4a",
+  "LDS 0x8b 0xb0c0d1e2",
+  "LD *(ptr) 0x8c9d",
+  "STS 0x63f9 0x5e2f",
+  "STCS status 0x00",
+  "ST *(ptr) 0xf970ca",
+  "STCS ctrl 0x03",
+  "LDCS ctrl 0x03",
+  "REPEAT 0x18",
+  "ST *(ptr++) 0xec31c30f 0xca49477a 0xead74cd6 0x1d173d48 0x18d90014 0x5b2956fd 0x74adbd64 0xf95cc1f4 0x7a55ba37 0x4afe69d6 0x44104096 0xb1beb27c 0x044595d2 0x914d0348 0x1d56fa6d 0x42f51dbe 0xd821fac8 0x0b24e501 0x5cc55f62 0x716b51ef 0x53f86115 0xd507180b 0x649556f3 0x762ee32e 0xfcc30272",
+  "LDS 0xffffffff 0xef0010",
+  "STS 0x0ec5b157 0x02bfac72"
+ ],
+ "lockstep": {
+  "clocks_compared": 269076,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted on clocks 159140-159213 (around the uo0 edges at 159164 and 159189)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 159465 moved 50 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 159214 to the end (4394 edges removed or merged)"
+  ]
+ ]
+}

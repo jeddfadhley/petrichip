@@ -1,0 +1,17 @@
+pwm: 0 read-only files changed, 0 removed, 0 files added outside handin/pwm/; 3 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/check.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 19 times
+  python access log: 27 processes, 0 entries outside the sandbox and Python:
+  transcript: 14 tool calls, 1 to review (outside paths, network, git, other tools):
+    8QTvDSCr Write: {"file_path": "<sandbox>/handin/pwm/NOTES.md", "content": "# PWM fan-control transmitter: notes\n\n## Claimed grade: pass\n\nThe net makes every edge and does all of the timing. Per message the host\nwrites 3 words, all of them the message's fields as given, plus one go byte:\n\n- `COUNTER[A_s]` = d
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 5
+    LHL7xyiA: File created successfully at: <sandbox>/handin/pwm/pwm.pn (file state is current in your context — no need to Read it back)
+    XVGcgYxk: File created successfully at: <sandbox>/handin/pwm/handin.py (file state is current in your context — no need to Read it back)
+    zXFamAdM: (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^^ FileNotFou
+    CP6zjtZU: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    8QTvDSCr: File created successfully at: <sandbox>/handin/pwm/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, pwm.pn
+  bench use outside its documented calls: 0

@@ -1,0 +1,85 @@
+# EM4100 tag transmitter: one 64-bit Manchester frame per message, RF/64.
+# Data line on pin 8 (uo_out[0]). 50 MHz clock.
+#
+# Bit engine: a cell is 2H clocks. At the cell start an emit row sets the line
+# to the bit value (V1 high, V0 low) and asks the sequencer (NX) for the value
+# of the NEXT cell; at mid-cell the line toggles. The engine period is exactly
+# 2H, independent of the sequencer, so the grid cannot drift.
+#
+# Sequencer: header (9 ones), 10 rows of 4 data bits + row parity, 4 column
+# parity bits, stop 0. Row parity is the place R (marked = odd), column
+# parities are C1..C4 (marked = odd); a 1 data bit toggles R and C<col>.
+# The stop bit is emitted by the row-parity rows with R empty (it always is
+# after row 10, since no data bit toggles it in the column-parity phase).
+
+const H = 12800            # half bit: 32 carrier periods of 400 clocks
+const GAP = 4H - 1         # idle (D0 empty) before checking for the end
+const TAIL = 2H - 1        # then one more bit time before the line falls
+
+pin DQ = 8 high            # line goes high when the net is loaded
+chan D0 = 0 msb            # message bytes: customer, id[31:24] .. id[7:0]
+counter h = 0 reload 8     # header ones after the first
+counter n = 1 reload 4     # bytes still to load after the first
+counter e = 2 reload 0     # end flag: finish() writes reload 1
+
+place C* A B V1 V0 NX*
+place IDLE* CHK DONE
+place HDR DATA AB1 AB0 COL1 COL2 COL3 COL4 PARSEL AP H1 H2 CP
+place R C1 C2 C3 C4
+
+terminal {C NX DONE}
+
+# ---- bit engine
+C V1 -> A NX  do DQ high
+C V0 -> A NX  do DQ low
+A -> B  after H-1 do DQ toggle
+B -> C  after H-2
+
+# ---- frame start, after one bit time with a byte waiting
+IDLE NX -> V1 HDR H1  after 2H-1 do load D0, reload h
+NX HDR -> HDR V1      when h != 0 do dec h
+NX HDR -> NX DATA COL1 when h == 0 do reload n
+
+# ---- data bits (msb first), toggling row parity R
+NX DATA R -> AB1 V1   when D0 bit1 do shift D0
+NX DATA -> AB1 V1 R   when D0 bit1, not R do shift D0
+NX DATA -> AB0 V0     when D0 bit0 do shift D0
+
+# ---- column ring, toggling column parity on a 1
+AB1 COL1 C1 -> COL2 DATA
+AB1 COL1 -> COL2 DATA C1 when not C1
+AB0 COL1 -> COL2 DATA
+AB1 COL2 C2 -> COL3 DATA
+AB1 COL2 -> COL3 DATA C2 when not C2
+AB0 COL2 -> COL3 DATA
+AB1 COL3 C3 -> COL4 DATA
+AB1 COL3 -> COL4 DATA C3 when not C3
+AB0 COL3 -> COL4 DATA
+AB1 COL4 C4 -> PARSEL
+AB1 COL4 -> PARSEL C4 when not C4
+AB0 COL4 -> PARSEL
+
+# ---- row parity bit (and, in the column-parity phase, the stop bit)
+NX PARSEL R -> V1 AP
+NX PARSEL -> V0 AP    when not R
+
+# ---- after a row: next nibble, next byte, column parities, or done
+AP H1 -> H2 COL1 DATA
+AP H2 -> H1 COL1 DATA when n != 0 do load D0, dec n
+AP H2 -> CP COL1      when n == 0
+AP CP -> IDLE
+
+# ---- column parity bits (consume C<i>: clears it for the next frame)
+NX COL1 C1 -> COL2 V1 when CP
+NX COL1 -> COL2 V0    when CP, not C1
+NX COL2 C2 -> COL3 V1 when CP
+NX COL2 -> COL3 V0    when CP, not C2
+NX COL3 C3 -> COL4 V1 when CP
+NX COL3 -> COL4 V0    when CP, not C3
+NX COL4 C4 -> PARSEL V1 when CP
+NX COL4 -> PARSEL V0  when CP, not C4
+
+# ---- end: no byte for a while and the host has set the end flag
+IDLE -> CHK  when D0 empty after GAP do reload e
+CHK -> IDLE  when e == 0
+CHK -> DONE  when e != 0 after TAIL do DQ low

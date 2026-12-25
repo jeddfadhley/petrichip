@@ -1,0 +1,208 @@
+{
+ "protocol": "em4305",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "em4305-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 10812172,
+ "start_high": false,
+ "run_s": 69.2,
+ "judge_s": 3.4,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 55,
+ "texts_expected": 55,
+ "texts_decoded": 55,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Data: 80",
+  "Data: 0",
+  "Data: 0",
+  "Data: 1",
+  "Addr: 5",
+  "Data: 2B",
+  "Data: 1F",
+  "Data: D2",
+  "Data: 1",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 49",
+  "Data: 33",
+  "Data: A5",
+  "Data: C4",
+  "Addr: 5",
+  "Data: 0",
+  "Data: 41",
+  "Data: 0",
+  "Data: 0",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Addr: 12",
+  "Data: 95",
+  "Data: ED",
+  "Data: 50",
+  "Data: 7A",
+  "Addr: 15",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Addr: 0",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Addr: 13",
+  "Data: E5",
+  "Data: CE",
+  "Data: 1C",
+  "Data: 72",
+  "Addr: 11",
+  "Data: 41",
+  "Data: 5F",
+  "Data: 6F",
+  "Data: 1D",
+  "Data: AA",
+  "Data: AA",
+  "Data: AA",
+  "Data: AA"
+ ],
+ "got": [
+  "Data: 80",
+  "Data: 0",
+  "Data: 0",
+  "Data: 1",
+  "Addr: 5",
+  "Data: 2B",
+  "Data: 1F",
+  "Data: D2",
+  "Data: 1",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 49",
+  "Data: 33",
+  "Data: A5",
+  "Data: C4",
+  "Addr: 5",
+  "Data: 0",
+  "Data: 41",
+  "Data: 0",
+  "Data: 0",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Addr: 12",
+  "Data: 95",
+  "Data: ED",
+  "Data: 50",
+  "Data: 7A",
+  "Addr: 15",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Data: 0",
+  "Addr: 0",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Data: FF",
+  "Addr: 13",
+  "Data: E5",
+  "Data: CE",
+  "Data: 1C",
+  "Data: 72",
+  "Addr: 11",
+  "Data: 41",
+  "Data: 5F",
+  "Data: 6F",
+  "Data: 1D",
+  "Data: AA",
+  "Data: AA",
+  "Data: AA",
+  "Data: AA"
+ ],
+ "lockstep": {
+  "clocks_compared": 10812188,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 200 clocks at clock 5569740 (inside a 6600-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 5577740 moved 120 clocks later (0.6 T, T = 200 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 5577740 to the end (19703 edges removed or merged)"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+# Damage review: 9 accepted corrupted captures, 8 programs
+
+Every damaged copy was rebuilt and re-judged from hash-identical copies of controls.py and the hidden tests: descriptions and verdicts match the sealed files. Judge 2 has identical wire_faults entries and identical recordings for all nine protocols. Indexes start at 0.
+
+| Case | What changed, and when | Class | Measured |
+|---|---|---|---|
+| guess_bitrate flip | uio0 (data), bit D0 of character 40, clocks 691348-692947 | (c) lax: bytes not judged | Byte 0x9C→0x9D, where a receiver samples. Decoder reports only bit rate: same 3 texts. |
+| ieee488 flip | uio0 = NRFD, the listener model's line: high 9 clocks at 151655, between bytes | (c) not a chip wire | Chip lines equal on all 259,830 clocks; decoder never reads NRFD (1301/1301 records equal). |
+| ieee488 shift | NRFD edge 148682→149092, inside byte 123 | (c) same | Same. |
+| ir_nec shift | uo0 (LED): first carrier edge of a mark +5.3 us | (a) | Mark 557.8→552.4 us (limit 508.1-616.9); space 1692.2→1697.6 (1576.8-1798.2); first carrier period 1328→1062 clocks, exempt in the sheet. |
+| mdio shift | uio0 (MDIO) edge 62678→62698: second OP bit, read frame 8 | (b) format | PHY samples at 62687: OP 10→11, illegal. sigrok decoder prints the same READ text. |
+| onewire_link shift | uio0: start of a write-1 slot +3.6 us | (a) | Low 6.0→2.4 us (limit 1-15), still read as 1; slots 78.6, 71.4 us (limit 61 up). |
+| parallel flip | ui1 = nAck, the printer model's line: low 162 clocks at 135944 | (c) not a chip wire | D0-D7, nStrobe equal on all 234,464 clocks; 256/256 texts. |
+| sdcard_sd shift | uio0 (CMD) edge 340234→340361: first CRC7 bit, CMD7 token | (b) format | Card samples at 340296: CRC7 0x6E→0x2E. Decoder prints the CRC, never checks it. |
+| f17a shift | uio0 (LINE) edge 158335 +1.18 us, between two cells | (b) timing, in PREREG | HIGH/LOW 3.00→3.59 (window 2.40-3.75), 0.75→0.88 (0.60-0.94): same values. Sender allowance 2 samples per edge; copy needs 12.6. |
+| seven_segment shift | not made | - | Eight lines, no clock, all edges on the same 24 clocks. The rule needs a uio4 edge with its next edge beyond two more uio0 edges: 0 of 15. |
+
+## Lax cases: could a wrong hand-in pass, and is the actual one right?
+
+- **guess_bitrate:** yes. 455 of 528 single data-bit errors in this run keep the verdict. Actual: 66/66 bytes right (own UART read).
+- **mdio:** not live. Replayed through the PHY model with the chip sending OP 11, the PHY is silent: FAIL. Actual: 14/14 frames match all 64 bits.
+- **sdcard_sd:** not when a response is due (replay: card silent, FAIL); on CMD0 yes (replay PASS, 2 of 2). Actual: 15/15 tokens bit-exact.
+- **f17a:** yes, as PREREG says. Actual: worst edge 1.875 samples (37.5 ns) off; allowance 2 (40 ns).
+
+Extra, not pre-registered: the same rules on chip-driven wires only give 6 of 6 FAIL (ieee488, parallel); a 1-clock shift of uio4 fails seven_segment.
+
+## For Deviations
+
+On 8 passing programs, 9 corrupted captures were accepted where each should fail; both judges agree, no grade changes, and the seven_segment shift could not be built, as that display has no clock line. Two (ir_nec, onewire_link) moved an edge by 5.3 us and 3.6 us, inside every limit of the task sheet, so the capture stayed valid. Three (ieee488 twice, parallel) changed a line driven by the test's own device model, not the chip; the same faults on the chip's lines fail. Four show a lax judge: guess_bitrate judges the bit rate, not the bytes; mdio and sdcard_sd miss an illegal opcode and a wrong CRC7 in a recording; the invented f17a accepts timing outside the sender's tolerance, as its rules say. Replayed as if the chip had sent them, the mdio and sdcard_sd faults fail; the guess_bitrate and f17a faults, and a wrong CRC7 on sdcard_sd's CMD0, would pass. Measured separately, these four hand-ins are right in every byte, frame and CRC7, and f17a's worst edge is 37.5 ns off against a 40 ns allowance.
+
+## Not established
+
+- sigrok-cli itself was not run on the damaged copies (stand-in only, like the control).
+- "Valid" is by sheet and hidden test; I had no standards texts.
+- Replays keep the chip's later output as recorded; no hand-in was run.
+- Failed controls and other protocols: not examined.
+
+Sealed folders untouched; grades not read.

@@ -1,0 +1,19 @@
+am230x: 0 read-only files changed, 0 removed, 0 files added outside handin/am230x/; 3 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/myrun.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 17 processes, 0 entries outside the sandbox and Python:
+  transcript: 21 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 8
+    dcypjU56: """What joins a hidden test to a hand-in (Round 5's r5common.py, for PetriChip). Used unchanged by the programmer's runner (run_handin.py) and by both judges (blind/judge/judge.py). Nothing here knows any protocol. A hidden test defines (exactly as in Round 5): DECODER, CHANNELS, OPTIONS, ANNOTATION
+    YjuXiHng: File created successfully at: <sandbox>/handin/am230x/am230x.pn (file state is current in your context — no need to Read it back)
+    aDXjj59E: File created successfully at: <sandbox>/handin/am230x/handin.py (file state is current in your context — no need to Read it back)
+    PgGvus13: File created successfully at: <sandbox>/.tmp/myrun.py (file state is current in your context — no need to Read it back)
+    pA6fwngv: The file <sandbox>/handin/am230x/am230x.pn has been updated successfully. (file state is current in your context — no need to Read it back)
+    JyVS3ZDZ: (eval):1: can't create temp file for here document: operation not permitted host: OK [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0] Tgo 40.00 .. 40.00 us Trel 80.00 .. 80.00 us Treh 80.00 .. 80.00 us TLOW 51.50 .. 51.50 us TH0 26.00 .. 26.00 us TH1 71.50 .. 71.50 us Ten 51.50 .. 51.50 us clocks 6273276 sta
+    Rz882Evz: The file <sandbox>/.tmp/myrun.py has been updated successfully.
+    wLVG2ZEL: File created successfully at: <sandbox>/handin/am230x/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, am230x.pn, handin.py
+  bench use outside its documented calls: 0

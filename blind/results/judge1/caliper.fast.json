@@ -1,0 +1,118 @@
+{
+ "protocol": "caliper",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "caliper-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 12152104,
+ "start_high": false,
+ "run_s": 1.3,
+ "judge_s": 5.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "0.0mm",
+  "571.12mm",
+  "-0.01mm",
+  "21.845in",
+  "0.061in",
+  "655.35mm",
+  "0.0005in",
+  "-218.45mm",
+  "6.56mm",
+  "-32.7675in",
+  "-1.2715in",
+  "-1.0mm"
+ ],
+ "got": [
+  "0.0mm",
+  "571.12mm",
+  "-0.01mm",
+  "21.845in",
+  "0.061in",
+  "655.35mm",
+  "0.0005in",
+  "-218.45mm",
+  "6.56mm",
+  "-32.7675in",
+  "-1.2715in",
+  "-1.0mm"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo1 inverted on clocks 5065602-5066575 (around the uo0 edges at 5065926 and 5066251)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo1 edge at clock 6051626 moved 651 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 6051301 to the end (288 edges removed or merged)"
+  ]
+ ]
+}

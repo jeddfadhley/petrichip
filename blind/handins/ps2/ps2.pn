@@ -1,0 +1,38 @@
+# PS/2 device-to-host transmitter (11-bit frames, odd parity, LSB first).
+# 50 MHz chip clock. Clock pulse: low 35 us, high 35 us (period 70 us, 14.3 kHz).
+# Data changes 17.5 us after a rising Clock edge (T2) and 17.5 us before the
+# next falling edge (T1). Frames start at least 55 us after the last rising edge.
+const US   = 50                 # clocks per microsecond
+const TLO  = 35US               # Clock low
+const TH1  = 875                # Clock high, rise -> data change (17.5 us)
+const TH2  = 875                # Clock high, data change -> fall (17.5 us)
+const TGAP = 55US               # Clock high after the frame before the next start
+
+net ps2
+place IDLE* S1 LO HIA HIB PE* PO PHB PLO SHA SHB SLO GAP
+pin CLK = 0 z
+pin DAT = 1 z
+chan D0 = 0 in DAT lsb
+counter n = 0 reload 8
+
+# start bit: Data low while Clock high, first falling edge TH2 later
+IDLE -> S1   when CLK high, DAT high do load D0, DAT low, reload n
+S1   -> LO   after TH2-1 do CLK low
+# one Clock pulse: low TLO, then released
+LO   -> HIA  after TLO-1 do CLK release
+# 8 data bits: set Data TH1 after the rise, count the ones in PE/PO
+HIA       -> HIB     when D0 bit0, n != 0 after TH1-1 do DAT low, shift D0, dec n
+HIA PE    -> HIB PO  when D0 bit1, n != 0 after TH1-1 do DAT release, shift D0, dec n
+HIA PO    -> HIB PE  when D0 bit1, n != 0 after TH1-1 do DAT release, shift D0, dec n
+HIB  -> LO   after TH2-1 do CLK low
+# parity bit: 1 if the data had an even number of ones
+HIA PE    -> PHB PE  when n == 0 after TH1-1 do DAT release
+HIA PO    -> PHB PE  when n == 0 after TH1-1 do DAT low
+PHB  -> PLO  after TH2-1 do CLK low
+PLO  -> SHA  after TLO-1 do CLK release
+# stop bit: Data released
+SHA  -> SHB  after TH1-1 do DAT release
+SHB  -> SLO  after TH2-1 do CLK low
+SLO  -> GAP  after TLO-1 do CLK release
+# idle gap with both lines released
+GAP  -> IDLE after TGAP-2

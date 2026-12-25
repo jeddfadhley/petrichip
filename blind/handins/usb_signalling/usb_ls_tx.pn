@@ -1,0 +1,93 @@
+# USB low-speed transmitter (device -> host), PetriChip feat-safe, 50 MHz.
+#
+# One packet: SYNC, PID (code + check nibble), [DATA bytes, CRC16], EOP.
+# The host gives: COUNTER nb reload = number of data bytes, then the PID
+# code (low nibble) and the data bytes through D0's TX FIFO.
+#
+# Line thread: a bit slot every BIT clocks; NRZI, bit stuffing and EOP.
+# Source thread: puts the next bit in B0 or B1 (or BE = end of packet) and
+# waits for NEXT. CRC16 (x^16+x^15+x^2+1, preset ones, LSB first) is a
+# Galois register kept in channels LO (bits 0-7, stored inverted) and HI
+# (bit 15 fill = feedback; HI is a pure history of the feedback bits), with
+# the x^13 tap applied on the HI -> LO hop using a copy CP of HI shifted by 2.
+# FB pin (pin 0) = last feedback bit = correction for bit 0.
+
+const BIT = 33              # clocks per bit: 50 MHz / 33 = 1.515 Mb/s (+1.0%)
+const EOPT = 2BIT           # SE0 length (1.32 us)
+const GAP = 2BIT            # J before each SOP, at least 2 bit times
+
+pin DP = 8 low              # D+   J = DP low, DM high
+pin DM = 9 high             # D-
+pin FB = 0 low              # CRC feedback bit; HI shifts it in
+pin XF = 1 low              # bit moving HI -> LO (inverted)
+pin SPARE = 2               # not driven; fills DATA and CP
+
+chan DATA = 0 in SPARE lsb bridge   # push DATA -> LO's TX FIFO (PID copy)
+chan LO   = 1 in XF lsb
+chan HI   = 2 in FB lsb bridge      # push HI -> CP's TX FIFO (copy)
+chan CP   = 3 in SPARE lsb
+
+counter ones = 0 reload 6   # 1s left before a stuff bit
+counter cs   = 1 reload 6   # SYNC zeros after the first
+counter cn   = 2 reload 4   # PID nibble bits
+counter bc   = 3 reload 8   # bits per byte
+counter nb   = 4 reload 0   # data bytes: written by the host per message
+counter cc   = 5 reload 16  # CRC bits
+
+place TK SLOT SE0* IDLE B0 B1 BE NEXT
+place SY PA PB HD ID IA IB
+place LD Q0 M1 M2 M3 M4 M5 M6 M7 M8 CQ CPH
+
+# ---------------------------------------------------------------- line
+TK   -> SLOT  after BIT-2
+SLOT -> TK    when ones == 0 do DP toggle, DM toggle, reload ones       # stuffed 0
+SLOT B0 -> TK NEXT when ones != 0 do DP toggle, DM toggle, reload ones  # 0: J<->K
+SLOT B1 -> TK NEXT when ones != 0 do dec ones                           # 1: keep
+SLOT BE -> SE0     when ones != 0 do DP low, DM low                     # EOP
+SE0  -> SLOT IDLE  after EOPT-1 do DM high, reload ones                 # then J
+
+# ---------------------------------------------------------------- SYNC
+IDLE -> SY B0 IA   after GAP do load DATA, reload cs                    # PID byte in
+SY NEXT -> SY B0   when cs != 0 do dec cs
+SY NEXT -> PA B1 HD when cs == 0, DATA bit1 do push DATA, reload cn     # PID bit0 = 1: DATA0/1
+SY NEXT -> PA B1   when cs == 0, DATA bit0 do push DATA, reload cn
+
+# ---------------------------------------------------------------- PID
+PA NEXT -> PA B1   when cn != 0, DATA bit1 do shift DATA, dec cn
+PA NEXT -> PA B0   when cn != 0, DATA bit0 do shift DATA, dec cn
+PA -> PB           when cn == 0 do load LO, reload cn, XF low
+PB NEXT -> PB B0   when cn != 0, LO bit1 do shift LO, dec cn            # check nibble
+PB NEXT -> PB B1   when cn != 0, LO bit0 do shift LO, dec cn            # (LO -> 0x00)
+PB ID -> LD        when cn == 0, HD do reload bc
+PB ID NEXT -> BE   when cn == 0, not HD                                 # handshake
+
+# ---------------------------------------------------------------- CRC preset of HI
+# HI = feedback history 0,0,1,1,0,0,1,1 (= CRC register 0xFFFF), FB = 0.
+IA -> IB           after 5 do shift HI
+IB -> IA           after 3 do shift HI, FB toggle
+IA -> ID           when PB, FB low after 2 do reload nb
+
+# ---------------------------------------------------------------- data bytes
+Q0 -> LD           when bc == 0 do reload bc
+LD -> Q0           when nb != 0 do load DATA, dec nb
+LD HD -> CQ CPH    when nb == 0 do reload cc
+Q0 NEXT -> M1 B1   when bc != 0, DATA bit1 do FB toggle, shift DATA, dec bc
+Q0 NEXT -> M1 B0   when bc != 0, DATA bit0 do shift DATA, dec bc
+
+# ---------------------------------------------------------------- one CRC step
+M1 -> M2           do push HI, XF data HI
+M2 -> M3           do load CP
+M3 -> M4           do shift CP
+M4 -> M5           do shift CP
+M5 -> M6           when CP bit0 do XF toggle
+M5 -> M6           when CP bit1
+M6 -> M7           when LO bit0 after 2 do FB toggle, shift LO
+M6 -> M7           when LO bit1 after 2 do shift LO
+M7 -> Q0           when HD after 2 do shift HI
+
+# ---------------------------------------------------------------- CRC out
+M7 -> M8 B0        when CPH, FB high after 2 do FB low
+M7 -> M8 B1        when CPH, FB low after 2
+M8 -> CQ           after 2 do shift HI
+CQ NEXT -> M1      when cc != 0 do dec cc
+CQ NEXT CPH -> BE  when cc == 0

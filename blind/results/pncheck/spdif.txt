@@ -1,0 +1,11 @@
+checker: frozen
+== spdif.pn: NOT PASS
+pncheck: net
+states 10000000 (BOUND HIT), dead markings 0, pin waits 0
+INCOMPLETE 1-safety (no OVERFLOW): state bound hit before proof
+INCOMPLETE pin-driver exclusion (no PINCLASH): state bound hit before proof
+INCOMPLETE counter-action exclusion: state bound hit before proof
+INCOMPLETE channel-action exclusion: state bound hit before proof
+INCOMPLETE deadlock freedom: state bound hit
+INCOMPLETE home-state reachability: state bound hit
+Soundness: explicit BFS over (marking, counters) with pins, data bits, FIFO contents and DELAY free and priority ignored; every chip run from reset (no host token writes while running) is a run here. Safety PASS (1-safety, PINCLASH, counter clash, channel clash, mutex) therefore holds on the chip. A FAIL may be a false alarm needing pin/data/timing behaviour that never occurs. Deadlock means no row can fire for any input; pin waits are counted, not failed. Home-state PASS is about the abstraction and assumes a cooperative outside world. Timing is not checked. INCOMPLETE = state bound hit, nothing proved.

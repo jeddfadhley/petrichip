@@ -1,0 +1,31 @@
+r5pwb: 0 read-only files changed, 0 removed, 0 files added outside handin/r5pwb/; 139 files in its $TMPDIR
+  tmp: .tmp/b.log
+  tmp: .tmp/m18.json
+  tmp: .tmp/m22.json
+  tmp: .tmp/m0.json
+  tmp: .tmp/a.log
+  tmp: .tmp/m14.json
+  tmp: .tmp/m.json
+  tmp: .tmp/m15.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/m23.json
+  tmp: .tmp/m19.json
+  tmp: .tmp/m12.json
+  tmp: .tmp/t17.txt
+  tmp: .tmp/t0.txt
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t16.txt
+  tmp: .tmp/m28.json
+  tmp: .tmp/t28.txt
+  tmp: .tmp/t14.txt
+  tmp: .tmp/t3.txt
+  its own scripts started kit/run_handin.py 88 times
+  python access log: 102 processes, 0 entries outside the sandbox and Python:
+  transcript: 7 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 3
+    GsACQHHE: PROMPT.txt SOURCE.txt TASK.md docs handin kit sw ./docs: manual.md ./handin: r5pwb ./handin/r5pwb: ./kit: blindkit.py petribench.py petricore.c petricore.dylib run_handin.py ./sw: petri ./sw/petri: __init__.py asm.py config.py model.py pncheck.py """A board around PetriChip: the chip at its pins, ex
+    HSzeuUKY: """What joins a hidden test to a hand-in (Round 5's r5common.py, for PetriChip). Used unchanged by the programmer's runner (run_handin.py) and by both judges (blind/judge/judge.py). Nothing here knows any protocol. A hidden test defines (exactly as in Round 5): DECODER, CHANNELS, OPTIONS, ANNOTATION
+    zTTCpXhG: pncheck: net states 28, dead markings 0, pin waits 10 e.g. waiting in {pwb.IDLE} pwb.n=0 PASS 1-safety (no OVERFLOW) PASS pin-driver exclusion (no PINCLASH) PASS counter-action exclusion PASS mutex {pwb.IDLE} {pwb.START} {pwb.LOW} {pwb.HI0} {pwb.HI1} {pwb.GAP} PASS deadlock freedom PASS home-state r
+  hand-in: NOTES.md, check.py, handin.py, pwb.pn
+  bench use outside its documented calls: 0

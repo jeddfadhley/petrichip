@@ -1,0 +1,96 @@
+# AUD branch-trace transmitter (SH7058 style), PetriChip feat-safe, 50 MHz.
+# AUDCK = 12.5 MHz: a 4-clock cycle, low 2 clocks, high 2 clocks. Data and
+# AUDSYNC change only at the two edges where AUDCK is low (phases 0 and 1).
+#
+# Data path (host pushes each address byte twice: once to D0, once to D3):
+#   D3 (msb, bridge): new address, compared bit by bit; each byte is first
+#      pushed (bridge) into D2's TX FIFO as Y's copy.
+#   D1 (msb): the previous address, pushed there by X (D0's bridge).
+#   D0 (lsb, bridge) = X: drives AUDATA0/1 and stores the byte into D1.
+#   D2 (lsb) = Y: drives AUDATA2/3, two bits ahead of X.
+# The compare decides the size (4/8/16/32 bits) into counter c.
+
+const W  = 1500        # wait before each byte compare: the host pushes all 4 bytes meanwhile
+const PD = 2           # pin loopback: drive at k, guard true at k+3
+
+pin P    = 0 low       # loopback of the old bit for the compare
+pin ONES = 7 high      # constant 1, the shift-in for X and Y
+pin CK   = 8 low       # AUDCK
+pin SYNC = 9 high      # AUDSYNC (active low)
+pin A0   = 10 high     # AUDATA0..3, idle 0011
+pin A1   = 11 high
+pin A2   = 12 low
+pin A3   = 13 low
+
+chan X  = 0 in ONES lsb bridge
+chan OLD = 1 in P msb
+chan Y  = 2 in ONES lsb
+chan NEW = 3 in P msb bridge
+
+counter n  = 0 reload 4    # bits of one nibble
+counter c  = 1 reload 5    # size decision (see NOTES.md)
+counter oc = 2 reload 3    # output: bytes left after this one
+counter fc = 3 reload 1    # 0 until the first message is out: no compare then
+
+# clock thread
+place K0* K1 K2 K3
+# X and Y threads
+place XT* LD YT*
+# main token: compare -> decode -> output -> drain -> compare
+place CS* CS2 CS3 CB CW HALF DC DC1 DC2
+place CMD H YH NL NH ACT ONE END E1 DR
+
+# ---- AUDCK, free running. Y shifts twice in every high phase.
+K0 -> K1 do CK low
+K1 -> K2
+K2 -> K3 do CK high, shift Y
+K3 -> K0 do shift Y
+
+# ---- compare: new (NEW) against old (OLD), msb first. Byte 0: only bits 7-4.
+CS  -> CS2 HALF do load NEW, dec c
+CS2 -> CS3 after W-1 do push NEW
+CS3 -> CB do load OLD, reload n
+CB  -> CW when n != 0 do P data OLD, shift OLD, dec n
+CW  -> CB after PD+3 do shift NEW
+CW  -> CB when NEW bit1, P low,  fc != 0 after PD do shift NEW, reload c
+CW  -> CB when NEW bit0, P high, fc != 0 after PD do shift NEW, reload c
+CB  -> CB HALF when n == 0, not HALF do reload n
+CB HALF -> CS2 when n == 0 do load NEW, dec c
+CB HALF -> DC  when n == 0, NEW empty do dec c
+
+# ---- decode c: 0 -> 4 bits, 1 -> 8, 2 -> 16, more -> 32. Command 10xx starts at phase 0.
+DC  -> CMD H YH ONE when K0, c == 0 do A1 low, A0 low
+DC  -> DC1 when c != 0 do dec c
+DC1 -> CMD H YH when K0, c == 0 do A1 low
+DC1 -> DC2 when c != 0 do dec c
+DC2 -> CMD H YH when K0, c == 0 do A0 low, inc oc
+DC2 -> CMD H YH when K0, c != 0 do reload oc
+
+# ---- cycle sequencing, at phase 3 (AUDCK high, no pin changes)
+CMD H YH -> NL ACT when K3 do reload fc
+NL -> NH H YH when K3, not ONE
+NL ACT ONE -> END when K3
+NH H YH -> NL when K3, oc != 0 do dec oc
+NH H YH ACT -> END when K3, oc == 0
+
+# ---- X: AUDATA0/1. lo cycle: d d s s. hi/command cycle: (d d) load push.
+XT -> XT when K0, ACT do A0 data X, SYNC low, shift X
+XT -> XT when K1, ACT do A1 data X, shift X
+XT -> XT when K2, NL do shift X
+XT -> XT when K3, NL do shift X
+XT H -> XT H LD when K2, not LD do load X
+XT LD -> XT when K3 do push X
+
+# ---- Y: AUDATA2/3. lo: d d s s. hi/command: d (d+load) s s. In the command
+# cycle Y's register is all ones, so "A3 data Y" gives the command's 1.
+YT -> YT when K0, ACT do A2 data Y, shift Y
+YT -> YT when K1, NL do A3 data Y, shift Y
+YT -> YT when K1, YH do A3 data Y, load Y
+YT -> YT when K1, YH, Y empty do A3 data Y
+YT -> YT when K1, DR do load Y
+YT -> YT when K1, E1 do A3 low
+
+# ---- back to idle 0011 with AUDSYNC high, then drain unused bytes
+END -> E1 when K0 do SYNC high, A0 high
+E1  -> DR H when K1 do A1 high, A2 low
+DR H -> CS when K3, Y empty do reload c

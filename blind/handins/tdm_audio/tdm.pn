@@ -1,0 +1,62 @@
+# TDM16 transmitter, one-bit-delay (I2S-style / DSP mode A) frame form.
+# 50 MHz chip clock, bit clock = 4 chip clocks (80 ns, 12.5 MHz):
+#   edge 0  R : BCLK high                      (rising edge seen by receiver)
+#   edge 1  D : SD <- next bit, shift, dec n    (data changes 20 ns after rise;
+#               it is sampled at the NEXT rising edge)
+#   edge 2  F : BCLK low, FS change, frame count
+#   edge 3  X : byte bookkeeping (next channel, reload n)
+# Bytes go round-robin over channels D0..D3 (msb first): byte i of a frame is
+# on channel i mod 4; a frame is 32 bytes, so every frame starts on D0.
+# Counter n: bits left in the current byte. Counter g: bits to the frame-sync
+# point; g == 0 at the F step of bit 254 of a frame (slot 16, bit 1).
+
+pin BCLK = 8 low
+pin FS   = 9 low
+pin SD   = 10 low
+chan D0 = 0 msb
+chan D1 = 1 msb
+chan D2 = 2 msb
+chan D3 = 3 msb
+counter n = 0 reload 8
+counter g = 1 reload 255
+
+place IDLE* Q0 Q1 Q2 Q3 LA LAST SA SB STOPPING
+place T0* T1 T2 T3
+place E0* E1* E2* E3*
+place F0 F1 F2 F3
+
+# --- shift registers: refill a channel as soon as its byte is used up
+E0 -> F0  do load D0
+E1 -> F1  do load D1
+E2 -> F2  do load D2
+E3 -> F3  do load D3
+
+# --- lead-in bit: FS high at the rising edge before slot 1's MSB
+IDLE -> LA LAST  when F0, F3  do FS high, reload n
+LA   -> Q0       after 1      do BCLK high, reload g
+
+# --- edge 0: rising edge, or stop after slot 16's LSB
+Q3 -> Q0              when not STOPPING  do BCLK high
+Q3 STOPPING -> IDLE                      do SD low
+
+# --- edge 1: data bit from the channel whose turn it is
+Q0 -> Q1  when T0, F0  do SD data D0, shift D0, dec n
+Q0 -> Q1  when T1, F1  do SD data D1, shift D1, dec n
+Q0 -> Q1  when T2, F2  do SD data D2, shift D2, dec n
+Q0 -> Q1  when T3, F3  do SD data D3, shift D3, dec n
+Q0 SB -> Q1 SB                           # last bit before a stop: no next MSB
+
+# --- edge 2: falling edge and frame sync
+Q1 -> Q2              when g != 0, not LAST     do BCLK low, dec g
+Q1 -> Q2 LAST         when g == 0, F0           do BCLK low, FS high, reload g
+Q1 T3 -> Q2 LAST SA   when g == 0, not F0       do BCLK low, reload g
+Q1 LAST -> Q2         when not SB               do BCLK low, FS low, dec g
+Q1 LAST SB -> Q2 STOPPING T0                    do BCLK low, dec g
+
+# --- edge 3: byte end hands the turn to the next channel
+Q2 -> Q3                  when n != 0
+Q2 T0 F0 -> Q3 T1 E0      when n == 0  do reload n
+Q2 T1 F1 -> Q3 T2 E1      when n == 0  do reload n
+Q2 T2 F2 -> Q3 T3 E2      when n == 0  do reload n
+Q2 T3 F3 -> Q3 T0 E3      when n == 0  do reload n
+Q2 SA F3 -> Q3 SB E3      when n == 0  do reload n

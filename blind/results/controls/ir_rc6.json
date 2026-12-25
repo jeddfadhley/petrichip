@@ -1,0 +1,121 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 22222 clocks at clock 26772121 (inside a 133332-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 26849898 moved 13334 clocks later (0.6 T, T = 22222 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 26849898 to the end (195 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 220 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #1: past the limit of 120000000 clocks; 120000001 clocks, more than MAX_CLOCKS 120000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 8 host writes, limit 7"
+ },
+ {
+  "control": "delay line 23",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 95 of 220 texts right, 189 decoded"
+ },
+ {
+  "control": "delay line 24",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 95 of 220 texts right, 189 decoded"
+ },
+ {
+  "control": "delay line 25",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 95 of 220 texts right, 189 decoded"
+ },
+ {
+  "control": "delay line 27",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 100 of 220 texts right, 186 decoded"
+ },
+ {
+  "control": "delay line 33",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 94 of 220 texts right, 195 decoded"
+ },
+ {
+  "control": "delay line 34",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL 105 of 220 texts right, 190 decoded"
+ },
+ {
+  "control": "delay line 44",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "rc6.pn: after 2 -> 2: PASS ; 1: FAIL limits: frames 0->1 start 146.0t apart, want >= 240t (106.7 ms) -10%; frames 1->2 start 14"
+ }
+]

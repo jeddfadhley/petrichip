@@ -1,0 +1,22 @@
+pjdl: 0 read-only files changed, 0 removed, 0 files added outside handin/pjdl/; 7 files in its $TMPDIR
+  tmp: .tmp/check.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t.txt
+  tmp: .tmp/m2.json
+  tmp: .tmp/m3.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 18 processes, 0 entries outside the sandbox and Python:
+  transcript: 16 tool calls, 1 to review (outside paths, network, git, other tools):
+    BDPLJURz Write: {"file_path": "<sandbox>/handin/pjdl/handin.py", "content": "\"\"\"PJDL transmitter hand-in: the net does all signalling; the host only\npushes the message's bytes into channel 0's TX FIFO (one word per byte).\n\nThe net ends a frame when the TX FIFO is empty at the end of a byte, so the\nhost (1) k
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    EBcZK15W:  o = [m.marking, m.fired_sticky, m.pin_out, m.pin_oe, m.faults, int(m.run), m.fault_info, int(m.bp_hit), r.enabled, r.ready, *m.ages, *m.counters] for ch in m.chans: pack = lambda xs: sum(x << 8 * i for i, x in enumerate(reversed(xs))) # noqa: E731 o += [ch.sr, int(ch.overrun), len(ch.tx), len(ch.rx
+    s5Cy51MB: File created successfully at: <sandbox>/handin/pjdl/pjdl.pn (file state is current in your context — no need to Read it back)
+    BDPLJURz: File created successfully at: <sandbox>/handin/pjdl/handin.py (file state is current in your context — no need to Read it back)
+    YrprikCT: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    EMP447mL: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^
+    KwoEesqa: File created successfully at: <sandbox>/handin/pjdl/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, pjdl.pn
+  bench use outside its documented calls: 0

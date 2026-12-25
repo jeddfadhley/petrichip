@@ -1,0 +1,93 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 inverted for T = 40 clocks at clock 154947 (inside a 360-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 edge at clock 154787 moved 24 clocks later (0.6 T, T = 40 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 held at 0 from clock 154787 to the end (295 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 8 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 16000000 clocks; 16000001 clocks, more than MAX_CLOCKS 16000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 15 host writes, limit 14"
+ },
+ {
+  "control": "delay line 46",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "hexpair.pn: after 6 -> 7: FAIL 0 of 8 texts right, 0 decoded; 4: FAIL 0 of 8 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 53",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "hexpair.pn: after 7 -> 8: PASS ; 5: PASS "
+ },
+ {
+  "control": "delay line 81",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "hexpair.pn: after 1 -> 1: PASS ; 0: FAIL 0 of 8 texts right, 0 decoded"
+ }
+]

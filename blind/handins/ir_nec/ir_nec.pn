@@ -1,0 +1,90 @@
+# NEC IR remote transmitter, 8-bit address, LED on pin 8 (uo_out[0]).
+# 50 MHz clock. Host pushes address, command, repeats into D0 per message.
+#
+# Timebase: carrier period P clocks, duty about 1/3. A short mark is 21
+# carrier cycles; the 9 ms mark is 16 short marks back to back. Spaces are
+# timed in clocks so each bit time is exact (1.125 / 2.25 ms).
+# A frame timer (FT) restarts at each frame or repeat start and lets the next
+# start happen 108 ms later.
+
+const P   = 1328          # carrier period: 37.65 kHz
+const HI  = 443           # LED high per carrier cycle (1/3 duty)
+const LO  = P - HI
+const T   = 28125         # 562.5 us
+const MK  = 21P           # short mark: 21 carrier cycles = 27888 clocks
+const SP0 = 2T - MK       # space after a 0 bit, so the bit lasts 2T
+const SP1 = 4T - MK       # space after a 1 bit, so the bit lasts 4T
+const SP1A = SP1 / 2
+const SP1B = SP1 - SP1A
+const FU  = 54000         # frame timer step; 100 steps = 108 ms
+
+place INIT* INIT2 S_IDLE FT* FT_DONE
+place M_H M_L M_X
+place LEAD_W HS1 HS2 HS3 HS4 REPF RFIN
+place NEXT BW S_SHORT S_LONG S_L2 PT PI PA PC NX2 FIN
+place R0 R1 R2 RW
+
+pin LED = 8 low
+chan D0 = 0 lsb bridge    # bytes from the host; push copies the byte into D1
+chan D1 = 1 lsb           # copy, used for the inverted byte
+counter cm = 0 reload 20  # carrier cycles in a short mark, minus one
+counter co = 1 reload 15  # short marks in a 9 ms mark, minus one
+counter cb = 2 reload 8   # bits per byte
+counter ct = 3 reload 99  # frame timer steps
+counter rep = 4 reload 0  # repeat codes still to send
+
+home {S_IDLE FT_DONE}
+
+# ---- start-up: counters are 0 after reset
+INIT  -> INIT2  do reload cm
+INIT2 -> S_IDLE do reload co
+
+# ---- frame timer: 108 ms from the edge that puts a token in FT
+FT -> FT       when ct != 0 after FU-1 do dec ct
+FT -> FT_DONE  when ct == 0 after FU-2 do reload ct
+
+# ---- mark generator: token into M_H with LED high; M_X when the mark ends
+M_H -> M_L  after HI-1 do LED low
+M_L -> M_H  when cm != 0 after LO-1 do LED high, dec cm
+M_L -> M_X  when cm == 0 after LO-1 do reload cm
+
+# ---- frame start: 9 ms leader (16 short marks)
+S_IDLE FT_DONE -> LEAD_W M_H FT do load D0, LED high
+LEAD_W M_X -> LEAD_W M_H  when co != 0 do LED high, dec co
+LEAD_W M_X -> HS1         when co == 0 do reload co
+
+# ---- leader space: 2.25 ms, then repeat final mark, or 2.25 ms more for a frame
+HS1 -> HS2  after 2T-1
+HS2 -> HS3  after 2T-3
+HS3 REPF -> RFIN M_H do LED high
+HS3 -> HS4  when not REPF after 2T-1 do push D0, reload cb
+HS4 -> NEXT PT PA after 2T-1
+
+# ---- data bits
+NEXT -> BW M_H when cb != 0 do LED high, dec cb
+BW M_X -> S_SHORT when PT, D0 bit0 do shift D0
+BW M_X -> S_LONG  when PT, D0 bit1 do shift D0
+BW M_X -> S_SHORT when PI, D1 bit1 do shift D1
+BW M_X -> S_LONG  when PI, D1 bit0 do shift D1
+S_SHORT -> NEXT after SP0-3
+S_LONG  -> S_L2 after SP1A-1
+S_L2    -> NEXT after SP1B-3
+
+# ---- byte boundaries
+NEXT PT    -> NEXT PI    when cb == 0 do load D1, reload cb
+NEXT PI PA -> NX2 PT PC  when cb == 0 do load D0, reload cb
+NX2        -> NEXT       do push D0
+NEXT PI PC -> FIN M_H    when cb == 0 do LED high
+
+# ---- after the final mark: read the repeat count (0-3) from bits 0 and 1
+FIN M_X -> R0 do load D0
+R0 -> R1 when D0 bit1 do inc rep, shift D0
+R0 -> R1 when D0 bit0 do shift D0
+R1 -> R2 when D0 bit1 do inc rep
+R1 -> RW when D0 bit0
+R2 -> RW do inc rep
+
+# ---- repeat codes, each 108 ms after the previous start
+RW FT_DONE -> LEAD_W M_H FT REPF when rep != 0 do LED high, dec rep
+RW -> S_IDLE when rep == 0
+RFIN M_X -> RW

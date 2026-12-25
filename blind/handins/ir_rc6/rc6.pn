@@ -1,0 +1,47 @@
+# Philips RC-6 mode 0 transmitter, envelope on pin 8 (uo_out[0]).
+# 50 MHz clock, 36 kHz carrier: t = 16 carrier periods = 22222.2 clocks.
+# Host per message: push address and command to DA (ch 1), then toggle (0/1) to DT (ch 0).
+# Frame: leader 6t mark / 2t space, start 1, mode 000, trailer = toggle (2t halves),
+# address 8 bits MSB first, command 8 bits MSB first. Bi-phase: 1 = mark,space; 0 = space,mark.
+# Frames start 240t apart (frame 52t + 188t silence).
+
+const T = 22222
+const GAPN = 94                 # 94 x 2t = 188t of silence after the 52t frame
+
+pin IR = 8 low
+chan DT = 0 lsb                 # toggle byte: end bit = bit 0
+chan DA = 1 msb                 # address, command: end bit = bit 7, MSB first
+counter c = 0 reload 2          # leader: 2 loops of 2t, then a 2t exit
+counter n = 1 reload 8          # bits per byte
+counter g = 2 reload GAPN       # silence loops of 2t
+
+net rc6
+place IDLE* LEAD SP S1 S2 M1 M2 M3 M4 M5 TR TR2 FIRST B1 B2 X GAP
+
+# time 0: frame starts when the toggle byte arrives (host pushes it last)
+IDLE -> LEAD    do load DT, IR high, reload c
+LEAD -> LEAD    when c != 0 after 2T-1 do dec c              # 2t, 4t
+LEAD -> SP      when c == 0 after 2T-1 do IR low             # 6t: leader space
+SP   -> S1      after 2T-1 do IR high                        # 8t: start bit 1, first half mark
+S1   -> S2      after T-1  do IR low                         # 9t: start bit second half
+S2   -> M1      after 2T-1 do IR high                        # 11t: mb2=0 second half (first half joined above)
+M1   -> M2      after T-1  do IR low                         # 12t: mb1 first half
+M2   -> M3      after T-1  do IR high                        # 13t: mb1 second half
+M3   -> M4      after T-1  do IR low                         # 14t: mb0 first half
+M4   -> M5      after T-1  do IR high                        # 15t: mb0 second half
+M5   -> TR      after T-1  do IR data DT                     # 16t: trailer first half = toggle
+TR   -> TR2 FIRST after 2T-1 do IR toggle, load DA, reload n # 18t: trailer second half; address loaded
+TR2  -> B1      after 2T-1 do IR data DA                     # 20t: address bit 7 first half
+
+# data bits: B1 = first half, B2 = second half
+B1   -> B2      after T-1  do IR toggle, shift DA, dec n     # mid-bit
+B2   -> B1      when n != 0 after T-1 do IR data DA          # next bit, same byte
+B2 FIRST -> X   when n == 0 after T-2 do load DA, reload n   # end of address: load command
+X    -> B1      do IR data DA                                # command bit 7 first half (one hop later)
+B2   -> GAP     when n == 0, not FIRST after T-1 do IR low, reload g   # 52t: end of frame
+
+# silence until 240t after frame start
+GAP  -> GAP     when g != 0 after 2T-1 do dec g
+GAP  -> IDLE    when g == 0
+
+home {IDLE}

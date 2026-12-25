@@ -1,0 +1,73 @@
+# NEC IR transmitter (extended NEC, demodulated, active low) for PetriChip feat-safe.
+# 50 MHz clock. Unit T = 562.5 us = 28125 clocks.
+#
+# Host per message: COUNTER r reload = repeats, D0 <- A lo, A hi, C ; D1 <- C.
+# The net sends leader, A lo, A hi, C (LSB first) from D0, then C inverted
+# from D1 (bit 0 of the register -> long space, bit 1 -> short space), the
+# stop burst, then R repeat codes, each 108 ms after the previous start.
+
+const T  = 28125          # 562.5 us
+const T2 = 2T             # 1.125 ms, longest unit that fits a DELAY
+
+pin IR = 8 high           # high = idle, low = mark
+chan D = 0 lsb            # A lo, A hi, C
+chan E = 1 lsb            # C again, sent inverted
+
+counter b  = 0 reload 8   # bits left in the byte
+counter y  = 1 reload 2   # D bytes left after the first
+counter lc = 2 reload 8   # 9 ms mark   = 8 x 2T
+counter sc = 3 reload 4   # 4.5 ms space = 4 x 2T
+counter cy = 4 reload 96  # 108 ms cycle = 96 x 2T
+counter r  = 5 reload 0   # repeats, written by the host per message
+
+place IDLE* LM LSP P1 MK SP0 SP3 SP3B BE BE2 EL EMK ESP1 ESP3 ESP3B STOP TXD
+place TM0 TM TD RS0 RM RSP RSP2 RSTOP
+home {IDLE}
+
+# ---- frame cycle timer: forked at each transmission start (TM0) ----
+TM0 -> TM                          do reload cy
+TM  -> TM   when cy != 0 after T2-1 do dec cy
+TM  -> TD   when cy == 0
+
+# ---- data frame: leader ----
+IDLE -> LM TM0                     do load D, IR low, reload lc
+LM  -> LM   when lc != 0 after T2-1 do dec lc
+LM  -> LSP  when lc == 0           do IR high, reload sc
+LSP -> LSP  when sc != 0 after T2-1 do dec sc
+LSP -> P1   when sc == 0           do reload y
+P1  -> MK                          do reload b, IR low
+
+# ---- bits of A lo, A hi, C (channel D, true sense) ----
+MK  -> SP0  when D bit0 after T-1  do IR high, shift D, dec b
+MK  -> SP3  when D bit1 after T-1  do IR high, shift D, dec b
+SP0 -> MK   when b != 0 after T-1  do IR low
+SP0 -> BE   when b == 0 after T-1
+SP3 -> SP3B after T2-1
+SP3B -> MK  when b != 0 after T-1  do IR low
+SP3B -> BE  when b == 0 after T-1
+BE  -> BE2  when y != 0            do load D, dec y
+BE2 -> MK                          do reload b, IR low
+BE  -> EL   when y == 0            do load E
+EL  -> EMK                         do reload b, IR low
+
+# ---- bits of C inverted (channel E): register bit 0 -> sent 1 ----
+EMK -> ESP3 when E bit0 after T-1  do IR high, shift E, dec b
+EMK -> ESP1 when E bit1 after T-1  do IR high, shift E, dec b
+ESP1 -> EMK  when b != 0 after T-1 do IR low
+ESP1 -> STOP when b == 0 after T-1 do IR low
+ESP3 -> ESP3B after T2-1
+ESP3B -> EMK  when b != 0 after T-1 do IR low
+ESP3B -> STOP when b == 0 after T-1 do IR low
+
+# ---- stop burst; take this message's repeat count ----
+STOP -> TXD after T-1              do IR high, reload r
+
+# ---- after 108 ms: a repeat code, or idle ----
+TD TXD -> RS0  when r != 0         do dec r
+TD TXD -> IDLE when r == 0
+RS0 -> RM TM0                      do IR low, reload lc
+RM  -> RM   when lc != 0 after T2-1 do dec lc
+RM  -> RSP  when lc == 0           do IR high
+RSP -> RSP2 after T2-1
+RSP2 -> RSTOP after T2-1           do IR low
+RSTOP -> TXD after T-1             do IR high

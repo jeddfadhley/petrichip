@@ -1,0 +1,118 @@
+{
+ "protocol": "xy2-100",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "xy2-100-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 69956,
+ "start_high": false,
+ "run_s": 0.1,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 12,
+ "texts_expected": 12,
+ "texts_decoded": 12,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "1",
+  "12306",
+  "32767",
+  "29710",
+  "-21928",
+  "3256",
+  "8428",
+  "124",
+  "-21846",
+  "-21824",
+  "-1",
+  "21845"
+ ],
+ "got": [
+  "1",
+  "12306",
+  "32767",
+  "29710",
+  "-21928",
+  "3256",
+  "8428",
+  "124",
+  "-21846",
+  "-21824",
+  "-1",
+  "21845"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo2 inverted on clocks 55063-55099 (around the uo0 edges at 55075 and 55087)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo2 edge at clock 55476 moved 25 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 54734 to the end (241 edges removed or merged)"
+  ]
+ ]
+}

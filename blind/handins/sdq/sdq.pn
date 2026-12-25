@@ -1,0 +1,30 @@
+# SDQ host transmitter (writes only), 50 MHz clock, 508-clock bit slots.
+# SDQ line: uio pin 0, open drain (low = drive 0, high = release to pull-up).
+const SLOT = 508      # 10.16 us bit slot
+const T1   = 100      # write-1 low: 2.0 us
+const T0   = 350      # write-0 low: 7.0 us
+const TB   = 1000     # Break low: 20 us (>= 13 us)
+const TBR  = 500      # Break recovery: BRR wait + 3 hops = 500 clocks, 10 us
+
+pin SDQ = 0 z
+chan DAT = 0 in SDQ lsb     # message bytes, LSB first
+chan TRG = 1 in SDQ lsb     # one byte per message: "start a message" (value unused)
+counter nb = 0 reload 24    # bytes in the message: the host rewrites the reload register
+counter n  = 1 reload 8     # bits left in the current byte
+
+place IDLE* BRK BRR NEXT LD BIT L1 R1 L0 R0
+
+IDLE -> BRK  do load TRG, SDQ low, reload nb
+BRK  -> BRR  after TB-1 do SDQ release
+BRR  -> NEXT after TBR-4
+NEXT -> LD   when nb != 0 do dec nb
+NEXT -> IDLE when nb == 0
+LD   -> BIT  do load DAT, reload n
+BIT  -> L1   when n != 0, DAT bit1 do SDQ low, shift DAT, dec n
+BIT  -> L0   when n != 0, DAT bit0 do SDQ low, shift DAT, dec n
+BIT  -> NEXT when n == 0
+L1   -> R1   after T1-1 do SDQ release
+R1   -> BIT  after SLOT-T1-2
+L0   -> R0   after T0-1 do SDQ release
+R0   -> BIT  after SLOT-T0-2
+home {IDLE}

@@ -1,0 +1,476 @@
+{
+ "beacon": "29ad352235b7172d18a45c4304841962fa49a34f3001a6920fdca42716b78897",
+ "direction": {
+  "f01b": "rx",
+  "f02a": "rx",
+  "f02b": "tx",
+  "f03a": "rx",
+  "f03b": "rx",
+  "f04a": "rx",
+  "f04b": "tx",
+  "f05a": "tx",
+  "f05b": "rx",
+  "f06a": "rx",
+  "f07a": "tx",
+  "f07b": "rx",
+  "f08a": "rx",
+  "f08b": "tx",
+  "f09a": "tx",
+  "f09b": "tx",
+  "f10b": "tx",
+  "f11a": "rx",
+  "f11b": "tx",
+  "f12a": "tx",
+  "f12b": "tx",
+  "f13a": "rx",
+  "f13b": "rx",
+  "f14b": "tx",
+  "f15a": "rx",
+  "f15b": "tx",
+  "f16a": "tx",
+  "f17a": "rx",
+  "f17b": "tx",
+  "f18b": "rx"
+ },
+ "eligible": [
+  "f01a",
+  "f01b",
+  "f02a",
+  "f02b",
+  "f03a",
+  "f03b",
+  "f04a",
+  "f04b",
+  "f05a",
+  "f05b",
+  "f06a",
+  "f06b",
+  "f07a",
+  "f07b",
+  "f08a",
+  "f08b",
+  "f09a",
+  "f09b",
+  "f10a",
+  "f10b",
+  "f11a",
+  "f11b",
+  "f12a",
+  "f12b",
+  "f13a",
+  "f13b",
+  "f14a",
+  "f14b",
+  "f15a",
+  "f15b",
+  "f16a",
+  "f16b",
+  "f17a",
+  "f17b",
+  "f18a",
+  "f18b"
+ ],
+ "entered": [
+  "f01b",
+  "f02a",
+  "f02b",
+  "f03a",
+  "f03b",
+  "f04a",
+  "f04b",
+  "f05a",
+  "f05b",
+  "f06a",
+  "f07a",
+  "f07b",
+  "f08a",
+  "f08b",
+  "f09a",
+  "f09b",
+  "f10b",
+  "f11a",
+  "f11b",
+  "f12a",
+  "f12b",
+  "f13a",
+  "f13b",
+  "f14b",
+  "f15a",
+  "f15b",
+  "f16a",
+  "f17a",
+  "f17b",
+  "f18b"
+ ],
+ "handins": [
+  {
+   "direction": "rx",
+   "name": "f01b-claude",
+   "pid": "f01b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f01b-gpt",
+   "pid": "f01b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f02a-claude",
+   "pid": "f02a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f02a-gpt",
+   "pid": "f02a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f02b-claude",
+   "pid": "f02b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f02b-gpt",
+   "pid": "f02b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f03a-claude",
+   "pid": "f03a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f03a-gpt",
+   "pid": "f03a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f03b-claude",
+   "pid": "f03b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f03b-gpt",
+   "pid": "f03b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f04a-claude",
+   "pid": "f04a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f04a-gpt",
+   "pid": "f04a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f04b-claude",
+   "pid": "f04b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f04b-gpt",
+   "pid": "f04b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f05a-claude",
+   "pid": "f05a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f05a-gpt",
+   "pid": "f05a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f05b-claude",
+   "pid": "f05b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f05b-gpt",
+   "pid": "f05b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f06a-claude",
+   "pid": "f06a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f06a-gpt",
+   "pid": "f06a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f07a-claude",
+   "pid": "f07a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f07a-gpt",
+   "pid": "f07a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f07b-claude",
+   "pid": "f07b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f07b-gpt",
+   "pid": "f07b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f08a-claude",
+   "pid": "f08a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f08a-gpt",
+   "pid": "f08a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f08b-claude",
+   "pid": "f08b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f08b-gpt",
+   "pid": "f08b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f09a-claude",
+   "pid": "f09a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f09a-gpt",
+   "pid": "f09a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f09b-claude",
+   "pid": "f09b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f09b-gpt",
+   "pid": "f09b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f10b-claude",
+   "pid": "f10b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f10b-gpt",
+   "pid": "f10b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f11a-claude",
+   "pid": "f11a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f11a-gpt",
+   "pid": "f11a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f11b-claude",
+   "pid": "f11b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f11b-gpt",
+   "pid": "f11b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f12a-claude",
+   "pid": "f12a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f12a-gpt",
+   "pid": "f12a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f12b-claude",
+   "pid": "f12b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f12b-gpt",
+   "pid": "f12b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f13a-claude",
+   "pid": "f13a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f13a-gpt",
+   "pid": "f13a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f13b-claude",
+   "pid": "f13b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f13b-gpt",
+   "pid": "f13b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f14b-claude",
+   "pid": "f14b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f14b-gpt",
+   "pid": "f14b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f15a-claude",
+   "pid": "f15a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f15a-gpt",
+   "pid": "f15a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f15b-claude",
+   "pid": "f15b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f15b-gpt",
+   "pid": "f15b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f16a-claude",
+   "pid": "f16a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f16a-gpt",
+   "pid": "f16a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f17a-claude",
+   "pid": "f17a",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f17a-gpt",
+   "pid": "f17a",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "tx",
+   "name": "f17b-claude",
+   "pid": "f17b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "tx",
+   "name": "f17b-gpt",
+   "pid": "f17b",
+   "vendor": "gpt"
+  },
+  {
+   "direction": "rx",
+   "name": "f18b-claude",
+   "pid": "f18b",
+   "vendor": "claude"
+  },
+  {
+   "direction": "rx",
+   "name": "f18b-gpt",
+   "pid": "f18b",
+   "vendor": "gpt"
+  }
+ ],
+ "reserve": [
+  "f01a",
+  "f06b",
+  "f10a",
+  "f14a",
+  "f16b",
+  "f18a"
+ ],
+ "rule": "enter: eligible ids sorted by sha256('<beacon>:enter:<pid>'), the first 30; direction: entered ids sorted by sha256('<beacon>:direction:<pid>'), alternately tx, rx; every entered protocol gets one Claude and one GPT programmer"
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio2 inverted on clocks 60835-60841 (around the uo1 edges at 60836 and 60840)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio2 edge at clock 60855 moved 4 clocks later (past the next two uo1 edges)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo1 held at 0 from clock 60848 to the end (200 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 12 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #1: past the limit of 2000000 clocks; 2000001 clocks, more than MAX_CLOCKS 2000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 10 host writes, limit 9"
+ },
+ {
+  "control": "delay line 51",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51389 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 61",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51396 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 62",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51403 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 63",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51417 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 64",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51445 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 70",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51450 (must be exactly 2); LCLK high for 1"
+ },
+ {
+  "control": "delay line 75",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK low for 1 chip clock(s) at sample 51457 (must be >= 2); LCLK low for 1 chip c"
+ },
+ {
+  "control": "delay line 76",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "lpc.pn: after 1 -> 1: PASS ; 0: FAIL limits: LCLK high for 1 chip clock(s) at sample 51456 (must be exactly 2); LCLK high for 1"
+ }
+]

@@ -1,0 +1,21 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is d2fad0b7ca69958f1a9a1605d8a4385c163fc787a574a5deb7d980d2f07b855f.]
+
+f15a: 0 read-only files changed, 0 removed, 0 files added outside handin/f15a/; 3 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/harness.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 66 processes, 0 entries outside the sandbox and Python:
+  transcript: 22 tool calls, 1 to review (outside paths, network, git, other tools):
+    RPNjN3ZF Bash: {"command": "cd <sandbox>/handin/f15a; sed -i '' 's/when LINE high after TT-13 do/when LINE high after TT-12 do/' turnstile.pn; cd ../..; python3 -c \"\nimport sys; sys.path.insert(0,'sw')\nfrom petri import asm, PRESETS\nfrom petri.pncheck import check_text\ncfg=PRESETS['feat-safe']; t=open('handin
+  tool results showing paths outside the sandbox: 1
+    EGicPsRi: /work/home/.claude/projects/-work-f15a/<id>/tool-results/btd329bkj.txt
+  tool results mentioning a denial or the sandbox: 6
+    iPoLwAdz: File created successfully at: <sandbox>/handin/f15a/turnstile.pn (file state is current in your context — no need to Read it back)
+    Nr1CBUL7: File created successfully at: <sandbox>/handin/f15a/handin.py (file state is current in your context — no need to Read it back)
+    M8sMV2VV: File created successfully at: <sandbox>/handin/f15a/decode.py (file state is current in your context — no need to Read it back)
+    ZxGaD5Hs: (eval):1: can't create temp file for here document: operation not permitted
+    GE8NuLrs: File created successfully at: <sandbox>/.tmp/harness.py (file state is current in your context — no need to Read it back)
+    ZaPZ4sjk: File created successfully at: <sandbox>/handin/f15a/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, decode.py, handin.py, turnstile.pn
+  bench use outside its documented calls: 0

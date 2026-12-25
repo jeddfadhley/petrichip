@@ -1,0 +1,77 @@
+# LPC host: one I/O or memory read cycle per message (LPC 1.1, ch. 4-5).
+# Chip clock 50 MHz. LCLK = 12.5 MHz nominal: high exactly 2 chip clocks,
+# low 2 or more (the low phase is stretched to put the nibble out bit by bit).
+#
+# Per LCLK clock, with E the edge that raises LCLK:
+#   E    LCLK high            (rising edge seen in the clock after E)
+#   E+1  LFRAME# change, if any (2nd chip clock of the high phase)
+#   E+2  LCLK low
+#   E+3.. LAD changes (only while LCLK is low), then LCLK high again.
+#
+# Host feeds: D0 (msb first) = address bytes, most significant first
+#             D1 (lsb)       = cycle byte: 0 = I/O read, 1 = memory read.
+# The host pushes the address bytes first and the cycle byte last, so a
+# cycle starts only when all its bytes are in the FIFOs.
+
+pin LAD0   = 0 z
+pin LAD1   = 1 z
+pin LAD2   = 2 z
+pin LAD3   = 3 z
+pin LFRAME = 8 high
+pin LCLK   = 9 low
+chan D0 = 0 in LAD0 msb
+chan D1 = 1 in LAD0 lsb
+
+const NIB  = 4          # address nibbles per pass (I/O: 1 pass, memory: 2)
+const POST = 6          # LCLK clocks after host TAR1: TAR2, SYNC, DATA x2, TAR x2
+
+counter n = 0 reload NIB
+counter m = 1 reload POST
+
+place IDLE* A1 A2 A3 A4 B0 B1 B2 B3 C0 C1
+place N0 N1 N2 N3 N4 H1 NOLOAD LOADP MEMF
+place T2 T3 T4 T5 T7 T8 R1 R2
+
+# --- preamble clock: LFRAME# falls, LAD driven to 0000 (START)
+IDLE -> A1  do load D1, LCLK high
+A1 -> A2    do LFRAME low
+A2 -> A3    do LCLK low
+A3 -> A4    do LAD0 low, LAD1 low
+A4 -> B0    do LAD2 low, LAD3 low
+B0 -> B1    do LCLK high                      # START sampled here
+
+# --- START clock: LFRAME# rises, LAD = CYCTYPE+DIR (0000 io, 0100 mem)
+B1 -> B2    do LFRAME high
+B2 -> B3    do LCLK low
+B3 -> C0 MEMF when D1 bit1 do LAD2 data D1, reload n
+B3 -> C0      when D1 bit0 do LAD2 data D1, reload n
+C0 -> C1    do LCLK high                      # CYCTYPE sampled here
+
+# --- CYCTYPE clock: load the first address byte, first nibble follows
+C1 -> N0 NOLOAD after 1 do LCLK low, load D0
+
+# --- one address nibble, bit 3 first onto LAD3 .. bit 0 onto LAD0
+N0 -> N1    do LAD3 data D0, shift D0
+N1 -> N2    do LAD2 data D0, shift D0
+N2 -> N3    do LAD1 data D0, shift D0
+N3 -> N4    do LAD0 data D0, shift D0, dec n
+N4 -> H1    do LCLK high                      # ADDR nibble sampled here
+
+# --- high phase after a nibble: next nibble, next byte, second pass, or TAR
+H1 NOLOAD -> N0 LOADP       when n != 0 after 1 do LCLK low
+H1 LOADP  -> N0 NOLOAD      when n != 0 after 1 do LCLK low, load D0
+H1 LOADP MEMF -> N0 NOLOAD  when n == 0 after 1 do LCLK low, load D0, reload n
+H1 LOADP  -> T2             when n == 0, not MEMF after 1 do LCLK low
+
+# --- TAR, first clock: host drives 1111
+T2 -> T3    do LAD0 high, LAD1 high
+T3 -> T4    do LAD2 high, LAD3 high
+T4 -> T5    do LCLK high                      # TAR1 sampled here
+T5 -> T7    after 1 do LCLK low, reload m
+T7 -> T8    do LAD0 release, LAD1 release
+T8 -> R2    do LAD2 release, LAD3 release
+
+# --- peripheral's part: keep LCLK running for POST more clocks
+R2 -> R1    when m != 0 after 1 do LCLK high, dec m
+R1 -> R2    after 1 do LCLK low
+R2 -> IDLE  when m == 0

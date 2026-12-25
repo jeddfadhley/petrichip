@@ -1,0 +1,48 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 05d6e274f10a2726478f545d1c7dd800625cde2149c92763cfc81d788f9de88f.]
+
+lfast: 0 read-only files changed, 0 removed, 0 files added outside handin/lfast/; 97 files in its $TMPDIR
+  tmp: .tmp/s12.txt
+  tmp: .tmp/s13.txt
+  tmp: .tmp/s12.json
+  tmp: .tmp/s11.txt
+  tmp: .tmp/edge.json
+  tmp: .tmp/s14.txt
+  tmp: .tmp/sweep.sh
+  tmp: .tmp/s13.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/gen.py
+  tmp: .tmp/t64.txt
+  tmp: .tmp/s14.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/m36b.json
+  tmp: .tmp/m64.json
+  tmp: .tmp/chk.py
+  tmp: .tmp/edge.txt
+  tmp: .tmp/p.json
+  tmp: .tmp/stats.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 90 processes, 0 entries outside the sandbox and Python:
+  transcript: 37 tool calls, 1 to review (outside paths, network, git, other tools):
+    j5L6MRmV Bash: {"command": "sleep 200; cat /work/tmp/-work-lfast/<id>/tasks/bpmdfuday.output", "description": "Wait for sweep output", "timeout": 300000}
+  tool results showing paths outside the sandbox: 2
+    LE9RMgnV: /work/tmp/-work-lfast/<id>/tasks/bpmdfuday.output.
+    j5L6MRmV: /work/tmp/-work-lfast/<id>/tasks/bpmdfuday.output
+  tool results mentioning a denial or the sandbox: 15
+    mvUzqt4T: File created successfully at: <sandbox>/handin/lfast/lfast.pn (file state is current in your context — no need to Read it back)
+    Z4vp7UXB: (eval):1: can't create temp file for here document: operation not permitted
+    hj52F9PS: File created successfully at: <sandbox>/.tmp/chk.py (file state is current in your context — no need to Read it back)
+    6qMScX4T: File created successfully at: <sandbox>/handin/lfast/handin.py (file state is current in your context — no need to Read it back)
+    gRq7ni8B: The file <sandbox>/handin/lfast/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    E15rwUjX: The file <sandbox>/handin/lfast/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    XqQXaNt2: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    nYGZVSxN: File created successfully at: <sandbox>/.tmp/gen.py (file state is current in your context — no need to Read it back)
+    m1u1tLJV: File created successfully at: <sandbox>/.tmp/sweep.sh (file state is current in your context — no need to Read it back)
+    j5L6MRmV: Exit code 1 cat: /work/tmp/-work-lfast/<id>/tasks/bpmdfuday.output: Operation not permitted
+    Nt59wseR: The file <sandbox>/.tmp/decode.py has been updated successfully.
+    pd3Ccxk2: host rule: OK (eval):5: can't create temp file for here document: operation not permitted start 52810 prev gap None start 57582 prev gap 3932 start 60041 prev gap 358 start 61265 prev gap 398 start 62131 prev gap 468 start 62489 prev gap 348 start 63305 prev gap 348 start 63713 prev gap 358 start 64
+    9TNUNG5a: The file <sandbox>/.tmp/decode.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    hCEKsXtq: File created successfully at: <sandbox>/.tmp/stats.py (file state is current in your context — no need to Read it back)
+    JUEGcFKw: File created successfully at: <sandbox>/handin/lfast/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, lfast.pn
+  bench use outside its documented calls: 0

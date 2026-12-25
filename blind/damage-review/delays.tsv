@@ -1,0 +1,35 @@
+part	protocol	line	reason	n_plus_1
+1	dcf77	32	Start-up wait before the first mark. First mark moves from clock 52343 to 51343; the sheet's minimum is 3000.	PASS
+1	em4305	72	Internal wait for a pin read-back; after 2 still meets the manual's rule. Antenna wire identical on every clock.	PASS
+1	qi	42	Lengthens each data bit: 25009 clocks became 25010 or 25007; the sheet allows 24039 to 26041.	-
+1	usb_power_delivery	50	Internal wait for a pin read-back; after 1 still meets the manual's rule. CC wire identical on every clock.	PASS
+1	usb_signalling	67	Internal loop that presets the checksum register. D+ and D- identical on every clock at 0, 1, 2 and 4.	PASS
+1	usb_signalling	68	Internal exit from the preset loop; one clock earlier changes no pin. One clock later the loop never exits.	FAIL
+1	xy2-100	24	Start-up rising CLOCK edge moves 4 clocks later or 5 earlier; the sheet only needs 200 ns high after it.	-
+2	f02a	53	Second pulse of each pair moves 1 sample later or 2 earlier; the sheet allows 2 per edge.	-
+2	f05a	34	Closing low pulse inside a byte: 40 samples became 39; the sheet allows 2 per edge, receiver 30 to 50.	PASS
+2	f08b	80	End of message: data wires return to 0 one sample earlier; the sheet allows 2 either way.	PASS
+2	f11b	45	Internal reset of the checksum register between messages; no pin changes on any clock.	PASS
+2	f11b	88	Internal checksum step; after 2 still meets the read-back rule. Wires differ only by one idle gap, 204 samples longer.	PASS
+2	f11b	89	Internal checksum step; both wires identical on every clock.	PASS
+2	f15a	40	First interval of a message moves 2 samples up or 3 down; inside the sheet's sender tolerance.	-
+2	f15a	43	T intervals become 57 or 42: outside the sender tolerance, inside the receiver window (42 to 58) the judge applies.	-
+2	f15a	44	Interval after each byte's last edge moves 2 samples up or 3 down; inside the sheet's sender tolerance.	-
+2	f15a	48	Each data byte's first interval moves 4 samples up or 5 down; the receiver windows allow at least 8.	-
+2	f15a	49	The check byte's first interval moves 4 samples up or 5 down; the receiver windows allow at least 8.	-
+2	f15a	57	After a turn, A becomes 109 or 90 and B 159 or 140: outside sender tolerance, inside the receiver windows.	-
+2	f15a	58	Data intervals without a turn move 2 samples up or down; inside the sheet's sender tolerance.	-
+2	f15a	77	Internal wait before the check register shifts; no pin changes on any clock.	PASS
+2	f15a	80	Internal wait in the check register's rotate step; no pin changes on any clock.	PASS
+2	f15a	83	Internal reset of the check register during the gap; LINE identical on every clock.	PASS
+2	f15a	84	Internal reset of the check register during the gap; LINE identical on every clock.	PASS
+2	f15a	85	Internal reset of the check register during the gap; LINE identical on every clock.	PASS
+2	f17a	38	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	39	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	40	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	41	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	42	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	43	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	44	Start-up steps that build the constant 0xA5 for the check; LINE identical on every clock.	PASS
+2	f17a	45	Last start-up step that builds the constant 0xA5; no pin changes on any clock.	PASS
+2	f17a	53	Header high time 200 samples became 100; the sheet lets the unit be 1 to 4 us: 100 to 400.	PASS

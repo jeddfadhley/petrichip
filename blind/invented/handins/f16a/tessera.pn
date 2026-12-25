@@ -1,0 +1,69 @@
+# TESSERA-1 sender (task f16a) for PetriChip, preset feat-safe.
+#
+# LINE = pin 0 (uio[0]), idle low.
+# Channel D (0, msb) carries the frame bits, fed by the host, in this order:
+#   C (low nibble of a byte), L (low nibble of a byte), D0..D(L-1) (bytes),
+#   CRC bits 11..8 (low nibble of a byte), CRC bits 7..0 (a byte).
+# Counter nb's reload register holds L (the host writes it before the frame).
+#
+# Two threads per frame:
+#  - the provider walks the byte stream 4 bits at a time ("units", counter k)
+#    and keeps a one-bit buffer (B0 / B1) full; REQ asks for the next bit.
+#    After the last frame bit it raises EOS and supplies 0 bits (padding).
+#  - the encoder runs on a tick every T clocks (CLK -> TICK) and turns the bits
+#    into (H, G) cells of the prefix code, decided bit by bit:
+#      DA  high 1T:  0 -> fall (then DB)   1 -> stay high (DB2)   EOS -> END
+#      DB  low  1T:  0 -> rise (DA)        1 -> one more T low (L1)
+#      DB2 high 2T:  0 -> fall, low 1T     1 -> DC: 0 -> fall, low 2T
+#                                                  1 -> high to 3T (HD)
+#      HD  high 3T:  fall, then DB decides the low (1T or 2T)
+
+const T   = 50            # clocks per unit (1 us at 50 MHz)
+const GAP_CLK = 1700      # low time after END before the next SYNC may start
+
+place GAP* IDLE SY CLK TICK DA DB DB2 DC L1 L2 HD HE
+place REQ B0 B1 EOS
+place SK EM ND LDB TL TD TB2 TCB TCB2 TE
+
+pin LINE = 0 low
+chan D = 0 msb
+counter k  = 0 reload 4   # bits left in the current 4-bit unit
+counter nb = 1 reload 0   # data bytes left; reload written by the host (= L)
+
+# ---------------------------------------------------------------- encoder
+IDLE -> SY SK TL REQ          do LINE high, load D, reload k      # SYNC rise, load C
+SY   -> L1 CLK                after 5T-2 do LINE low, reload nb   # SYNC fall
+CLK  -> CLK TICK              when not TICK after T-2             # the unit tick (TICK is taken 1 clock after)
+
+L1  TICK    -> DA             do LINE high
+DA  TICK B0 -> DB  REQ        when not EOS do LINE low            # 0x
+DA  TICK B1 -> DB2 REQ                                            # 1x
+DA  TICK B0 EOS CLK -> HE                                         # END, 1T of it done
+DB  TICK B0 -> DA  REQ        do LINE high                        # low was 1T
+DB  TICK B1 -> L1  REQ                                            # low 2T
+DB2 TICK B0 -> L1  REQ        do LINE low                         # 10
+DB2 TICK B1 -> DC  REQ                                            # 11x
+DC  B0      -> L2  REQ        do LINE low                         # 110
+DC  B1      -> HD  REQ                                            # 111x
+L2  TICK    -> L1
+HD  TICK    -> DB             do LINE low
+HE   -> GAP                   after 3T-1 do LINE low              # END fall
+GAP  -> IDLE                  after GAP_CLK
+
+# ---------------------------------------------------------------- provider
+SK  -> SK                     when k != 0 do shift D, dec k       # drop a nibble's top half
+SK  -> EM                     when k == 0 do reload k
+REQ -> B1                     when EM, D bit1, k != 0 do shift D, dec k
+REQ -> B0                     when EM, D bit0, k != 0 do shift D, dec k
+EM TL   -> SK TD              when k == 0 do load D, reload k     # L nibble
+EM TD   -> ND                 when k == 0                         # unit done: next byte?
+ND      -> LDB                when nb != 0 do load D, dec nb      # a data byte
+LDB     -> EM TB2             do reload k
+EM TB2  -> EM TD              when k == 0 do reload k             # its second half
+ND      -> SK TCB             when nb == 0 do load D, reload k    # CRC 11..8
+EM TCB  -> EM TCB2            when k == 0 do load D, reload k     # CRC 7..4
+EM TCB2 -> EM TE              when k == 0 do reload k             # CRC 3..0
+EM TE REQ -> EOS B0           when k == 0                         # last bit taken
+REQ EOS -> B0 EOS                                                 # padding zeros
+
+home {GAP}

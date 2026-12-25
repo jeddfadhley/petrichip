@@ -1,0 +1,37 @@
+# TLC5620 serial write, LDAC held low (LOAD-controlled update).
+# One word: A1 A0 RNG D7..D0. Each bit is put on DATA with a CLK rise and
+# taken by the DAC on the CLK fall H clocks later. Then LOAD is pulsed low.
+# Host pushes per message: dac -> D0 (DA), rng -> D1 (DR), value -> D2 (DV).
+const H  = 30          # CLK half period in clocks: 600 ns (period 1.2 us, < 1 MHz)
+const T1 = 30          # last CLK fall -> LOAD fall: 600 ns  (>= 50 ns)
+const TW = 30          # LOAD low width: 600 ns               (>= 250 ns)
+
+pin CLK  = 8 low
+pin DATA = 9 low
+pin LOAD = 10 high
+pin LDAC = 11 low
+chan DA = 0 msb        # dac byte: A1 A0 are bits 1, 0
+chan DR = 1 lsb        # rng byte: RNG is bit 0
+chan DV = 2 msb        # value byte, MSB first
+
+net tlc
+place IDLE* P1 SK B1 B1L B2 B2L R0 B3 VL VH LD
+counter k = 0 reload 6
+counter n = 1 reload 8
+home {IDLE}
+
+# value is pushed last, so once it is here the whole message is here
+IDLE -> P1  do load DV
+P1   -> SK  do load DA, reload k
+SK   -> SK  when k != 0 do shift DA, dec k                      # drop dac bits 7..2
+SK   -> B1  when k == 0 do DATA data DA, CLK high, shift DA     # A1
+B1   -> B1L after H-1 do CLK low
+B1L  -> B2  after H-1 do DATA data DA, CLK high                 # A0
+B2   -> B2L after H-1 do CLK low
+B2L  -> R0  after H-2 do load DR
+R0   -> B3  do DATA data DR, CLK high                           # RNG
+B3   -> VL  after H-1 do CLK low, reload n
+VL   -> VH  when n != 0 after H-1 do DATA data DV, CLK high, shift DV, dec n   # D7..D0
+VH   -> VL  after H-1 do CLK low
+VL   -> LD  when n == 0 after T1-1 do LOAD low
+LD   -> IDLE after TW-1 do LOAD high

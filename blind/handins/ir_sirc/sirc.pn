@@ -1,0 +1,52 @@
+# Sony SIRC transmitter, demodulated envelope, active low (low = mark).
+# Host pushes into D0, per message: bits (12/15/20), command, address, [extended].
+const T = 30000                # unit time 600 us at 50 MHz
+const GK = 50000               # gap timer tick: 1 ms
+const GN = 45                  # 45 ticks: 45 ms start to start
+
+net sirc
+place IDLE* GAPOK* H0 H1 H2 H3 ST S1 S2 SSP MARK0 SP
+place F_CMD F_A5 F_A8 F_EXT M12 M15 M20 TMR
+pin IR = 8 high
+chan D0 = 0 lsb
+counter cC = 0 reload 6        # command: 7 bits
+counter cA = 1 reload 4        # 5-bit address
+counter cB = 2 reload 7        # 8-bit address or extended
+counter g  = 3 reload GN       # frame period timer
+
+# --- header byte: 12 = 01100b, 15 = 01111b, 20 = 10100b
+IDLE GAPOK -> H0  do load D0
+H0 -> ST M15      when D0 bit1
+H0 -> H1          when D0 bit0 do shift D0
+H1 -> H2          do shift D0
+H2 -> H3          do shift D0
+H3 -> ST M12      when D0 bit1
+H3 -> ST M20      when D0 bit0
+
+# --- start burst: mark 4T, space T, then the first command bit
+ST  -> S1 TMR     do IR low, reload g
+S1  -> S2         after 2T-1
+S2  -> SSP        after 2T-1 do IR high
+SSP -> MARK0 F_CMD after T-1 do load D0, IR low, reload cC
+
+# --- one bit mark: T for 0, 2T for 1, then the line goes high (space)
+MARK0 -> SP       when D0 bit0 after T-1 do IR high, shift D0
+MARK0 -> SP       when D0 bit1 after 2T-1 do IR high, shift D0
+
+# --- end of a space: next bit, next field, or end of frame
+SP -> MARK0           when F_CMD, cC != 0 after T-1 do IR low, dec cC
+SP F_CMD -> MARK0 F_A8 when M15, cC == 0 after T-1 do load D0, IR low, reload cB
+SP F_CMD -> MARK0 F_A5 when not M15, cC == 0 after T-1 do load D0, IR low, reload cA
+SP -> MARK0           when F_A5, cA != 0 after T-1 do IR low, dec cA
+SP F_A5 -> MARK0 F_EXT when M20, cA == 0 after T-1 do load D0, IR low, reload cB
+SP F_A5 M12 -> IDLE   when cA == 0
+SP -> MARK0           when F_A8, cB != 0 after T-1 do IR low, dec cB
+SP F_A8 M15 -> IDLE   when cB == 0
+SP -> MARK0           when F_EXT, cB != 0 after T-1 do IR low, dec cB
+SP F_EXT M20 -> IDLE  when cB == 0
+
+# --- 45 ms from one start burst to the next
+TMR -> TMR        when g != 0 after GK-1 do dec g
+TMR -> GAPOK      when g == 0
+
+home {IDLE GAPOK}

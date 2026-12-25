@@ -1,0 +1,164 @@
+{
+ "protocol": "usb_power_delivery",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "usb_power_delivery-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 710756,
+ "start_high": false,
+ "run_s": 0.6,
+ "judge_s": 0.4,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   10,
+   10
+  ],
+  [
+   18,
+   18
+  ],
+  [
+   14,
+   14
+  ],
+  [
+   18,
+   18
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   34,
+   34
+  ],
+  [
+   22,
+   22
+  ],
+  [
+   34,
+   34
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   34,
+   34
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 35,
+ "texts_expected": 35,
+ "texts_decoded": 35,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "[0]87e3fb1d",
+  "[0]4bd4a6ed",
+  "[1]1c28bbf6",
+  "[2]f4a054e1",
+  "[0]6b02b0ac",
+  "[1]b8215c82",
+  "[0]1f9e8821",
+  "[1]00000000",
+  "[2]7f77ab8a",
+  "[0]0000ffff",
+  "[1]fd0226d7",
+  "[2]e18beb7c",
+  "[3]2acd8bea",
+  "[4]139b4e5e",
+  "[5]a460a809",
+  "[6]60441b14",
+  "[0]ffffffff",
+  "[1]35d06678",
+  "[2]f933165e",
+  "[3]2ea48bf6",
+  "[0]82c335cb",
+  "[1]c03f1472",
+  "[2]87a9a484",
+  "[3]9be3fd57",
+  "[4]e0cff748",
+  "[5]dfb2ff10",
+  "[6]ffff0000",
+  "[0]ed57bd2d",
+  "[1]9388e90a",
+  "[2]d2cf09b4",
+  "[3]530599f2",
+  "[4]2140203a",
+  "[5]97d48428",
+  "[6]bd815b17",
+  "[0]7a50b45e"
+ ],
+ "got": [
+  "[0]87e3fb1d",
+  "[0]4bd4a6ed",
+  "[1]1c28bbf6",
+  "[2]f4a054e1",
+  "[0]6b02b0ac",
+  "[1]b8215c82",
+  "[0]1f9e8821",
+  "[1]00000000",
+  "[2]7f77ab8a",
+  "[0]0000ffff",
+  "[1]fd0226d7",
+  "[2]e18beb7c",
+  "[3]2acd8bea",
+  "[4]139b4e5e",
+  "[5]a460a809",
+  "[6]60441b14",
+  "[0]ffffffff",
+  "[1]35d06678",
+  "[2]f933165e",
+  "[3]2ea48bf6",
+  "[0]82c335cb",
+  "[1]c03f1472",
+  "[2]87a9a484",
+  "[3]9be3fd57",
+  "[4]e0cff748",
+  "[5]dfb2ff10",
+  "[6]ffff0000",
+  "[0]ed57bd2d",
+  "[1]9388e90a",
+  "[2]d2cf09b4",
+  "[3]530599f2",
+  "[4]2140203a",
+  "[5]97d48428",
+  "[6]bd815b17",
+  "[0]7a50b45e"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 83 clocks at clock 319377 (inside a 2242-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 332731 moved 50 clocks later (0.6 T, T = 83 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 332731 to the end (2516 edges removed or merged)"
+  ]
+ ]
+}

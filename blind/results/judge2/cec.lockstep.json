@@ -1,0 +1,110 @@
+{
+ "protocol": "cec",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "cec-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 10,
+ "clocks": 60799924,
+ "start_high": false,
+ "run_s": 580.8,
+ "judge_s": 19.5,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   7
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   18,
+   20
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 10,
+ "texts_expected": 10,
+ "texts_decoded": 10,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "HDR: TV, Recording_3 | OPC: GIVE_DECK_STATUS | OPS: 0x00 | R: ACK",
+  "HDR: Backup_1, Tuner3 | OPC: PING | R: ACK",
+  "HDR: Unregistered, Broadcast | OPC: REPORT_PHYSICAL_ADDRESS | OPS: 0x13, 0x5c, 0x49 | R: ACK",
+  "HDR: Tuner_4, Playback_1 | OPC: VENDOR_COMMAND | OPS: 0xff, 0x00, 0xf8, 0x37, 0xbd, 0x00, 0xff, 0xcf, 0x61, 0x28, 0xff, 0x00, 0x53, 0xff | R: ACK",
+  "HDR: Tuner3, Tuner_1 | OPC: IMAGE_VIEW_ON | R: ACK",
+  "HDR: Recording_3, Playback_1 | OPC: STANDBY | R: ACK",
+  "HDR: FreeUse, Backup_2 | OPC: FEATURE_ABORT | OPS: 0xf7, 0x04 | R: ACK",
+  "HDR: Playback_1, Backup_1 | OPC: GIVE_DEVICE_POWER_STATUS | R: ACK",
+  "HDR: Recording_3, Recording_2 | OPC: GIVE_DECK_STATUS | OPS: 0x92 | R: ACK",
+  "HDR: TV, Broadcast | OPC: STANDBY | R: ACK"
+ ],
+ "got": [
+  "HDR: TV, Recording_3 | OPC: GIVE_DECK_STATUS | OPS: 0x00 | R: ACK",
+  "HDR: Backup_1, Tuner3 | OPC: PING | R: ACK",
+  "HDR: Unregistered, Broadcast | OPC: REPORT_PHYSICAL_ADDRESS | OPS: 0x13, 0x5c, 0x49 | R: ACK",
+  "HDR: Tuner_4, Playback_1 | OPC: VENDOR_COMMAND | OPS: 0xff, 0x00, 0xf8, 0x37, 0xbd, 0x00, 0xff, 0xcf, 0x61, 0x28, 0xff, 0x00, 0x53, 0xff | R: ACK",
+  "HDR: Tuner3, Tuner_1 | OPC: IMAGE_VIEW_ON | R: ACK",
+  "HDR: Recording_3, Playback_1 | OPC: STANDBY | R: ACK",
+  "HDR: FreeUse, Backup_2 | OPC: FEATURE_ABORT | OPS: 0xf7, 0x04 | R: ACK",
+  "HDR: Playback_1, Backup_1 | OPC: GIVE_DEVICE_POWER_STATUS | R: ACK",
+  "HDR: Recording_3, Recording_2 | OPC: GIVE_DECK_STATUS | OPS: 0x92 | R: ACK",
+  "HDR: TV, Broadcast | OPC: STANDBY | R: ACK"
+ ],
+ "lockstep": {
+  "clocks_compared": 60799940,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted for T = 30000 clocks at clock 28849400 (inside a 90000-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 28669400 moved 18000 clocks later (0.6 T, T = 30000 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio0 held at 1 from clock 28669400 to the end (410 edges removed or merged)"
+  ]
+ ]
+}

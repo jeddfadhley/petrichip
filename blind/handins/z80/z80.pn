@@ -1,0 +1,87 @@
+# Z80 bus generator for PetriChip (feat-safe), 50 MHz chip clock.
+#
+# CLK free-runs: H clocks high, H clocks low (H = 7: 280 ns period).
+# The bus sequencer reads CLK back through its uio pad and acts on its
+# edges ("CLK rise"/"CLK fall" guards): every strobe moves 3 clocks
+# (60 ns) after its clock edge, the late /M1 rise of an M1 cycle 4 clocks.
+#
+# Host, per machine cycle: the data byte into channel DB (D0_FIFO), then a
+# kind code into channel KC (D1_FIFO), lsb first:
+#   bit0 = 1: M1.  Else bit1: 1 memory / 0 I/O.  bit2: 1 read / 0 write.
+#   M1 = 1, MR = 6, MW = 2, IR = 4, IW = 0.
+# The kind byte stays in KC's shift register for the whole cycle, so the
+# read/write rows of a cycle branch on its end bit.
+
+const H = 7                    # half clock period, in chip clocks
+
+pin nM1   = 0 high
+pin MREQ  = 1 high
+pin IORQ  = 2 high
+pin RD    = 3 high
+pin WR    = 4 high
+pin CLK   = 5 high
+pin D0    = 7 low
+pin D1    = 8 low
+pin D2    = 9 low
+pin D3    = 10 low
+pin D4    = 11 low
+pin D5    = 12 low
+pin D6    = 13 low
+pin D7    = 14 low
+chan DB = 0 lsb
+chan KC = 1 lsb
+
+place CK*
+place KI* K0 K1
+place A1 A2 A3 A4 A5 A6
+place MEM1 MEM2 MEM3
+place IO1 IO2 IO3
+place DIDLE* DL GO S1 S2 S3 S4 S5 S6 S7
+
+home {CK KI DIDLE}
+
+# ---- clock: toggles every H clocks
+CK -> CK after H-1 do CLK toggle
+
+# ---- I/O wait: from T2 rise+3 to between TW fall+3 and T3 fall+3
+IO2 -> IO3 after 4H-2
+
+# ---- dispatch (rows wait in K0/K1; start rows fire at a T1 rise)
+KI -> K0 do load KC
+K0 DL -> A1 GO   when KC bit1, CLK rise do nM1 low            # M1 T1
+K0 -> K1         when KC bit0 do shift KC
+K1 DL -> MEM1 GO when KC bit1, CLK rise do shift KC           # MR/MW T1
+K1 DL -> IO1 GO  when KC bit0, CLK rise do shift KC           # IR/IW T1
+
+# ---- M1: opcode fetch + refresh
+A1 -> A2 when CLK fall do MREQ low, RD low                    # T1 fall
+A2 -> A3 when CLK rise                                         # T2 rise
+A3 -> A4 when CLK rise do MREQ high, RD high                  # T3 rise
+A4 -> A5 do nM1 high                                           # /M1 last
+A5 -> A6 when CLK fall do MREQ low                            # T3 fall: refresh
+A6 -> KI when CLK fall do MREQ high                           # T4 fall
+
+# ---- memory read / write (KC end bit: 1 read, 0 write)
+MEM1 -> MEM2 when CLK fall, KC bit1 do MREQ low, RD low       # T1 fall, MR
+MEM1 -> MEM2 when CLK fall, KC bit0 do MREQ low               # T1 fall, MW
+MEM2 -> MEM3 when CLK fall, KC bit1                           # T2 fall, MR
+MEM2 -> MEM3 when CLK fall, KC bit0 do WR low                 # T2 fall, MW
+MEM3 -> KI   when CLK fall, KC bit1 do MREQ high, RD high     # T3 fall, MR
+MEM3 -> KI   when CLK fall, KC bit0 do MREQ high, WR high     # T3 fall, MW
+
+# ---- I/O read / write: T1, T2, TW, T3
+IO1 -> IO2 when CLK rise, KC bit1 do IORQ low, RD low         # T2 rise, IR
+IO1 -> IO2 when CLK rise, KC bit0 do IORQ low, WR low         # T2 rise, IW
+IO3 -> KI  when CLK fall, KC bit1 do IORQ high, RD high       # T3 fall, IR
+IO3 -> KI  when CLK fall, KC bit0 do IORQ high, WR high       # T3 fall, IW
+
+# ---- data bus: load the next byte early, put it on D0..D7 after T1 rise
+DIDLE -> DL do load DB
+GO -> S1    do D0 data DB, shift DB
+S1 -> S2    do D1 data DB, shift DB
+S2 -> S3    do D2 data DB, shift DB
+S3 -> S4    do D3 data DB, shift DB
+S4 -> S5    do D4 data DB, shift DB
+S5 -> S6    do D5 data DB, shift DB
+S6 -> S7    do D6 data DB, shift DB
+S7 -> DIDLE do D7 data DB, shift DB

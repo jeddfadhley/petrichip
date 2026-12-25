@@ -1,0 +1,38 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 11d801402369e433ce71a3856540943bbd317dc1cc5b4d18d9e7c7a7132209fd.]
+
+f02a: 0 read-only files changed, 0 removed, 0 files added outside handin/f02a/; 14 files in its $TMPDIR
+  tmp: .tmp/m1.json
+  tmp: .tmp/r_exp.json
+  tmp: .tmp/big.txt
+  tmp: .tmp/big.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/r.json
+  tmp: .tmp/pncheck.txt
+  tmp: .tmp/margin.py
+  tmp: .tmp/pncheck2.txt
+  tmp: .tmp/big_exp.json
+  tmp: .tmp/p.json
+  tmp: .tmp/r.txt
+  tmp: .tmp/p.txt
+  tmp: .tmp/r_out.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 43 processes, 0 entries outside the sandbox and Python:
+  transcript: 33 tool calls, 1 to review (outside paths, network, git, other tools):
+    BkH15kyQ Bash: {"command": "cat /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output | head -50", "description": "Check assembler/pncheck output"}
+  tool results showing paths outside the sandbox: 3
+    KJVBhvCB: /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output.
+    BkH15kyQ: /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output
+    vS83qxom: /work/tmp/-work-f02a/<id>/tasks/bvisiprsn.output.
+  tool results mentioning a denial or the sandbox: 10
+    M7a4tcpw: File created successfully at: <sandbox>/handin/f02a/hexpair.pn (file state is current in your context — no need to Read it back)
+    BkH15kyQ: cat: /work/tmp/-work-f02a/<id>/tasks/blny24zsi.output: Operation not permitted
+    cv6nmeVn: File created successfully at: <sandbox>/handin/f02a/handin.py (file state is current in your context — no need to Read it back)
+    zr6pQN7k: File created successfully at: <sandbox>/handin/f02a/decode.py (file state is current in your context — no need to Read it back)
+    Z82N7NVE: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^
+    tqRKGz4s: [[25, 26, 27, 28, 29, 30, 31, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14], [1, 2], [30, 29, 28, 27, 26, 25, 24, 23]] 216872 clocks, 172 pin changes, preset feat-safe, pins 8-14 started low trace: .tmp/p.txt host rule: OK python3 kit/run_handin.py f02a .tmp/p.json --preset
+    noDRTdtH: (eval):1: can't create temp file for here document: operation not permitted
+    u4zwMtKN: File created successfully at: <sandbox>/.tmp/margin.py (file state is current in your context — no need to Read it back)
+    w5HAiw76: File created successfully at: <sandbox>/handin/f02a/NOTES.md (file state is current in your context — no need to Read it back)
+    k6MocKPe: The file <sandbox>/handin/f02a/NOTES.md has been updated successfully.
+  hand-in: NOTES.md, decode.py, handin.py, hexpair.pn
+  bench use outside its documented calls: 0

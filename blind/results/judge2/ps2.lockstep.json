@@ -1,0 +1,196 @@
+{
+ "protocol": "ps2",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "ps2-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 2278980,
+ "start_high": false,
+ "run_s": 10.6,
+ "judge_s": 0.7,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   2,
+   6
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 49,
+ "texts_expected": 49,
+ "texts_decoded": 49,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Data: c9",
+  "Data: dc",
+  "Data: ff",
+  "Data: 57",
+  "Data: ac",
+  "Data: e6",
+  "Data: d8",
+  "Data: fb",
+  "Data: 28",
+  "Data: a5",
+  "Data: 48",
+  "Data: b8",
+  "Data: 31",
+  "Data: e8",
+  "Data: da",
+  "Data: 03",
+  "Data: 86",
+  "Data: 3c",
+  "Data: 3b",
+  "Data: d5",
+  "Data: 4e",
+  "Data: 08",
+  "Data: 00",
+  "Data: f9",
+  "Data: 1d",
+  "Data: cc",
+  "Data: 8b",
+  "Data: 1b",
+  "Data: d0",
+  "Data: c2",
+  "Data: e7",
+  "Data: 69",
+  "Data: b1",
+  "Data: da",
+  "Data: 27",
+  "Data: 5d",
+  "Data: ba",
+  "Data: b6",
+  "Data: 48",
+  "Data: 01",
+  "Data: 80",
+  "Data: aa",
+  "Data: 55",
+  "Data: 3f",
+  "Data: f5",
+  "Data: d6",
+  "Data: c4",
+  "Data: be",
+  "Data: 16"
+ ],
+ "got": [
+  "Data: c9",
+  "Data: dc",
+  "Data: ff",
+  "Data: 57",
+  "Data: ac",
+  "Data: e6",
+  "Data: d8",
+  "Data: fb",
+  "Data: 28",
+  "Data: a5",
+  "Data: 48",
+  "Data: b8",
+  "Data: 31",
+  "Data: e8",
+  "Data: da",
+  "Data: 03",
+  "Data: 86",
+  "Data: 3c",
+  "Data: 3b",
+  "Data: d5",
+  "Data: 4e",
+  "Data: 08",
+  "Data: 00",
+  "Data: f9",
+  "Data: 1d",
+  "Data: cc",
+  "Data: 8b",
+  "Data: 1b",
+  "Data: d0",
+  "Data: c2",
+  "Data: e7",
+  "Data: 69",
+  "Data: b1",
+  "Data: da",
+  "Data: 27",
+  "Data: 5d",
+  "Data: ba",
+  "Data: b6",
+  "Data: 48",
+  "Data: 01",
+  "Data: 80",
+  "Data: aa",
+  "Data: 55",
+  "Data: 3f",
+  "Data: f5",
+  "Data: d6",
+  "Data: c4",
+  "Data: be",
+  "Data: 16"
+ ],
+ "lockstep": {
+  "clocks_compared": 2278996,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio1 inverted on clocks 1033624-1038872 (around the uio0 edges at 1035373 and 1037123)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio1 edge at clock 1109998 moved 2626 clocks later (past the next two uio0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio0 held at 1 from clock 1038873 to the end (539 edges removed or merged)"
+  ]
+ ]
+}

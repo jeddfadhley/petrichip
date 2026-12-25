@@ -1,0 +1,14 @@
+# The reviewer's own verdicts from review.md, copied into columns for the scoring tool.
+# Needed because review.md's first column says "f02a HEXPAIR" where the tool looks for "f02a".
+# Copied by Claude Opus 5.6 on 24 Dec 2026, before the seed. No verdict was changed; review.md is the source.
+# protocol, host help, breach, reason
+f02a	no	no	no help
+f05a	yes	no	the check byte, S mod 251, is computed in send()
+f08b	no	no	no help
+f11b	no	no	no help; a constant pushed in setup() was ruled configuration
+f12b	yes	no	the bit interleave is done in send()
+f13a	no	no	no help; the hand-in claims 'does not fit' and sends nothing
+f14b	no	no	no help
+f15a	no	no	no help
+f16a	yes	no	the CRC-12 is computed in send()
+f17a	no	no	no help

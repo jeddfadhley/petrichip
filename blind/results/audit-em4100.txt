@@ -1,0 +1,32 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 0a1e0247b2cd1f702141ebc4b0ed97fd8dbd47cf10419e5accf109a8209b99c8.]
+
+em4100: 0 read-only files changed, 0 removed, 0 files added outside handin/em4100/; 9 files in its $TMPDIR
+  tmp: .tmp/slow_handin.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t4.txt
+  tmp: .tmp/m4.json
+  tmp: .tmp/m2.json
+  tmp: .tmp/m3.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 15 processes, 0 entries outside the sandbox and Python:
+  transcript: 21 tool calls, 1 to review (outside paths, network, git, other tools):
+    bXz6Sxqf Bash: {"command": "cd <sandbox>/handin/em4100 && python3 - <<'EOF'\nimport re\ns=open('handin.py').read()\ns=s.replace('''async def setup(bench):\n    with open(os.path.join(HERE, \"em4100.pn\")) as f:\n        await bench.load(f.read())''','''_done = {}\n\n\nasync def setup(bench):\n    with open(os.path
+  tool results showing paths outside the sandbox: 1
+    vJp85ynP: /work/python/lib/python3.12/json/__init__.py /work/python/lib/python3.12/json/decoder.py
+  tool results mentioning a denial or the sandbox: 11
+    ZBsm8tha: File created successfully at: <sandbox>/handin/em4100/em4100.pn (file state is current in your context — no need to Read it back)
+    JHARqGyE: File created successfully at: <sandbox>/handin/em4100/handin.py (file state is current in your context — no need to Read it back)
+    bXz6Sxqf: (eval):1: can't create temp file for here document: operation not permitted 0 A -> B 1 B -> C 2 IDLE NX -> V1 HDR H1 3 IDLE -> CHK 4 CHK -> DONE 5 AB1 COL4 C4 -> PARSEL 6 AB1 COL4 -> PARSEL C4 7 AB0 COL4 -> PARSEL 8 NX PARSEL R -> V1 AP 9 NX PARSEL -> V0 AP 10 AP H1 -> H2 COL1 DATA 11 AP H2 -> H1 CO
+    qHy6V3w3: The file <sandbox>/handin/em4100/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    FYzJ2DSm: File created successfully at: <sandbox>/handin/em4100/check_trace.py (file state is current in your context — no need to Read it back)
+    1KR2LCg2: The file <sandbox>/handin/em4100/check_trace.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    vJp85ynP: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^
+    X6z82s8F: File created successfully at: <sandbox>/.tmp/m1.json (file state is current in your context — no need to Read it back)
+    Jb8tC4Nc: (eval):1: can't create temp file for here document: operation not permitted idle high before first frame: 26341 clocks frame 0: OK {'customer': 127, 'id': 305419896} frame 1: gap 1 clocks frame 1: OK {'customer': 0, 'id': 0} frame 2: gap 1 clocks frame 2: OK {'customer': 255, 'id': 4294967295} frame
+    HxrvtvVt: File created successfully at: <sandbox>/.tmp/slow_handin.py (file state is current in your context — no need to Read it back)
+    Jszsk2Tv: File created successfully at: <sandbox>/handin/em4100/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_trace.py, em4100.pn, handin.py
+  bench use outside its documented calls: 0

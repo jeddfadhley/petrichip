@@ -1,0 +1,25 @@
+# PWB transmitter, 50 MHz (one clock = 20 ns).
+# One frame = start pulse, then every byte the host queues.
+# The frame ends when a byte is done and the TX FIFO is empty.
+const US = 50                 # clocks per microsecond
+net pwb
+place IDLE* START LOW HI0 HI1 GAP
+pin DATA = 8 low
+chan D0 = 0
+counter n = 0 reload 8        # bits left in the current byte
+home {IDLE}
+mutex {IDLE} {START} {LOW} {HI0} {HI1} {GAP}
+
+IDLE  -> START do load D0, reload n, DATA high
+START -> LOW   after 40*US-1 do DATA low
+
+# LOW: 10 us between pulses, then the next bit's pulse
+LOW   -> HI0   when n != 0, D0 bit0 after 10*US-1 do DATA high, dec n
+LOW   -> HI1   when n != 0, D0 bit1 after 10*US-1 do DATA high, dec n
+HI0   -> LOW   after 10*US-1 do DATA low, shift D0
+HI1   -> LOW   after 20*US-1 do DATA low, shift D0
+
+# byte done: take the next one (costs one clock of extra low), or end the frame
+LOW   -> LOW   when n == 0 do load D0, reload n
+LOW   -> GAP   when n == 0, D0 empty
+GAP   -> IDLE  after 160*US-1

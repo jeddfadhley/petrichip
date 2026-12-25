@@ -1,0 +1,31 @@
+dali: 0 read-only files changed, 0 removed, 0 files added outside handin/dali/; 16 files in its $TMPDIR
+  tmp: .tmp/m0.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/t0.txt
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t5.txt
+  tmp: .tmp/t4.txt
+  tmp: .tmp/m4.json
+  tmp: .tmp/bad.txt
+  tmp: .tmp/t1x.txt
+  tmp: .tmp/m5.json
+  tmp: .tmp/m2.json
+  tmp: .tmp/p1.txt
+  tmp: .tmp/m1x.json
+  tmp: .tmp/m3.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 30 processes, 0 entries outside the sandbox and Python:
+  transcript: 16 tool calls, 1 to review (outside paths, network, git, other tools):
+    rfSPgMmj Write: {"file_path": "<sandbox>/handin/dali/NOTES.md", "content": "# DALI forward-frame transmitter: notes\n\n## Grade claimed: pass\n\nThe net makes every bit and every timing. The host only pushes the two bytes\nof each message, `address` then `data`, into D0's TX FIFO: 2 host words for each\nmessage (th
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    VkG41KY5: File created successfully at: <sandbox>/handin/dali/dali.pn (file state is current in your context — no need to Read it back)
+    XvrwTVph: File created successfully at: <sandbox>/handin/dali/handin.py (file state is current in your context — no need to Read it back)
+    XFLin3Qe: Exit code 1 9:home {IDLE} (eval):2: can't create temp file for here document: operation not permitted (eval):76: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File 
+    Lvoh4rZe: File created successfully at: <sandbox>/handin/dali/check_dali.py (file state is current in your context — no need to Read it back)
+    1oNGXbvH: File created successfully at: <sandbox>/handin/dali/mkmsgs.py (file state is current in your context — no need to Read it back)
+    rfSPgMmj: File created successfully at: <sandbox>/handin/dali/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_dali.py, dali.pn, handin.py, mkmsgs.py
+  bench use outside its documented calls: 0

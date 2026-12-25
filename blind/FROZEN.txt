@@ -1,0 +1,2 @@
+feat-safe
+The round is open: chip, tools, manual and harness are frozen (PREREG.md, MANIFEST.sha256).

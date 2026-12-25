@@ -1,0 +1,106 @@
+{
+ "protocol": "sle44xx",
+ "core": "fast",
+ "preset": "feat-safe",
+ "seed": "sle44xx-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 10,
+ "clocks": 3407272,
+ "start_high": false,
+ "run_s": 6.7,
+ "judge_s": 7.5,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 10,
+ "texts_expected": 10,
+ "texts_decoded": 10,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "compare verification data, addr 03, data 46",
+  "update security memory, addr 03, data 00",
+  "update security memory, addr 02, data a8",
+  "read protection memory, addr ff",
+  "read main memory, addr ff",
+  "read main memory, addr 00",
+  "update main memory, addr ff, data 00",
+  "write protection memory, addr 18, data 35",
+  "read security memory",
+  "read protection memory, addr 00"
+ ],
+ "got": [
+  "compare verification data, addr 03, data 46",
+  "update security memory, addr 03, data 00",
+  "update security memory, addr 02, data a8",
+  "read protection memory, addr ff",
+  "read main memory, addr ff",
+  "read main memory, addr 00",
+  "update main memory, addr ff, data 00",
+  "write protection memory, addr 18, data 35",
+  "read security memory",
+  "read protection memory, addr 00"
+ ],
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted on clocks 1723000-1724500 (around the uo1 edges at 1723499 and 1724001)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 1761643 moved 901 clocks later (past the next two uo1 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo1 held at 0 from clock 1723499 to the end (3341 edges removed or merged)"
+  ]
+ ]
+}

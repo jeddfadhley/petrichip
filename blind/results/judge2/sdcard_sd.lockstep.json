@@ -1,0 +1,166 @@
+{
+ "protocol": "sdcard_sd",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "sdcard_sd-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 15,
+ "clocks": 726464,
+ "start_high": false,
+ "run_s": 7.0,
+ "judge_s": 0.3,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 28,
+ "texts_expected": 28,
+ "texts_decoded": 28,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Argument: 0x00000000",
+  "Argument: 0x000021ff",
+  "Argument: 0x000001ff",
+  "Argument: 0x00000000",
+  "Argument",
+  "Argument: 0x00000000",
+  "Argument: 0xffff0500",
+  "Argument: 0x00000000",
+  "Argument: 0x00010700",
+  "Argument: 0x00010000",
+  "Argument",
+  "Argument: 0x00010000",
+  "Argument",
+  "Argument: 0x00010000",
+  "Argument: 0x00000700",
+  "Argument: 0x00010000",
+  "Argument: 0x00000900",
+  "Argument: 0x00000000",
+  "Argument: 0x00000100",
+  "Argument: 0x00000100",
+  "Argument: 0x000011ff",
+  "Argument: 0x000001ff",
+  "Argument: 0x00000000",
+  "Argument",
+  "Argument: 0x00000000",
+  "Argument: 0xb3680500",
+  "Argument: 0xb3680000",
+  "Argument"
+ ],
+ "got": [
+  "Argument: 0x00000000",
+  "Argument: 0x000021ff",
+  "Argument: 0x000001ff",
+  "Argument: 0x00000000",
+  "Argument",
+  "Argument: 0x00000000",
+  "Argument: 0xffff0500",
+  "Argument: 0x00000000",
+  "Argument: 0x00010700",
+  "Argument: 0x00010000",
+  "Argument",
+  "Argument: 0x00010000",
+  "Argument",
+  "Argument: 0x00010000",
+  "Argument: 0x00000700",
+  "Argument: 0x00010000",
+  "Argument: 0x00000900",
+  "Argument: 0x00000000",
+  "Argument: 0x00000100",
+  "Argument: 0x00000100",
+  "Argument: 0x000011ff",
+  "Argument: 0x000001ff",
+  "Argument: 0x00000000",
+  "Argument",
+  "Argument: 0x00000000",
+  "Argument: 0xb3680500",
+  "Argument: 0xb3680000",
+  "Argument"
+ ],
+ "lockstep": {
+  "clocks_compared": 726480,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted on clocks 387859-388047 (around the uo0 edges at 387921 and 387985)"
+  ],
+  [
+   "shift",
+   "PASS",
+   "uio0 edge at clock 340234 moved 127 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 387985 to the end (5331 edges removed or merged)"
+  ]
+ ]
+}

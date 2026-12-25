@@ -1,0 +1,85 @@
+# PLAID sender for PetriChip (feat-safe).
+#
+# Wire 0 CLK = engine pin 0, wire 1 DAT = engine pin 1, both push-pull, idle 0.
+# Pin 2 (PQ) is a scratch pin: it feeds the column-parity register's shift input.
+#
+# The host writes C into X's reload register, then pushes the data slots as a
+# packed bit stream into D0 (MSB first): row 0 (bit 11 of channel 0..C-1),
+# row 1 (bit 10), ... row 11 (bit 0). The net makes the timing, SYNC, the
+# 13-row framing, every row parity and the whole column-parity row.
+
+const HALF   = 50        # slot pulse high / low in burst, samples
+const SYNCH  = 150       # SYNC pulse high
+const SETUP  = 25        # DAT changes this long after a CLK fall
+const GAPW   = 1000      # CLK low after a burst before the net accepts the next
+
+pin CLK = 0 low
+pin DAT = 1 low
+pin PQ  = 2 low
+
+chan D0 = 0 msb          # data slot stream from the host
+chan D1 = 1 in PQ msb    # column parity queue: one bit per channel, recirculated to 8 per row
+
+counter X = 0 reload 1   # data slots left in this row; reload = C, written by the host
+counter R = 1 reload 12  # rows left before row 12
+counter B = 2 reload 8   # bits left in D0's register
+counter Q = 3 reload 8   # shifts of D1 left in this row (8 per row)
+
+# ---- clock thread: CLK edges; the data thread drives DAT on token TD and hands TH back
+place TL TD TH TR SY
+TL -> TD            after SETUP-2
+TH -> TR            after SETUP-1 do CLK high
+TR -> TL            when not SY after HALF-1 do CLK low
+TR SY -> TL         after SYNCH-1 do CLK low
+
+# ---- data thread
+place IDLE* ST0 ST1 V DB1 DB0 XS XN NX PS RC RC2 NR V12 Z PS12 FE GAP
+place RP1* RP0       # row parity: RP1 = the parity slot must be 1 if the row ended now
+
+# start of a frame: first byte, C, SYNC (DAT rises 25 before the CLK rise)
+IDLE -> ST0         do load D0, reload B
+ST0 -> ST1          do reload X
+ST1 -> RC TH SY     do DAT high, reload R
+
+# data slot, rows 0..11: send the next stream bit, toggle row parity
+V RP1 TD -> TH RP0 DB1  when D0 bit1 do DAT high, shift D0, dec B
+V RP0 TD -> TH RP1 DB1  when D0 bit1 do DAT high, shift D0, dec B
+V TD -> TH DB0          when D0 bit0 do DAT low, shift D0, dec B
+
+# column parity: pop channel j's parity p, push p xor d
+DB1 -> XS           when D1 bit1 do PQ low, dec X
+DB1 -> XS           when D1 bit0 do PQ high, dec X
+DB0 -> XS           do PQ data D1, dec X
+XS -> XN            after 2 do shift D1, dec Q
+XN -> NX            when X != 0
+XN -> PS            when X == 0
+
+# next stream bit: load a new byte only when the register is used up
+NX -> V             when B != 0
+NX -> V             when B == 0 do load D0, reload B
+
+# parity slot of rows 0..11
+PS RP1 TD -> TH RC RP1  do DAT high, reload X
+PS RP0 TD -> TH RC RP1  do DAT low, reload X
+
+# recirculate the parity queue to 8 shifts per row, so channel 0 is at the end again
+RC -> RC2           when Q != 0 do PQ data D1
+RC2 -> RC           after 2 do shift D1, dec Q
+RC -> NR            when Q == 0 do reload Q
+
+# next row
+NR -> NX            when R != 0 do dec R
+NR -> V12           when R == 0 do PQ low
+
+# row 12: column parities from the queue (shifted out, refilled with 0)
+V12 RP1 TD -> TH RP0 Z  when D1 bit1 do DAT high, shift D1, dec X
+V12 RP0 TD -> TH RP1 Z  when D1 bit1 do DAT high, shift D1, dec X
+V12 TD -> TH Z          when D1 bit0 do DAT low, shift D1, dec X
+Z -> V12            when X != 0
+Z -> PS12           when X == 0
+PS12 RP1 TD -> FE TH RP1  do DAT high
+PS12 RP0 TD -> FE TH RP1  do DAT low
+
+# end of burst: DAT back to 0 25 after the last fall, then a GAP
+FE TD -> GAP        do DAT low
+GAP -> IDLE         after GAPW-1

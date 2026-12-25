@@ -1,0 +1,20 @@
+lpc: 0 read-only files changed, 0 removed, 0 files added outside handin/lpc/; 3 files in its $TMPDIR
+  tmp: .tmp/show.py
+  tmp: .tmp/m.json
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 11 processes, 0 entries outside the sandbox and Python:
+  transcript: 16 tool calls, 1 to review (outside paths, network, git, other tools):
+    Jh95d3jE Write: {"file_path": "<sandbox>/handin/lpc/check_lpc.py", "content": "\"\"\"My own checker (not part of the hand-in's runtime): runs handin.py under the\njudge's glue with an LPC peripheral model on LAD, records every clock, then\nchecks the TASK.md timing limits and decodes the cycles.\n\n    python3 hand
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 8
+    PCkKqdLY: File created successfully at: <sandbox>/handin/lpc/lpc.pn (file state is current in your context — no need to Read it back)
+    UFuXzitg: File created successfully at: <sandbox>/handin/lpc/handin.py (file state is current in your context — no need to Read it back)
+    Jh95d3jE: File created successfully at: <sandbox>/handin/lpc/check_lpc.py (file state is current in your context — no need to Read it back)
+    j2KUst38: Exit code 1 host: OK max words 5 68912 clocks, decoded 12/12 errors: none host: OK max words 5 553616 clocks, decoded 306/306 errors: none send #0: 5 host writes (limit 9) send #1: 3 host writes (limit 7) finish: 0 host writes (limit 4) 54224 clocks, 105 pin changes, preset feat-safe, pins 8-14 star
+    kXkf35DK: (eval):1: can't create temp file for here document: operation not permitted
+    aRCZZ3sd: File created successfully at: <sandbox>/.tmp/show.py (file state is current in your context — no need to Read it back)
+    UQ2uD4yM: The file <sandbox>/handin/lpc/check_lpc.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    BzhvivAc: File created successfully at: <sandbox>/handin/lpc/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_lpc.py, handin.py, lpc.pn
+  bench use outside its documented calls: 0

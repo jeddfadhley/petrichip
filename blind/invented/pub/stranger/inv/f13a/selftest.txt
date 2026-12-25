@@ -1,0 +1,103 @@
+ok   NAME set
+ok   1-4 wires (1)
+ok   IDLE: one level per wire
+ok   RATE_TOL >= 0.02 (0.03)
+ok   CORNERS: nominal plus at least two
+ok   at least 3 BROKEN signals (5)
+ok   SPEC.md exists
+ok   SPEC.md at most 90 lines (90)
+ok   SPEC.md has the template's headings
+ok   agree-0: 8 messages (8-16)
+ok   agree-0: payload bits 8-128 (<= 128)
+ok   agree-0/random: envelope
+ok   agree-0/random: your decoder accepts it with the messages
+ok   agree-0/random: decoded in 0.0 s (< 20)
+ok   agree-0/corner:nominal: envelope
+ok   agree-0/corner:nominal: your decoder accepts it with the messages
+ok   agree-0/corner:nominal: decoded in 0.0 s (< 20)
+ok   agree-0/corner:fast: envelope
+ok   agree-0/corner:fast: your decoder accepts it with the messages
+ok   agree-0/corner:fast: decoded in 0.0 s (< 20)
+ok   agree-0/corner:slow: envelope
+ok   agree-0/corner:slow: your decoder accepts it with the messages
+ok   agree-0/corner:slow: decoded in 0.0 s (< 20)
+ok   agree-0/corner:fast_jitter: envelope
+ok   agree-0/corner:fast_jitter: your decoder accepts it with the messages
+ok   agree-0/corner:fast_jitter: decoded in 0.0 s (< 20)
+ok   agree-0/corner:slow_jitter: envelope
+ok   agree-0/corner:slow_jitter: your decoder accepts it with the messages
+ok   agree-0/corner:slow_jitter: decoded in 0.0 s (< 20)
+ok   agree-0/scale_in x1.0150: envelope
+ok   agree-0/scale_in x1.0150: your decoder accepts it with the messages
+ok   agree-0/scale_in x1.0150: decoded in 0.0 s (< 20)
+ok   agree-0/broken:count_minus_one: your decoder does not accept it
+ok   agree-0/broken:lsd_first: your decoder does not accept it
+ok   agree-0/broken:short_gap: your decoder does not accept it
+ok   agree-0/broken:short_start: your decoder does not accept it
+ok   agree-0/broken:slow_clock: your decoder does not accept it
+ok   agree-0: two timing seeds give different signals
+ok   agree-0: the corners differ
+ok   agree-0: your decoder never raises on the damaged copies
+ok   agree-1: 14 messages (8-16)
+ok   agree-1: payload bits 8-128 (<= 128)
+ok   agree-1/random: envelope
+ok   agree-1/random: your decoder accepts it with the messages
+ok   agree-1/random: decoded in 0.0 s (< 20)
+ok   agree-1/corner:nominal: envelope
+ok   agree-1/corner:nominal: your decoder accepts it with the messages
+ok   agree-1/corner:nominal: decoded in 0.0 s (< 20)
+ok   agree-1/corner:fast: envelope
+ok   agree-1/corner:fast: your decoder accepts it with the messages
+ok   agree-1/corner:fast: decoded in 0.0 s (< 20)
+ok   agree-1/corner:slow: envelope
+ok   agree-1/corner:slow: your decoder accepts it with the messages
+ok   agree-1/corner:slow: decoded in 0.0 s (< 20)
+ok   agree-1/corner:fast_jitter: envelope
+ok   agree-1/corner:fast_jitter: your decoder accepts it with the messages
+ok   agree-1/corner:fast_jitter: decoded in 0.0 s (< 20)
+ok   agree-1/corner:slow_jitter: envelope
+ok   agree-1/corner:slow_jitter: your decoder accepts it with the messages
+ok   agree-1/corner:slow_jitter: decoded in 0.0 s (< 20)
+ok   agree-1/scale_in x0.9850: envelope
+ok   agree-1/scale_in x0.9850: your decoder accepts it with the messages
+ok   agree-1/scale_in x0.9850: decoded in 0.0 s (< 20)
+ok   agree-1/broken:count_minus_one: your decoder does not accept it
+ok   agree-1/broken:lsd_first: your decoder does not accept it
+ok   agree-1/broken:short_gap: your decoder does not accept it
+ok   agree-1/broken:short_start: your decoder does not accept it
+ok   agree-1/broken:slow_clock: your decoder does not accept it
+ok   agree-1: two timing seeds give different signals
+ok   agree-1: the corners differ
+ok   agree-1: your decoder never raises on the damaged copies
+ok   agree-2: 14 messages (8-16)
+ok   agree-2: payload bits 8-128 (<= 128)
+ok   agree-2/random: envelope
+ok   agree-2/random: your decoder accepts it with the messages
+ok   agree-2/random: decoded in 0.0 s (< 20)
+ok   agree-2/corner:nominal: envelope
+ok   agree-2/corner:nominal: your decoder accepts it with the messages
+ok   agree-2/corner:nominal: decoded in 0.0 s (< 20)
+ok   agree-2/corner:fast: envelope
+ok   agree-2/corner:fast: your decoder accepts it with the messages
+ok   agree-2/corner:fast: decoded in 0.0 s (< 20)
+ok   agree-2/corner:slow: envelope
+ok   agree-2/corner:slow: your decoder accepts it with the messages
+ok   agree-2/corner:slow: decoded in 0.0 s (< 20)
+ok   agree-2/corner:fast_jitter: envelope
+ok   agree-2/corner:fast_jitter: your decoder accepts it with the messages
+ok   agree-2/corner:fast_jitter: decoded in 0.0 s (< 20)
+ok   agree-2/corner:slow_jitter: envelope
+ok   agree-2/corner:slow_jitter: your decoder accepts it with the messages
+ok   agree-2/corner:slow_jitter: decoded in 0.0 s (< 20)
+ok   agree-2/scale_in x0.9850: envelope
+ok   agree-2/scale_in x0.9850: your decoder accepts it with the messages
+ok   agree-2/scale_in x0.9850: decoded in 0.0 s (< 20)
+ok   agree-2/broken:count_minus_one: your decoder does not accept it
+ok   agree-2/broken:lsd_first: your decoder does not accept it
+ok   agree-2/broken:short_gap: your decoder does not accept it
+ok   agree-2/broken:short_start: your decoder does not accept it
+ok   agree-2/broken:slow_clock: your decoder does not accept it
+ok   agree-2: two timing seeds give different signals
+ok   agree-2: the corners differ
+ok   idle capture: no messages, no problems (got ([], []))
+SELFTEST OK

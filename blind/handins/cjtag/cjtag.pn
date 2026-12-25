@@ -1,0 +1,79 @@
+# cJTAG (IEEE 1149.7) OScan1 probe (DTS) transmitter for PetriChip, feat-safe.
+# 50 MHz chip clock. TCKC period P = H + L + 1 clocks (20 clocks = 2.5 MHz).
+const H = 10        # TCKC high, clocks
+const L = 9         # TCKC low is L+1 clocks; TMSC is set 1 clock after the fall
+const T = 3         # escape: clocks from rise to 1st TMSC edge, between edges, last edge to fall
+const W = 10        # clocks of TCKC low after start, before the reset escape
+
+pin TCKC = 8 low
+pin TMSC = 0 high
+chan D0 = 0 in TMSC lsb     # TDI bytes of v, LSB first
+chan D1 = 1 in TMSC lsb     # header byte: ir (0 or 1)
+counter e8 = 0 reload 8     # reset escape: 8 TMSC edges
+counter e6 = 1 reload 6     # selection escape: 6 TMSC edges
+counter n  = 2 reload 0     # bits left in the scan; host writes len into the reload register
+counter b  = 3 reload 8     # bits left in the current TDI byte
+
+# one TCKC cycle: HI (TCKC high) -> DECIDE (just fell) -> LO -> HI
+place HI DECIDE LO
+# start: escapes
+place S0* ER EW ES
+# activation: 3 nibbles 0,0,x,y with (x,y) = (1,1) (0,1) (1,0)
+place N0 N1 N2 N3 K1 K2 K3
+# generic packet: Q2 = TMS bit (TF marked: TMS 1), Q3 = TDO bit, QN = next packet's nTDI bit
+place Q2 Q3 QN TF
+# what the next packet is
+place NB NC ND NS NE NF NI
+# shift packets
+place SH2 SH3
+# between messages
+place IDLE HDR
+
+# ---- TCKC cycle (the only timed rows after start-up)
+HI -> DECIDE after H-1 do TCKC low
+LO -> HI     after L-1 do TCKC high
+
+# ---- reset escape (8 edges), selection escape (6 edges)
+S0 -> ER  after W-1 do TCKC high, reload e8
+ER -> ER  when e8 != 0 after T-1 do TMSC toggle, dec e8
+ER -> EW  when e8 == 0 after T-1 do TCKC low
+EW -> ES  after L-1 do TCKC high, reload e6
+ES -> ES  when e6 != 0 after T-1 do TMSC toggle, dec e6
+ES -> DECIDE N0 K1 when e6 == 0 after T-1 do TCKC low
+
+# ---- activation: OAC 1100b, EC 1000b, CP 0100b, LSB first: 0011 0001 0010
+DECIDE N0 -> LO N1 do TMSC low
+DECIDE N1 -> LO N2 do TMSC low
+DECIDE N2 -> LO N3 when not K2 do TMSC high
+DECIDE N2 -> LO N3 when K2 do TMSC low
+DECIDE N3 K1 -> LO N0 K2 do TMSC high
+DECIDE N3 K2 -> LO N0 K3 do TMSC high
+DECIDE N3 K3 -> LO QN NF do TMSC low
+
+# ---- generic packet: nTDI (1, any value) is driven by the QN rows below
+DECIDE Q2 TF -> LO Q3 do TMSC high
+DECIDE Q2 -> LO Q3 when not TF do TMSC low
+DECIDE Q3 -> LO QN do TMSC release
+
+# ---- sequence: nTDI bit of the next packet
+DECIDE QN NB -> LO Q2 TF NC do TMSC high
+DECIDE QN NC -> LO Q2 ND do TMSC high
+DECIDE QN ND -> LO Q2 NS do TMSC high, load D0, reload b
+DECIDE QN NS -> LO SH2 when D0 bit1 do TMSC low, shift D0, dec n
+DECIDE QN NS -> LO SH2 when D0 bit0 do TMSC high, shift D0, dec n
+DECIDE QN NE -> LO Q2 TF NF do TMSC high
+DECIDE QN NF -> LO Q2 NI do TMSC high
+DECIDE QN NI -> IDLE do TMSC high
+
+# ---- shift packets: TMS 0 until the last bit, TMS 1 on the last
+DECIDE SH2 -> LO SH3 when n != 0 do TMSC low, dec b
+DECIDE SH2 -> LO Q3 NE when n == 0 do TMSC high
+DECIDE SH3 -> LO QN NS when b != 0 do TMSC release
+DECIDE SH3 -> LO QN NS when b == 0 do TMSC release, load D0, reload b
+
+# ---- a message: header byte (ir), then packet A (TMS 1); TMSC is already high (nTDI)
+IDLE -> HDR do load D1, reload n
+HDR -> LO Q2 TF NB when D1 bit1
+HDR -> LO Q2 TF NC when D1 bit0
+
+home {IDLE}

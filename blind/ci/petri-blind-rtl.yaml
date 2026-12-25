@@ -1,0 +1,108 @@
+# Judge 2 of the PetriChip blind round on GitHub: every hand-in in
+# blind/handins/ on the generated Verilog, in lockstep with the model.
+# NOT ACTIVE HERE. To use it, copy it to .github/workflows/ and start it by
+# hand. It has not been run yet.
+#
+# One job per hand-in, at most 20 at once. Each job also judges the RTL's trace
+# with the three wire faults. With cli=true the summary job judges the same
+# traces once more with the real sigrok-cli from Ubuntu (not ir_irmp, whose C
+# library Ubuntu does not ship; Round 5 did the same).
+name: petri-blind-rtl
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: 'size preset of the frozen chip'
+        type: string
+        default: 'feat-safe'
+      beacon:
+        description: 'beacon word (empty: blind/beacon.txt)'
+        type: string
+        default: ''
+      cli:
+        description: 'also judge with the real sigrok-cli'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  OSS_CAD_DATE: '2026-11-01'
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      protos: ${{ steps.m.outputs.protos }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: m
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          pool = [l.split()[0] for l in open("blind/pool.txt") if l.strip() and l[0] != "#"]
+          have = [p for p in pool + ["r5pwb"] if os.path.exists(f"blind/handins/{p}/handin.py")]
+          print("protos=" + json.dumps(have))
+          PY
+  rtl:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        proto: ${{ fromJSON(needs.plan.outputs.protos) }}
+    name: ${{ matrix.proto }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install numpy
+          sudo apt-get update && sudo apt-get install -y libglib2.0-dev pkg-config
+          blind/judge/setup.sh
+      - name: Cache OSS CAD Suite
+        id: oss
+        uses: actions/cache@v6
+        with:
+          path: ~/oss-cad-suite
+          key: oss-cad-suite-x64-${{ env.OSS_CAD_DATE }}
+      - name: Install OSS CAD Suite (Verilator)
+        if: steps.oss.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_DATE}/oss-cad-suite-linux-x64-$(echo ${OSS_CAD_DATE} | tr -d -).tgz" \
+            | tar -xz -C ~
+      - name: Judge on the RTL, in lockstep with the model
+        env:
+          PROTO: ${{ matrix.proto }}
+          PRESET: ${{ inputs.preset }}
+          BEACON: ${{ inputs.beacon }}
+        run: |
+          export PATH="$PATH:$HOME/oss-cad-suite/bin"
+          python blind/judge/judge.py "$PROTO" --core lockstep --preset "$PRESET" --wires \
+            --out out --export "out/export-$PROTO" ${BEACON:+--beacon "$BEACON"} | tee "out-$PROTO.txt" || true
+          cat "out-$PROTO.txt" >> "$GITHUB_STEP_SUMMARY"
+          test -e "out/$PROTO.lockstep.json"   # a FAIL is a result; no result is an error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: rtl-${{ matrix.proto }}
+          path: out/
+  cli:
+    needs: rtl
+    if: ${{ inputs.cli && !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y sigrok-cli
+      - uses: actions/download-artifact@v7
+        with:
+          path: got
+      - run: |
+          cd blind/vendor
+          for m in ../../got/rtl-*/export-*/manifest.json; do
+            case $m in *ir_irmp*|*r5pwb*) continue ;; esac
+            python3 -m pemu.sigrok_cli compare "$m" || true
+          done | tee -a "$GITHUB_STEP_SUMMARY"

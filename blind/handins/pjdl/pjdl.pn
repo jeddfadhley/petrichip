@@ -1,0 +1,23 @@
+# PJDL transmitter, mode 1, on pin 8 (uo_out[0]). Idle low, logic 1 = high.
+# Frame: 3 sync pads (frame initializer), then per byte: sync pad + 8 bits LSB first.
+# A sync pad is PAD clocks high, then BIT clocks low.
+const BIT  = 2200          # 44 us at 50 MHz
+const PAD  = 5800          # 116 us
+const IDLE = 26000         # 520 us low before every frame (>= 512 us)
+
+net pjdl
+place GAP* READY PADH SYNCL BITS DEC
+pin WIRE = 8 low
+chan D0 = 0 in WIRE lsb
+counter k = 0 reload 3     # extra sync pads before the first byte (frame initializer)
+counter n = 1 reload 7     # data bits after bit 0
+
+GAP   -> READY after IDLE-1                                   # medium access: line low
+READY -> PADH  do load D0, WIRE high, reload k                # frame start: first pad
+PADH  -> SYNCL after PAD-1 do WIRE low                        # pad high 116 us
+SYNCL -> PADH  when k != 0 after BIT-1 do WIRE high, dec k    # next initializer pad
+SYNCL -> BITS  when k == 0 after BIT-1 do WIRE data D0, shift D0, reload n   # bit 0
+BITS  -> BITS  when n != 0 after BIT-1 do WIRE data D0, shift D0, dec n      # bits 1..7
+BITS  -> DEC   when n == 0 after BIT-2                         # end of bit 7 (minus 1 hop)
+DEC   -> PADH  do load D0, WIRE high                          # next byte: its sync pad
+DEC   -> GAP   when D0 empty do WIRE low                      # end of frame

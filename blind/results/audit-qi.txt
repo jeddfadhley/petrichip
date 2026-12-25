@@ -1,0 +1,26 @@
+qi: 0 read-only files changed, 0 removed, 0 files added outside handin/qi/; 8 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/small.json
+  tmp: .tmp/big.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/b.txt
+  tmp: .tmp/s.txt
+  tmp: .tmp/gaps.py
+  tmp: .tmp/decode.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 16 processes, 0 entries outside the sandbox and Python:
+  transcript: 19 tool calls, 1 to review (outside paths, network, git, other tools):
+    DLbY9Vey Write: {"file_path": "<sandbox>/handin/qi/qi.pn", "content": "# Qi receiver -> transmitter packet sender (differential bi-phase, 2 kHz).\n# One timing token walks I2/TA/MIDp/ADV/.../WAIT2; one sequencer token\n# (S_PRE, S_DATA, S_STOP, S_NEXT) says which bit comes next.\n# V (pin 1) holds the value of the 
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 9
+    DLbY9Vey: File created successfully at: <sandbox>/handin/qi/qi.pn (file state is current in your context — no need to Read it back)
+    FdZvyvB4: File created successfully at: <sandbox>/handin/qi/handin.py (file state is current in your context — no need to Read it back)
+    LEm4gG7c: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    6vGP168M: Exit code 1 send #0: 2 host writes (limit 6) send #1: 28 host writes (limit 32) send #2: 2 host writes (limit 6) send #3: 28 host writes (limit 32) send #4: 2 host writes (limit 6) send #5: 7 host writes (limit 11) send #6: 6 host writes (limit 10) send #7: 19 host writes (limit 23) finish: 0 host w
+    nuug1fM4: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted
+    ZJm3igM7: (eval):1: can't create temp file for here document: operation not permitted
+    v5FiBorM: File created successfully at: <sandbox>/.tmp/gaps.py (file state is current in your context — no need to Read it back)
+    9PxtCZjJ: The file <sandbox>/handin/qi/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    Yrqta74V: File created successfully at: <sandbox>/handin/qi/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, qi.pn
+  bench use outside its documented calls: 0

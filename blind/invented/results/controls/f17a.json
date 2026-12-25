@@ -1,0 +1,198 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 inverted for T = 98 clocks at clock 158486 (inside a 400-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": false,
+  "why": "uio0 edge at clock 158335 moved 59 clocks later (0.6 T, T = 98 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uio0 held at 0 from clock 158335 to the end (363 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 16000000 clocks; 16000001 clocks, more than MAX_CLOCKS 16000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 6 host writes, limit 5"
+ },
+ {
+  "control": "delay line 38",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 39",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 40",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 41",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 42",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 43",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 44",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 45",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 53",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "seesaw.pn: after 2 -> 2: PASS ; 1: PASS "
+ },
+ {
+  "control": "delay line 57",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 2 -> 2: PASS ; 1: FAIL 2 of 10 texts right, 2 decoded"
+ },
+ {
+  "control": "delay line 66",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 2 -> 2: PASS ; 1: FAIL 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 74",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: FAIL 0 of 10 texts right, 1 decoded"
+ },
+ {
+  "control": "delay line 75",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: FAIL 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 76",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 4 -> 5: FAIL 0 of 10 texts right, 4 decoded; 3: FAIL 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 77",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 1 -> 1: PASS ; 0: FAIL AsmError: line 77: delay -15 does not fit 16 bits"
+ },
+ {
+  "control": "delay line 78",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 1 -> 1: PASS ; 0: FAIL AsmError: line 78: delay -1 does not fit 16 bits"
+ },
+ {
+  "control": "delay line 79",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 3 -> 3: PASS ; 2: FAIL 0 of 10 texts right, 0 decoded"
+ },
+ {
+  "control": "delay line 80",
+  "core": "fast",
+  "verdict": "FAIL/FAIL",
+  "as_wanted": true,
+  "why": "seesaw.pn: after 4 -> 5: FAIL 0 of 10 texts right, 1 decoded; 3: FAIL 0 of 10 texts right, 0 decoded"
+ }
+]

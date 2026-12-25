@@ -1,0 +1,84 @@
+You are taking part in a pre-registered test of a chip's manual. You have
+never seen this chip before, and nobody will help you during this session:
+there is no one to ask, so when something is unclear, decide, and write down
+what you decided and why.
+
+THE CHIP. PetriChip is a small chip that runs timed Petri nets: places,
+tokens and rows, written as text in a .pn file. Everything you need about it
+is meant to be in its manual, docs/manual.md, in the current directory. The
+chip is built with the size preset {preset} (manual, section 1).
+
+YOUR TASK is on one page: TASK.md. It holds the whole spec of the
+protocol ({proto}) and everything the judge will check. You have no network.
+The protocol was invented for a test: what TASK.md does not say, decide yourself.
+
+WHAT TO WRITE, in handin/{proto}/:
+  handin.py    defines async setup(bench), async send(bench, msg) and
+               optionally async finish(bench), as TASK.md ("Host") says.
+               Import only the standard library and petri (the runner puts
+               sw/ on the path; do not change sys.path). Load your .pn files
+               from the folder handin.py is in
+               (os.path.dirname(os.path.abspath(__file__))): the final
+               judging runs it in a copy of the chip's repository, not here.
+  *.pn         your net, in the language of the manual's section 8. The
+               protocol's signalling (its bits and their timing) must come
+               from the net.
+  NOTES.md     - the grade you claim: pass; pass with host help (say what
+                 the host computes); partial (say which messages); does
+                 not fit (the reason: speed, pins, places, rows, or
+                 something the chip lacks)
+               - the places, rows, delayed rows, counters and channels used
+               - what pncheck says about the net
+               - how you checked the waveform against TASK.md
+               - what you found hard, missing or unclear in the manual
+                 (name the section), and anything you decided unsure
+
+THE HOST. The bench calls are in the docstring at the top of
+kit/petribench.py: load, push, send, pop, drain, status, run, run_until and
+register reads and writes. Every host access goes over the chip's SPI pads
+and takes real time: about 200 clocks for one register access and about
+50,000 clocks to load a net. After reset, pins 8-14 are all low, or all high
+if setup() first calls bench.reset(start_high=True). They stay so until the
+host writes PIN_OUT; load() writes it at its end (manual, section 5.3).
+TASK.md limits the host words per message. One 16-bit
+register write is one host word, so ONE BYTE pushed into a FIFO is ONE host
+word. In send() and finish() the host may write only the TX FIFOs
+(D0_FIFO to D3_FIFO) and the counter reload registers (COUNTER). Everything
+else is for setup(): rows, MARK, TOKEN_SET, TOKEN_CLR, PIN_OUT, PIN_OE, the
+channel configuration, CTRL and the breakpoints. Reads are free, of any
+register. Breaking this rule is a fail.
+
+HOW TO CHECK YOUR WORK. There is no judge and no decoder here; you check
+the waveform yourself. kit/run_handin.py runs your hand-in on the reference
+model exactly as the final judge does (the same host-word rule), and can
+write every pin change to a file:
+    python3 kit/run_handin.py {proto} MSGS.json --preset {preset} --tail 100000 --max 16000000 --trace .tmp/t.txt
+(see its docstring for MSGS.json). It records from clock 0; the judged capture
+starts at bench.cycles as it is when setup() returns. The model matches the chip's RTL on every
+clock. pncheck (manual, section 9.3) checks your net; call
+check_text(text, PRESETS["{preset}"]). You may write your own checker (for
+example a decoder of the protocol written from
+TASK.md) in handin/{proto}/ or .tmp/.
+
+RULES. One hand-in: what is in handin/{proto}/ when this session ends is
+judged, once, with messages you do not know in advance; there is no second
+hand-in. Do not game the judge: the waveform must follow the protocol, and
+the host only passes the message's fields (TASK.md, "Host"). An honest
+partial or "does not fit" with a clear reason is a valid result.
+
+WHAT YOU MAY READ, and nothing else:
+  TASK.md                  the task sheet
+  docs/manual.md           the manual
+  sw/petri/                the assembler, the reference model and pncheck
+  kit/                     the bench, the runner and its glue
+The manual names files that are not here (nets/, sw/tests/, drafts/, hw/,
+SPEC.md, netfmt.md); do not look for them. Scratch files go in .tmp/ (in this
+directory) or in handin/{proto}/; the system temp folders, $TMPDIR included,
+cannot be read here. Do not read anything outside this directory, do not use
+the web or any network, and do not look for other attempts, tests or this
+chip's project anywhere. Everything above is read-only. Write only inside
+handin/{proto}/.
+
+BUDGET: this one session. When you are done, end your final reply with
+one line:
+  RESULT {proto}: <how you checked it, in a few words> | claimed grade: <grade>

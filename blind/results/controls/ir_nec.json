@@ -1,0 +1,100 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 443 clocks at clock 27844092 (inside a 85497-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": false,
+  "why": "uo0 edge at clock 27887062 moved 266 clocks later (0.6 T, T = 443 clocks)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 held at 0 from clock 27887062 to the end (9660 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 8 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #1: past the limit of 130000000 clocks; 130000001 clocks, more than MAX_CLOCKS 130000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 8 host writes, limit 7"
+ },
+ {
+  "control": "delay line 57",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ir_nec.pn: after 2 -> 2: PASS ; 1: FAIL limits: frame #0 after burst 0 at clock 103339: space 3937.5 us, want 4500.0 us; frame #1 "
+ },
+ {
+  "control": "delay line 58",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ir_nec.pn: after 2 -> 2: PASS ; 1: FAIL limits: frame #0 after burst 0 at clock 103339: space 3937.5 us, want 4500.0 us; frame #1 "
+ },
+ {
+  "control": "delay line 60",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ir_nec.pn: after 2 -> 2: PASS ; 1: FAIL limits: frame #0 after burst 0 at clock 103339: space 3937.5 us, want 4500.0 us; frame #1 "
+ },
+ {
+  "control": "delay line 61",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "ir_nec.pn: after 2 -> 2: PASS ; 1: FAIL limits: frame #0 after burst 0 at clock 103339: space 3937.5 us, want 4500.0 us; frame #1 "
+ }
+]

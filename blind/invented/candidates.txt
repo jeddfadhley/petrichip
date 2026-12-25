@@ -1,0 +1,39 @@
+# The candidates of the draw: the ids of the earlier round's sealed pool
+# (pub/stranger/inv/POOL.txt). 30 are public. The six marked 'held' are not:
+# only their SHA-256 values are, and the files were checked against them (pub/stranger/inv/SHA256SUMS-pool).
+f01a held
+f01b
+f02a
+f02b
+f03a
+f03b
+f04a
+f04b
+f05a
+f05b
+f06a
+f06b held
+f07a
+f07b
+f08a
+f08b
+f09a
+f09b
+f10a held
+f10b
+f11a
+f11b
+f12a
+f12b
+f13a
+f13b
+f14a held
+f14b
+f15a
+f15b
+f16a
+f16b held
+f17a
+f17b
+f18a held
+f18b

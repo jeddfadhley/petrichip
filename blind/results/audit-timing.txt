@@ -1,0 +1,34 @@
+timing: 0 read-only files changed, 0 removed, 0 files added outside handin/timing/; 23 files in its $TMPDIR
+  tmp: .tmp/check.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/sm.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/tex.txt
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/m6.json
+  tmp: .tmp/m7.json
+  tmp: .tmp/t6.txt
+  tmp: .tmp/t7.txt
+  tmp: .tmp/t5.txt
+  tmp: .tmp/t4.txt
+  tmp: .tmp/m8.json
+  tmp: .tmp/t8.txt
+  tmp: .tmp/m4.json
+  tmp: .tmp/ex.json
+  tmp: .tmp/tsm.txt
+  tmp: .tmp/m5.json
+  tmp: .tmp/m50.json
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 38 processes, 0 entries outside the sandbox and Python:
+  transcript: 13 tool calls, 0 to review (outside paths, network, git, other tools):
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    TgQyUNYZ: """A board around PetriChip: the chip at its pins, external devices, an SPI host. b = Bench("feat-safe") await b.load(open("my.pn").read()) # assemble, load over SPI, set RUN await b.send(0, [0x12, 0x34]) # bytes into channel 0's TX FIFO await b.run(1000) b.wires >> 8 & 1 # the level of uo_out[0] Ev
+    WSC3qwpA: File created successfully at: <sandbox>/handin/timing/timing.pn (file state is current in your context — no need to Read it back)
+    7hW97i4U: File created successfully at: <sandbox>/handin/timing/handin.py (file state is current in your context — no need to Read it back)
+    wURq5Dtt: (eval):1: can't create temp file for here document: operation not permitted pncheck: net states 5, dead markings 1, pin waits 1 e.g. waiting in {IDLE HI} cl=0 ch=0 prog=0 PASS 1-safety (no OVERFLOW) PASS pin-driver exclusion (no PINCLASH) PASS counter-action exclusion PASS channel-action exclusion P
+    5VWgzZVk: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    2c4gLbcz: File created successfully at: <sandbox>/handin/timing/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, timing.pn
+  bench use outside its documented calls: 0

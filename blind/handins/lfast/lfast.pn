@@ -1,0 +1,85 @@
+# LFAST transmitter, low-speed mode 5 Mbit/s at 50 MHz: 1 bit = 10 clocks.
+# Frame: sync 0xA84B, header byte, payload bytes (all MSB first), sleep bit 0.
+#
+# Byte path (two bridged FIFO chains, each holds 9 bytes before sending):
+#   chain A: host -> D2 FIFO -> mover (load D2, push D2) -> D3 FIFO -> D3 SR -> TXP
+#   chain B: host -> D0 FIFO -> mover (load D0, push D0) -> D1 FIFO -> D1 SR -> TXP
+# The element stream [header, data0, data1, ...] is cut into chunks of 8:
+# chunk 0 on A, chunk 1 on B, chunk 2 on A, ...
+# Counter cA / cB = free slots in D3 / D1 FIFO (credits); every row that
+# touches them consumes and returns L, so they never act on one edge.
+
+const BIT  = 10        # clocks per bit (200 ns at 50 MHz)
+const WAIT = 2040      # clocks the header waits in D3 before the frame starts
+const GAPC = 130       # idle clocks after the sleep bit (>= 100 required)
+
+pin TXP = 8 low
+pin NC  = 15
+chan D0 = 0 in NC msb bridge
+chan D1 = 1 in NC msb
+chan D2 = 2 in NC msb bridge
+chan D3 = 3 in NC msb
+
+counter nb     = 0 reload 7     # bits left in a byte after its first bit
+counter nbytes = 1 reload 1     # payload bytes; the host writes the reload
+counter nchunk = 2 reload 7     # elements left in the chunk after the first
+counter cA     = 3 reload 4
+counter cB     = 4 reload 4
+counter cs     = 5 reload 4     # sync 1010 toggles
+
+place INIT* INIT2 L* IDLE Q1 Q6 Q7 Q8 Q9 Q10 Q11
+place FB_A BIT_A E_A C_A LD_A
+place FB_B BIT_B E_B C_B LD_B
+place SLEEP GAP MA MA2 MB MB2
+home {IDLE L MA MB}
+
+# ---- delayed rows ----
+# start: header byte waiting in D3 FIFO for WAIT+1 clocks; first sync bit 1
+IDLE -> Q1 after WAIT do load D3, TXP high, reload cs
+# sync bits 1..4: 0 1 0 1
+Q1  -> Q1  when cs != 0 after BIT-1 do TXP toggle, dec cs
+# bits 5..8: 0 0 0 0
+Q1  -> Q6  when cs == 0 after BIT-1 do TXP low, reload nbytes
+# bit 9: 1
+Q6  -> Q7  after 4BIT-1 do TXP high, reload nchunk
+# bits 10..11: 0 0  (the header left D3: give its credit back)
+Q7 L -> Q8 L after BIT-1 do TXP low, inc cA
+# bit 12: 1
+Q8  -> Q9  after 2BIT-1 do TXP high
+# bit 13: 0
+Q9  -> Q10 after BIT-1 do TXP low
+# bits 14..15: 1 1
+Q10 -> Q11 after BIT-1 do TXP high
+# header's first bit one clock after Q11 leaves
+Q11 -> FB_A after 2BIT-2
+
+# bit loops: 7 more bits of each byte, then 4 hops (E, C, LD, FB) to the next byte
+BIT_A -> BIT_A when nb != 0 after BIT-1 do TXP data D3, shift D3, dec nb
+BIT_A -> E_A   when nb == 0 after BIT-5
+BIT_B -> BIT_B when nb != 0 after BIT-1 do TXP data D1, shift D1, dec nb
+BIT_B -> E_B   when nb == 0 after BIT-5
+
+# sleep bit 0, then idle
+SLEEP -> GAP  after 2 do TXP low
+GAP   -> IDLE after GAPC-1
+
+# ---- immediate rows (LD rows first: they must outrank the movers on L) ----
+LD_A L -> FB_A L do load D3, inc cA
+LD_B L -> FB_B L do load D1, inc cB
+FB_A -> BIT_A do TXP data D3, shift D3, reload nb
+FB_B -> BIT_B do TXP data D1, shift D1, reload nb
+E_A  -> SLEEP when nbytes == 0
+E_A  -> C_A   when nbytes != 0 do dec nbytes
+E_B  -> SLEEP when nbytes == 0
+E_B  -> C_B   when nbytes != 0 do dec nbytes
+C_A  -> LD_A  when nchunk != 0 do dec nchunk
+C_A  -> LD_B  when nchunk == 0 do reload nchunk
+C_B  -> LD_B  when nchunk != 0 do dec nchunk
+C_B  -> LD_A  when nchunk == 0 do reload nchunk
+MA      -> MA2  do load D2
+MA2 L   -> MA L when cA != 0 do push D2, dec cA
+MB      -> MB2  do load D0
+MB2 L   -> MB L when cB != 0 do push D0, dec cB
+# start-up (these two spill into timed slots; they conflict with nothing)
+INIT  -> INIT2 do reload cA
+INIT2 -> IDLE MA MB do reload cB

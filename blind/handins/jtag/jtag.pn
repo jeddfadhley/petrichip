@@ -1,0 +1,61 @@
+# JTAG (IEEE 1149.1) test bus controller: drives TCK, TMS, TDI of one TAP.
+#
+# Host, per message: COUNTER c reload = n & 0xFF (n = bits; 256 -> 0),
+# one header byte into D1 (bit 0: 1 = IR scan, 0 = DR scan), then the
+# ceil(n/8) bytes of tdi into D0, least significant byte first.
+# The net shifts bit 0 of each byte first (lsb channel).
+#
+# H = clocks per TCK half period. TCK high H clocks, low at least H+1 clocks:
+# H = 4 gives high 80 ns, low >= 100 ns, period >= 180 ns (<= 5.6 MHz).
+const H = 4
+
+pin TCK = 8 low
+pin TMS = 9 high
+pin TDI = 10 low
+chan D0 = 0 lsb          # TDI data bytes
+chan D1 = 1 lsb          # one header byte per scan: bit 0 = IR
+
+counter c = 0 reload 0   # bits left after the current one; host writes reload
+counter b = 1 reload 8   # bits left in the D0 shift register
+counter r = 2 reload 5   # TAP reset pulses
+
+place INIT* RL RH
+place IDLE P0 P0H P1 P1H P2 P2H P3 P3H P4
+place LOB LOD HI LAST HIL
+place X1 X1H X2 X2H
+
+# ---- TAP reset, once: five rising edges with TMS=1, then one with TMS=0
+INIT -> RL                          do reload r
+RL   -> RH   when r != 0 after H-1  do TCK high, dec r
+RH   -> RL   after H-1              do TCK low
+RL   -> X2   when r == 0            do TMS low
+
+# ---- start of a scan, from Run-Test/Idle (TCK low)
+IDLE -> P0                          do load D1, reload c, TMS high
+P0   -> P0H  after H-1              do TCK high, dec c     # -> Select-DR-Scan
+P0H  -> P1   after H-1              do TCK low
+P1   -> P1H  when D1 bit1 after H-1 do TCK high            # IR: -> Select-IR-Scan
+P1H  -> P2   after H-1              do TCK low, TMS low
+P1   -> P2   when D1 bit0           do TMS low             # DR: skip
+P2   -> P2H  after H-1              do TCK high            # -> Capture
+P2H  -> P3   after H-1              do TCK low
+P3   -> P3H  after H-1              do TCK high            # -> Shift
+P3H  -> P4   after H-1              do TCK low
+P4   -> LOB                         do load D0, reload b   # first byte
+
+# ---- Shift: one TDI bit per rising edge, LSB first; TMS=1 on the last bit
+LOB  -> LOD  when b != 0            do TDI data D0, shift D0, dec b
+LOB  -> LOB  when b == 0            do load D0, reload b   # next byte
+LOD  -> HI   when c != 0 after H-1  do TCK high, dec c     # shift, stay in Shift
+LOD  -> LAST when c == 0            do TMS high
+LAST -> HIL  after H-2              do TCK high            # last bit -> Exit1
+HI   -> LOB  after H-1              do TCK low
+HIL  -> X1   after H-1              do TCK low
+
+# ---- Exit1 -> Update -> Run-Test/Idle
+X1   -> X1H  after H-1              do TCK high            # -> Update (TMS=1)
+X1H  -> X2   after H-1              do TCK low, TMS low    # update on this fall
+X2   -> X2H  after H-1              do TCK high            # -> Run-Test/Idle
+X2H  -> IDLE after H-1              do TCK low
+
+home {IDLE}

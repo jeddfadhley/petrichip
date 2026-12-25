@@ -1,0 +1,70 @@
+# IEEE 488.1 controller-talker: three-wire source handshake (SH), ATN, END.
+# All bus lines are negative logic: low = true.
+# Host per message: COUNTER reload C = len(cmd), N = len(data), E = end (0/1),
+# then every cmd byte, then every data byte into D0's TX FIFO.
+
+const T1 = 110            # clocks from the last line change to DAV true (>= 100 = 2 us)
+
+pin NRFD = 0 z            # listeners only: never driven
+pin NDAC = 1 z            # listeners only: never driven
+pin DAV  = 2 z            # released = pulled up = false
+pin EOI  = 3 z
+pin ATN  = 4 z
+pin DIO1 = 5 z
+pin DIO2 = 6 z
+pin DIO3 = 7 z
+pin DIO4 = 8 high         # uo_out pads: push-pull, high = false
+pin DIO5 = 9 high
+pin DIO6 = 10 high
+pin DIO7 = 11 high
+pin DIO8 = 12 high
+
+chan D0 = 0 in NRFD lsb   # bit 0 (DIO1) goes out first; `in` is never used (no shift-in data)
+counter C = 0 reload 0    # command bytes left
+counter N = 1 reload 0    # data bytes left
+counter E = 2 reload 0    # 1: last data byte carries END
+
+place IDLE* S1 S2 CL DA DB B0 B1 B2 B3 B4 B5 B6 B7 B8 TW DV REL X
+home {IDLE}
+
+# --- message start: the first byte arrives; take the counts the host wrote
+IDLE -> S1  do load D0, reload C
+S1   -> S2  do reload N
+S2   -> CL  do reload E
+
+# --- classify the byte in the shift register, set ATN and EOI
+CL -> B0  when C != 0 do ATN low, dec C           # interface message, ATN true
+CL -> DA  when C == 0 do ATN release, dec N       # data byte, ATN false
+DA -> B0  when N != 0                             # not the last data byte
+DA -> DB  when N == 0                             # last data byte
+DB -> B0  when E != 0 do EOI low                  # END
+DB -> B0  when E == 0
+
+# --- put the byte on DIO1..DIO8: a 1 bit is a low (true) line
+B0 -> B1  when D0 bit1 do DIO1 low,     shift D0
+B0 -> B1  when D0 bit0 do DIO1 release, shift D0
+B1 -> B2  when D0 bit1 do DIO2 low,     shift D0
+B1 -> B2  when D0 bit0 do DIO2 release, shift D0
+B2 -> B3  when D0 bit1 do DIO3 low,     shift D0
+B2 -> B3  when D0 bit0 do DIO3 release, shift D0
+B3 -> B4  when D0 bit1 do DIO4 low,     shift D0
+B3 -> B4  when D0 bit0 do DIO4 high,    shift D0
+B4 -> B5  when D0 bit1 do DIO5 low,     shift D0
+B4 -> B5  when D0 bit0 do DIO5 high,    shift D0
+B5 -> B6  when D0 bit1 do DIO6 low,     shift D0
+B5 -> B6  when D0 bit0 do DIO6 high,    shift D0
+B6 -> B7  when D0 bit1 do DIO7 low,     shift D0
+B6 -> B7  when D0 bit0 do DIO7 high,    shift D0
+B7 -> B8  when D0 bit1 do DIO8 low,     shift D0
+B7 -> B8  when D0 bit0 do DIO8 high,    shift D0
+
+# --- source handshake
+B8  -> TW   after T1-1                            # T1: lines settled
+TW  -> DV   when NRFD high do DAV low             # all listeners ready: DAV true
+DV  -> REL  when NDAC high do DAV release         # all accepted: DAV false
+
+# --- next byte, or end of message (lines change only after DAV is false)
+REL -> CL   when C != 0 do load D0                # next interface message
+REL -> X    when C == 0
+X   -> CL   when N != 0 do load D0                # next data byte
+X   -> IDLE when N == 0 do EOI release, ATN release

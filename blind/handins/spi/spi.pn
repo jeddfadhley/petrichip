@@ -1,0 +1,44 @@
+# SPI controller, mode 0 (CPOL=0, CPHA=0), 8-bit words, MSB first.
+# One transfer per message. The host writes the message length N
+# (1..260) into the reload registers of lo (N & 0xFF) and hi (N >> 8),
+# then pushes the N bytes into D0's TX FIFO. CS# stays low for all N
+# bytes, even if the host is late with a byte.
+const H = 26            # SCK half period: 26 clocks = 520 ns at 50 MHz (SCK 961.5 kHz, <= 1 MHz with 1 clock margin)
+const T = H             # trail wait (CS# rises T+2 clocks after the last SCK fall)
+const I = H             # idle wait  (CS# high at least I+1 clocks)
+
+net spi
+place IDLE* S1 S2 BYTE BW LO HI DONE CHK NX NX2 GAP
+pin SCK  = 8 low
+pin MOSI = 9 low
+pin CS_N = 10 high
+chan D0 = 0 msb
+counter n  = 0 reload 8     # bits left in the byte
+counter lo = 1 reload 3     # bytes left, low 8 bits (host writes the reload)
+counter hi = 2 reload 1     # bytes left, bit 8      (host writes the reload)
+
+# start of a transfer: first byte waiting
+IDLE -> S1   do load D0, CS_N low, reload lo
+S1   -> S2   do MOSI data D0, reload hi
+S2   -> BYTE do reload n
+
+# one byte: take one from the byte count (hi:lo), then 8 SCK cycles
+BYTE -> LO   when lo != 0 do dec lo
+BYTE -> BW   when lo == 0 do dec hi
+BW   -> LO   do dec lo
+LO   -> HI   after H-1 do SCK high, shift D0, dec n
+HI   -> LO   when n != 0 after H-1 do SCK low, MOSI data D0
+HI   -> DONE when n == 0 after H-1 do SCK low
+
+# more bytes in this message? (hi:lo != 0)
+DONE -> NX   when lo != 0 do load D0
+DONE -> CHK  when lo == 0
+CHK  -> NX   when hi != 0 do load D0
+NX   -> NX2  do MOSI data D0, reload n
+NX2  -> BYTE
+
+# end of transfer: trail time, CS# high, idle time
+CHK  -> GAP  when hi == 0 after T-1 do CS_N high
+GAP  -> IDLE after I-1
+
+home {IDLE}

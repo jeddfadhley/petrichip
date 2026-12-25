@@ -1,0 +1,146 @@
+{
+ "protocol": "mcs48",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "mcs48-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 16,
+ "clocks": 65424,
+ "start_high": true,
+ "run_s": 0.4,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 16,
+ "texts_expected": 16,
+ "texts_decoded": 16,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "0000:00",
+  "0FFF:FF",
+  "0555:AA",
+  "0C69:0F",
+  "0C6A:97",
+  "0C6B:56",
+  "0AAA:55",
+  "0015:D1",
+  "0015:D1",
+  "0B9E:7D",
+  "0800:01",
+  "010F:00",
+  "0559:8D",
+  "0468:68",
+  "00FF:80",
+  "0F00:0F"
+ ],
+ "got": [
+  "0000:00",
+  "0FFF:FF",
+  "0555:AA",
+  "0C69:0F",
+  "0C6A:97",
+  "0C6B:56",
+  "0AAA:55",
+  "0015:D1",
+  "0015:D1",
+  "0B9E:7D",
+  "0800:01",
+  "010F:00",
+  "0559:8D",
+  "0468:68",
+  "00FF:80",
+  "0F00:0F"
+ ],
+ "lockstep": {
+  "clocks_compared": 65440,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo1 inverted for T = 25 clocks at clock 56512 (inside a 791-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo1 edge at clock 56129 moved 782 clocks later (past the next two uo0 edges)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 0 from clock 56094 to the end (17 edges removed or merged)"
+  ]
+ ]
+}

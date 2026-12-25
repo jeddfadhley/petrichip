@@ -1,0 +1,55 @@
+# PWM fan-control transmitter (Intel 4-wire fan spec), PetriChip feat-safe.
+# Period P = 2000 clocks = 25 kHz at 50 MHz. High time = U*d clocks, U = P/100.
+# Two parameter sets (s = 0, 1) alternate between messages so the host can
+# write the next message's duty/count while the current one runs.
+#   A0/A1: duty in percent (reload register written by the host)
+#   N0/N1: number of periods (reload register written by the host)
+# D0's TX FIFO carries one "go" byte per message (its value is not used).
+#
+# Timeline of one period whose rising edge is at edge k (set s):
+#   k-1     C_s -> PRE HL_s     reload A_s
+#   k       PRE -> T            PWM high
+#   k-1+U*j HL_s loop           dec A_s   (j = 1..d)
+#   k+U*d   HL_s -> HD          PWM low, dec N_s
+#   k+P-3   T -> T2
+#   k+P-2   decision (continue / next message / finish)
+#   k+P-1   next C -> PRE ...   (or F waits one more clock)
+#   k+P     next rising edge
+
+const P = 2000
+const U = P / 100
+
+place IDLE* S0 S1* PRE T T2 HD C0 C1 HL0 HL1 F DONE
+pin PWM = 8 low
+chan D0 = 0
+counter A0 = 0 reload 50
+counter N0 = 1 reload 1
+counter A1 = 2 reload 50
+counter N1 = 3 reload 1
+terminal {DONE S0} {DONE S1}
+
+# delayed rows
+T   -> T2  after P-4
+HL0 -> HL0 when A0 != 0 after U-1 do dec A0
+HL1 -> HL1 when A1 != 0 after U-1 do dec A1
+F   -> DONE after 1 do PWM high
+
+# end of the high phase
+HL0 -> HD  when A0 == 0, not PRE do PWM low, dec N0
+HL1 -> HD  when A1 == 0, not PRE do PWM low, dec N1
+
+# rising edge and start of the duty count
+PRE -> T   do PWM high
+C0  -> PRE HL0 do reload A0
+C1  -> PRE HL1 do reload A1
+
+# decision at the end of a period
+T2 HD -> C0 when S0, N0 != 0
+T2 HD -> C1 when S1, N1 != 0
+T2 HD S0 -> C1 S1 when N0 == 0 do load D0, reload N1
+T2 HD S1 -> C0 S0 when N1 == 0 do load D0, reload N0
+T2 HD -> F when S0, N0 == 0, D0 empty
+T2 HD -> F when S1, N1 == 0, D0 empty
+
+# first message
+IDLE S1 -> C0 S0 do load D0, reload N0

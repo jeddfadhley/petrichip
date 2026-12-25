@@ -1,0 +1,78 @@
+# jitter: gated reference clock CLK (pin 8) and SIG = CLK delayed by d (pin 9).
+#
+# Per message the host
+#   - writes the delay count n to counter cn's reload register,
+#   - writes each delay d as bytes: d[7:0] -> c0a or c0b (alternate cycles),
+#     d[15:8] -> c1, d[23:16] -> c2 (reload registers, written ahead of use),
+#   - pushes the low byte of P into channel HD; that starts the burst.
+# The net decodes P from that byte (P = 500, 5000, 50000, 500000 only),
+# then runs a period-H master tick per mode. Every tick toggles CLK 5 clocks
+# later; every even tick also starts the delay machine, which raises SIG
+# exactly d clocks after the CLK rise. A per-mode timer drops SIG H clocks
+# after it rose, which is d clocks after the CLK fall.
+
+const H500  = 250        # P/2 for P = 500
+const H5K   = 2500       # P/2 for P = 5000
+const H50K  = 25000      # P/2 for P = 50000
+const Q6    = 62500      # P/2 = 4 * Q6 for P = 500000
+
+pin CLK = 8 low
+pin SIG = 9 low
+chan HD = 2 msb
+
+counter c2  = 0 reload 0
+counter c1  = 1 reload 0
+counter c0a = 2 reload 0
+counter c0b = 3 reload 0
+counter cn  = 4 reload 0
+counter cq  = 5 reload 3
+counter cr  = 6 reload 3
+
+place IDLE* H7 H6A H6B MA MB MC MD TK EV OD KW DS S2 S1 S0A S0B PA* PB SH END
+
+# --- header: low byte of P, msb first: 0xF4=500 0x88=5000 0x50=50000 0x20=500000
+IDLE -> H7  do load HD, reload cn
+H7  -> H6A  when HD bit1 do shift HD
+H7  -> H6B  when HD bit0 do shift HD
+H6A -> MA TK EV when HD bit1
+H6A -> MB TK EV when HD bit0
+H6B -> MC TK EV when HD bit1
+H6B -> MD TK EV when HD bit0 do reload cq
+
+# --- master tick, period H, one per mode
+MA -> MA TK after H500-1
+MB -> MB TK after H5K-1
+MC -> MC TK after H50K-1
+MD -> MD    when cq != 0 after Q6-1 do dec cq
+MD -> MD TK when cq == 0 after Q6-1 do reload cq
+
+# --- ticks: even ticks start a cycle (or end the burst), odd ticks only toggle
+TK EV -> KW OD DS when cn != 0 do dec cn
+TK OD -> KW EV
+TK EV -> END      when cn == 0
+KW -> - after 3 do CLK toggle
+
+# --- delay machine: SIG rises exactly 4 + d clocks after DS is marked
+DS  -> S2 do reload c2
+S2  -> S2 when c2 != 0 after 65535 do dec c2
+S2  -> S1 when c2 == 0 do reload c1
+S1  -> S1 when c1 != 0 after 255 do dec c1
+S1 PA -> S0A PB when c1 == 0 do reload c0a
+S1 PB -> S0B PA when c1 == 0 do reload c0b
+S0A -> S0A when c0a != 0 do dec c0a
+S0A -> SH  when c0a == 0 do SIG high, reload cr
+S0B -> S0B when c0b != 0 do dec c0b
+S0B -> SH  when c0b == 0 do SIG high, reload cr
+
+# --- SIG falls H clocks after it rose
+SH -> -  when MA after H500-1 do SIG low
+SH -> -  when MB after H5K-1 do SIG low
+SH -> -  when MC after H50K-1 do SIG low
+SH -> SH when MD, cr != 0 after Q6-1 do dec cr
+SH -> -  when MD, cr == 0 after Q6-1 do SIG low
+
+# --- end of burst: wait for the last SIG fall, then idle
+END MA -> IDLE when not SH
+END MB -> IDLE when not SH
+END MC -> IDLE when not SH
+END MD -> IDLE when not SH

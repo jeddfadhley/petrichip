@@ -1,0 +1,67 @@
+# seven_segment: direct drive of one common-anode 7-segment digit + DP.
+# uio pin i = segment a..g (i = 0..6), DP on uio pin 7. Lit = line LOW.
+# The host pushes one byte (the pattern) into D0's TX FIFO per message.
+# Bit k of the byte set = the segment on pin k lit.
+
+const SHOW = 56250          # show time in clocks: 1.125 ms at 50 MHz (limits 50,000..62,500)
+const GAP  = 13000          # blank clocks before the next byte may be taken (min 12,500)
+
+place IDLE*
+place S0 S1 S2 S3 S4 S5 S6 S7
+place B0 B1 B2 B3 B4 B5 B6 B7
+place GO X0 X1 X2 X3 W0 W1 W2 W3
+
+pin SA = 0 high
+pin SB = 1 high
+pin SC = 2 high
+pin SD = 3 high
+pin SE = 4 high
+pin SF = 5 high
+pin SG = 6 high
+pin DP = 7 high
+chan D0 = 0 lsb
+
+# Timing. GO is marked at edge g: the set segments go low at edge g+1,
+# X0..X3 are marked at edge g+SHOW and all eight lines go high at g+SHOW+1.
+# So the pattern is steady for exactly SHOW clocks.
+GO -> X0 X1 X2 X3 after SHOW-1
+W0 W1 W2 W3 -> IDLE after GAP-1
+
+# Take one byte.
+IDLE -> S0 do load D0
+
+# Decode bit k (lsb first) into place Bk; one bit per clock.
+S0 -> S1 B0 when D0 bit1, not B0 do shift D0
+S0 -> S1    when D0 bit0 do shift D0
+S1 -> S2 B1 when D0 bit1, not B1 do shift D0
+S1 -> S2    when D0 bit0 do shift D0
+S2 -> S3 B2 when D0 bit1, not B2 do shift D0
+S2 -> S3    when D0 bit0 do shift D0
+S3 -> S4 B3 when D0 bit1, not B3 do shift D0
+S3 -> S4    when D0 bit0 do shift D0
+S4 -> S5 B4 when D0 bit1, not B4 do shift D0
+S4 -> S5    when D0 bit0 do shift D0
+S5 -> S6 B5 when D0 bit1, not B5 do shift D0
+S5 -> S6    when D0 bit0 do shift D0
+S6 -> S7 B6 when D0 bit1, not B6 do shift D0
+S6 -> S7    when D0 bit0 do shift D0
+S7 -> GO B7 when D0 bit1, not B7
+S7 -> GO    when D0 bit0
+
+# Light every set segment on one edge (all read GO, each consumes its own Bk).
+B0 -> - when GO do SA low
+B1 -> - when GO do SB low
+B2 -> - when GO do SC low
+B3 -> - when GO do SD low
+B4 -> - when GO do SE low
+B5 -> - when GO do SF low
+B6 -> - when GO do SG low
+B7 -> - when GO do DP low
+
+# Blank all eight on one edge (four rows fork from GO, two pins each).
+X0 -> W0 do SA high, SB high
+X1 -> W1 do SC high, SD high
+X2 -> W2 do SE high, SF high
+X3 -> W3 do SG high, DP high
+
+home {IDLE}

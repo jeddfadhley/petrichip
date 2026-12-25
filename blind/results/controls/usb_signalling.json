@@ -1,0 +1,135 @@
+[
+ {
+  "control": "untouched",
+  "core": "fast",
+  "verdict": "PASS",
+  "as_wanted": true,
+  "why": ""
+ },
+ {
+  "control": "wire flip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 inverted for T = 33 clocks at clock 69823 (inside a 894-clock run)"
+ },
+ {
+  "control": "wire shift",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo0 edge at clock 78495 moved 100 clocks later (past the next two uo1 edges)"
+ },
+ {
+  "control": "wire cut",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "uo1 held at 1 from clock 70320 to the end (221 edges removed or merged)"
+ },
+ {
+  "control": "idle chip",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[nothing loaded, nothing sent] 0 of 728 texts right, 0 decoded"
+ },
+ {
+  "control": "no net",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[every row removed] send #0: past the limit of 2000000 clocks; 2000001 clocks, more than MAX_CLOCKS 2000000"
+ },
+ {
+  "control": "forbidden",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[writes PIN_OUT's own value back] send #0: host wrote PIN_OUT (0x09)"
+ },
+ {
+  "control": "token",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[TOKEN_SET of no token] send #0: host wrote TOKEN_SET (0x05)"
+ },
+ {
+  "control": "five words",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[five spare counter writes in finish()] finish: 5 host writes, limit 4"
+ },
+ {
+  "control": "over budget",
+  "core": "fast",
+  "verdict": "FAIL",
+  "as_wanted": true,
+  "why": "[spare counter writes past the limit] send #0: 11 host writes, limit 10"
+ },
+ {
+  "control": "delay line 66",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 5 -> 6: PASS ; 3: FAIL send #0: past the limit of 2000000 clocks; 2000001 clocks, more than MAX_CLOCKS 2000000"
+ },
+ {
+  "control": "delay line 67",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "usb_ls_tx.pn: after 3 -> 3: PASS ; 2: PASS "
+ },
+ {
+  "control": "delay line 68",
+  "core": "fast",
+  "verdict": "PASS/PASS",
+  "as_wanted": false,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: PASS "
+ },
+ {
+  "control": "delay line 84",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 669 of 728 texts right, 728 decoded"
+ },
+ {
+  "control": "delay line 85",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 672 of 728 texts right, 728 decoded"
+ },
+ {
+  "control": "delay line 86",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 682 of 728 texts right, 728 decoded"
+ },
+ {
+  "control": "delay line 89",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 727 of 728 texts right, 728 decoded"
+ },
+ {
+  "control": "delay line 90",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 635 of 728 texts right, 728 decoded"
+ },
+ {
+  "control": "delay line 91",
+  "core": "fast",
+  "verdict": "PASS/FAIL",
+  "as_wanted": true,
+  "why": "usb_ls_tx.pn: after 2 -> 2: PASS ; 1: FAIL 718 of 728 texts right, 728 decoded"
+ }
+]

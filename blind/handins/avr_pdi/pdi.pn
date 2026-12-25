@@ -1,0 +1,69 @@
+# AVR XMEGA PDI programmer for PetriChip (feat-safe), 50 MHz clock.
+# PDI_CLK on pin 8 (uo_out[0]), PDI_DATA on uio pin 0 (pulled up).
+# Frame: start 0, 8 data LSB first, even parity, 2 stop bits.
+
+const HALF = 25                 # PDI_CLK half period in clocks (1 MHz)
+const ENBITS = 20               # idle-high bits before the first frame (>= 16)
+const TIMEOUT = 250             # ticks (> 128 guard bits) before giving up on a reply
+const SKIP = 10                # ticks skipped after a reply start bit is seen
+
+pin CLK = 8 high
+pin PD = 0 high
+chan D0 = 0 in PD lsb
+
+counter n = 0 reload 8          # data bits of a frame
+counter i = 1 reload 0          # host: items of a read (0 = no reply)
+counter d = 2 reload 1          # host: dsize of a read
+counter a = 3 reload 0          # host: operand bytes after the instruction of a read
+counter s = 4 reload SKIP       # bit skipper inside a reply frame
+counter e = 5 reload ENBITS     # enable sequence
+counter t = 6 reload TIMEOUT    # give up waiting for a reply start bit
+
+# ---- free-running PDI_CLK; TICK = "a falling edge just happened"
+place CH* CL TICK
+CL -> CH after HALF-1 do CLK high
+CH -> CL TICK when not TICK after HALF-1 do CLK low
+
+# ---- data side: every TICK-consuming state handles every TICK
+place INIT* EN IDLE DB PE* PO P1 S1 RD OPW RX0 RXW RX1 SK X Y
+home {CH IDLE PE}
+
+INIT -> EN do reload e, PD high
+EN TICK -> EN    when e != 0 do dec e
+EN TICK -> IDLE  when e == 0 do reload n
+
+# idle bit, or start bit of a new message's frame (reload i = read flag)
+IDLE TICK -> IDLE when D0 empty
+IDLE TICK -> DB   do load D0, PD low, reload i
+
+# 8 data bits, parity tracked in PE/PO
+DB PE TICK -> DB PE when n != 0, D0 bit0 do PD data D0, shift D0, dec n
+DB PE TICK -> DB PO when n != 0, D0 bit1 do PD data D0, shift D0, dec n
+DB PO TICK -> DB PO when n != 0, D0 bit0 do PD data D0, shift D0, dec n
+DB PO TICK -> DB PE when n != 0, D0 bit1 do PD data D0, shift D0, dec n
+# even parity bit
+DB PE TICK -> P1 PE when n == 0 do PD low, reload n
+DB PO TICK -> P1 PE when n == 0 do PD high, reload n
+# stop 1, then stop 2 begins at S1's tick
+P1 TICK -> S1 do PD high
+S1 TICK -> IDLE   when not RD, i == 0
+S1 TICK -> OPW RD when not RD, i != 0 do reload a
+S1 RD TICK -> OPW RD
+
+# operand bytes of a read instruction, then release the line
+OPW TICK -> OPW   when a != 0, D0 empty
+OPW TICK -> DB    when a != 0 do load D0, PD low, dec a
+OPW RD TICK -> RX0 when a == 0 do PD release, reload d
+RX0 -> RXW do reload t
+
+# reply: wait for a start bit (level seen at the end of the bit just ended)
+RXW TICK -> RXW  when PD high, t != 0 do dec t
+RXW TICK -> IDLE when PD high, t == 0 do PD high      # no reply: give up
+RXW TICK -> RX1 when PD low do dec d
+RX1 -> SK do reload s
+SK TICK -> SK when s != 0 do dec s
+SK TICK -> X  when s == 0
+X -> RXW when d != 0
+X -> Y   when d == 0 do dec i
+Y -> RXW when i != 0 do reload d
+Y -> IDLE when i == 0 do PD high

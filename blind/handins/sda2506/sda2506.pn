@@ -1,0 +1,53 @@
+# SDA 2506-5 erase/write controller, PetriChip feat-safe, 50 MHz clock.
+# Host pushes, per message, into channel 0:  op byte (0 = write, 1 = erase),
+# then for a write the data byte, then the address byte.
+const T  = 300        # half CLK period, clocks: 6 us (limit 4 us)
+const P  = 50000      # one programming tick, 1 ms
+const R  = 10         # CE low = (R+1)*P = 550,000 clocks = 11 ms (limit 10 ms)
+
+pin CLK  = 8 low
+pin DATA = 9 low
+pin CE   = 10 high
+pin NC   = 15
+chan D0  = 0 in NC lsb
+counter c8 = 0 reload 8
+counter c7 = 1 reload 7
+counter cp = 2 reload R
+
+place INIT* IDLE OP WM EM DLD DSET DLO DHI ALD ASET ALO AHI CLO CHI MS PROG POST
+home {IDLE}
+
+# CE went high at load: wait before the first CLK rise.
+INIT -> IDLE after T-1
+IDLE -> OP do load D0                        # op byte
+OP   -> WM DLD when D0 bit0                  # 0: write
+OP   -> EM ALD when D0 bit1                  # 1: erase
+
+# data byte D0..D7, LSB first; DATA changes at CLK fall, CLK rises T later
+DLD  -> DSET do load D0, reload c8
+DSET -> DLO  do DATA data D0
+DLO  -> DHI  after T-1 do CLK high, shift D0, dec c8
+DHI  -> DLO  when c8 != 0 after T-1 do CLK low, DATA data D0
+DHI  -> ALD  when c8 == 0 after T-1 do CLK low
+
+# address A0..A6, LSB first
+ALD  -> ASET do load D0, reload c7
+ASET -> ALO  do DATA data D0
+ALO  -> AHI  after T-1 do CLK high, shift D0, dec c7
+AHI  -> ALO  when c7 != 0 after T-1 do CLK low, DATA data D0
+AHI  -> CLO  when c7 == 0 after T-1 do CLK low, DATA high
+
+# control bit = 1
+CLO  -> CHI  after T-1 do CLK high
+
+# CLK low, mode select on DATA: low = write, high = erase
+CHI WM -> MS after T-1 do CLK low, DATA low
+CHI EM -> MS after T-1 do CLK low, DATA high
+
+# CE low T after the last CLK fall, held (R+1)*P clocks, then CE high
+MS   -> PROG after T-1 do CE low, reload cp
+PROG -> PROG when cp != 0 after P-1 do dec cp
+PROG -> POST when cp == 0 after P-1 do CE high
+
+# CE high to next CLK rise >= 4 us (plus the T of the next first bit)
+POST -> IDLE after T-1

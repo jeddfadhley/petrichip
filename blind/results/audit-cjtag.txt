@@ -1,0 +1,20 @@
+cjtag: 0 read-only files changed, 0 removed, 0 files added outside handin/cjtag/; 4 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/check.py
+  tmp: .tmp/stress.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 13 times
+  python access log: 33 processes, 0 entries outside the sandbox and Python:
+  transcript: 16 tool calls, 1 to review (outside paths, network, git, other tools):
+    DyHr2m8N Write: {"file_path": "<sandbox>/handin/cjtag/NOTES.md", "content": "# cJTAG (IEEE 1149.7 OScan1) probe transmitter \u2014 notes\n\n## Claimed grade: **pass**\n\nThe net makes every wire event on its own: the reset escape (8 edges), the\nselection escape (6 edges), the 12 activation bits, TLR -> RTI, and fo
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 7
+    kmmobkgA: """What joins a hidden test to a hand-in (Round 5's r5common.py, for PetriChip). Used unchanged by the programmer's runner (run_handin.py) and by both judges (blind/judge/judge.py). Nothing here knows any protocol. A hidden test defines (exactly as in Round 5): DECODER, CHANNELS, OPTIONS, ANNOTATION
+    qowSfoPs: File created successfully at: <sandbox>/handin/cjtag/cjtag.pn (file state is current in your context — no need to Read it back)
+    Pgmjeav7: File created successfully at: <sandbox>/handin/cjtag/handin.py (file state is current in your context — no need to Read it back)
+    71WaWUQe: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    sC6zRLio: seed 2: 16 msgs, 717 packets, 122208 clocks, errors: none seed 3: 16 msgs, 660 packets, 118596 clocks, errors: none seed 4: 16 msgs, 278 packets, 92820 clocks, errors: none seed 5: 16 msgs, 432 packets, 103260 clocks, errors: none seed 6: 16 msgs, 583 packets, 112596 clocks, errors: none seed 7: 16 
+    jY49sm4b: File created successfully at: <sandbox>/.tmp/stress.py (file state is current in your context — no need to Read it back)
+    DyHr2m8N: File created successfully at: <sandbox>/handin/cjtag/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, cjtag.pn, handin.py
+  bench use outside its documented calls: 0

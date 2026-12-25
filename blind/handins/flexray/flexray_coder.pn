@@ -1,0 +1,34 @@
+# FlexRay TxD coder for PetriChip (feat-safe), 10 Mbit/s at 50 MHz.
+# It does the coding of ch. 3 (TSS, FSS, BSS, FES, DTS, idle) on wire bytes
+# that are already complete (header with header CRC, payload, frame CRC).
+# It does NOT compute CRCs: the chip has no XOR (manual 13). See NOTES.md.
+#
+# Channel D0 (msb first): the frame's wire bytes, all buffered before start.
+# Channel D1: one control byte, pushed last: bit 7 = dynamic frame. Its
+# arrival starts the frame.
+const B   = 5          # clocks per bit (gdBit = 100 ns at 50 MHz)
+const TSS = 5          # gdTSSTransmitter, bits (3..15 allowed)
+const CID = 12         # HIGH bits after the FES / DTS before the next frame (>= 11)
+
+net fr
+place IDLE* CTL TSSP FSSP BIT BH FES FE1 DTSL DTSH GAP DYN
+pin TX = 8 high
+chan D0 = 0 msb
+chan D1 = 1 msb
+counter n = 0 reload 8
+
+IDLE -> CTL                      do load D1
+CTL  -> TSSP DYN when D1 bit1, not DYN do TX low
+CTL  -> TSSP     when D1 bit0    do TX low
+TSSP -> FSSP     after TSS*B-1   do TX high, load D0
+FSSP -> BIT      after 2*B-1     do TX low, reload n
+BIT  -> BIT      when n != 0 after B-1 do TX data D0, shift D0, dec n
+BIT  -> BH       when n == 0 after B-1 do TX high, load D0, reload n
+BIT  -> FES      when n == 0, D0 empty after B-1 do TX low
+BH   -> BIT      after B-1       do TX low
+FES  -> FE1      after B-1       do TX high
+FE1 DYN -> DTSL  after B-1       do TX low
+FE1  -> GAP      when not DYN after B-1
+DTSL -> DTSH     after B-1       do TX high
+DTSH -> GAP      after B-1
+GAP  -> IDLE     after CID*B-2

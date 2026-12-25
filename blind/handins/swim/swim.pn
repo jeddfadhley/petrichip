@@ -1,0 +1,86 @@
+# SWIM host, write-on-the-fly (WOTF), low-speed bit format, 50 MHz chip clock.
+# One SWIM clock = 6.25 chip clocks. A bit is 138 clocks:
+#   0 = low 125, high 13      1 = low 13, high 125
+# Every bit starts with a fall at t; at t+13 a 1 releases; at t+125 every bit
+# is released; at t+138 the next bit falls.
+#
+# Host pushes, per message: N, A[23:16], A[15:8], A[7:0], D0..D(N-1) into D0's
+# TX FIFO and writes counter c's reload register with N before pushing N.
+
+const T_LOW1  = 13          # low part of a 1, and high part of a 0 (2 SWIM clocks)
+const T_BIT   = 138         # one bit (22 SWIM clocks, 137.5 rounded up)
+const T_REL0  = 125         # low part of a 0 (20 SWIM clocks)
+const T_ENTRY = 1000        # first low of the entry sequence (>= 800)
+const T_1K    = 25000       # half period at 1 kHz
+const T_2K    = 12500       # half period at 2 kHz
+const T_SYNC_GAP = 40       # end of sync frame -> first start bit (>= 12)
+const T_ACK_GAP  = 140      # ack fall seen -> next start bit (>= 131 after the fall)
+const T_SYNC_TO  = 20000    # timeout: sync frame expected 500 clocks after entry
+const T_ACK_TO   = 600      # timeout: ack expected about 12 clocks after we wait for it
+
+pin SW = 0 z
+chan D = 0 in SW msb
+counter k = 0 reload 4      # entry pulses
+counter n = 1 reload 8      # data bits of a byte frame
+counter m = 2 reload 3      # command bits
+counter c = 3 reload 1      # data frames of a message: the host writes N here
+counter a = 4 reload 3      # address frames
+
+place E0* E1 H1 L1 H2 L2 SYNC SY1 SY2
+place IDLE
+place BA BD BB BC
+place KS KD KC KP
+place PE* PO
+place ACKW GAP GO
+place PH_C PH_A PH_D
+home {IDLE PE}
+
+# ---- entry sequence
+E0 -> E1                                    do SW low, reload k
+E1 -> H1  after T_ENTRY-1                   do SW release
+H1 -> L1  after T_1K-1                      do SW low, dec k
+L1 -> H1  when k != 0 after T_1K-1          do SW release
+L1 -> H2  when k == 0 after T_1K-1          do SW release, reload k
+H2 -> L2  after T_2K-1                      do SW low, dec k
+L2 -> H2  when k != 0 after T_2K-1          do SW release
+L2 -> SYNC when k == 0 after T_2K-1         do SW release
+
+# ---- synchronization frame from the target
+SYNC -> SY1 when SW fall
+SY1  -> SY2 when SW rise
+SY2  -> IDLE after T_SYNC_GAP-2
+SYNC -> IDLE after T_SYNC_TO-1              # no sync frame seen: go on anyway
+
+# ---- bit engine (shared by every frame)
+BA -> BD  after T_LOW1-2                    # t+12; the branch rows fire at t+13
+BB -> BC  after T_REL0-T_LOW1-1             do SW release      # t+125
+BC KD -> BA KD when n != 0 after T_BIT-T_REL0-1 do SW low      # next data bit
+BC KD -> BA KP when n == 0 after T_BIT-T_REL0-1 do SW low      # parity bit
+BC KC -> BA KC when m != 0 after T_BIT-T_REL0-1 do SW low      # next command bit
+BC KC -> BA KP when m == 0 after T_BIT-T_REL0-1 do SW low      # parity bit
+BC KP -> ACKW                                                  # line released: wait ack
+
+# branch at t+13: the bit's value
+BD KS -> BB KC  when PH_C                   do reload m        # start bit of the command frame
+BD KS -> BB KD  when not PH_C               do reload n        # start bit of a byte frame
+BD PE -> BB PO  when KD, D bit1             do SW release, shift D, dec n
+BD PO -> BB PE  when KD, D bit1             do SW release, shift D, dec n
+BD -> BB        when KD, D bit0             do shift D, dec n
+# command 0b010: the bits alternate 0,1,0 starting from even parity,
+# so the bit value is "parity odd" and every bit toggles the parity
+BD PE -> BB PO  when KC                     do dec m
+BD PO -> BB PE  when KC                     do SW release, dec m
+# parity bit: 1 when odd, then back to even
+BD PO KP -> BB PE KP                        do SW release
+BD -> BB        when KP, PE
+
+# ---- acknowledge, gap, next frame
+ACKW -> GAP  when SW fall
+ACKW -> GAP  after T_ACK_TO-1               # no acknowledge seen: go on anyway
+GAP  -> GO   after T_ACK_GAP-4
+IDLE -> BA KS PH_C                          do load D, SW low, reload c   # command frame (N byte preloaded)
+GO PH_C -> BA KS PH_A                       do SW low, reload a           # N frame
+GO PH_A -> BA KS PH_A when a != 0           do load D, SW low, dec a      # address frames
+GO PH_A -> BA KS PH_D when a == 0           do load D, SW low, dec c      # first data frame
+GO PH_D -> BA KS PH_D when c != 0           do load D, SW low, dec c      # next data frames
+GO PH_D -> IDLE       when c == 0                                         # message done

@@ -1,0 +1,200 @@
+{
+ "protocol": "can",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "can-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 168352,
+ "start_high": false,
+ "run_s": 1.7,
+ "judge_s": 0.1,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   12,
+   15
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   12,
+   15
+  ],
+  [
+   9,
+   12
+  ],
+  [
+   14,
+   17
+  ],
+  [
+   12,
+   15
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   13,
+   16
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 51,
+ "texts_expected": 51,
+ "texts_decoded": 51,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "Data byte 0: 0x01",
+  "Data byte 1: 0x96",
+  "Data byte 2: 0x94",
+  "Data byte 3: 0x17",
+  "Data byte 4: 0x60",
+  "Data byte 5: 0x71",
+  "Data byte 6: 0x80",
+  "Data byte 7: 0x8c",
+  "Data byte 0: 0xa4",
+  "Data byte 1: 0x32",
+  "Data byte 2: 0x86",
+  "Data byte 3: 0xf8",
+  "Data byte 0: 0x00",
+  "Data byte 1: 0x00",
+  "Data byte 2: 0x00",
+  "Data byte 3: 0x00",
+  "Data byte 4: 0x00",
+  "Data byte 5: 0x00",
+  "Data byte 6: 0x00",
+  "Data byte 7: 0x00",
+  "Data byte 0: 0x3d",
+  "Data byte 1: 0x8b",
+  "Data byte 2: 0x55",
+  "Data byte 3: 0x82",
+  "Data byte 4: 0x09",
+  "Data byte 0: 0xff",
+  "Data byte 1: 0xff",
+  "Data byte 2: 0xff",
+  "Data byte 3: 0xff",
+  "Data byte 4: 0xff",
+  "Data byte 5: 0xff",
+  "Data byte 6: 0xff",
+  "Data byte 7: 0xff",
+  "Data byte 0: 0x49",
+  "Data byte 1: 0xca",
+  "Data byte 2: 0x7f",
+  "Data byte 3: 0xf4",
+  "Data byte 4: 0xae",
+  "Data byte 5: 0xbf",
+  "Data byte 6: 0xf7",
+  "Data byte 7: 0xf0",
+  "Data byte 0: 0x40",
+  "Data byte 0: 0xd3",
+  "Data byte 1: 0xff",
+  "Data byte 2: 0xaa",
+  "Data byte 3: 0x01",
+  "Data byte 4: 0xc0",
+  "Data byte 5: 0xbe",
+  "Data byte 6: 0x35",
+  "Data byte 0: 0xbe",
+  "Data byte 1: 0x20"
+ ],
+ "got": [
+  "Data byte 0: 0x01",
+  "Data byte 1: 0x96",
+  "Data byte 2: 0x94",
+  "Data byte 3: 0x17",
+  "Data byte 4: 0x60",
+  "Data byte 5: 0x71",
+  "Data byte 6: 0x80",
+  "Data byte 7: 0x8c",
+  "Data byte 0: 0xa4",
+  "Data byte 1: 0x32",
+  "Data byte 2: 0x86",
+  "Data byte 3: 0xf8",
+  "Data byte 0: 0x00",
+  "Data byte 1: 0x00",
+  "Data byte 2: 0x00",
+  "Data byte 3: 0x00",
+  "Data byte 4: 0x00",
+  "Data byte 5: 0x00",
+  "Data byte 6: 0x00",
+  "Data byte 7: 0x00",
+  "Data byte 0: 0x3d",
+  "Data byte 1: 0x8b",
+  "Data byte 2: 0x55",
+  "Data byte 3: 0x82",
+  "Data byte 4: 0x09",
+  "Data byte 0: 0xff",
+  "Data byte 1: 0xff",
+  "Data byte 2: 0xff",
+  "Data byte 3: 0xff",
+  "Data byte 4: 0xff",
+  "Data byte 5: 0xff",
+  "Data byte 6: 0xff",
+  "Data byte 7: 0xff",
+  "Data byte 0: 0x49",
+  "Data byte 1: 0xca",
+  "Data byte 2: 0x7f",
+  "Data byte 3: 0xf4",
+  "Data byte 4: 0xae",
+  "Data byte 5: 0xbf",
+  "Data byte 6: 0xf7",
+  "Data byte 7: 0xf0",
+  "Data byte 0: 0x40",
+  "Data byte 0: 0xd3",
+  "Data byte 1: 0xff",
+  "Data byte 2: 0xaa",
+  "Data byte 3: 0x01",
+  "Data byte 4: 0xc0",
+  "Data byte 5: 0xbe",
+  "Data byte 6: 0x35",
+  "Data byte 0: 0xbe",
+  "Data byte 1: 0x20"
+ ],
+ "lockstep": {
+  "clocks_compared": 168368,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uio0 inverted for T = 100 clocks at clock 107738 (inside a 500-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 108138 moved 60 clocks later (0.6 T, T = 100 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio0 held at 1 from clock 108138 to the end (237 edges removed or merged)"
+  ]
+ ]
+}

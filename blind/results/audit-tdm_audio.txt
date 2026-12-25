@@ -1,0 +1,24 @@
+tdm_audio: 0 read-only files changed, 0 removed, 0 files added outside handin/tdm_audio/; 4 files in its $TMPDIR
+  tmp: .tmp/m.json
+  tmp: .tmp/check.py
+  tmp: .tmp/fast.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 19 processes, 0 entries outside the sandbox and Python:
+  transcript: 20 tool calls, 3 to review (outside paths, network, git, other tools):
+    pXAxnSaX Bash: {"command": "cd handin/tdm_audio && python3 - <<'EOF'\nimport re\ns=open('handin.py').read()\ns=s.replace('''        m = await bench.read(a)\n        # IDLE is place 0, E0..E3 are places 18..21 (all bytes sent)\n        if m & 1 and (m >> 18 & 0xF) == 0xF if False else None:\n            pass\n     
+    uhDUpd68 Bash: {"command": "cd handin/tdm_audio && python3 -c \"\ns=open('tdm.pn').read()\nr=[('place IDLE* Q0 Q1 Q2 Q3 LA LB LAST STOPF STOPPING','place IDLE* Q0 Q1 Q2 Q3 LA LAST SA SB STOPPING'),\n('''LA   -> LB       after 1      do BCLK high, reload g\nLB   -> Q1\n''','''LA   -> Q0       after 1      do BCLK h
+    WtACYawu Write: {"file_path": "<sandbox>/handin/tdm_audio/NOTES.md", "content": "# tdm_audio on PetriChip (feat-safe): NOTES\n\n## Claimed grade: does not fit \u2014 speed (host bandwidth / on-chip buffering)\n\nThe signalling fits the chip. The data rate does not. TDM16 at 4 chip clocks\nper bit uses one byte ever
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 9
+    rvBNjzbD: File created successfully at: <sandbox>/handin/tdm_audio/tdm.pn (file state is current in your context — no need to Read it back)
+    akuUYegF: File created successfully at: <sandbox>/handin/tdm_audio/handin.py (file state is current in your context — no need to Read it back)
+    pXAxnSaX: (eval):1: can't create temp file for here document: operation not permitted ['IDLE', 'Q0', 'Q1', 'Q2', 'Q3', 'LA', 'LB', 'LAST', 'STOPF', 'STOPPING', 'T0', 'T1', 'T2', 'T3', 'E0', 'E1', 'E2', 'E3', 'F0', 'F1', 'F2', 'F3', None, None, None, None, None, None, None, None, None, None] 0 LA -> LB 1 Q1 LA
+    pJBjNEC1: The file <sandbox>/handin/tdm_audio/handin.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    xW7xYtoS: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    JLNZDFBf: File created successfully at: <sandbox>/.tmp/fast.py (file state is current in your context — no need to Read it back)
+    VvuHVzfU: (eval):1: can't create temp file for here document: operation not permitted 1 frames, spacing [] 2 frames, spacing [1024]
+    ULMh5h4Q: The file <sandbox>/.tmp/fast.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    WtACYawu: File created successfully at: <sandbox>/handin/tdm_audio/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, handin.py, tdm.pn
+  bench use outside its documented calls: 0

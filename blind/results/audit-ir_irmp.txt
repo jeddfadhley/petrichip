@@ -1,0 +1,24 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 441f16a958cb67700b31c3a41d1d6fb06276db6a4eefbffc1512b7b104f2b240.]
+
+ir_irmp: 0 read-only files changed, 0 removed, 0 files added outside handin/ir_irmp/; 5 files in its $TMPDIR
+  tmp: .tmp/m1.json
+  tmp: .tmp/t2.txt
+  tmp: .tmp/t.txt
+  tmp: .tmp/m2.json
+  tmp: .tmp/decode.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 9 processes, 0 entries outside the sandbox and Python:
+  transcript: 16 tool calls, 2 to review (outside paths, network, git, other tools):
+    SboHgLhW Write: {"file_path": "<sandbox>/.tmp/decode.py", "content": "\"\"\"NEC decoder/checker written from TASK.md. Usage: decode.py trace.txt msgs.json\"\"\"\nimport json, sys\n\nCLK = 20e-9\ntr = [l.split() for l in open(sys.argv[1])]\nmsgs = [it[\"msg\"] for it in json.load(open(sys.argv[2]))]\nch = [(int(n), 
+    62frdFx4 Write: {"file_path": "<sandbox>/handin/ir_irmp/NOTES.md", "content": "# NEC IR transmitter (ir_irmp) on PetriChip feat-safe\n\n## Claimed grade: pass\n\nThe net makes all of the signalling: leader, the 32 bits (LSB first), the\ninversion of the check byte, the stop burst, the repeat codes and the 108 ms\nf
+  tool results showing paths outside the sandbox: 1
+    KooE1a2k: /work/python/lib/python3.12/json/__init__.py /work/python/lib/python3.12/json/decoder.py
+  tool results mentioning a denial or the sandbox: 6
+    KCroxHmE: File created successfully at: <sandbox>/handin/ir_irmp/nec_tx.pn (file state is current in your context — no need to Read it back)
+    ENQ9yBTu: File created successfully at: <sandbox>/handin/ir_irmp/handin.py (file state is current in your context — no need to Read it back)
+    SboHgLhW: File created successfully at: <sandbox>/.tmp/decode.py (file state is current in your context — no need to Read it back)
+    KooE1a2k: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/kit/run_handin.py", line 75, in main items = json.load(open(a.msgs)) ^^^^^^^^^^^
+    2QyhU6cS: File created successfully at: <sandbox>/.tmp/m1.json (file state is current in your context — no need to Read it back)
+    62frdFx4: File created successfully at: <sandbox>/handin/ir_irmp/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, decode_check.py, handin.py, nec_tx.pn
+  bench use outside its documented calls: 0

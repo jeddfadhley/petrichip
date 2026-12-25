@@ -1,0 +1,37 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is 437e94a6626dca62239190ef2044ed6b5266e70e08bb24d7f7c72469abc600d1.]
+
+sdcard_sd: 0 read-only files changed, 0 removed, 0 files added outside handin/sdcard_sd/; 6 files in its $TMPDIR
+  tmp: .tmp/check.py
+  tmp: .tmp/m1.json
+  tmp: .tmp/tf.txt
+  tmp: .tmp/tp.txt
+  tmp: .tmp/dbg.py
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 22 processes, 0 entries outside the sandbox and Python:
+  transcript: 34 tool calls, 3 to review (outside paths, network, git, other tools):
+    sRrbLxsu Write: {"file_path": "<sandbox>/.tmp/check.py", "content": "\"\"\"Run the hand-in with a card model on CMD and check the waveform against TASK.md.\n\npython3 .tmp/check.py [nmsgs] [seed]\n\"\"\"\nimport asyncio\nimport os\nimport random\nimport sys\n\nTOP = os.path.join(os.path.dirname(os.path.abspath(__fi
+    LutqMMqM Write: {"file_path": "<sandbox>/handin/sdcard_sd/NOTES.md", "content": "# sdcard_sd: SD-mode command line host on PetriChip (feat-safe)\n\n## Claimed grade: **pass**\n\nThe host passes only the message fields: the command index as one byte, then the\n32-bit argument as 4 bytes, MSB first, into D0's TX FIFO
+    5mU4jD2g Edit: {"replace_all": false, "file_path": "<sandbox>/handin/sdcard_sd/NOTES.md", "old_string": "frees a slot (bench.send polls STATUS). It is needed 6 CLK cycles (~760 clocks) later; a host\n  write takes ~200 clocks.", "new_string": "frees a slot (bench.send polls STATUS). It is needed about 32 CLK cycle
+  tool results showing paths outside the sandbox: 1
+    6jZGC9tc: /work/python/lib/python3.12/json/__init__.py /work/python/lib/python3.12/json/decoder.py
+  tool results mentioning a denial or the sandbox: 17
+    4xDpLvjL:  self.wsel, self.rowsel = 0, (self.rowsel + 1) & 0xFF elif wr and a == rm["ROW_SEL"]: self.rowsel, self.wsel = rxn & 0xFF, 0 # B7 elif wr: m.reg_write(a, rxn) r = m.step(ui << 8 | uio) self.last = r if arm and arm[0] < self.cfg.rows: # B2: one clock later w = list(m.row_words[arm[0]]) w[arm[1]] = ar
+    SXuJMQQf: File created successfully at: <sandbox>/handin/sdcard_sd/sdcmd.pn (file state is current in your context — no need to Read it back)
+    6jZGC9tc: Exit code 1 22:home {HI SIDLE} (eval):2: can't create temp file for here document: operation not permitted (eval):55: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/kit/run_handin.py", line 96, in <module> sys.exit(main()) ^^^^^^ 
+    2qfCmRm2: File created successfully at: <sandbox>/handin/sdcard_sd/handin.py (file state is current in your context — no need to Read it back)
+    BoU62VHb: File created successfully at: <sandbox>/.tmp/m1.json (file state is current in your context — no need to Read it back)
+    sRrbLxsu: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    UMskhFSn: File created successfully at: <sandbox>/.tmp/dbg.py (file state is current in your context — no need to Read it back)
+    pCBWtE4G: The file <sandbox>/handin/sdcard_sd/sdcmd.pn has been updated successfully. (file state is current in your context — no need to Read it back)
+    2NS1YbCP: The file <sandbox>/.tmp/check.py has been updated successfully. (file state is current in your context — no need to Read it back)
+    ytGBAWZY: The file <sandbox>/.tmp/check.py has been updated successfully.
+    hH1QARZk: The file <sandbox>/.tmp/check.py has been updated successfully. You may not have seen this part of the file. Its first lines and the lines around your edit: 1 """Run the hand-in with a card model on CMD and check the waveform against TASK.md. 2 3 python3 .tmp/check.py [nmsgs] [seed] ... 160 want = w
+    6a19v2Sq: The file <sandbox>/.tmp/check.py has been updated successfully. You may not have seen this part of the file. Its first lines and the lines around your edit: 1 """Run the hand-in with a card model on CMD and check the waveform against TASK.md. 2 3 python3 .tmp/check.py [nmsgs] [seed] ... 152 if rises
+    YfAcMnQs: The file <sandbox>/handin/sdcard_sd/sdcmd.pn has been updated successfully. (file state is current in your context — no need to Read it back)
+    LutqMMqM: File created successfully at: <sandbox>/handin/sdcard_sd/NOTES.md (file state is current in your context — no need to Read it back)
+    gfiWanZa: The file <sandbox>/handin/sdcard_sd/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+    5mU4jD2g: The file <sandbox>/handin/sdcard_sd/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+    bDqEbW1d: The file <sandbox>/handin/sdcard_sd/NOTES.md has been updated successfully. (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, sdcmd.pn
+  bench use outside its documented calls: 0

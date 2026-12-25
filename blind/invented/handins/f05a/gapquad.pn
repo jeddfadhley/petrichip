@@ -1,0 +1,39 @@
+# GAPQUAD-251 sender. One wire: DATA on uio[0], idle high.
+# A symbol d is high (d+1)*T then low T. Frame: low 4T, symbols, high >= 20T.
+# The host pushes the data bytes and then the check byte C into D0's TX FIFO
+# and writes the byte count (n+1) into counter nb's reload register.
+const T = 40
+const GAP = 900            # idle high after a frame (>= 800 = 20T)
+const BOOT = 2000          # high after load, before the first frame can start
+
+net gq
+place INIT* IDLE START ST2 SYM H1 H2 LOW L2 L3 END
+pin DATA = 0 high
+chan D0 = 0 msb
+counter nb = 0 reload 0    # bytes left in this frame (reload written by host)
+counter dq = 1 reload 3    # dibits left in the current byte after this one
+
+INIT  -> IDLE  after BOOT-1
+END   -> IDLE  after GAP-1
+
+# start pulse, 4T low. First byte loaded here.
+IDLE  -> START do load D0, DATA low, reload nb
+START -> ST2   do reload dq
+ST2   -> SYM   after 4T-2 do DATA high
+
+# high run: 80 clocks for the high bit, 40 for the low bit, 40 base.
+# bit1 branches wait 81 / 41 clocks, bit0 branches 1 clock; base 38.
+SYM   -> H1    when D0 bit1 after 2T do shift D0
+SYM   -> H1    when D0 bit0 do shift D0
+H1    -> H2    when D0 bit1 after T do shift D0
+H1    -> H2    when D0 bit0 do shift D0
+H2    -> LOW   after T-3 do DATA low
+
+# closing pulse, T low, then the next dibit, the next byte, or the idle gap.
+LOW   -> L2    after T-3
+L2    -> SYM   when dq != 0 after 1 do DATA high, dec dq
+L2    -> L3    when dq == 0 do dec nb
+L3    -> SYM   when nb != 0 do DATA high, load D0, reload dq
+L3    -> END   when nb == 0 do DATA high
+
+home {IDLE}

@@ -1,0 +1,92 @@
+# SLE 4442 reader (interface device) for PetriChip, feat-safe, 50 MHz.
+#
+# One generic CLK-pulse engine: GO -> (TL) X point -> (TL) CLK rise -> (TH)
+# Y point -> (TH) CLK fall -> DONE.  X is mid CLK-low (I/O and RST changes),
+# Y is mid CLK-high (start / stop edges).  The mode place says what happens
+# at X and Y and what follows DONE.
+#
+# Pulse: low = 2TL+1 clocks, high = 2TH clocks.
+
+const TL = 250            # 5 us: fall -> X, and X -> rise
+const TH = 250            # 5 us: rise -> Y, and Y -> fall
+
+pin IO  = 0 z             # open drain, pulled up
+pin RST = 8 low
+pin CLK = 9 low
+chan D0 = 0 in IO lsb     # bits sent to the card
+chan D1 = 1 in IO lsb     # copy of the control byte, for decoding
+
+counter cbit = 0 reload 8     # data bits per byte
+counter cr4  = 1 reload 32    # 33 pulses: reset+ATR, or 0x31/0x34 read
+counter crd  = 2 reload 0     # host writes addr here each message
+counter crb  = 3 reload 7     # bits per byte when reading main memory
+
+# engine
+place GO* XA HA YA DONE
+# flags
+place FIRST* XACT
+# modes
+place M_R4* M_IDLE M_START M_DATA M_STOP M_PROC M_RALL
+place SR B1 B2 B3 RB
+# decoder
+place S0 S1 S2 S3 NZ KP KR
+
+# ---- X point (CLK low), timed from GO
+GO FIRST -> XA               after TL-1 do RST high, reload cr4
+GO -> XA  when not XACT, not FIRST after TL-1 do RST low
+GO -> XA  when M_DATA        after TL-1 do IO od D0, shift D0, dec cbit
+GO -> XA  when M_STOP        after TL-1 do IO low
+GO -> XA  when M_PROC, IO low after TL-1
+GO M_PROC XACT -> M_IDLE when IO high after TL-1
+XA -> HA                     after TL-1 do CLK high
+
+# ---- Y point (CLK high)
+HA -> YA  when not M_START, not M_STOP after TH-1
+HA -> YA  when M_START       after TH-1 do IO low
+HA -> YA  when M_STOP        after TH-1 do IO release
+YA -> DONE                   after TH-1 do CLK low
+
+# ---- after each fall
+# reset pulse + 32 ATR pulses, and 0x31/0x34 reads (8*4+1), and the final
+# pulse of a 0x30 read (cr4 is 0 then)
+DONE M_R4 -> GO M_R4 when cr4 != 0 do dec cr4
+DONE M_R4 -> M_IDLE  when cr4 == 0
+
+# command entry
+M_IDLE -> S0 SR      do load D1, reload crd
+SR -> GO M_START     do load D0, reload cbit
+DONE M_START -> GO M_DATA B1 XACT
+DONE M_DATA -> GO M_DATA when cbit != 0
+DONE M_DATA B1 -> GO M_DATA B2 when cbit == 0 do load D0, reload cbit
+DONE M_DATA B2 -> GO M_DATA B3 when cbit == 0 do load D0, reload cbit
+DONE M_DATA B3 -> GO M_STOP    when cbit == 0
+
+# after the stop condition
+DONE M_STOP KP -> GO M_PROC when not NZ
+DONE M_STOP KR NZ XACT -> GO M_R4 do reload cr4
+DONE M_STOP KR XACT -> GO M_RALL when not NZ do reload crb
+KP NZ -> KP
+
+# processing: one pulse per GO until I/O is high at the X point
+DONE M_PROC -> GO M_PROC
+
+# 0x30: 8 pulses per byte, 256-addr bytes (crd counts up from addr), then
+# one more pulse through M_R4 with cr4 = 0
+DONE M_RALL -> GO M_RALL when crb != 0 do dec crb
+DONE M_RALL -> RB        when crb == 0 do inc crd
+RB -> GO M_RALL when crd != 0 do reload crb
+RB -> GO M_R4   when crd == 0
+
+# ---- control byte decoder (LSB first on D1)
+# PROC: bit1 or bit3.  Otherwise NZ (bit0 or bit2) = 0x31/0x34, else 0x30.
+S0 -> S1 NZ when D1 bit1 do shift D1
+S0 -> S1    when D1 bit0 do shift D1
+S1 -> KP    when D1 bit1
+S1 -> S2    when D1 bit0 do shift D1
+S2 -> S3 NZ when D1 bit1, not NZ do shift D1
+S2 -> S3    when D1 bit1, NZ do shift D1
+S2 -> S3    when D1 bit0 do shift D1
+S3 -> KP    when D1 bit1
+S3 -> KR    when D1 bit0
+
+home {M_IDLE}

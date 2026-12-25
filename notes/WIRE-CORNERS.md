@@ -44,7 +44,7 @@ The shipped wires with every R and C multiplied by a factor.
 | R x1.343, C x1.0244 (max wires at 125 C) | 0.339 |
 | C x1.206 (see below) | -1.327 |
 
-**With every wire 10% worse, 21 flops miss setup.** The worst path runs from `_72801_` (`row0._58`) to `_73333_`, a flop in the pin logic, -0.323 ns. The next four end at `_73329_` (-0.253), `_72730_` (-0.203), `_72721_` (-0.200) and `_73342_` (-0.187). It passes at 20.33 ns (49.2 MHz). At +20%, 346 flops miss.
+**With every wire 10% worse, 21 flops miss setup.** The worst path runs from `_72801_` (`row0._58`) to `_73333_`, a flop in the pin logic, -0.323 ns. The next four end at `_73329_` (-0.253), `_72730_` (-0.203), `_72721_` (-0.200) and `_73342_` (-0.187). It passes at 20.33 ns (49.2 MHz). At +20%, 346 flops miss (`wire-corners/paths.log`).
 
 Hold at the fast corner passes from x0.1 (0.067 ns) to x2 (0.101 ns) and fails at x3 (-0.079 ns, worst at `_73750_`).
 

@@ -1,0 +1,198 @@
+{
+ "protocol": "f13a",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "f13a-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 14,
+ "clocks": 149358,
+ "start_high": false,
+ "run_s": 0.7,
+ "judge_s": 0.0,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   0,
+   20
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   20
+  ],
+  [
+   0,
+   11
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 0,
+ "texts_expected": 14,
+ "texts_decoded": 0,
+ "limits": [],
+ "want": [
+  [
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255,
+   255
+  ],
+  [
+   3
+  ],
+  [
+   0
+  ],
+  [
+   58,
+   103
+  ],
+  [
+   9,
+   55
+  ],
+  [
+   176
+  ],
+  [
+   243
+  ],
+  [
+   11
+  ],
+  [
+   116,
+   209,
+   80,
+   199,
+   83,
+   114,
+   184,
+   167,
+   110,
+   18,
+   150,
+   115,
+   5,
+   40,
+   163,
+   102
+  ],
+  [
+   22,
+   250,
+   105,
+   143,
+   14,
+   99,
+   254
+  ],
+  [
+   166,
+   247
+  ],
+  [
+   167,
+   3
+  ],
+  [
+   134
+  ],
+  [
+   222
+  ]
+ ],
+ "got": [],
+ "warnings": [],
+ "decoders": {
+  "ref": {
+   "exact": false,
+   "problems": 0
+  },
+  "dec2": {
+   "exact": false,
+   "problems": 0
+  }
+ },
+ "capture_start": 49358,
+ "lockstep": {
+  "clocks_compared": 149374,
+  "mismatch": null
+ },
+ "verdict": "FAIL",
+ "wire_faults": [
+  [
+   "flip",
+   "not made",
+   "data wire has fewer than 3 edges"
+  ],
+  [
+   "shift",
+   "not made",
+   "data wire has fewer than 3 edges"
+  ],
+  [
+   "cut",
+   "not made",
+   ""
+  ]
+ ]
+}

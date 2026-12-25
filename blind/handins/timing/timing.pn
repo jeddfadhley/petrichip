@@ -1,0 +1,45 @@
+# LIRC pulse/space (raw timing) transmitter for PetriChip, feat-safe, 50 MHz.
+#
+# Every value v (us) of the whole train (p0 s0 ... pN gap p0 ...) lasts exactly
+# U*v clocks, measured from one "reload cl" edge to the next. The host writes
+# v's low byte into counter cl's reload register and its high byte into ch's,
+# one value ahead. The first value is started by one byte in D0's TX FIFO.
+# The value v = 0 (both bytes 0, never a real duration) stops the net.
+#
+# Per value, from the reload edge r:
+#   r     reload cl              r+1  reload ch
+#   r+2   ch == 0 ?              r+3  (cl == 0 ? -> STOP)
+#   r+4   IR high/low, inc prog  r+5  v := v-1 (dec cl, with borrow
+#   r+6   ...into ch)            then 12800*ch' + 1, 50*cl' + 1 clocks,
+#   START after PAD -> next reload at r + U*v.
+
+const U   = 50          # clocks per microsecond at 50 MHz
+const HU  = 256*U       # clocks per unit of the high byte
+const PAD = U - 9       # 41: makes the fixed part 9 + PAD = U clocks
+
+place IDLE* START S1 S2 S3 S2Z S4 S5 D1 DB PH PL STOP HI* LO
+pin IR = 8 low
+chan GO = 0
+counter cl = 0 reload 0
+counter ch = 1 reload 0
+counter prog = 2 reload 0
+terminal {STOP HI} {STOP LO}
+
+IDLE  -> S1 do load GO, reload cl
+START -> S1 after PAD do reload cl
+S1  -> S2  do reload ch
+S2  -> S3  when ch != 0
+S2  -> S2Z when ch == 0
+S3  -> S4
+S2Z -> S4   when cl != 0
+S2Z -> STOP when cl == 0
+S4 HI -> S5 LO do IR high, inc prog
+S4 LO -> S5 HI do IR low, inc prog
+S5  -> D1  when cl != 0 do dec cl
+S5  -> DB  when cl == 0 do dec cl
+D1  -> PH
+DB  -> PH  do dec ch
+PH  -> PH    when ch != 0 after HU-1 do dec ch
+PH  -> PL    when ch == 0
+PL  -> PL    when cl != 0 after U-1 do dec cl
+PL  -> START when cl == 0

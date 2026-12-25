@@ -1,0 +1,114 @@
+{
+ "protocol": "ir_rc5",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "ir_rc5-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 8,
+ "clocks": 46523868,
+ "start_high": true,
+ "run_s": 187.0,
+ "judge_s": 12.8,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 16,
+ "texts_expected": 16,
+ "texts_decoded": 16,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "CMD[6]#: 0",
+  "Command: 127 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 63 (Unknown)",
+  "CMD[6]#: 0",
+  "Command: 64 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 53 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 0 (0)",
+  "CMD[6]#: 1",
+  "Command: 52 (Fast forward)",
+  "CMD[6]#: 1",
+  "Command: 19 (Brightness down)",
+  "CMD[6]#: 1",
+  "Command: 45 (Unknown)"
+ ],
+ "got": [
+  "CMD[6]#: 0",
+  "Command: 127 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 63 (Unknown)",
+  "CMD[6]#: 0",
+  "Command: 64 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 53 (Unknown)",
+  "CMD[6]#: 1",
+  "Command: 0 (0)",
+  "CMD[6]#: 1",
+  "Command: 52 (Fast forward)",
+  "CMD[6]#: 1",
+  "Command: 19 (Brightness down)",
+  "CMD[6]#: 1",
+  "Command: 45 (Unknown)"
+ ],
+ "lockstep": {
+  "clocks_compared": 46523884,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "FAIL",
+   "uo0 inverted for T = 44444 clocks at clock 25426903 (inside a 4577741-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uo0 edge at clock 22938035 moved 26667 clocks later (0.6 T, T = 44444 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uo0 held at 1 from clock 22938035 to the end (90 edges removed or merged)"
+  ]
+ ]
+}

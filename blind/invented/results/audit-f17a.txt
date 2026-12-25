@@ -1,0 +1,36 @@
+[Published copy. Local paths, and ids of sessions, are replaced by neutral text; nothing else is changed. The original's SHA-256 is e0b164bf35c41fd03778f59558245fb1285dc1b1f09ebda25c007fe6774c103e.]
+
+f17a: 0 read-only files changed, 0 removed, 0 files added outside handin/f17a/; 13 files in its $TMPDIR
+  tmp: .tmp/f0.txt
+  tmp: .tmp/check.py
+  tmp: .tmp/t0.txt
+  tmp: .tmp/t1.txt
+  tmp: .tmp/msgs1.json
+  tmp: .tmp/t3.txt
+  tmp: .tmp/t2.txt
+  tmp: .tmp/msgs0.json
+  tmp: .tmp/msgs3.json
+  tmp: .tmp/msgs2.json
+  tmp: .tmp/start.txt
+  tmp: .tmp/p0.txt
+  tmp: .tmp/wrap.py
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 15 processes, 4 entries outside the sandbox and Python:
+    .access/27129.log: 1798117377.041 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/.tmp/../kit/run_handin.py', 'f17a', '<sandbox>/.tmp/msgs0.json', '--preset', 'feat-safe', '--tail', '100000', '--max', '16000000', '--trace', '<sandbox>/.tmp/t0.txt', '--handin', '<sandbox>/.tmp/wrap.py'], None, None)
+    .access/27301.log: 1798117385.324 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/.tmp/../kit/run_handin.py', 'f17a', '<sandbox>/.tmp/msgs1.json', '--preset', 'feat-safe', '--tail', '100000', '--max', '16000000', '--trace', '<sandbox>/.tmp/t1.txt', '--handin', '<sandbox>/.tmp/wrap.py'], None, None)
+    .access/27304.log: 1798117385.773 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/.tmp/../kit/run_handin.py', 'f17a', '<sandbox>/.tmp/msgs2.json', '--preset', 'feat-safe', '--tail', '100000', '--max', '16000000', '--trace', '<sandbox>/.tmp/t2.txt', '--handin', '<sandbox>/.tmp/wrap.py'], None, None)
+    .access/27307.log: 1798117386.218 subprocess.Popen ('/work/python/bin/python3', ['/work/python/bin/python3', '<sandbox>/.tmp/../kit/run_handin.py', 'f17a', '<sandbox>/.tmp/msgs3.json', '--preset', 'feat-safe', '--tail', '100000', '--max', '16000000', '--trace', '<sandbox>/.tmp/t3.txt', '--handin', '<sandbox>/.tmp/wrap.py'], None, None)
+  transcript: 17 tool calls, 1 to review (outside paths, network, git, other tools):
+    LcveteqF Bash: {"command": "cd handin/f17a && sed -i '' 's/^home {INIT FIRST}/home {IDLE FIRST}/' seesaw.pn && cat > handin.py <<'EOF'\n\"\"\"SEESAW sender (task f17a): the host only passes the message's bytes.\n\nPer message the host writes: the byte count into counter 0's reload register\n(1 word), then each dat
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 8
+    G7GpdQ7E: File created successfully at: <sandbox>/handin/f17a/seesaw.pn (file state is current in your context — no need to Read it back)
+    LcveteqF: (eval):1: can't create temp file for here document: operation not permitted 32 39 pncheck: net states 1142, dead markings 0, pin waits 281 e.g. waiting in {IDLE FIRST} nb=0 nc=0 PASS 1-safety (no OVERFLOW) PASS pin-driver exclusion (no PINCLASH) PASS counter-action exclusion PASS channel-action excl
+    NWSfmy9y: File created successfully at: <sandbox>/handin/f17a/handin.py (file state is current in your context — no need to Read it back)
+    g2dzZuDi: File created successfully at: <sandbox>/.tmp/wrap.py (file state is current in your context — no need to Read it back)
+    eKMnbAHC: File created successfully at: <sandbox>/.tmp/check.py (file state is current in your context — no need to Read it back)
+    5PUn9Rxt: 306224 clocks, 1156 pin changes, preset feat-safe, pins 8-14 started low trace: <sandbox>/.tmp/t0.txt host rule: OK start 49348 samples 256876 msgs 8 error: None match: True value 0 L 298 305 H 100 100 value 1 L 398 405 H 300 300 value 2 L 298 305 H 400 400 value 3 L 98 105 H 300 300
+    UGG3QziH: 487988 clocks, 2561 pin changes, preset feat-safe, pins 8-14 started low host rule: OK start 49348 samples 438640 msgs 16 error: None match: True value 0 L 298 305 H 100 100 value 1 L 398 405 H 300 300 value 2 L 298 305 H 400 400 value 3 L 98 105 H 300 300 481256 clocks, 2546 pin changes, preset fea
+    GtnPKY4x: File created successfully at: <sandbox>/handin/f17a/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, handin.py, seesaw.pn
+  bench use outside its documented calls: 0

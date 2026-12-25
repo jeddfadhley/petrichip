@@ -1,0 +1,20 @@
+ir_nec: 0 read-only files changed, 0 removed, 0 files added outside handin/ir_nec/; 5 files in its $TMPDIR
+  tmp: .tmp/patch.py
+  tmp: .tmp/m.json
+  tmp: .tmp/m1.json
+  tmp: .tmp/t1.txt
+  tmp: .tmp/t.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 11 processes, 0 entries outside the sandbox and Python:
+  transcript: 14 tool calls, 1 to review (outside paths, network, git, other tools):
+    3HRakTLt Bash: {"command": "cd <sandbox>/handin/ir_nec && sed -i '' 's/after SP0-2/after SP0-3/; s/after SP1B-2/after SP1B-3/' ir_nec.pn && grep -n \"SP0-\\|SP1B-\" ir_nec.pn && cd ../.. && python3 -c \"\nimport sys; sys.path.insert(0,'sw')\nfrom petri import asm, PRESETS\nfrom petri.pncheck import check_text\ncfg
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    Qf8YxNUc: File created successfully at: <sandbox>/handin/ir_nec/ir_nec.pn (file state is current in your context — no need to Read it back)
+    UekGWdDM: File created successfully at: <sandbox>/handin/ir_nec/handin.py (file state is current in your context — no need to Read it back)
+    kKX6zxtW: File created successfully at: <sandbox>/handin/ir_nec/check_nec.py (file state is current in your context — no need to Read it back)
+    omGYoS9s: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted send #0: 3 host writes (limit 7) send #1: 3 host writes (limit 7) send #2: 3 host writes (limit 7) send #3: 3 host writes (limit 7) send #4: 3 host writes (limit 7) send #5: 3 host writes (limit 7) 50000001 clock
+    GSSBpAQh: File created successfully at: <sandbox>/.tmp/patch.py (file state is current in your context — no need to Read it back)
+    44WVRn39: File created successfully at: <sandbox>/handin/ir_nec/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, __pycache__, check_nec.py, handin.py, ir_nec.pn
+  bench use outside its documented calls: 0

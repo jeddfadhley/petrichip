@@ -1,0 +1,104 @@
+{
+ "protocol": "guess_bitrate",
+ "core": "lockstep",
+ "preset": "feat-safe",
+ "seed": "guess_bitrate-petri:bbc81e2f406f7c27420dcae2d606727a81bfc3ab27e4071ee88d5c029d6a325c",
+ "messages": 12,
+ "clocks": 1147484,
+ "start_high": false,
+ "run_s": 7.1,
+ "judge_s": 0.4,
+ "crashed": null,
+ "host_problems": [],
+ "host_words": [
+  [
+   8,
+   12
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "texts_right": 3,
+ "texts_expected": 3,
+ "texts_decoded": 3,
+ "warnings": [],
+ "limits": [],
+ "want": [
+  "10416",
+  "15625",
+  "31250"
+ ],
+ "got": [
+  "10416",
+  "15625",
+  "31250"
+ ],
+ "lockstep": {
+  "clocks_compared": 1147500,
+  "mismatch": null
+ },
+ "verdict": "PASS",
+ "wire_faults": [
+  [
+   "flip",
+   "PASS",
+   "uio0 inverted for T = 1600 clocks at clock 691348 (inside a 4800-clock run)"
+  ],
+  [
+   "shift",
+   "FAIL",
+   "uio0 edge at clock 689748 moved 960 clocks later (0.6 T, T = 1600 clocks)"
+  ],
+  [
+   "cut",
+   "FAIL",
+   "uio0 held at 1 from clock 689748 to the end (106 edges removed or merged)"
+  ]
+ ]
+}

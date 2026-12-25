@@ -1,0 +1,74 @@
+# SEESAW sender (task f14b), PetriChip feat-safe.
+#
+# Wires: A = pin 0, B = pin 1, pulses high for 40 clocks, taking turns.
+# Gap after a pulse = 60 + 75*s clocks, s = next 2 bits (msb first) of the byte.
+# Check byte c: c = n; per data byte b: c = rotl8(c) ^ b. Computed in the net:
+#   channel C (msb first) holds c; its shift input is pin X (pin 2, driven by
+#   the net and read back on the same pad). Per byte: one shift of C with
+#   X = C's end bit (the rotate); then per data bit one shift with
+#   X = (data bit) ^ (C's end bit). After the last data byte, C is pushed over
+#   the bridge into D's TX FIFO and sent as the last byte.
+# Host: COUNTER 0 reload = n, the n bytes into D (channel 1), then n into C
+#   (channel 0), which starts the message.
+
+const PULSE = 40          # pulse length
+const BASE  = 86          # gap padding after the two bit steps (see NOTES.md)
+const BASE2 = 79          # same, for the 4th gap of a byte (byte load follows)
+const FIN7  = 7           # final pulse: the same 88 clocks from W as a rise
+const W1    = 150         # weight of the high bit of a symbol (2 * 75)
+const W0    = 75          # weight of the low bit
+const EIDLE = 3000        # clocks from the last rise to IDLE (E >= 2500)
+
+pin A = 0 low
+pin B = 1 low
+pin X = 2 low
+chan C = 0 in X msb bridge
+chan D = 1 in X msb
+counter nb = 0 reload 1   # data bytes left; the host writes the reload (n)
+counter s  = 1 reload 3   # symbols left in the byte, after the first
+
+place IDLE* BYTE LD R LAST S TURN_A* TURN_B PDONE* PULSE_A PULSE_B
+place T H1 H0 Q2 L1 L0 W FIN
+place CX CW CD
+
+# ---- message start: c = n from C's FIFO, byte counter = n
+IDLE -> BYTE do load C, reload nb
+
+# ---- next byte: data byte, or the check byte, or the end
+BYTE -> LD when nb != 0 do dec nb
+BYTE -> LD LAST when nb == 0, not LAST do push C
+LD -> R CX do load D, X low, reload s
+R CD -> S
+
+# ---- rise of a pulse, A and B in turn; a side thread drops it after PULSE
+S TURN_A PDONE -> T TURN_B PULSE_A do A high
+S TURN_B PDONE -> T TURN_A PULSE_B do B high
+PULSE_A -> PDONE after PULSE-1 do A low
+PULSE_B -> PDONE after PULSE-1 do B low
+
+# ---- high bit of the symbol: X = bit, then the C thread XORs and shifts C
+T -> H1 CX when D bit1 do X high, shift D
+T -> H0 CX when D bit0 do X low, shift D
+H1 CD -> Q2 after W1
+H0 CD -> Q2
+
+# ---- low bit
+Q2 -> L1 CX when D bit1 do X high, shift D
+Q2 -> L0 CX when D bit0 do X low, shift D
+L1 CD -> W after W0
+L0 CD -> W
+
+# ---- rest of the gap
+W -> S when s != 0 after BASE do dec s
+W -> BYTE when s == 0 after BASE2
+
+# ---- last pulse (on A) and the end gap
+BYTE LAST TURN_A PDONE -> FIN TURN_A PULSE_A when nb == 0 after FIN7 do A high
+FIN -> IDLE after EIDLE
+
+# ---- C thread: X ^= C's end bit, then shift X into C (3 edges for read-back)
+CX -> CW when C bit1 do X toggle
+CX -> CW when C bit0
+CW -> CD after 2 do shift C
+
+home {IDLE TURN_A PDONE}

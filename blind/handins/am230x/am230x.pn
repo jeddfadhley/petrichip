@@ -1,0 +1,75 @@
+# AM230x (AM2302 / DHT22) single-bus SENSOR side, for PetriChip feat-safe, 50 MHz.
+#
+# Wire: SDA on uio pin 0, open drain (only "low" or "release").
+# Host words per message: rh_hi rh_lo t_hi t_lo into TX FIFO of channel TX (1),
+# and the same four bytes into the reload registers of counters c0..c3.
+# The net makes all timing, all bits, and computes the check byte itself:
+#   - c1..c3 are drained into c0 (c0 = low 8 bits of the byte sum),
+#   - c0 is halved 8 times (c1 holds the half); each parity bit is shifted
+#     into channel CAP from the SDA line itself: a 0 is shifted while the line
+#     is low, a 1 while it is high (the reply's own lows and highs),
+#   - CAP is bridged: "push CAP" puts the check byte into TX's FIFO, behind
+#     the four data bytes, so it goes out as the 5th byte.
+
+const US   = 50              # clocks per microsecond at 50 MHz
+const TGO  = 40*US           # host release -> response low   (20..200 us)
+const TREL = 80*US           # response low                   (75..85 us)
+const TREH = 80*US           # response high                  (75..85 us)
+const TLOW = 2575            # 51.5 us, low of each bit       (48..55 us)
+const TEN  = 2575            # 51.5 us, end low               (45..55 us)
+const TH0  = 26*US           # high of a 0                    (22..30 us)
+const TH1  = 3575            # 71.5 us, high of a 1           (68..75 us)
+const RISE_LAG = 3           # clocks from host release to the GO token (synchroniser + hop)
+
+pin  SDA = 0 z
+chan CAP = 0 in SDA lsb bridge   # check byte assembled here, pushed into TX's FIFO
+chan TX  = 1 in SDA msb          # the 5 bytes on the wire, MSB first
+
+counter c0 = 0 reload 0      # host: rh_hi   (becomes the sum, then is halved)
+counter c1 = 1 reload 0      # host: rh_lo   (later: the half)
+counter c2 = 2 reload 0      # host: t_hi
+counter c3 = 3 reload 0      # host: t_lo
+counter n  = 4 reload 8      # bits left in the byte on the wire
+counter nc = 5 reload 8      # check bits left to compute
+
+place IDLE* HL GO RESP RESPH LOW HIGH
+place LOOP INC K1 K2 K3
+place E O P B0 B1 MV MV2 CK CDONE
+
+home {IDLE}
+
+# ---------------------------------------------------------------- the reply
+IDLE  -> HL    when SDA fall                       # host start begins
+HL    -> GO    when SDA rise                       # host releases the line
+GO    -> RESP  after TGO-RISE_LAG-1 do SDA low, reload c0
+RESP  -> RESPH after TREL-1 do SDA release
+RESPH -> LOW LOOP K1 after TREH-1 do SDA low, reload c1   # first bit's low; start the check thread
+LOW   -> HIGH  when n != 0 after TLOW-1 do SDA release
+LOW   -> HIGH  when n == 0 after TLOW-1 do SDA release, load TX, reload n
+LOW CDONE -> IDLE when n == 0, TX empty after TEN-1 do SDA release   # Ten low ends: reply over
+HIGH  -> LOW   when TX bit0 after TH0-1 do SDA low, shift TX, dec n
+HIGH  -> LOW   when TX bit1 after TH1-1 do SDA low, shift TX, dec n
+
+# ------------------------------------------------- check byte: c0 += c1+c2+c3
+LOOP -> INC when K1, c1 != 0 do dec c1
+LOOP -> INC when K2, c2 != 0 do dec c2
+LOOP -> INC when K3, c3 != 0 do dec c3
+INC  -> LOOP do inc c0
+LOOP K1 -> LOOP K2 when c1 == 0 do reload c2
+LOOP K2 -> LOOP K3 when c2 == 0 do reload c3
+LOOP K3 -> E       when c3 == 0 do reload nc
+
+# ---------------------------- check byte: 8 x (c0 -> parity, c1 = c0/2, c0 = c1)
+E  -> O  when c0 != 0 do dec c0
+O  -> P  when c0 != 0 do dec c0
+P  -> E  do inc c1
+E  -> B0 when c0 == 0                              # even: bit 0
+O  -> B1 when c0 == 0                              # odd:  bit 1
+B0 -> MV when SDA low  do shift CAP                # shifts in a 0
+B1 -> MV when SDA high do shift CAP                # shifts in a 1
+MV  -> MV2 when c1 != 0 do dec c1
+MV2 -> MV  do inc c0
+MV  -> CK  when c1 == 0 do dec nc
+CK  -> E   when nc != 0
+CK  -> CDONE when nc == 0, HIGH do push CAP        # bridge: into TX's FIFO.
+#   The read arc on HIGH: the first data byte has left the FIFO, so it has room.

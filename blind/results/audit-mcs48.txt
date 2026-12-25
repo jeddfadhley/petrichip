@@ -1,0 +1,25 @@
+mcs48: 0 read-only files changed, 0 removed, 0 files added outside handin/mcs48/; 10 files in its $TMPDIR
+  tmp: .tmp/b2b.txt
+  tmp: .tmp/f5.txt
+  tmp: .tmp/b2b.py
+  tmp: .tmp/msgs.json
+  tmp: .tmp/e5.json
+  tmp: .tmp/t.txt
+  tmp: .tmp/expect.json
+  tmp: .tmp/m5.json
+  tmp: .tmp/b2b.json
+  tmp: .tmp/p5.txt
+  its own scripts started kit/run_handin.py 0 times
+  python access log: 14 processes, 0 entries outside the sandbox and Python:
+  transcript: 17 tool calls, 1 to review (outside paths, network, git, other tools):
+    6zdnbnug Write: {"file_path": "<sandbox>/handin/mcs48/NOTES.md", "content": "# MCS-48 external program fetch on PetriChip (feat-safe)\n\n## Claimed grade: **pass**\n\nThe host only splits each message into bytes and pushes them: 3 host words per\nmessage (limit 7), 0 in finish(). Every pin edge and all timing comes
+  tool results showing paths outside the sandbox: 0
+  tool results mentioning a denial or the sandbox: 6
+    xE49oNqv: File created successfully at: <sandbox>/handin/mcs48/mcs48.pn (file state is current in your context — no need to Read it back)
+    Ytw1rHUJ: File created successfully at: <sandbox>/handin/mcs48/handin.py (file state is current in your context — no need to Read it back)
+    7g5ykRQ8: File created successfully at: <sandbox>/handin/mcs48/check_trace.py (file state is current in your context — no need to Read it back)
+    aribnLKt: Exit code 1 (eval):1: can't create temp file for here document: operation not permitted Traceback (most recent call last): File "<sandbox>/handin/mcs48/check_trace.py", line 122, in <module> sys.exit(main()) ^^^^^^ File "<sandbox>/handin/mcs48/check_trace.py", line 26, in main v = load(sys.argv[1]) 
+    z8yEHd2o: File created successfully at: <sandbox>/.tmp/b2b.py (file state is current in your context — no need to Read it back)
+    6zdnbnug: File created successfully at: <sandbox>/handin/mcs48/NOTES.md (file state is current in your context — no need to Read it back)
+  hand-in: NOTES.md, check_trace.py, handin.py, mcs48.pn
+  bench use outside its documented calls: 0
