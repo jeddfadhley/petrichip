@@ -1,4 +1,5 @@
-# Tiny Tapeout template RTL test workflow, plus the Hardcaml generation step.
+# Tiny Tapeout template RTL test workflow. tests.yaml checks that the committed
+# src/petrichip_core.v matches what the Hardcaml in hw/ generates.
 name: test
 on:
   push:
@@ -10,10 +11,10 @@ defaults:
     shell: bash
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -21,17 +22,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog
 
       - name: Setup python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
       - name: Install Python packages
         run: pip install -r test/requirements.txt
-
-      # The checked-in src/petrichip_core.v (or the stub) is what the tests and the
-      # GDS flow use. Once the core exists, add a job that installs OCaml 5.2 +
-      # Hardcaml (opam), runs `make verilog hwtest`, and fails if the generated
-      # Verilog differs from the committed file (git diff --exit-code src/).
 
       - name: Run tests
         run: |
