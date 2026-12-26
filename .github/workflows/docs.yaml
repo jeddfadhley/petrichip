@@ -1,16 +1,16 @@
-# Tiny Tapeout template datasheet workflow.
+# Tiny Tapeout template datasheet workflow. It runs on every push to main, because the
+# submission app records whether docs passed, and a failure leaves the project out of the datasheet.
 name: docs
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'info.yaml', '.github/workflows/docs.yaml']
   workflow_dispatch:
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 

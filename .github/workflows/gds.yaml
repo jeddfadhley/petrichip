@@ -1,14 +1,18 @@
-# Tiny Tapeout ttihp template workflow (tt-gds-action@ttihp27a).
+# The gds workflow of the Tiny Tapeout IHP template (tt-gds-action@ttihp27a).
+# It makes the artifact named tt_submission. The template also starts it on every
+# push. This one is started by hand, because the layout takes hours.
+# The viewer job needs Settings, Pages, Source set to "GitHub Actions".
 name: gds
 
 on:
   workflow_dispatch:
+
 jobs:
   gds:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -19,17 +23,17 @@ jobs:
 
   precheck:
     needs: gds
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Run Tiny Tapeout Precheck
         uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
 
   gl_test:
     needs: gds
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -38,12 +42,9 @@ jobs:
 
   viewer:
     needs: gds
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: write # to deploy to Pages
+      id-token: write # to verify the deployment originates from an appropriate source
     steps:
       - uses: TinyTapeout/tt-gds-action/viewer@ttihp27a
