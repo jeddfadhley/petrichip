@@ -1,0 +1,71 @@
+/* The living dish, in the culture-dish style (style/STYLE.md). */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 var(--serif); -webkit-text-size-adjust: 100%; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+.mast { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; padding: 14px clamp(16px, 4vw, 56px) 10px; border-bottom: 1.5px solid var(--ink); }
+.word { margin: 0; font: italic 600 22px/1 var(--serif); }
+.word span { font-weight: 400; }
+.where, .lab { font: 12.5px/1.4 var(--mono); letter-spacing: 0.03em; color: var(--soft); margin: 0; }
+.where { margin-left: auto; }
+main { max-width: 1360px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 56px) 14px; display: grid; gap: 0 48px;
+  grid-template: "intro plate" auto "talk plate" 1fr "foot plate" auto "strip strip" auto / minmax(300px, 1fr) auto; }
+.intro { grid-area: intro; padding-top: 2vh; } .plate { grid-area: plate; } .talk { grid-area: talk; align-self: center; padding: 20px 0 14px; }
+.strip { grid-area: strip; } .foot { grid-area: foot; }
+h1 { font: 400 clamp(32px, min(3.9vw, 6.6vh), 54px)/1.06 var(--serif); letter-spacing: -0.015em; margin: 0 0 18px; max-width: 9em; }
+button { font: 14px/1.2 var(--mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 5px; padding: 10px 14px; min-height: 42px; cursor: pointer; }
+button:hover { background: #fff; }
+button[aria-pressed=true]:hover, button.main:hover { background: var(--ink); }
+button[aria-disabled=true] { opacity: 0.45; cursor: default; }
+button[aria-pressed=true], button.main { background: var(--ink); color: var(--sheet); }
+button.main { min-width: 86px; }
+.picks, .bench { display: flex; flex-wrap: wrap; gap: 8px; }
+.plate { position: relative; margin: 0 0 8px; width: min(calc(100vh - 198px), 56vw, 800px); min-width: 460px; aspect-ratio: 1; }
+.plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#culture, #alive, #words, .ghost { pointer-events: none; }
+#words text { font: italic 27px var(--serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.ghost { position: absolute; inset: 0; animation: gone 0.7s ease-out forwards; }
+@keyframes gone { to { opacity: 0; } }
+.say { font: 400 clamp(22px, 2vw, 28px)/1.32 var(--serif); margin: 0 0 14px; min-height: 3.96em; max-width: 21em; text-wrap: pretty; }
+.say.bad { color: var(--red); } .say.good { color: var(--green); }
+.acts { list-style: none; display: flex; gap: 6px; margin: 0 0 18px; padding: 0; max-width: 420px; }
+.acts li { flex: 1; font: 12.5px/1.4 var(--mono); color: var(--soft); }
+.acts li.on { color: var(--ink); font-weight: 700; }
+.acts li.never { text-decoration: line-through; }
+.acts i { display: block; height: 4px; border-radius: 2px; background: var(--rule); margin-bottom: 6px; overflow: hidden; }
+.acts b { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+.strip { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 6px; padding: 6px 14px 2px; min-width: 0; }
+.lab { display: flex; justify-content: space-between; gap: 14px; }
+.lab span { white-space: nowrap; }
+.roll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.roll:focus-visible { outline-width: 2px; outline-offset: -2px; }
+.roll svg { display: block; height: 72px; overflow: visible; }
+.foot { font-size: 14.5px; line-height: 1.42; color: var(--soft); margin: 0 0 14px; max-width: 46em; align-self: end; }
+
+/* the recordings, curled round the dish */
+.wave { fill: none; stroke: var(--ink); stroke-linejoin: round; }
+.wave.faint { stroke-width: 1.15; opacity: 0.3; }
+.wave.known { stroke-width: 1.7; opacity: 0.92; }
+.tick { stroke: var(--iodine); stroke-width: 2.2; fill: none; }
+.stop { stroke: var(--red); stroke-width: 3.4; fill: none; }
+.drop { fill: var(--ink); }
+.proof { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; }
+.w-faint { fill: none; stroke: var(--ink); stroke-width: 1.6; opacity: 0.25; }
+.w-main { fill: none; stroke: var(--ink); stroke-width: 2; }
+.w-now { stroke: var(--iodine); stroke-width: 1.6; }
+.w-byte { font: 12.5px var(--mono); fill: var(--soft); }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .where { margin-left: 0; }
+  main { grid-template: "intro" auto "plate" auto "strip" auto "talk" auto "foot" auto / minmax(0, 1fr); }
+  .mast { padding-top: 9px; padding-bottom: 7px; }
+  main { padding-top: 9px; }
+  .intro { padding: 0; }
+  h1 { font-size: 25px; margin-bottom: 8px; max-width: none; }
+  .plate { width: clamp(280px, calc(100vh - 430px), min(100%, 560px)); min-width: 0; margin: 8px auto 6px; }
+  .talk { padding: 8px 0 14px; }
+  .say { font-size: 19px; line-height: 1.28; min-height: 3.84em; max-width: none; margin-bottom: 6px; }
+  .acts { max-width: none; margin-bottom: 10px; }
+  #words text { font-size: 33px; }
+}
+@media (max-width: 480px) { main { padding-left: 12px; padding-right: 12px; } button { padding: 10px 12px; } }

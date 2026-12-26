@@ -66,6 +66,7 @@ git diff --exit-code src/        # no output: the file matches
 | [`notes/OUTSIDE-DECODERS.md`](notes/OUTSIDE-DECODERS.md) | the nets read by sigrok, and recordings of real devices replayed into simulated nets |
 | [`notes/TOLERANCE.md`](notes/TOLERANCE.md) | how much timing error and noise the listening nets take |
 | [`notes/THROUGHPUT.md`](notes/THROUGHPUT.md) | how many bytes a second the host link sustains |
+| [`demos/living-dish/`](demos/living-dish/) | a page that shows a host program grow a net from recordings of one wire, in simulation. Download it and open `index.html` |
 | `evidence/`, `scripts/` | logs, data and scripts behind these notes |
 | `gates/`, `notes/GATES.md` | tests on the layout's netlist, and how to repeat them |
 | `blind/` | a blind programming test, in simulation: AI agents wrote nets from the manual. 56 of 68 protocols passed, and 6 of 10 invented ones. Rules, [results](blind/RESULTS.md) and [deviations](blind/DEVIATIONS.md); start with [this guide](blind/RESULTS-README.md) |

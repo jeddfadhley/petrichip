@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetriChip: the living dish</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/dish.css">
+<link rel="stylesheet" href="living.css">
+</head>
+<body>
+<header class="mast">
+  <p class="word">PetriChip <span>living dish</span></p>
+  <p class="where">Simulation only.</p>
+</header>
+<main>
+  <section class="intro">
+    <h1>Watch software grow a net.</h1>
+    <div class="picks" id="picks" role="group" aria-label="Choose a signal"></div>
+  </section>
+  <figure class="plate" id="plate">
+    <svg id="glass" aria-hidden="true"></svg>
+    <svg id="culture" aria-hidden="true"></svg>
+    <svg id="alive" aria-hidden="true"></svg>
+    <svg id="words" aria-hidden="true"></svg>
+  </figure>
+  <section class="talk">
+    <p class="say" id="say" role="status" aria-live="polite"></p>
+    <ol class="acts" id="acts"></ol>
+    <div class="bench">
+      <button type="button" id="play" class="main">Play</button>
+      <button type="button" id="back" aria-label="One step back">Back</button>
+      <button type="button" id="next" aria-label="One step on">Step</button>
+      <button type="button" id="again">Replay</button>
+    </div>
+  </section>
+  <p class="foot">The software learns; the chip design only runs the net. The steps are the grower's own, in order, slowed for viewing; the parts of one step are drawn one after another. Wrong guesses are not drawn. In the running net, blue is a token, a brown ring is a wait and green is a row that fired.</p>
+  <section class="strip" aria-label="The wire">
+    <p class="lab"><span id="lab"></span><span id="clock"></span></p>
+    <div class="roll" id="roll" tabindex="0" role="group" aria-label="The wire, scrolls sideways"><svg id="wire" role="img"></svg></div>
+  </section>
+</main>
+<script src="lib/pn.js"></script>
+<script src="lib/model.js"></script>
+<script src="lib/dish.js"></script>
+<script src="data.js"></script>
+<script src="layouts.js"></script>
+<script src="culture.js"></script>
+<script src="story.js"></script>
+<script src="living.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* PetriChip culture style: shared palette, and the net as a culture or a diagram.
+ * Used by the viewer, the write-up and style/. Marks and meanings: style/STYLE.md. */
+:root {
+  color-scheme: light;
+  --paper: #F6F2E6;      /* bench paper, page ground */
+  --sheet: #FFFDF6;      /* a clean sheet: cards, tables, the diagram */
+  --agar: #F1E7C3;       /* nutrient agar, inside a dish */
+  --agar-deep: #DCCB90;  /* channel beds, rules on agar */
+  --glass: #E7EEF0;      /* dish wall */
+  --glass-edge: #9FB3BA;
+  --ink: #1C2B36;        /* text, gates, membranes */
+  --soft: #55636C;       /* secondary text */
+  --rule: #CFC6AC;
+  --blue: #1F5FA6;       /* methylene blue: tokens */
+  --blue-pale: #DCE9F3;
+  --red: #B02A48;        /* safranin: inhibition, danger, rejection */
+  --green: #0F7558;      /* malachite green: fired, proceed, proof */
+  --glow: #45D69B;       /* fluorescent green: the halo only, never text */
+  --iodine: #8A5A14;     /* Gram's iodine: waiting, age */
+  --mould: #57633F;      /* contamination: the fault flag */
+  --wall: #2E3F49;       /* hypha walls and darts */
+  --lumen: #FAF5DF;      /* inside a hypha or an empty cell */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+/* ---------- the net, as a culture or as a diagram ---------- */
+.netsvg { overflow: visible; }
+.dish-shadow { fill: rgba(70, 58, 20, 0.11); }
+.dish-lid { fill: var(--glass); stroke: var(--glass-edge); stroke-width: 1.5; }
+.dish-agar { stroke: #C3B06C; stroke-width: 1.5; }
+.ag0 { stop-color: #F7EFD4; } .ag1 { stop-color: var(--agar); } .ag2 { stop-color: #E6D9AC; }
+.dish-deep { fill: none; stroke: #8E7A35; stroke-width: 10; opacity: 0.1; }
+.dish-meniscus { fill: none; stroke: #FBF5DE; stroke-width: 2.5; opacity: 0.75; }
+.dish-glint { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0.95; }
+.dish-label { font: 13px var(--mono); fill: #5F5120; letter-spacing: 0.12em; }
+.note { font: italic 16px var(--serif); fill: #5F5120; }
+
+/* the culture: one organism. Walls are drawn first and every inside second, so a hypha opens into its cell. */
+.bed { fill: #8E7A35; opacity: 0.2; }
+.netsvg.dish .membrane { fill: var(--ink); }
+.tube-wall { fill: var(--wall); stroke: var(--wall); stroke-width: 2.8; stroke-linejoin: round; }
+.node-wall { fill: var(--wall); stroke: var(--wall); stroke-width: 0.6; }
+.tube, .node, .mouth { fill: var(--lumen); }
+.hypha.enabled .node { fill: #fff; }
+.dart { fill: var(--wall); }
+.cy0 { stop-color: #FFFEF6; } .cy1 { stop-color: var(--lumen); } .cy2 { stop-color: #E9DFB8; }
+.fu0 { stop-color: #EDF5FB; } .fu1 { stop-color: #CFE0EE; } .fu2 { stop-color: #A6C2DC; }
+.cytoplasm.full { display: none; }
+.cell.has .cytoplasm.full { display: inline; }
+.vacuole { fill: #fff; opacity: 0.6; }
+.flush { fill: var(--blue); opacity: 0; pointer-events: none; }
+.hit { fill: transparent; }
+.focus-ring { fill: none; stroke: var(--blue); stroke-width: 3; opacity: 0; }
+.nucleus { display: none; }
+.cell.has .nucleus, .nucleus.flying { display: inline; }
+.cell.has.arriving .nucleus, .cell.has.arriving .cytoplasm.full { display: none; }
+.nuc-body { fill: var(--blue); stroke: #123C6E; stroke-width: 1.5; stroke-linejoin: round; }
+.nuc-dot { fill: #0E2F58; }
+.cell-label { font: 600 15.5px var(--mono); fill: var(--ink); paint-order: stroke; stroke: #F2E8C6; stroke-width: 5; stroke-linejoin: round; }
+.pin-tag { font: 400 15.5px var(--mono); fill: var(--ink); paint-order: stroke; stroke: #F2E8C6; stroke-width: 5; stroke-linejoin: round; }
+.pin-tag.waiting { font-weight: 700; fill: var(--iodine); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.names { pointer-events: none; }
+.cell[role=button] { cursor: pointer; }
+.cell[role=button]:hover .focus-ring { opacity: 0.4; }
+.cell:focus { outline: none; }
+.cell:focus-visible .focus-ring { opacity: 1; }
+.cell.settle .nucleus { transform-box: fill-box; transform-origin: center; animation: settle 0.42s ease-out; }
+.cell.settle .flush { animation: flush 0.5s ease-out; }
+@keyframes settle { from { transform: scale(0.62); } 60% { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes flush { from { opacity: 0.34; } to { opacity: 0; } }
+
+/* a row: the node where its hyphae meet, and the septum across it */
+.ring-track, .ring, .hot-ring, .halo { fill: none; }
+.gate.timed .ring-track { stroke: #CDBB7C; stroke-width: 3.5; }
+.ring { stroke: var(--iodine); stroke-width: 4.5; stroke-linecap: butt; }
+.lip, .plug { fill: var(--ink); }
+.lip { transform-box: fill-box; transition: transform 0.14s ease-out; }
+.lip.l { transform-origin: left center; }
+.lip.r { transform-origin: right center; }
+.pore { fill: #fff; display: none; }
+.gate.enabled .pore { display: inline; }
+.gate.enabled .plug { display: none; }
+.gate.enabled .lip { transform: scaleX(0.44); }
+.gate.fired .lip, .gate.fired .plug { fill: var(--green); }
+.gate.hot .hot-ring { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 3; }
+/* tracing: the pointer is on a row or a place, so every other thread steps back */
+.tracing .hypha:not(.hot), .tracing .look:not(.hot), .tracing .channel:not(.hot), .tracing .marks > g:not(.hot) { opacity: 0.22; }
+/* a breakpoint: an ink flag */
+.flag .pole { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.flag .cloth { fill: var(--ink); stroke: #F2E8C6; stroke-width: 1; paint-order: stroke; }
+.flags { pointer-events: none; }
+.gate[role=button] { cursor: pointer; }
+.gate:focus { outline: none; }
+.gate:focus-visible .hot-ring { stroke: var(--blue); stroke-width: 3; }
+.glow { opacity: 0; pointer-events: none; }
+.gl0 { stop-color: var(--glow); stop-opacity: 0.95; } .gl1 { stop-color: var(--glow); stop-opacity: 0; }
+.glow.fired { opacity: 0.62; animation: bloom 0.7s ease-out; }
+.hypha.fired .tube, .hypha.fired .node { animation: stream 0.7s ease-out; }
+@keyframes bloom { from { opacity: 1; } to { opacity: 0.62; } }
+@keyframes stream { from { fill: #A9EBCD; } to { fill: var(--lumen); } }
+.glow.still, .hypha.still .tube, .hypha.still .node { animation: none; }
+
+/* looking without taking */
+.look { fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.look.inhibit { stroke: var(--red); stroke-dasharray: 2 5; }
+.look.test { stroke: var(--blue); stroke-dasharray: 7 4; }
+.look.stem { stroke-width: 1.4; stroke-dasharray: none; }
+.zone { fill: #FBF6DF; stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 1.5 3.5; }
+.disc { fill: #fff; stroke: var(--red); stroke-width: 2.2; }
+.lens { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+.lens-eye { fill: var(--blue); }
+
+.blot { display: none; }
+.blot.on { display: inline; }
+.colony { fill: #AEB992; opacity: 0.6; stroke: var(--mould); stroke-width: 1.3; stroke-dasharray: 2 3; }
+.speck { fill: var(--mould); }
+.fault-label { font: 700 13px var(--mono); fill: #4A5535; paint-order: stroke; stroke: #F2E8C6; stroke-width: 5; }
+
+/* diagram mode: plain circles, bars and arrows on a clean sheet */
+.channel { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.arrowhead { fill: var(--ink); }
+.netsvg.diagram .membrane { fill: #fff; stroke: var(--ink); stroke-width: 1.8; }
+.netsvg.diagram .cytoplasm { fill: none; }
+.netsvg.diagram .cell.has .cytoplasm { fill: var(--blue-pale); }
+.netsvg.diagram .cell-label { font-size: 13.5px; stroke: var(--sheet); }
+.netsvg.diagram .gate.timed .ring-track { stroke: var(--rule); }
+.netsvg.diagram .zone { fill: var(--sheet); }
+.bar-shut, .bar-open { fill: var(--ink); }
+.bar-open { display: none; }
+.gate.enabled .bar-shut { display: none; }
+.gate.enabled .bar-open { display: inline; }
+.gate.fired .bar-shut, .gate.fired .bar-open { fill: var(--green); }
+.halo.fired { stroke: var(--glow); stroke-width: 6; opacity: 0.5; animation: fired 0.7s ease-out; }
+.halo.still { animation: none; opacity: 0.8; }
+@keyframes fired { from { opacity: 1; stroke-width: 10; } to { opacity: 0.5; stroke-width: 6; } }
+.gate-num { font: 700 13px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4; }
+
+@media (max-width: 640px) { .netsvg.diagram .gate-num { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) {
+  .halo.fired { animation: none; opacity: 0.8; }
+  .glow.fired { animation: none; opacity: 0.8; }
+  .hypha.fired .tube, .hypha.fired .node, .cell.settle .nucleus, .cell.settle .flush { animation: none; }
+  .lip { transition: none; }
+}
