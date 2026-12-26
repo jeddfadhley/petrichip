@@ -1,0 +1,90 @@
+# EM4305 reader-to-tag downlink on PetriChip (feat-safe), 50 MHz clock.
+#
+# Two cooperating nets:
+#   mod  - the RF modulator: 125 kHz carrier on ANT, segments of 16 cycles,
+#          First Field Stop, write gaps. It takes one bit token (N1 / N0 /
+#          NEND) at each bit boundary and returns REQ for the next one.
+#   seq  - the bit sequencer: reads the host bytes from channel DD and
+#          produces the bit stream 0, C0..C2, P, [A0..A3 0 0 P], 4 x (8 data
+#          bits + even parity), 8 column parity bits, stop 0.
+#          Row parity: place POD (odd so far). Column parity: channel CP is an
+#          8-bit register rotated once per data bit; the bit shifted back in
+#          comes from pin FB = CP end bit xor data bit (FB toggled on a 1).
+
+const RF   = 400            # clocks per RF period (125 kHz at 50 MHz)
+const HALF = RF/2           # 200 clocks high, 200 low
+const GAPT = 16*RF          # write gap: 16 RF periods off
+const FFST = 55*RF          # First Field Stop: 55 RF periods off
+
+pin ANT  = 8 low            # antenna drive, uo_out[0]
+pin FB   = 0 low            # column-parity feedback, read back by CP
+pin ZERO = 1 low            # constant 0, fill bit for DD
+chan DD = 0 in ZERO lsb     # host bytes: cmd|addr<<3, D0-7, D8-15, D16-23, D24-31
+chan CP = 1 in FB lsb       # column parity register
+
+counter cyc  = 0 reload 16  # carrier cycles per segment
+counter segs = 1 reload 25  # segments of field after a command (26 x 16 >= 400)
+counter ng   = 2 reload 4   # data rows left
+counter c3   = 3 reload 2   # command bits: 3 (counted 2,1,0)
+counter c6   = 4 reload 5   # address group bits: 6
+counter n8   = 5 reload 7   # data / column parity bits: 8
+
+# ---------------------------------------------------------------- modulator
+place INIT* H L SEG IDLE PHA1 PHA0 PHB GAP FGAP N1 N0 NEND REQ
+
+INIT -> L IDLE                 do reload segs
+H -> L   after HALF-1          do ANT low, dec cyc
+L -> H   when cyc != 0 after HALF-1 do ANT high
+L -> SEG when cyc == 0 after HALF-2 do reload cyc
+# SEG is marked one clock before the next rising edge would be due.
+# idle field: count segs segments, then wait for a command (N0 = lead bit ready)
+SEG -> H        when IDLE, segs != 0      do ANT high, dec segs
+SEG -> H        when IDLE, segs == 0, not N0 do ANT high
+SEG IDLE -> FGAP PHB when segs == 0, N0   do reload segs
+FGAP -> SEG     after FFST+HALF-2
+# second half of a bit: carrier for a 1, gap for a 0
+SEG PHA1 -> H PHB                         do ANT high
+SEG PHA0 -> GAP PHB
+GAP -> SEG      after GAPT+HALF-2
+# bit boundary: take the next bit
+SEG PHB N1 -> H PHA1 REQ                  do ANT high
+SEG PHB N0 -> H PHA0 REQ                  do ANT high
+SEG PHB NEND -> H IDLE                    do ANT high
+
+# ---------------------------------------------------------------- sequencer
+place SI* S T U P Q POD MC MA MD XA XD CPE STP STP2
+
+# new command: lead 0 is ready at once (it also starts the First Field Stop)
+SI -> S MC N0                       do load DD, reload c3
+# one bit from DD; a 1 toggles the row parity and the feedback pin
+S REQ POD -> T N1  when DD bit1                do shift DD, FB toggle
+S REQ -> T N1 POD  when DD bit1, not POD       do shift DD, FB toggle
+S REQ -> T N0      when DD bit0                do shift DD
+# command group: 3 bits; at its end decide write (C2 = 0, odd parity)
+T -> S             when MC, c3 != 0            do dec c3
+T MC -> P XA       when c3 == 0, N0, POD       do reload ng
+T MC -> P XD       when c3 == 0, N1            do reload ng
+T MC -> P XD       when c3 == 0, not POD       do reload ng
+# address group: A0..A3 then bits 7 and fill (both 0) = 6 bits
+T -> S             when MA, c6 != 0            do dec c6
+T MA -> P XD       when c6 == 0
+# data group: rotate CP with FB = CP bit xor data bit, 8 bits
+T -> U             when MD after 3             do shift CP
+U -> S             when n8 != 0                do dec n8, FB data CP
+U -> P             when n8 == 0                do FB data CP, dec ng
+# even parity bit of the group
+P REQ POD -> Q N1
+P REQ -> Q N0      when not POD
+# next group
+Q XA -> S MA                                   do reload c6
+Q XD -> S MD                                   do load DD, reload n8, FB low
+Q -> S             when MD, ng != 0            do load DD, reload n8
+Q MD -> CPE        when ng == 0                do reload n8, FB low
+# column parity P0..P7 (CP refills with zeros for the next command)
+CPE REQ -> CPE N1  when CP bit1, n8 != 0       do shift CP, dec n8
+CPE REQ -> CPE N0  when CP bit0, n8 != 0       do shift CP, dec n8
+CPE REQ -> STP N1  when CP bit1, n8 == 0       do shift CP
+CPE REQ -> STP N0  when CP bit0, n8 == 0       do shift CP
+# stop bit, then end of command
+STP REQ -> STP2 N0
+STP2 REQ -> SI NEND

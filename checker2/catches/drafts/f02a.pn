@@ -1,0 +1,93 @@
+# HEXPAIR sender (task f02a) for PetriChip, preset feat-safe.
+#
+# Host: writes the symbol count n into the reload register of counter NS,
+# then pushes the 5n payload bits, packed MSB first, into D0's TX FIFO.
+# The net does everything else: bit unpacking, CRC-5 (CHECK), the 5-bit
+# value -> pair code (a, b) = (d div 6, d mod 6), the END pair, the LEAD
+# pulse, the pulse timing and the inter-message gap.
+#
+# Two threads share counter D through the token DFREE/DREADY:
+#  producer: unpacks a symbol's 5 bits MSB first; per bit it updates the CRC
+#            (places X4..X0 = c4..c0) and Horner-accumulates D = 2D + bit.
+#  emitter : a free-running 600-clock slot clock (SS every slot). Slot A of a
+#            pair divides D by 6 in real time, 6 per 100-clock window, and
+#            pulses in the window where D runs out; the count left over in
+#            that window (b) goes to counter R. Slot B waits R windows.
+
+const SLOT  = 600
+const TICK  = 100
+const WIDTH = 40
+const GAP   = 5000                # producer wait after the END a-pulse
+
+pin LINE = 0 low
+chan D0 = 0 msb
+
+counter D  = 0 reload 35          # symbol value (+1 by the emitter); 35 = END
+counter E  = 1 reload 0           # Horner temporary
+counter R  = 2 reload 255         # remainder b for slot B
+counter NB = 3 reload 8           # bits left in the current byte
+counter NS = 4 reload 0           # data symbols left; reload written by host
+counter N5 = 5 reload 5           # bits left in the current symbol
+
+place IDLE* M1 SYMQ BS P1 DB MB BN ENDQ ENDW CRCM
+place X0 X1 X2 X3 X4
+place DFREE* DREADY
+place PA* PB ST CHK W2 PF SS SL* QE* QH*
+
+# ---------------------------------------------------------------- emitter
+# slot clock: SS every SLOT clocks (SS is always taken on the next edge)
+SL -> SL SS when not SS after SLOT-2
+SS -> - when PA, not DREADY                       # idle slot: drop the tick
+
+# slot A: window 0 burst starts at once; D = d+1; 6 decrements per window
+SS PA DREADY -> ST do inc D
+ST -> ST when D != 0 do dec D                     # pump, up to 6 per window
+QE -> QE when ST, D != 0 do inc R                 # R counts the decrements
+ST -> CHK after 6
+CHK -> ST when D != 0 after TICK-8 do reload R    # next window (R = -1)
+CHK -> PB PF DFREE when D == 0, not PF do LINE high   # a-pulse
+
+# slot B: R = b; pulse after R ticks (same latency as slot A: 9 clocks)
+SS PB -> W2
+W2 -> W2 when R != 0 after TICK-1 do dec R
+W2 -> PA PF when R == 0, not PF after 7 do LINE high, dec R   # b-pulse, R = -1
+
+PF -> - after WIDTH-1 do LINE low
+
+# ---------------------------------------------------------------- producer
+IDLE -> M1 X0 X1 X2 X3 X4 do load D0, reload NB   # first byte; CRC = 31
+M1 PA -> SYMQ PB do reload NS                     # n; emitter: LEAD next slot
+SYMQ DFREE -> BS when NS != 0 do reload N5        # a data symbol
+SYMQ DFREE -> BS CRCM when NS == 0 do reload N5   # the CHECK symbol
+
+# one bit: x = D0's end bit (data) or c4 (CHECK). E += x; X4 ^= x.
+BS -> BS when NB == 0, not CRCM do load D0, reload NB
+BS X4 -> P1 when not CRCM, NB != 0, D0 bit1 do shift D0, inc E
+BS -> P1 X4 when not CRCM, not X4, NB != 0, D0 bit1 do shift D0, inc E
+BS -> P1 when not CRCM, NB != 0, D0 bit0 do shift D0
+BS X4 -> P1 when CRCM do inc E
+BS -> P1 when CRCM, not X4
+
+# CRC shift in one edge, f = X4 now: c4=c3 c3=c2 c2=c1^f c1=c0 c0=f
+X3 -> X4 when P1
+X2 -> X3 when P1
+X0 -> X1 when P1
+X1 -> X2 when P1, not X4
+X1 X4 -> X0 when P1
+X4 -> X0 X2 when P1, not X1
+P1 -> DB do dec NB
+
+# Horner: E = x + 2D (D -> 0), then D = E (E -> 0)
+DB -> DB when D != 0 after 1 do dec D
+QH -> QH when DB, D != 0 do inc E
+DB -> MB when D == 0 do dec N5
+MB -> MB when E != 0 do dec E
+QH -> QH when MB, E != 0 do inc D
+MB -> BN when E == 0
+
+BN -> BS when N5 != 0
+BN -> SYMQ DREADY when N5 == 0, not CRCM do dec NS
+BN CRCM -> ENDQ DREADY when N5 == 0
+
+ENDQ DFREE -> ENDW DREADY do reload D             # END: D = 35
+ENDW -> IDLE when DFREE after GAP do inc R        # R = 0 for the next LEAD
