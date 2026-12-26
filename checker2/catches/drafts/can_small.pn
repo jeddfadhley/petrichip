@@ -1,0 +1,92 @@
+# Classical CAN transmitter, 500 kbit/s at 50 MHz (one bit = BT clocks).
+# Bus: uio pin 0, open drain (dominant = drive low, recessive = released).
+#
+# The host pushes the frame's unstuffed bits after SOF (ID, SRR, IDE, RTR,
+# r1, r0, DLC, data), MSB first, into channel D, and writes the number of
+# those bits minus one into the reload register of counter nb.
+# The net sends SOF, those bits, the CRC-15 it computes itself, all stuff
+# bits, CRC delimiter, ACK slot, ACK delimiter, EOF and the intermission.
+#
+# CRC: an 18-slot ring A(8) -> pin PA -> B(8) -> pin PB -> A. Each frame bit
+# rotates it 19 passes (one pass every 4 clocks); the bit leaving A at pass
+# offsets 1,5,7,8,11,12,15 is toggled when nxt = bit XOR c14 is 1. At the
+# start of each step A's end bit is c14, so the CRC is sent with "W od A",
+# and sending it shifts zeros in: the ring is all zero after every frame.
+
+const BT  = 100          # clocks per bit
+const TRAIL = 12         # recessive bits after the CRC (or its stuff bit): BT*(TRAIL+2)
+
+pin W  = 0 z             # the CAN bus
+pin PA = 1 low           # CRC ring wires (internal use)
+pin PB = 2 low
+chan D = 0 in W msb      # frame bits from the host
+chan A = 1 in PB msb     # CRC ring, high part
+chan B = 2 in PA msb     # CRC ring, low part
+
+counter r  = 0 reload 4   # stuffing: equal bits still allowed
+counter k  = 1 reload 2   # shifts left in the current byte
+counter nb = 2 reload 2   # frame bits left after this one (host writes the reload)
+counter cc = 3 reload 2  # CRC bits left after this one
+counter ct = 4 reload 2
+counter ca = 5 reload 2  # ring passes after offset 0
+counter cb = 6 reload 2
+
+place TK* TK2 GO
+place IDLE* S2 WK BODYP CRCP TRAILP TRL
+place L* PM*
+place X NXD A0P B0P AL BL BD NEXT ADV
+place T1 T2 T3 T4 T5 T6 T7
+
+# bit clock: one GO every BT clocks
+TK  -> TK2 GO after BT-3
+TK2 -> TK  when not GO
+
+# idle and start of frame
+IDLE GO -> IDLE when D empty
+IDLE GO -> S2   do W low, load D, reload k
+S2      -> WK BODYP do reload nb
+
+# one bit per GO: stuff bit, frame bit, CRC bit, or start of the trailer
+WK GO     -> WK      when r == 0, W high do W low
+WK GO     -> WK      when r == 0, W low  do W release
+WK GO L   -> X L     when r != 0, BODYP  do W od D, dec r
+WK GO L   -> X L     when r != 0, CRCP   do W od A, dec r
+WK GO TRAILP -> TRL  when r != 0         do W release, reload ct
+TRL GO    -> TRL     when ct != 0        do dec ct
+TRL GO    -> IDLE    when ct == 0
+
+# stuffing: every level change on the bus starts a new run
+L -> L when W rise do reload r
+L -> L when W fall do reload r
+
+# CRC step for the bit just sent (it is on W, read back 3 clocks later)
+X -> NXD A0P B0P after 1
+NXD -> T1 when W high, A bit0
+NXD -> T1 when W low,  A bit1
+NXD -> -  when W high, A bit1
+NXD -> -  when W low,  A bit0
+A0P PM -> AL PM do PA low, shift A, reload ca
+AL PM  -> AL PM when ca != 0 after 3 do PA data A, shift A, dec ca
+AL BD  -> NEXT  when ca == 0
+B0P -> BL do PB data B, shift B, reload cb
+BL  -> BL when cb != 0 after 3 do PB data B, shift B, dec cb
+BL  -> BD when cb == 0
+
+# taps (nxt = 1 only): toggle PA one clock after pass offsets 1,5,7,8,11,12,15
+T1 PM -> T2 PM after 4  do PA toggle
+T2 PM -> T3 PM after 15 do PA toggle
+T3 PM -> T4 PM after 7  do PA toggle
+T4 PM -> T5 PM after 3  do PA toggle
+T5 PM -> T6 PM after 11 do PA toggle
+T6 PM -> T7 PM after 3  do PA toggle
+T7 PM -> PM    after 11 do PA toggle
+
+# after the CRC step: next frame bit, CRC, or trailer
+NEXT -> ADV        when BODYP, nb != 0 do dec nb
+NEXT BODYP -> WK CRCP when nb == 0     do reload cc
+NEXT -> WK         when CRCP, cc != 0  do dec cc
+NEXT CRCP -> WK TRAILP when cc == 0
+ADV -> WK when k != 0 do shift D, dec k
+ADV -> WK when k == 0 do load D, reload k
+
+home {TK IDLE L PM}

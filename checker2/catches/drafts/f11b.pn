@@ -1,0 +1,88 @@
+# SKEW-PAIR sender (task f11b) for PetriChip, preset feat-safe.
+#
+# Wires: A = pin 0, B = pin 1, both idle high.
+# Data path: the host pushes N, then the N integers, into D0's TX FIFO.
+# D0 (msb first) is the bit stream: N's four top bits (always 0) are shifted
+# out unsent ("skip"), then N's four low bits, the data bytes, the CRC byte,
+# then zeros (D0 fills from pin Z, held low).
+# CRC-8 (poly 0x31, init 0xFF) is computed bit by bit in channel C's shift
+# register (a rotating register: 9 shifts per bit, see NOTES.md).  When the
+# data run out, C is pushed (bridge) into D0's TX FIFO and sent like a byte.
+# Pattern ring M (loaded once with 0x18, pin G is its 9th bit) marks the two
+# tap positions (x^5, x^4) of the 9-step cycle.
+
+const U   = 125          # unit, clocks (2.5 us)
+const GAP = 1000         # extra idle before an announce (>= 1000 samples)
+
+pin A = 0 high
+pin B = 1 high
+pin F = 2 high           # C's fill input
+pin H = 3 low            # holds the feedback bit fb of the current CRC step
+pin G = 4 low            # M's fill input (9th bit of the pattern ring)
+pin Z = 5 low            # D0's fill input: zeros for padding
+
+chan D0 = 0 in Z msb
+chan C  = 1 in F msb bridge
+chan M  = 2 in G msb
+
+counter k = 0 reload 8   # bits left in D0
+counter q = 1 reload 8   # CRC rotation steps
+counter r = 2 reload 8   # C reset shifts
+counter s = 3 reload 3   # skip bits after the first
+
+place IDLE* RDY AN1 AN2 AN3 CLK TICK END P2 P4 X Y1 Y0
+place T0 T1 T2 TS FA FD GO* GO2 CT BB MD MC PAD RS RT RW CR INIT*
+
+# ---------------------------------------------------------------- priority
+# B3 must beat B4 (a waiting byte is loaded before the CRC is pushed), and
+# A3E must beat A3 (end of message).  Pinned to the lowest slots.
+@0 GO -> GO when k == 0, FA do load D0, reload k
+@1 GO2 T0 PAD FA -> GO END when A high
+
+# ---------------------------------------------------------------- start-up
+INIT -> CR do load M, F high, reload r
+CR -> CR when r != 0 after 3 do F high, shift C, dec r
+CR -> RDY when r == 0 do reload s
+
+# ---------------------------------------------------------------- wires
+IDLE RDY -> AN1 MD after GAP-1 do load D0, A low, reload k
+AN1 -> AN2 after 4U-1 do B low
+AN2 -> AN3 after 4U-1 do A high
+AN3 -> CLK TS FA after 4U-1 do B high
+CLK -> CLK TICK when not TICK after 6U-2
+TICK END CLK -> IDLE CR do F high, reload r
+TICK FD -> P2 when X do B toggle
+TICK FD -> P2 when not X do A toggle
+P2 Y1 -> P4 after 3U-2
+P2 -> P4 when not Y1 after U-2
+P4 X Y0 -> T0 FA after U do A toggle
+P4 Y0 -> T0 FA when not X after U do B toggle
+P4 X -> T0 FA when not Y0 do A toggle
+P4 -> T0 FA when not X, not Y0 do B toggle
+
+# ---------------------------------------------------------------- fetch
+GO -> CT when D0 bit0, k != 0, FA do shift D0, dec k
+GO -> CT BB X  when D0 bit1, k != 0, T0 do shift D0, dec k
+GO -> CT BB Y1 when D0 bit1, k != 0, T1 do shift D0, dec k
+GO -> CT BB Y0 when D0 bit1, k != 0, T2 do shift D0, dec k
+GO2 TS -> GO TS when s != 0 do dec s
+GO2 TS -> GO T0 when s == 0
+GO2 T0 -> GO T1
+GO2 T1 -> GO T2
+GO2 T2 FA -> GO FD
+
+# ---------------------------------------------------------------- bytes
+GO MD -> GO MC when k == 0, FA do push C
+GO MC -> GO PAD when k == 0, FA, D0 empty do dec k
+
+# ---------------------------------------------------------------- CRC step
+CT BB -> RT when C bit1 do F low, H low, reload q
+CT BB -> RT when C bit0 do F high, H high, reload q
+CT -> RT when not BB, C bit1 do F high, H high, reload q
+CT -> RT when not BB, C bit0 do F low, H low, reload q
+RS -> RT do F data C
+RT -> RW when M bit1, H high do F toggle, G data M, shift M
+RT -> RW when M bit0 do G data M, shift M
+RT -> RW when M bit1, H low do G data M, shift M
+RW -> RS when q != 0 after 3 do shift C, dec q
+RW -> GO2 when q == 0 after 3 do shift C

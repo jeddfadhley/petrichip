@@ -1,0 +1,83 @@
+# SWL-4 sender for PetriChip (feat-safe).  Clock 50 MHz = 1 sample.
+#
+# Two threads:
+#  mover   : takes host bytes from DIN (ch0), copies each into the sender's
+#            FIFO (ch1, via the ch0 bridge) and folds it into the check
+#            register CHK (ch2) bit-serially:  c = rotl(c) ^ b.
+#            After the last byte (counter m == 0, reload written by the host
+#            = number of data bytes) it copies CHK into DIN, pushes it as the
+#            check byte (place CKF marks it) and refills CHK with 0xA5.
+#  sender  : takes bytes from SND (ch1), sends two STB pulses per byte,
+#            high nibble first.
+#
+# XOR trick: pin XB (uio[4]) is CHK's shift input.  X := CHK end bit, then
+# toggled when the data bit is 1, then CHK shifts it in 3 clocks later.
+# Pin YB (uio[5]) is DIN's shift input, used to copy CHK into DIN.
+
+const TS   = 40          # short pulse
+const TL   = 80          # long pulse
+const TLOW = 60          # STB low inside a message
+const TSU  = 30          # data change before the rise
+const GAP  = 400         # nominal low time between messages (300..800)
+
+pin STB = 0 low
+pin D0  = 1 low
+pin D1  = 2 low
+pin D2  = 3 low
+pin XB  = 4 low
+pin YB  = 5 low
+
+chan DIN = 0 in YB msb bridge
+chan SND = 1 msb
+chan CHK = 2 in XB msb
+
+counter m  = 0 reload 0     # data bytes of the message (host writes the reload)
+counter n  = 1 reload 7     # bit loop of the check
+counter k  = 2 reload 3     # copy loop, two halves of 4
+counter ld = 3 reload 0     # bytes taken from DIN so far (mod 256), read by the host
+
+# ---------------------------------------------------------------- mover
+place MI M1 M2 R2 R3 K0 K1 K2 MN* CE C1 C2 C3 H2 CQ CKF
+
+MI -> M1   do load DIN, reload m                 # first byte of a message
+MN -> M1   when m != 0 do load DIN               # next byte
+M1 -> M2   when SND empty                        # room in the sender's FIFO
+M2 -> R2   do push DIN                           # copy the byte to the sender
+R2 -> R3   do XB data CHK, inc ld                # rotate: X = c7
+R3 -> K0   after 2 do shift CHK, reload n
+K0 -> K1   do XB data CHK                        # X = c7
+K1 -> K2   when DIN bit1 do XB toggle, shift DIN # X ^= b bit
+K1 -> K2   when DIN bit0 do shift DIN
+K2 -> K0   when n != 0 after 2 do shift CHK, dec n
+K2 -> MN   when n == 0 after 2 do shift CHK, dec m
+# message done: CHK -> DIN, CHK := 0xA5 (fills 1,0,1,0 | 0,1,0,1)
+MN -> CE   when m == 0 do XB low, reload k
+CE -> C1   do YB data CHK, XB toggle
+C1 -> C2   after 2 do shift CHK
+C2 -> CE   when k != 0 do shift DIN, dec k
+C2 -> C3   when k == 0 do shift DIN
+C3 -> CE H2 when not H2 do XB toggle, reload k
+C3 H2 -> CQ when SND empty, not CKF
+CQ -> MI CKF do push DIN                         # the check byte
+
+# ---------------------------------------------------------------- sender
+place SI* N0 N1 N2 N3 N4 HI LO WL H BE CK E2
+
+SI CKF -> SI do load SND                         # start-up: drop the dummy check
+SI -> N0   when not CKF after GAP-65 do load SND # first byte of a message
+N0 -> N1 WL when SND bit1 do shift SND           # nibble bit 3: long pulse
+N0 -> N1   when SND bit0 do shift SND
+N1 -> N2   do D2 data SND, shift SND
+N2 -> N3   do D1 data SND, shift SND
+N3 -> N4   do D0 data SND, shift SND
+N4 -> HI   after TSU-2 do STB high
+HI WL -> LO after TL-1 do STB low
+HI -> LO   when not WL after TS-1 do STB low
+LO -> N0 H when not H after TLOW-TSU-4           # second nibble
+LO H -> BE after TLOW-TSU-5                      # byte done
+BE -> N0   when not CKF, not CK do load SND      # next data byte
+BE CKF -> N0 CK do load SND                      # next is the check byte
+BE CK -> E2 after 3 do D0 low, D1 low            # message done: data to 0
+E2 -> SI   do D2 low
+
+home {MN SI}
