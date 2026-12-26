@@ -17,14 +17,17 @@ CRC takes all four of its channels.
 estimated. Chip at 50 MHz, RP2350 at 150 MHz. "Share" is the largest part used
 of any one resource (D). SM = state machine; the RP2350 has 12, and 2 cores.
 
+"Nothing in Raspberry Pi's tools" means pioasm and the SDK. Outside tools for PIO
+check some timing or a set number of clocks. We ran none of them.
+
 | Job | Works? (M) | Share: chip / RP2350 | Worst reaction: chip / RP2350 | On a clash | Checked before running | Size: chip / RP2350 | Winner |
 |---|---|---|---|---|---|---|---|
-| 1 UART sender | both | 25% (1 channel) / 8% (1 SM) | none needed | one writer | pncheck / nothing ready-made | 4 rows / 4 instr. | **RP2350** |
-| 2 Frame with CRC-16 | both; RP2350 without a core | 100% (4 channels) / 19% (3 of 16 DMA channels, E) | none needed | one writer | pncheck, 43,340 states / nothing ready-made | 30 rows / 4 instr. | **RP2350** |
-| 3a Watchdog, 12 lines, 1 us | both | 100% (24 timed rows) / 50% (6 SMs and 1 core) | 80 to 100 ns / 954 ns late (M) | chip: a token picks one. PIO: all set the pin high | pncheck, 8,191 states in 311 s / nothing ready-made | 36 rows / 11 instr. in 2 blocks, and a core loop | **RP2350**, by 46 ns |
+| 1 UART sender | both | 25% (1 channel) / 8% (1 SM) | none needed | one writer | pncheck / nothing in Raspberry Pi's tools | 4 rows / 4 instr. | **RP2350** |
+| 2 Frame with CRC-16 | both; RP2350 without a core | 100% (4 channels) / 19% (3 of 16 DMA channels, E) | none needed | one writer | pncheck, 43,340 states / nothing in Raspberry Pi's tools | 30 rows / 4 instr. | **RP2350** |
+| 3a Watchdog, 12 lines, 1 us | both | 100% (24 timed rows) / 50% (6 SMs and 1 core) | 80 to 100 ns / 954 ns late (M) | chip: a token picks one. PIO: all set the pin high | pncheck, 8,191 states in 311 s / nothing in Raspberry Pi's tools | 36 rows / 11 instr. in 2 blocks, and a core loop | **RP2350**, by 46 ns |
 | 3b The same, 100 ns | both | 100% / 100% (12 SMs) | 80 to 100 ns / 73 ns late (M) | as 3a | as 3a | 36 rows / 11 instr. in 3 blocks | **tie** |
 | 4 Two senders, one wire | both | 50% (2 channels) / 17% (2 SMs) | a byte waits 19.98 / 19.88 bit times (M) | cannot happen: token / flag hand-over | pncheck, 22 states, no timing / our own search, 139,325 states, with timing | 10 rows / 10 instr. | **RP2350** |
-| 5 I2C referee and a UART sender | both | 100% (40 of 40 rows) / 50% (1 core), 3 SMs | 80 to 100 ns / 313 to 320 ns; without a core 47 to 53 ns (M) | separate pins | pncheck, 14,080 states / nothing ready-made | 40 rows / 17 instr. and C | **RP2350** |
+| 5 I2C referee and a UART sender | both | 100% (40 of 40 rows) / 50% (1 core), 3 SMs | 80 to 100 ns / 313 to 320 ns; without a core 47 to 53 ns (M) | separate pins | pncheck, 14,080 states / nothing in Raspberry Pi's tools | 40 rows / 17 instr. and C | **RP2350** |
 | 6 GPIB, three listeners | both | 34% (11 places) / 8% (1 SM) | ready to DAV 200 ns / 27 ns; a byte 461 / 280 ns (M) | one writer | pncheck on a bus net, 56 states / our own search, 1,985 states | 11 rows / 8 instr. | **RP2350** |
 
 ## Changed after review
